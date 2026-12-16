@@ -520,3 +520,162 @@ test("relative imports never load excluded, linked or out-of-root modules", () =
       .map((c: { status: string }) => c.status),
   ).toEqual(["skip", "skip"]);
 });
+
+test("JSONC paths choose exact and longest matches and follow re-exports with ordered fallbacks", () => {
+  wiring();
+  write(
+    join(root, "tsconfig.json"),
+    `{
+ // These aliases are relative to src.
+ "compilerOptions":{"baseUrl":"./src","paths":{
+ "@/*":["wrong/*"], "@/config/*":["missing/*","config/*"],
+ "@/config/api":["api"], "stores/*/redis":["adapters/*"],
+ }},
+ }`,
+  );
+  write(
+    join(root, "src/api/index.ts"),
+    "export {useJobs as start} from '@absolutejs/queue'",
+  );
+  write(join(root, "src/config/api.ts"), "export const start=()=>{}");
+  write(
+    join(root, "src/wrong/config/options.ts"),
+    "import {mailer} from '@vendor/jobs';export default {store:mailer()}",
+  );
+  write(
+    join(root, "src/config/options.ts"),
+    "import {db} from 'stores/main/redis';export default {store:db()}",
+  );
+  write(
+    join(root, "src/adapters/main.ts"),
+    "export {jobs as db} from '@vendor/jobs'",
+  );
+  write(
+    join(root, "src/main.ts"),
+    "import {start} from '@/config/api';import opts from '@/config/options';\nstart(opts)",
+  );
+  const run = cli("--queue", "--json");
+  expect(JSON.parse(run.out).checks.at(-1)).toMatchObject({
+    status: "ok",
+    source: { file: "src/main.ts", line: 2, factory: "jobs" },
+  });
+});
+
+test("resolve each import from the nearest config including inherited paths and baseUrl", () => {
+  wiring();
+  write(join(root, "tsconfig.json"), {
+    compilerOptions: { baseUrl: "src", paths: { "~/*": ["./*"] } },
+  });
+  write(join(root, "configs/base.json"), {
+    compilerOptions: { paths: { "~/*": ["../providers/*"] } },
+  });
+  write(join(root, "configs/first.json"), {
+    compilerOptions: { paths: { "~/*": ["../src/*"] } },
+  });
+  write(join(root, "src/feature/tsconfig.json"), {
+    extends: ["../../configs/first", "../../configs/base"],
+  });
+  write(join(root, "src/feature/index.ts"), "export {driver} from '~/db'");
+  write(
+    join(root, "providers/db.ts"),
+    "export {mailer as driver} from '@vendor/jobs'",
+  );
+  write(join(root, "src/db.ts"), "export {jobs as driver} from '@vendor/jobs'");
+  write(
+    join(root, "app.ts"),
+    imports +
+      "import {driver} from 'feature';import {driver as ok} from '~/db'; apply({store:driver()});apply({store:ok()})",
+  );
+  const run = cli("--queue", "--json");
+  expect(run.code).toBe(1);
+  expect(
+    JSON.parse(run.out).checks.filter((c: { source?: unknown }) => c.source),
+  ).toMatchObject([
+    { status: "fail", source: { factory: "mailer" } },
+    { status: "ok", source: { factory: "jobs" } },
+  ]);
+});
+
+test("a local alias can shadow a real package without borrowing its manifest", () => {
+  wiring();
+  write(join(root, "jsconfig.json"), {
+    compilerOptions: { paths: { [custom]: ["./local.js"] } },
+  });
+  write(join(root, "local.js"), "export const mailer=()=>null");
+  write(join(root, "app.js"), imports + "apply({store:drivers.mailer()})");
+  expect(JSON.parse(cli("--queue", "--json").out).checks.at(-1).status).toBe(
+    "skip",
+  );
+});
+
+test("ambiguous, excluded and escaping aliases do not fall through to a conflicting factory", () => {
+  wiring();
+  const body = "export {mailer as make} from '@vendor/jobs'";
+  for (const name of [
+    "drivers.ts",
+    "drivers.js",
+    "tests/config.ts",
+    "fallback.ts",
+    "../outside.ts",
+  ])
+    write(join(root, name), body);
+  write(join(root, "tsconfig.json"), {
+    compilerOptions: {
+      paths: {
+        "@a": ["./drivers", "./fallback"],
+        "@b": ["./tests/config", "./fallback"],
+        "@c": ["../outside", "./fallback"],
+      },
+    },
+  });
+  write(
+    join(root, "app.ts"),
+    imports +
+      ["a", "b", "c"]
+        .map(
+          (n) =>
+            "import {make as " +
+            n +
+            "} from '@" +
+            n +
+            "';apply({store:" +
+            n +
+            "()});",
+        )
+        .join(""),
+  );
+  const result = cli("--queue", "--json");
+  expect(result.code).toBe(0);
+  expect(
+    JSON.parse(result.out)
+      .checks.filter((c: { source?: unknown }) => c.source)
+      .map((c: { status: string }) => c.status),
+  ).toEqual(["skip", "skip", "skip"]);
+});
+
+test("cyclic, malformed and linked configs warn without leaking config text", () => {
+  wiring();
+  write(join(root, "main.ts"), imports + "apply({store:drivers.mailer()})");
+  const path = join(root, "tsconfig.json");
+  const check = () => {
+    const result = cli("--queue", "--json");
+    expect(result.code).toBe(0);
+    expect(result.out).toContain("/source/partial");
+    expect(result.out).toContain("tsconfig.json");
+    expect(result.out).not.toContain("PRIVATE_MARKER");
+    expect(cli("--queue", "--metadata-only", "--json").out).not.toContain(
+      "/source/partial",
+    );
+  };
+  write(path, { extends: "./base" });
+  write(join(root, "base.json"), { extends: "./tsconfig" });
+  check();
+  write(path, "{PRIVATE_MARKER");
+  check();
+  if (process.platform !== "win32") {
+    rmSync(path);
+    write(join(temp, "outside.json"), {});
+    symlinkSync(join(temp, "outside.json"), path);
+    check();
+  }
+});

@@ -250,8 +250,9 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
         package: pkg,
         label: "Source coverage",
         status: "warn",
-        detail:
-          "Incomplete scan. Some files could not be parsed or a scan limit was reached.",
+        detail: result.configIssues
+          ? "Incomplete scan. Check tsconfig.json or jsconfig.json for invalid paths or unsupported extends. Doctor follows only relative config files inside the scanned project."
+          : "Incomplete scan. Some files could not be parsed or a scan limit was reached.",
       });
     else if (!observed.has(pkg) && options.packages?.length)
       checks.push({

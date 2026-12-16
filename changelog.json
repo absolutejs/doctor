@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Resolve local TypeScript and JavaScript path aliases during project scans and report configuration issues in configIssues.",
+					"symbols": [
+						"scanCalls"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.8.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Include the cross-file Voice example, provider opt-in and scan limits in the packaged README."
 				}

@@ -215,7 +215,29 @@ voice(speech);
 
 The report points to the host call in `server.ts`. Doctor checks the adapter
 installation from `speech.ts`. It only follows files included in the scan.
-Ambiguous paths, export stars, path aliases, cycles, dynamic imports, later
+
+Doctor 0.8 uses the nearest `tsconfig.json` or `jsconfig.json` for each
+importing file. With the following config, `import { speech } from "@/speech"`
+can find `src/speech.ts`.
+
+```json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"], "~/services": ["src/services/index.ts"] }
+  }
+}
+```
+
+Exact keys take precedence, followed by the longest matching wildcard prefix.
+Targets are tried in order. A missing target allows a fallback. An ambiguous
+or excluded target stops resolution. Local relative `extends` entries can
+inherit settings, including ordered arrays. Doctor warns on invalid or
+unsupported configs, including package-based `extends`, and skips affected
+bare imports. No compiler plugins run. Config reads are limited to 256 KiB
+per file and 2 MiB total, with up to 12 levels of inheritance.
+
+Ambiguous paths, export stars, cycles, dynamic imports, later
 spreads and wrappers can leave selection unknown. This is static evidence.
 Other modules may change shared objects at runtime. Missing evidence does not mean an adapter is unused.
 Availability and environment requirements remain visible independently.
@@ -227,7 +249,7 @@ Incomplete scans warn. Packages with dedicated providers keep their own
 checks. Provider authors can reuse `visitCalls` and `scanCalls` from
 `@absolutejs/doctor/source` without importing application modules.
 Pass `{ followImports: true }` as the fifth argument of `scanCalls` to include
-relative importers of matching modules. Use `reference.importFile` to resolve
+relative and aliased importers of matching modules. Check `configIssues` in the scan result for unreadable or unsupported settings. Use `reference.importFile` to resolve
 a package from its importing module. `visitCalls` only analyzes the given text.
 The project scan bounds the relative import index and lookups at 100,000
 each and reparsing for linked exports at 8 MiB.

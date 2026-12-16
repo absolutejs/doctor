@@ -1,5 +1,6 @@
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { projectModules } from "./modules.js";
+import { join, relative, sep } from "node:path";
 import { parse } from "@babel/parser";
 import type { NodePath } from "@babel/traverse";
 // Babel exposes its visitor as a CommonJS default in the packed Bun build.
@@ -76,7 +77,7 @@ function resolve(input: NodePath, graph?: Graph, options = false): Target {
     } else if (!member && spec.isImportDefaultSpecifier()) name = "default";
     else return;
     const file = origin(spec, graph);
-    if (!file || !graph || !relativeImport(from))
+    if (!file || !graph)
       return name === "default"
         ? undefined
         : { from, name, ...(file ? { importFile: file } : {}) };
@@ -170,36 +171,6 @@ function parseSource(file: string, code: string) {
     ],
   });
 }
-const relativeImport = (from: string) => /^\.\.?\//.test(from);
-const extensions = [
-  ".ts",
-  ".tsx",
-  ".js",
-  ".jsx",
-  ".mts",
-  ".cts",
-  ".mjs",
-  ".cjs",
-];
-function localFile(files: Map<string, string>, file: string, from: string) {
-  if (!relativeImport(from) || from.length > 512 || /[\\?#\0]/.test(from))
-    return;
-  // Reject paths that could depend on traversing an unscanned directory.
-  if (
-    from
-      .replace(/^(?:\.\.\/)+/, "")
-      .split("/")
-      .includes("..")
-  )
-    return;
-  const base = join(dirname(file), from);
-  if (files.has(base)) return base;
-  const candidates = /\.[cm]?js$/.test(base)
-    ? [base.slice(0, -2) + "ts", base.slice(0, -2) + "tsx"]
-    : extensions.flatMap((ext) => [base + ext, join(base, "index" + ext)]);
-  const found = candidates.filter((path) => files.has(path));
-  if (found.length === 1) return found[0];
-}
 function moduleExports(file: string, code: string, graph: Graph): Exports {
   const names: Exports = new Map();
   traverse(parseSource(file, code), {
@@ -240,6 +211,7 @@ function moduleExports(file: string, code: string, graph: Graph): Exports {
 }
 function moduleGraph(
   files: Map<string, string>,
+  locate: ReturnType<typeof projectModules>,
   incomplete: () => void,
   signal?: AbortSignal,
 ): Graph {
@@ -258,7 +230,11 @@ function moduleGraph(
           incomplete();
           return;
         }
-        const next = localFile(files, file, from);
+        const next = locate(file, from);
+        if (next === null)
+          return name === "default"
+            ? undefined
+            : { name, from, importFile: file };
         if (!next) return;
         let names = cache.get(next);
         if (!names) {
@@ -283,8 +259,7 @@ function moduleGraph(
         }
         const value = names.get(name);
         if (!value || !("from" in value)) return value;
-        if (!relativeImport(value.from))
-          return value.name === "default" ? undefined : value;
+
         file = next;
         from = value.from;
         name = value.name;
@@ -372,7 +347,10 @@ export function scanCalls(
   options: { followImports?: boolean } = {},
 ) {
   const files = new Map<string, string>();
+  const json = new Set<string>(),
+    blocked = new Set<string>();
   let truncated = false;
+  let configIssues = 0;
   const directories = [root];
   let entries = 0,
     bytes = 0,
@@ -388,28 +366,39 @@ export function scanCalls(
       continue;
     }
     for (const entry of children) {
-      if (signal?.aborted) return { skipped, truncated: true };
+      if (signal?.aborted) return { skipped, truncated: true, configIssues };
       if (++entries > 50000) {
         truncated = true;
         break walk;
       }
       const name = entry.name;
-      if (name.startsWith(".")) continue;
       const file = join(dir, name);
-      if (entry.isDirectory()) {
-        if (!ignored.has(name)) directories.push(file);
+      if (
+        name.startsWith(".") ||
+        entry.isSymbolicLink() ||
+        (entry.isDirectory() && ignored.has(name))
+      ) {
+        blocked.add(file);
         continue;
       }
-      if (
-        !entry.isFile() ||
-        !/\.[cm]?[jt]sx?$/.test(name) ||
-        /\.(test|spec|d)\.[cm]?[jt]sx?$/.test(name)
-      )
+      if (entry.isFile() && name.endsWith(".json")) {
+        json.add(file);
         continue;
+      }
+      if (entry.isDirectory()) {
+        directories.push(file);
+        continue;
+      }
+      if (!entry.isFile() || !/\.[cm]?[jt]sx?$/.test(name)) continue;
+      if (/\.(test|spec|d)\.[cm]?[jt]sx?$/.test(name)) {
+        blocked.add(file);
+        continue;
+      }
       let code: string;
       try {
         const stat = lstatSync(file);
         if (!stat.isFile() || stat.size > 1024 * 1024) {
+          blocked.add(file);
           skipped++;
           continue;
         }
@@ -419,29 +408,43 @@ export function scanCalls(
         }
         code = readFileSync(file, "utf8");
       } catch {
+        blocked.add(file);
         skipped++;
         continue;
       }
       files.set(file, code);
     }
   }
+  const locate = projectModules(
+    root,
+    files,
+    json,
+    blocked,
+    () => {
+      truncated = true;
+    },
+    () => {
+      configIssues++;
+      truncated = true;
+    },
+  );
   // A file can call a re-export without naming the package. Work backwards
   // from matching modules. This lexical prefilter never establishes evidence.
   const selected = new Set<string>();
   const users = new Map<string, string[]>();
   let edges = 0;
   for (const [file, code] of files) {
-    if (signal?.aborted) return { skipped, truncated: true };
+    if (signal?.aborted) return { skipped, truncated: true, configIssues };
     if (matches(code)) selected.add(file);
     else if (options.followImports) {
       for (const match of code.matchAll(
-        /\bfrom\s*["'](\.\.?\/[^"'\r\n]{1,512})["']/g,
+        /\bfrom\s*["']([^"'\r\n]{1,512})["']/g,
       )) {
         if (++edges > 100000) {
           truncated = true;
           break;
         }
-        const dep = localFile(files, file, match[1]!);
+        const dep = locate(file, match[1]!);
         if (!dep) continue;
         const list = users.get(dep) ?? [];
         list.push(file);
@@ -454,6 +457,7 @@ export function scanCalls(
   const graph = options.followImports
     ? moduleGraph(
         files,
+        locate,
         () => {
           truncated = true;
         },
@@ -461,7 +465,7 @@ export function scanCalls(
       )
     : undefined;
   for (const [file, code] of files) {
-    if (signal?.aborted) return { skipped, truncated: true };
+    if (signal?.aborted) return { skipped, truncated: true, configIssues };
     if (!selected.has(file)) continue;
     const path = relative(root, file).split(sep).join("/");
     const safe = path.replace(
@@ -493,10 +497,10 @@ export function scanCalls(
         graph,
       );
     } catch (e) {
-      if (e === stop) return { skipped, truncated: true };
+      if (e === stop) return { skipped, truncated: true, configIssues };
       if (callbackError) throw e;
       skipped++;
     }
   }
-  return { skipped, truncated };
+  return { skipped, truncated, configIssues };
 }
