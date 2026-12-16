@@ -452,6 +452,21 @@ Doctor checks simple literals and direct references to declared environment
 keys. A factory call establishes construction. An input check separately
 establishes whether a known factory matches the requested contract.
 
+## Checking a running cluster and contact sources
+
+Doctor 0.18 and AbsoluteJS beta.535 add local replica reports and checks
+for contact discovery and engagement sources.
+
+```sh
+absolute doctor --sync --evidence sync-report.json
+absolute doctor --discover --engagement
+```
+
+[Collect a Sync 4.1 snapshot](docs/sync-review.md#checking-a-live-bus) on the
+connected engine. Doctor reads a recent operator-provided file without
+opening a transport. [Discover and Engagement](docs/discovery-review.md)
+check wiring without contacting providers.
+
 ## Checking Sync before scaling out
 
 Use Doctor 0.17 or AbsoluteJS beta.533 with Sync 4.0.2 or later.

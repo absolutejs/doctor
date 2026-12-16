@@ -279,6 +279,7 @@ export function wiring(
     }
   }
   if (!participants.size) return [];
+  const versions = new Map(all.map((e) => [e.info.name, e.info.version]));
   const directories = new Map(all.map((e) => [e.info.name, e.directory]));
   const resolutions = new Map<string, boolean>();
   function sameInstallation(file: string, name: string) {
@@ -327,6 +328,8 @@ export function wiring(
             sameInstallation,
             active,
             production,
+            (file, name) =>
+              sameInstallation(file, name) ? versions.get(name) : undefined,
           ).slice(0, 96 - checks.length),
         );
         if (checks.length >= 96) return false;
@@ -544,7 +547,14 @@ export function wiring(
       }
     },
     options.signal,
-    { followImports: true, methods, values: valuesToScan },
+    {
+      followImports: true,
+      methods,
+      values: valuesToScan,
+      optionsArguments: new Map(
+        [...configured].map(([key, b]) => [key, b.optionsArgument]),
+      ),
+    },
   );
   for (const pkg of participants) {
     if (!focus.has(pkg)) continue;

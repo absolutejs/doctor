@@ -12,6 +12,8 @@ const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
 export type Method = { slot: string; argument: number; fields: boolean };
 export type Conflict = { path: string; equals: string };
 type Binding = {
+  optionsArgument: number;
+  pipeline?: Pipeline;
   methods: Map<string, Method>;
   optional: Map<string, { key: string; conflict?: Conflict }>;
   productionFlags: string[];
@@ -132,6 +134,8 @@ export function bindings(entry: Entry) {
         : [];
       result.set(JSON.stringify([entry.info.name + path.slice(1), name]), {
         entry,
+        optionsArgument: argumentFor(rules.optionsArgument, name),
+        pipeline: readPipeline(rules.pipeline, entry),
         methods,
         optional,
         productionFlags,
@@ -143,6 +147,143 @@ export function bindings(entry: Entry) {
   return result;
 }
 
+function argumentFor(map: unknown, name: string) {
+  const index = record(map) ? map[name] : undefined;
+  return typeof index === "number" &&
+    Number.isInteger(index) &&
+    index >= 0 &&
+    index < 8
+    ? index
+    : 0;
+}
+
+type Pipeline = {
+  key: string;
+  capability: string;
+  callbacks: string[];
+  alternatives: string[][];
+  unsupported: { name: string; from: string; version: string }[];
+};
+function identifiersOnly(xs: unknown): xs is string[] {
+  return (
+    Array.isArray(xs) &&
+    xs.length > 0 &&
+    xs.length <= 16 &&
+    xs.every((x) => typeof x === "string" && identifier.test(x))
+  );
+}
+function readPipeline(spec: unknown, entry: Entry): Pipeline | undefined {
+  if (
+    !record(spec) ||
+    typeof spec.slot !== "string" ||
+    !identifier.test(spec.slot)
+  )
+    return;
+  const key = entry.manifest?.slots?.[spec.slot]?.configPath;
+  const { callbacks, alternatives, capability } = spec;
+  if (
+    !key ||
+    !identifier.test(key) ||
+    typeof capability !== "string" ||
+    !identifier.test(capability) ||
+    !identifiersOnly(callbacks) ||
+    !Array.isArray(alternatives) ||
+    !alternatives.length ||
+    alternatives.length > 8 ||
+    !alternatives.every(
+      (a) => identifiersOnly(a) && a.every((k) => callbacks.includes(k)),
+    )
+  )
+    return;
+  const unsupported: Pipeline["unsupported"] = [];
+  if (Array.isArray(spec.unsupported))
+    for (const s of spec.unsupported.slice(0, 16)) {
+      if (
+        record(s) &&
+        typeof s.name === "string" &&
+        identifier.test(s.name) &&
+        typeof s.from === "string" &&
+        s.from.length <= 128 &&
+        typeof s.version === "string" &&
+        s.version.length <= 64
+      )
+        unsupported.push({ from: s.from, name: s.name, version: s.version });
+    }
+  return { key, callbacks, alternatives, capability, unsupported };
+}
+function inspectPipeline(
+  spec: Pipeline,
+  pkg: string,
+  call: ImportedCall,
+  loc: SourceLocation,
+  version: (file: string, pkg: string) => string | undefined,
+): Check {
+  const { key, alternatives, callbacks, capability } = spec;
+  const check = (status: Check["status"], detail: string): Check => ({
+    id: pkg + "/source/" + loc.id + "/pipeline",
+    package: pkg,
+    label: loc.label + " " + call.name + " inputs",
+    status,
+    detail,
+  });
+  if (call.invalidOptions || call.invalidList?.(key))
+    return check(
+      "fail",
+      "Expected an options object with an optional " + key + " array.",
+    );
+  const states = new Map(callbacks.map((k) => [k, call.callback?.(k)]));
+  const invalid = callbacks.filter((k) => states.get(k) === false);
+  if (invalid.length)
+    return check("fail", "Expected functions for " + invalid.join(", ") + ".");
+  const paths = alternatives.filter((a) =>
+    a.every((k) => states.get(k) !== absent),
+  );
+  const refs = call.factories(key);
+  const knownUnsupported = refs.filter(
+    (r) =>
+      typeof r !== "symbol" &&
+      spec.unsupported.some(
+        (s) =>
+          s.from === r.from &&
+          s.name === r.name &&
+          version(r.importFile ?? loc.file, s.from) === s.version,
+      ),
+  );
+  if (call.isArray?.(key) && refs.some((r) => r === absent))
+    return check("fail", "Invalid entry in " + key + ".");
+  if (refs.some((r) => typeof r !== "symbol") && !call.isArray?.(key))
+    return check("warn", "Verify that " + key + " is an array.");
+  const possible = refs.some(
+    (r) => r !== absent && !knownUnsupported.includes(r),
+  );
+  const note = knownUnsupported.length
+    ? "A declared adapter lacks " + capability + ". "
+    : "";
+  if (paths.some((a) => a.every((k) => states.get(k) === true)))
+    return check(
+      "ok",
+      note + "Callback path declared. Provider results unverified.",
+    );
+  if (possible || paths.length)
+    return check(
+      "skip",
+      note +
+        "Verify " +
+        capability +
+        " or the configured callbacks at runtime.",
+    );
+  return check(
+    "warn",
+    note +
+      "No usable path found. Supply " +
+      key +
+      " with " +
+      capability +
+      " or " +
+      alternatives.map((a) => a.join(" + ")).join(" or ") +
+      ".",
+  );
+}
 export function inspectBinding(
   binding: Binding,
   call: ImportedCall,
@@ -150,6 +291,7 @@ export function inspectBinding(
   same: (file: string, name: string) => boolean,
   active: Set<string>,
   production: boolean,
+  version: (file: string, pkg: string) => string | undefined,
 ) {
   const { entry, environment } = binding,
     manifest = entry.manifest!,
@@ -170,6 +312,8 @@ export function inspectBinding(
       active.add(name + "/env/" + env.key);
   }
   const checks = inspectSettings(name, manifest.settings, call, loc);
+  if (binding.pipeline)
+    checks.unshift(inspectPipeline(binding.pipeline, name, call, loc, version));
   if (production && binding.productionFlags.length && !call.outsideProduction)
     for (const key of binding.productionFlags) {
       if (call.literal(key) !== true) continue;
@@ -363,6 +507,11 @@ export function inspectSelf(
           ? "Supply " + key + " or a nonblank entry in " + alt
           : key + " needs a nonblank string",
       );
+  }
+  for (const key of rule.noWhitespace) {
+    const v = value(key);
+    if (typeof v === "string" && v.trim() && /\s/u.test(v))
+      invalid.push(key + " must not contain whitespace");
   }
   for (const key of rule.clients) {
     const v = value(key);

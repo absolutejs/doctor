@@ -271,6 +271,7 @@ export type ImportedCall = Reference & {
   envKey?(key: string): string | undefined;
   outsideProduction?: boolean;
   invalidOptions?: boolean;
+  invalidList?(key: string): boolean;
   isArray?(key: string): boolean;
   callback?(key: string): boolean | typeof unknown | typeof absent;
   factory(key: string): Factory;
@@ -383,6 +384,7 @@ function moduleGraph(
 }
 type ScanOptions = {
   followImports?: boolean;
+  optionsArguments?: ReadonlyMap<string, number>;
   methods?: ReadonlySet<string>;
   values?: ReadonlySet<string>;
 };
@@ -435,7 +437,13 @@ function calls(
         location = prop.node;
       }
       if (!fn) return;
-      const first = path.get("arguments")[0];
+      const args = path.get("arguments");
+      const at = method
+        ? 0
+        : (scan?.optionsArguments?.get(JSON.stringify([fn.from, fn.name])) ??
+          0);
+      const first =
+        args.slice(0, at + 1).find((p) => p.isSpreadElement()) ?? args[at];
       const options = first && unwrap(first, graph);
       const value = (key: string): Field =>
         !first
@@ -516,6 +524,15 @@ function calls(
           const p = value(key);
           return typeof p === "symbol" ? undefined : environmentKey(p);
         },
+        invalidList(key) {
+          const item = value(key);
+          return (
+            typeof item !== "symbol" &&
+            (item.isObjectExpression() ||
+              item.isFunction() ||
+              (literal(item) !== unknown && literal(item) !== absent))
+          );
+        },
         isArray(key) {
           const p = value(key);
           return typeof p !== "symbol" && p.isArrayExpression();
@@ -561,6 +578,7 @@ function calls(
           const item = value(key);
           if (typeof item === "symbol" || !item.isArrayExpression())
             return [call.factory(key)];
+          if (item.node.elements.length > 64) return [unknown];
           return item
             .get("elements")
             .map((e) => (e.isExpression() ? adapter(e, graph) : unknown));

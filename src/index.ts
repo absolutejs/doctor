@@ -434,6 +434,8 @@ export function diagnose(options: Options = {}): Report {
 export type RunOptions = Options & {
   /** Review production-sensitive calls. Defaults to NODE_ENV === "production". */
   production?: boolean;
+  /** Explicit, local runtime report for a single selected package. */
+  evidence?: string;
   fix?: boolean;
   trackAliases?: boolean;
   dryRun?: boolean;
@@ -455,6 +457,7 @@ async function inspectProject(
       new Set(options.packages).size !== 1)
   )
     throw new DoctorError("Select one build-capable package explicitly.");
+
   if (options.metadataOnly) return diagnose(options);
   const scope = selected(options);
   const { entries } = scope;
@@ -512,6 +515,14 @@ async function inspectProject(
     }
   }
   checks.push(...source);
+  if (options.evidence) {
+    if (entries.length !== 1)
+      throw new DoctorError("Select an installed package for evidence.");
+    const { evidence } = await import("./evidence.js");
+    checks.push(
+      evidence(entries[0]!, options.root ?? process.cwd(), options.evidence),
+    );
+  }
   if (active.size) {
     for (const entry of entries) {
       const name = entry.info.name;
@@ -550,6 +561,16 @@ export { format, formatList, parseDoctorArgs } from "./command.js";
 export async function runDiagnostics(
   options: RunOptions = {},
 ): Promise<Report> {
+  if (
+    options.evidence !== undefined &&
+    (!options.evidence ||
+      options.metadataOnly ||
+      options.all ||
+      options.build ||
+      options.fix ||
+      new Set(options.packages).size !== 1)
+  )
+    throw new DoctorError("Use evidence with one read-only package scan.");
   if (options.dryRun && !options.fix)
     throw new DoctorError("--dry-run requires --fix.");
   if (

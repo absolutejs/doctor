@@ -18,6 +18,7 @@ export type SelfRule = {
   alternativeLists: Map<string, string>;
   contract: string;
   strings: string[];
+  noWhitespace: string[];
   clients: string[];
   peerHelpers: string[];
   fallback: Map<string, string[]>;
@@ -50,6 +51,7 @@ export function selfRules(entry: Entry) {
       name,
       slot,
       strings = [],
+      noWhitespace = [],
       clients = [],
       peerHelpers = [],
       optionalStrings = [],
@@ -64,6 +66,7 @@ export function selfRules(entry: Entry) {
       !identifier.test(name) ||
       (slot !== undefined &&
         (typeof slot !== "string" || !identifier.test(slot))) ||
+      !fields(noWhitespace) ||
       !fields(optionalStrings) ||
       !fields(optionalCallbacks) ||
       !fields(strings) ||
@@ -119,6 +122,7 @@ export function selfRules(entry: Entry) {
       identifier.test(spec.migrationExport)
         ? { migrationExport: spec.migrationExport }
         : {}),
+      noWhitespace,
       optionalStrings,
       optionalCallbacks,
       alternativeLists,
@@ -146,7 +150,11 @@ export function standaloneSlots(entry: Entry) {
     return [];
   return [...new Set(wiring.standaloneSlots)].flatMap((slot) => {
     const spec = entry.manifest?.slots?.[slot];
-    return spec?.configPath === "$self"
+    return spec &&
+      (spec.configPath === "$self" ||
+        entry.manifest?.wiring.some((recipe) =>
+          recipe.server?.code.includes("${slot." + slot + "}"),
+        ))
       ? [{ slot, contract: spec.contract }]
       : [];
   });

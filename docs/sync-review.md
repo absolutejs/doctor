@@ -63,3 +63,37 @@ factory. An implementation is recognized as an exported value when the
 manifest wiring code is the export name alone and its runtime import matches.
 Self rules can set `processLocal` for a production advisory or `distinctClients`
 to reject a repeated client binding.
+
+## Checking a live bus
+
+With Sync 4.1 on a trusted channel, give every engine a stable unique ID and
+enable `respondToClusterProbes: true` for participating engines. After
+`connectCluster` succeeds on engine A, run this in a private operator task.
+
+```ts
+const snapshot = await engine.probeCluster({
+  expectedPeers: ["B", "C"],
+  timeoutMs: 2000,
+})
+await Bun.write("sync-report.json", JSON.stringify(snapshot))
+```
+
+Use actual peer IDs from deployment inventory, excluding the origin. Within
+one minute run `absolute doctor --sync --evidence sync-report.json` using
+Doctor 0.18 or AbsoluteJS beta.535. Repeat from every origin. The snapshot
+is unsigned, so only accept files from trusted operators with synchronized clocks.
+
+The engine sends an empty change batch through its existing subscription,
+waits through the observation window and deduplicates replies. Missing,
+duplicate and unexpected identities fail the check, as do stale reports
+and transport failures. Shared runtimes warn. A runtime marker cannot
+identify physical machines. Offline or disabled responders outside the
+inventory cannot be counted. The check never confirms database writes,
+subscriber callbacks or post-disconnect replay. Test those separately.
+
+For a two-process integration test, set `SYNC_BUS_PG_TEST_URL` and
+`SYNC_BUS_REDIS_TEST_URL` to disposable loopback services and run
+`bun tests/transport-consumer.mjs`. Begin with an empty database to exercise
+simultaneous spill table creation. The test launches two Bun processes per
+transport and checks both directions through the CLI. Set `ABSOLUTE_SPEC`
+to a framework version to exercise the embedded command.

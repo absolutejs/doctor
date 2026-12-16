@@ -56,9 +56,8 @@ separately because those packages handle their own host checks.
 - **Commerce and Commerce Barcodes** have a [provider review](commerce-review.md).
 - **Policy, Outcomes and Agent Reputation** have a [persistence review](persistence-review.md).
 - **Sync** has a [cluster bus and CRDT review](sync-review.md).
-- **Other hosts needing inspection** include Discover and Engagement.
-  Their first probe yielded no direct host slot result. Check recipe
-  shape and actual usage before deciding whether a source rule is appropriate.
+- **Discover and Engagement** have a [source and capability review](discovery-review.md).
+  Repeat the packed consumer checks when changing argument selection or source contracts.
 - **Queue and Compute**, payments, AI and Voice, messaging, deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.

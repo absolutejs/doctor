@@ -70,7 +70,11 @@ function probe(root: string, all: Entry[], entry: Entry) {
           ? "const reference" + i + "=check" + i + ";"
           : "check" +
             i +
-            "({" +
+            "(" +
+            "undefined,".repeat(
+              rules.get(JSON.stringify([from, name]))?.optionsArgument ?? 0,
+            ) +
+            "{" +
             keys.join(",") +
             "});" +
             [...(rules.get(JSON.stringify([from, name]))?.methods ?? [])]

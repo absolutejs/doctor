@@ -6,6 +6,23 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check fresh replica reports and verify provider paths, arguments and credentials without contacting services.",
+					"symbols": [
+						"RunOptions",
+						"ImportedCall",
+						"scanCalls",
+						"runDiagnostics",
+						"parseDoctorArgs"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.18.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Allow standalone calls to callable adapter exports and check results at host slots.",
 					"symbols": [
 						"runDiagnostics"

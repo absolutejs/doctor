@@ -1759,3 +1759,103 @@ test("only declared receiver methods accept adapter values through module aliase
       .map((c) => c.status),
   ).toEqual(["skip"]);
 });
+
+test("fresh local evidence for one declared package only", async () => {
+  const { parseDoctorArgs, runDiagnostics } = await import("../src/index.js");
+  const flags = ["--queue", "--evidence", "report.json"];
+  for (const host of ["framework", "standalone"] as const) {
+    expect(parseDoctorArgs(flags, host).evidence).toBe("report.json");
+    for (const arg of [
+      "--fix",
+      "--metadata-only",
+      "--all",
+      "--list",
+      "--build",
+      "--evidence",
+      "--another",
+    ])
+      expect(() => parseDoctorArgs([...flags, arg], host)).toThrow();
+  }
+  const read = async () =>
+    (
+      await runDiagnostics({ root, packages: [queue], evidence: "report.json" })
+    ).checks.find((c) => c.id.endsWith("/evidence/roundtrip"));
+  const file = join(root, "report.json");
+  const data = {
+    kind: "replica-roundtrip",
+    package: queue,
+    contract: 1,
+    observedAt: Date.now(),
+    expected: 1,
+    received: 1,
+    remoteRuntimes: 1,
+    unexpected: 0,
+    duplicates: 0,
+    outcome: "complete",
+  };
+  write(file, data);
+  expect((await read())?.status).toBe("fail");
+  install(
+    queue,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: { contract: 1, evidence: "replica-roundtrip" },
+      },
+    },
+  );
+  expect((await read())?.status).toBe("ok");
+  for (const change of [
+    { observedAt: 0 },
+    { outcome: "PRIVATE_MARKER" },
+    { received: -1 },
+    { duplicates: 1 },
+    { unexpected: 1 },
+    { contract: 2 },
+  ]) {
+    write(file, { ...data, ...change });
+    const check = await read();
+    expect(check?.status).toBe("fail");
+    expect(JSON.stringify(check)).not.toContain("PRIVATE_MARKER");
+  }
+  write(file, "{");
+  expect((await read())?.status).toBe("fail");
+});
+test("pipeline checks use the declared options argument and ignore unknown spreads", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  install(
+    queue,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract: 1,
+          calls: { ".": ["load"] },
+          optionsArgument: { load: 1 },
+          pipeline: {
+            slot: "store",
+            callbacks: ["search", "extract"],
+            alternatives: [["extract", "search"]],
+            capability: "read",
+          },
+        },
+      },
+    },
+  );
+  extend(queue, { slots: { store: { ...store, required: false } } });
+  const status = async (args: string) => {
+    write(
+      join(root, "main.ts"),
+      "import {load} from '@absolutejs/queue';load(" + args + ")",
+    );
+    return (await runDiagnostics({ root, packages: [queue] })).checks.find(
+      (c) => c.id.endsWith("/pipeline"),
+    )?.status;
+  };
+  expect(await status("{search:1},{}")).toBe("warn");
+  expect(await status("{},{search:1}")).toBe("fail");
+  expect(await status("{},{...deps}")).toBe("skip");
+  expect(await status("{},{search:()=>[],extract:()=>1}")).toBe("ok");
+});

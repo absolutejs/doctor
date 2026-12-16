@@ -70,10 +70,16 @@ export function parseDoctorArgs(
   host: "framework" | "standalone" = "standalone",
 ) {
   const packages: string[] = [];
+  let evidence: string | undefined;
   const flags = new Set<string>();
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
-    if (arg === "--package") {
+    if (arg === "--evidence") {
+      const path = args[++i];
+      if (evidence || !path || path.startsWith("-"))
+        throw new DoctorError("Supply one local report after --evidence.");
+      evidence = path;
+    } else if (arg === "--package") {
       const name = args[++i];
       if (!name || name.startsWith("-"))
         throw new DoctorError("Expected a package name after --package.");
@@ -95,6 +101,20 @@ export function parseDoctorArgs(
     types = flags.has("--types"),
     fix = flags.has("--fix");
   const focused = packages.length > 0;
+  if (
+    evidence &&
+    (new Set(packages).size !== 1 ||
+      all ||
+      list ||
+      metadataOnly ||
+      fix ||
+      types ||
+      frameworkOnly ||
+      flags.has("--build"))
+  )
+    throw new DoctorError(
+      "--evidence requires one package and a read-only source scan.",
+    );
   const install = flags.has("--install"),
     dryRun = flags.has("--dry-run");
   if ((install || dryRun) && !fix)
@@ -140,6 +160,7 @@ export function parseDoctorArgs(
     );
   return {
     packages: [...new Set(packages)],
+    ...(evidence ? { evidence } : {}),
     build,
     ...(production ? { production: true } : {}),
     json,

@@ -7,10 +7,11 @@ import {
   formatList,
   parseDoctorArgs,
 } from "./index.js";
-const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--build] [--fix [--dry-run] [--track-aliases]]
+const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--evidence <file>] [--build] [--fix [--dry-run] [--track-aliases]]
 
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors.
+--evidence reads a recent local report from a selected package, e.g. --sync --evidence report.json.
 --production reviews ephemeral stores and development flags with a package or --all.
 NODE_ENV=production enables the same review during source scans.
 --list and --metadata-only skip executable providers.
