@@ -73,7 +73,14 @@ Never return secrets or terminal controls. Validated text is shown to users.
 Checks run sequentially. The default scope is `quick` with a three-second
 deadline per package. A selector requests `focused` and `--all` requests
 detailed local checks across packages. Both have ten seconds per package.
-Only the `local` capability is granted. Providers should read local evidence,
+The default capability is `local`. With Doctor 0.3, a provider can also declare
+`"doctorCapabilities": ["build"]` next to `doctorContract`. For example,
+`absolute-doctor --compute --build` gives one selected provider the additional
+`build` capability, a two-minute deadline and temporary build storage.
+Use this only with trusted projects because builds may run dependency scripts.
+`--all` never grants build permission. Library callers can pass
+`{ packages: ['@absolutejs/compute'], build: true }` to `runDiagnostics`.
+Without build permission, providers should read local evidence,
 skip inapplicable checks, honor cancellation and avoid writes, installs,
 network access and launching services. Use the supplied project root. The
 child runs in a temporary directory with a reduced environment and its own

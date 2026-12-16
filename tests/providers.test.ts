@@ -167,3 +167,35 @@ test.skipIf(process.platform === "win32")(
     expect(existsSync(join(root, "leak"))).toBe(false);
   },
 );
+
+test("build is an explicit capability for one declared provider only", async () => {
+  for (const args of [
+    ["--build"],
+    ["--all", "--build"],
+    ["--demo", "--build", "--list"],
+    ["--demo", "--metadata-only", "--build"],
+    ["--demo", "--queue", "--build"],
+  ])
+    expect(() => parseDoctorArgs(args)).toThrow();
+  const selected = parseDoctorArgs(["--package", "@vendor/jobs", "--build"]);
+  await expect(runDiagnostics({ root, ...selected })).rejects.toThrow(
+    "does not declare",
+  );
+  await expect(runDiagnostics({ root, build: true })).rejects.toThrow(
+    "Select one",
+  );
+  provider(
+    "@vendor/jobs",
+    "return [{..." + ok + ',detail:capabilities.join(",")}];',
+  );
+  const file = join(root, "node_modules", "@vendor", "jobs", "package.json");
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  data.absolutejs.doctorCapabilities = ["build"];
+  writeFileSync(file, JSON.stringify(data));
+  expect((await runDiagnostics({ root, ...selected })).checks[0]?.detail).toBe(
+    "local,build",
+  );
+  expect((await runDiagnostics({ root, all: true })).checks[0]?.detail).toBe(
+    "local",
+  );
+});

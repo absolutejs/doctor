@@ -4,7 +4,7 @@ import type { DiagnosticsProvider, ProviderContext } from "./provider.js";
 
 // The host ignores both output streams. Only the bounded result file is read.
 async function main() {
-  const [path, root, scope, timeout] = process.argv.slice(2);
+  const [path, root, scope, timeout, capability] = process.argv.slice(2);
   if (
     !path ||
     !root ||
@@ -19,7 +19,10 @@ async function main() {
   const context: ProviderContext = {
     root,
     scope,
-    capabilities: ["local"],
+    capabilities:
+      capability === "build" && scope === "focused"
+        ? ["local", "build"]
+        : ["local"],
     signal: AbortSignal.timeout(Math.max(1, Number(timeout) - 100)),
   };
   const findings = await provider.check(context);

@@ -15,7 +15,7 @@ export type Finding = {
 export type ProviderContext = {
   root: string;
   scope: "quick" | "focused" | "all";
-  capabilities: readonly ["local"];
+  capabilities: readonly ["local", "build"?];
   signal: AbortSignal;
 };
 export type DiagnosticsProvider = {
@@ -76,7 +76,7 @@ function decode(name: string, file: string): Check[] {
   return [...unique.values()];
 }
 
-function environment() {
+function environment(build: boolean, dir: string) {
   const env: Record<string, string> = { TELEMETRY_OFF: "1" };
   for (const key of [
     "PATH",
@@ -92,6 +92,27 @@ function environment() {
   ]) {
     const value = process.env[key];
     if (value) env[key] = value;
+  }
+  if (build) {
+    for (const key of [
+      "CARGO_HOME",
+      "RUSTUP_HOME",
+      "USERPROFILE",
+      "HOME",
+      "SDKROOT",
+      "DEVELOPER_DIR",
+      "LIB",
+      "INCLUDE",
+      "LIBPATH",
+      "SystemDrive",
+      "LOCALAPPDATA",
+      "ProgramFiles",
+      "ProgramFiles(x86)",
+    ]) {
+      const value = process.env[key];
+      if (value) env[key] = value;
+    }
+    env.TMPDIR = env.TEMP = env.TMP = dir;
   }
   return env;
 }
@@ -130,7 +151,9 @@ export async function runProvider(
     : options.all
       ? "all"
       : "quick";
-  const timeout = options.timeoutMs ?? (scope === "quick" ? 3000 : 10000);
+  const timeout =
+    options.timeoutMs ??
+    (options.build ? 120000 : scope === "quick" ? 3000 : 10000);
   if (!Number.isSafeInteger(timeout) || timeout < 1 || timeout > 120000)
     return failure("Invalid provider timeout.");
   let dir: string | undefined;
@@ -151,10 +174,11 @@ export async function runProvider(
         resolve(options.root ?? process.cwd()),
         scope,
         String(timeout),
+        options.build ? "build" : "local",
       ],
       {
         cwd: dir,
-        env: environment(),
+        env: environment(!!options.build, dir),
         stdin: "ignore",
         stdout: "ignore",
         stderr: "ignore",

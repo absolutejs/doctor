@@ -224,6 +224,7 @@ export function diagnose(options: Options = {}): Report {
 
 export type RunOptions = Options & {
   metadataOnly?: boolean;
+  build?: boolean;
   all?: boolean;
   timeoutMs?: number;
   signal?: AbortSignal;
@@ -231,9 +232,20 @@ export type RunOptions = Options & {
 export async function runDiagnostics(
   options: RunOptions = {},
 ): Promise<Report> {
+  if (
+    options.build &&
+    (options.metadataOnly ||
+      options.all ||
+      new Set(options.packages).size !== 1)
+  )
+    throw new DoctorError("Select one build-capable package explicitly.");
   if (options.metadataOnly) return diagnose(options);
   const entries = selected(options);
   const keys = new Set(options.envKeys ?? Object.keys(process.env));
+  if (options.build && !entries[0]?.info.provider?.build)
+    throw new DoctorError(
+      "Selected package does not declare build support. Run --list.",
+    );
   const checks: Check[] = [];
   for (const entry of entries) {
     checks.push(...baseline(entry, keys, true));

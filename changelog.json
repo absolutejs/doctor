@@ -6,6 +6,23 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Allow one explicitly selected provider to request trusted build checks with --build.",
+					"symbols": [
+						"ProviderContext",
+						"PackageInfo",
+						"RunOptions",
+						"parseDoctorArgs",
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.3.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Include provider status, allow packages without a manifest and expose advisory fix proposals.",
 					"symbols": [
 						"PackageInfo",

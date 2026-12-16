@@ -39,16 +39,20 @@ export function formatList(list: PackageInfo[]) {
           "  " +
           p.state +
           (p.provider
-            ? "  provider " + p.provider.contract + "  " + p.provider.state
+            ? "  provider " +
+              p.provider.contract +
+              "  " +
+              p.provider.state +
+              (p.provider.build ? "  supports --build" : "")
             : ""),
       )
       .join("\n") || "No participating packages installed."
   );
 }
 
-const common = ["--list", "--json", "--all", "--metadata-only"];
+const common = ["--build", "--list", "--json", "--all", "--metadata-only"];
 const framework = ["--framework-only", "--fix", "--types"];
-const reserved = [...framework, "--help", "--install", "--build", "--dry-run"];
+const reserved = [...framework, "--help", "--install", "--dry-run"];
 
 export function parseDoctorArgs(
   args: readonly string[],
@@ -80,6 +84,11 @@ export function parseDoctorArgs(
     types = flags.has("--types"),
     fix = flags.has("--fix");
   const focused = packages.length > 0;
+  const build = flags.has("--build");
+  if (build && (new Set(packages).size !== 1 || list || metadataOnly || all))
+    throw new DoctorError(
+      "--build requires exactly one selected provider and cannot be used with --all, --list or --metadata-only.",
+    );
   if (
     (all && (focused || metadataOnly || list)) ||
     ((frameworkOnly || fix || types) && (list || focused || metadataOnly)) ||
@@ -91,6 +100,7 @@ export function parseDoctorArgs(
     );
   return {
     packages: [...new Set(packages)],
+    build,
     json,
     list,
     metadataOnly,

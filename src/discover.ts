@@ -11,7 +11,11 @@ export type PackageInfo = {
   version: string;
   contract: number;
   state: "ready" | "unsupported" | "invalid" | "absent";
-  provider?: { contract: number; state: "ready" | "unsupported" | "invalid" };
+  provider?: {
+    build?: boolean;
+    contract: number;
+    state: "ready" | "unsupported" | "invalid";
+  };
 };
 export type Entry = {
   info: PackageInfo;
@@ -128,7 +132,12 @@ export function discover(root: string): Entry[] {
             ? "unsupported"
             : "invalid",
       };
-      if (path) entry.providerPath = path;
+      if (path) {
+        entry.providerPath = path;
+        const capabilities = metadata.absolutejs.doctorCapabilities;
+        if (Array.isArray(capabilities) && capabilities.includes("build"))
+          info.provider.build = true;
+      }
     }
     if (contract === undefined) {
       info.state = "absent";
