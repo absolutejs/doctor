@@ -198,10 +198,26 @@ a call alone. It does not establish which service uses it. No source text,
 argument values or credentials are copied to the report. Doctor never
 rewrites the application based on these observations.
 
-The scan handles named and namespace imports, simple same-file constants,
-direct object properties and arrays. Later spreads, computed keys, wrappers,
-different nested installations and cross-file configuration can leave
-selection unknown. Missing evidence does not mean an adapter is unused.
+Doctor follows simple constants, object properties and arrays through
+relative JS and TS imports, including named, default and namespace imports
+and explicit re-exports. For example, move the settings into a separate file.
+
+```ts
+// speech.ts
+import { deepgram } from "@absolutejs/voice-deepgram";
+export const speech = { stt: deepgram(options) };
+
+// server.ts
+import { voice } from "@absolutejs/voice";
+import { speech } from "./speech";
+voice(speech);
+```
+
+The report points to the host call in `server.ts`. Doctor checks the adapter
+installation from `speech.ts`. It only follows files included in the scan.
+Ambiguous paths, export stars, path aliases, cycles, dynamic imports, later
+spreads and wrappers can leave selection unknown. This is static evidence.
+Other modules may change shared objects at runtime. Missing evidence does not mean an adapter is unused.
 Availability and environment requirements remain visible independently.
 
 The shared scanner visits up to 50,000 directory entries and 32 MiB of
@@ -210,3 +226,8 @@ symlinks, hidden files, dependencies, common test and output directories.
 Incomplete scans warn. Packages with dedicated providers keep their own
 checks. Provider authors can reuse `visitCalls` and `scanCalls` from
 `@absolutejs/doctor/source` without importing application modules.
+Pass `{ followImports: true }` as the fifth argument of `scanCalls` to include
+relative importers of matching modules. Use `reference.importFile` to resolve
+a package from its importing module. `visitCalls` only analyzes the given text.
+The project scan bounds the relative import index and lookups at 100,000
+each and reparsing for linked exports at 8 MiB.
