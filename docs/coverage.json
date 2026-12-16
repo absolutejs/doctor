@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.530",
-    "integrity": "sha512-8703cp9suB+qMMjQoQJhJe1H6g6pnL0GADcIG9tnzhdRIvWg9dNkwao1a7KiQ0uWTHbzBoDgcXu6aDG70Rt2LQ==",
+    "version": "0.20.0-beta.531",
+    "integrity": "sha512-btXpZs5FUM+qX4arZY1Ht9lKdTzC4PV3WVftPnK7PH99BxNXnNrrSO2xPLGHpRg/ovnETMvJ1f9j5Mp+g2altQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1132,8 +1132,8 @@
   },
   {
     "name": "@absolutejs/commerce",
-    "version": "0.40.1-beta.65",
-    "integrity": "sha512-NKqZASTh9BDDhR3P4zJib+p3/5sSJXH1WCUetJY2NL3fl9RYjtjgTSosZPedS9WyLFwbgp46IrU+5SwjpHhcnQ==",
+    "version": "0.40.1-beta.66",
+    "integrity": "sha512-inoXMFekFEdBf5Ugp8jY8jS8sg78vlOW2MS0LoPzFcw1W9QfurGpSdl+jwuw1/vozxzUMUjSa2FFy5W37Q2Aig==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1148,12 +1148,17 @@
     ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEasyPostProvider.shipping",
+      "createResendEmailProvider.email",
+      "createStorefrontCheckout.payment",
+      "createStripePayment.payment"
+    ]
   },
   {
     "name": "@absolutejs/commerce-barcode-adapter-browser",
-    "version": "0.1.0",
-    "integrity": "sha512-sxYsE/vP9EUPk0GqstMIFbIB6eXQ1kT1Fs5FFwZbOmrJnNhZsTh4pz+zW64ucHMf28BeCoZamsHUxG2qdEVNEQ==",
+    "version": "0.1.1",
+    "integrity": "sha512-+bNqhFOnxMAxB+y1Uvn82yZEAczH5uqCVKB/2L+8uhGe1okqidYLiVYYHH+J9rPQYJbxDDapIjih4zzqW8m8+A==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1170,8 +1175,8 @@
   },
   {
     "name": "@absolutejs/commerce-barcode-adapter-zpl",
-    "version": "0.1.0",
-    "integrity": "sha512-/ws9U08Z8p61/UxmsaR3B7k5CxBiPqrCrvVyIyUL6svnYNuTKVkN2/mSUOBcsvfbhBUTLgQWzQAhGbJzslBmEw==",
+    "version": "0.1.1",
+    "integrity": "sha512-+oq2HY7c4jrXOwGWPDV+k4eJ9CvDKOChvJl1gLPbNw41l0qkef1p7Vkk4c4Xy+3ZhrqfiEDU445KbE8FdIrGaQ==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1188,8 +1193,8 @@
   },
   {
     "name": "@absolutejs/commerce-barcodes",
-    "version": "0.1.0",
-    "integrity": "sha512-xfyxpHNBlM8q8M8mBaoR5ITAREPC4Xsi08X8ziOnD+Y/aiArOp7d+C//bjl/uGZfW1Qxaxt8XRz3dSqdmqaqqQ==",
+    "version": "0.1.1",
+    "integrity": "sha512-zWKNgnaeMOSkSKP/o8am//oFt1BdVXtudu899NKS1xPp5G3v7WE959Keeo7EwE8S6K65JDRhpnf1viKxjv313g==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1202,7 +1207,10 @@
     ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBrowserPrintAdapter.printer",
+      "createZplPrintAdapter.printer"
+    ]
   },
   {
     "name": "@absolutejs/commerce-barcodes-bwip",
@@ -1258,8 +1266,8 @@
   },
   {
     "name": "@absolutejs/commerce-easypost",
-    "version": "0.19.19-beta.4",
-    "integrity": "sha512-One+6Hqy4nKm/+/3C/txicqIqe84jooEuijaTVT97DGTSADC90dDz9ztGLIiBrhCrEY7gRXTKJuKtKBjUPQLxQ==",
+    "version": "0.19.19-beta.5",
+    "integrity": "sha512-VJdB3Hg3ZDqCUI/D/yuuEvmukm9zBVDtVfEW/0syHgitfcewicJfPzbeqjbsowhn/nHcDuumFuE8X/2+VhWFHg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1358,8 +1366,8 @@
   },
   {
     "name": "@absolutejs/commerce-resend",
-    "version": "0.19.19-beta.5",
-    "integrity": "sha512-F0nrtLKMbWW40CEOl+GbqCvA415VuBmOG4CNX9NT10fIy3e+xAtC6/c0W/hqAnwr9ryigev2/2e/5pr0K49j/A==",
+    "version": "0.19.19-beta.6",
+    "integrity": "sha512-/rE8aI9QV72iZ6Oj2hp54bhHG4GVab8/dPDz9a60dtXc7p0vIjqV3AWlCkyeo2mkjltLP7T0VpzALpBz+g7d+A==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1410,8 +1418,8 @@
   },
   {
     "name": "@absolutejs/commerce-stripe",
-    "version": "0.25.1-beta.15",
-    "integrity": "sha512-divwynfHKU6sLbTEBEHCRk4hjeYuziVjq893wpvTvFWGQCXY1T6J9Nh3Bs9JmNGGvDdB1kp7LhIT5XPCkHVLBw==",
+    "version": "0.25.1-beta.16",
+    "integrity": "sha512-9xQxz5G535cekiWuuIQdjsIZysrnVXztQN1yaglNZqkmQOpiQ6GiC7dgKQCJuQQanxUaL0EwM9yq8LUMItOEvw==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1967,8 +1975,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.14.0",
-    "integrity": "sha512-VdUd5jOXEUvqxG02LzstZ9T/iHgHSstXz4a+5g7oqUli8xYJ9Mk+Atf/Apk0xojo6/EysLet18WZ8ZCt9x8pGA==",
+    "version": "0.15.0",
+    "integrity": "sha512-rEsD781PzBYxjT/2wQmDHsdT5Ea1DwvTzv5r035X50GAQ5pP95RyWIlgLt7UMe9SXAldvq9ciGWkdMUATyOvRA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2752,8 +2760,8 @@
   },
   {
     "name": "@absolutejs/partnership",
-    "version": "0.29.1",
-    "integrity": "sha512-JLML9slhThOll2v4EqawmmrJWf+z8zYfPvv6I3CDkrqCOpbBzLwlzPyrb4GRvPalcdSoSoBH5l6EM/KNDW40rA==",
+    "version": "0.29.2",
+    "integrity": "sha512-fWM8K5OLEipf2nZVcWU98chDPIVSldDegZ7nR14sXzyImmdxY0dIhGhobsXq2i32wsLOsBmCchRg36H1WXjNHw==",
     "category": "growth",
     "contract": 2,
     "bun": false,
