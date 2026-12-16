@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Include the cross-file Voice example, provider opt-in and scan limits in the packaged README."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.7.1"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Expose the single-file visitor directly with the same arguments and no filesystem access.",
 					"symbols": [
