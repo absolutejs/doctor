@@ -1,5 +1,7 @@
 # @absolutejs/doctor
 
+[Package coverage and review queue](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
+
 Inspect a Bun project's installed direct dependencies using published AbsoluteJS
 manifests. Works without the framework, Elysia, Rust or a running application.
 
@@ -322,3 +324,48 @@ relative and aliased importers of matching modules. Check `configIssues` in the 
 a package from its importing module. `visitCalls` only analyzes the given text.
 The project scan bounds the relative import index and lookups at 100,000
 each and reparsing for linked exports at 8 MiB.
+
+## Explicit application entry points
+
+Doctor 0.13 recognizes the following opt-in in a package's `package.json`.
+Use this for calls that take the manifest's configuration as their first
+argument. The example is from Auth 0.113.3.
+
+```json
+{
+  "absolutejs": {
+    "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "builtInFactories": true,
+      "calls": {
+        ".": ["auth", "createAuthApplications"],
+        "./server": ["auth"]
+      },
+      "environment": { "providersConfiguration": "providersFromEnv" }
+    }
+  }
+}
+```
+
+Run `bun run absolute-doctor --auth` in an app. Named calls use the existing
+slot contracts, including optional slots omitted from the default recipe.
+With `builtInFactories`, a slot's exact `<own-package>#<export>` hints
+also identify root factories, including those that need application-owned
+database clients. Other packages' hints never grant a contract.
+When a required slot is absent, Doctor asks you to check the default.
+Literal booleans, numbers, integer constraints and inclusive numeric bounds
+are checked against top-level manifest settings. Other constraints still
+need application validation.
+
+The optional environment map binds a field to a named helper from the
+package root. For a requirement with `when: "providersConfiguration.google"`,
+Doctor checks the environment key only when the field uses the bound helper
+with a single object argument containing a visible `google` options object.
+Manual credentials, custom environment arguments and unresolved calls stay
+unverified. This reports key presence only. Conditional keys are never
+automatically written. Quick and metadata-only modes skip this analysis.
+
+Use explicit bindings for shared manifest checks. Dedicated providers own
+their host analysis and can add deeper runtime-specific checks. Test a
+packed integration with `bun tests/auth-consumer.mjs` after building Doctor.

@@ -1,3 +1,4 @@
+import { bindings, builtIns, inspectBinding } from "./bindings.js";
 import { locate, type Entry } from "./discover.js";
 import { dirname } from "node:path";
 import type { Check, RunOptions } from "./index.js";
@@ -15,7 +16,13 @@ function owned(name: string, from: string) {
         .every((part) => /^[a-z0-9_-][a-z0-9_.-]*$/i.test(part)))
   );
 }
-type Rule = { host: string; slot: string; key: string; contract: string };
+type Rule = {
+  host: string;
+  slot: string;
+  key: string;
+  contract: string;
+  required?: boolean;
+};
 type Implementation = { pkg: string; contract: string };
 const keyOf = (ref: Reference) => JSON.stringify([ref.from, ref.name]);
 
@@ -100,7 +107,13 @@ function recipes(entry: Entry) {
   return rules;
 }
 
-export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
+export function wiring(
+  all: Entry[],
+  selected: Entry[],
+  options: RunOptions,
+  active = new Set<string>(),
+) {
+  const configured: ReturnType<typeof bindings> = new Map();
   const hosts = new Map<string, Map<string, Rule>>();
   const factories = new Map<string, Implementation[]>();
   const focus = new Set(selected.map((e) => e.info.name));
@@ -109,7 +122,10 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
   for (const entry of all) {
     const pkg = entry.info.name;
     if (!entry.manifest) continue;
-    for (const impl of entry.manifest.implements ?? []) {
+    for (const impl of [
+      ...(entry.manifest.implements ?? []),
+      ...builtIns(entry),
+    ]) {
       if (!owned(pkg, impl.from) || !identifier.test(impl.factory)) continue;
       const id = keyOf({ from: impl.from, name: impl.factory });
       const list = factories.get(id) ?? [];
@@ -126,6 +142,29 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
     for (const [id, rules] of recipes(entry)) {
       hosts.set(id, rules);
       participants.add(pkg);
+    }
+    for (const [id, binding] of bindings(entry)) {
+      configured.set(id, binding);
+      participants.add(pkg);
+      const rules = hosts.get(id) ?? new Map<string, Rule>();
+      for (const [slot, spec] of Object.entries(
+        entry.manifest.slots ?? {},
+      ).slice(0, 64)) {
+        if (
+          !identifier.test(slot) ||
+          !identifier.test(spec.configPath) ||
+          spec.configPath === "$self"
+        )
+          continue;
+        rules.set(slot, {
+          host: pkg,
+          slot,
+          key: spec.configPath,
+          contract: spec.contract,
+          required: spec.required,
+        });
+      }
+      hosts.set(id, rules);
     }
   }
   if (!participants.size) return [];
@@ -156,6 +195,19 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
     (call, loc) => {
       const id = keyOf(call);
       const source = { file: loc.path, line: loc.line };
+      const binding = configured.get(id);
+      if (binding) {
+        const pkg = binding.entry.info.name;
+        if (!sameInstallation(call.importFile ?? loc.file, pkg)) return;
+        observed.add(pkg);
+        checks.push(
+          ...inspectBinding(binding, call, loc, sameInstallation, active).slice(
+            0,
+            96 - checks.length,
+          ),
+        );
+        if (checks.length >= 96) return false;
+      }
       const direct = factories.get(id)?.[0];
       if (
         direct &&
@@ -182,7 +234,30 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
       for (const rule of hosts.get(id)?.values() ?? []) {
         const values = call.factories(rule.key);
         for (const [index, value] of values.entries()) {
-          if (value === absent) continue;
+          if (value === absent) {
+            if (rule.required && values.length === 1) {
+              checks.push({
+                id:
+                  rule.host +
+                  "/source/" +
+                  loc.id +
+                  "/" +
+                  rule.slot +
+                  "/default",
+                package: rule.host,
+                label: loc.label + " " + call.name + "." + rule.slot,
+                status: "warn",
+                detail:
+                  "No explicit " +
+                  rule.key +
+                  ". Review the package default or supply " +
+                  rule.contract +
+                  ".",
+              });
+              if (checks.length >= 96) return false;
+            }
+            continue;
+          }
           const ref = typeof value === "symbol" ? undefined : value;
           const impls = ref ? factories.get(keyOf(ref)) : undefined;
           const known =

@@ -1141,3 +1141,173 @@ test("removal guards follow assembled imports, include tests and preserve unknow
   write(file, "const p='./local/'; import(p+name)");
   expect(cli(...args).out).toContain("Remove ~/other");
 }, 30000);
+
+function explicitBindings(contract = 1) {
+  install(custom);
+  extend(custom, {
+    implements: [
+      adapter,
+      { ...adapter, contract: "mail/sink", factory: "mailer" },
+    ],
+  });
+  install(
+    queue,
+    {
+      env: [
+        {
+          key: "ABS_PROVIDER_KEY",
+          when: "providers.service",
+          description: "private",
+          secret: true,
+        },
+      ],
+    },
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract,
+          calls: { ".": ["configure"], "./server": ["configure"] },
+          environment: { providers: "fromEnv" },
+        },
+      },
+      exports: {
+        ".": "./boom.js",
+        "./server": "./boom.js",
+        "./manifest.json": "./manifest.json",
+      },
+    },
+  );
+  extend(queue, {
+    slots: {
+      store,
+      transport: {
+        ...store,
+        contract: "mail/sink",
+        configPath: "transport",
+        required: false,
+      },
+    },
+    settings: {
+      type: "object",
+      properties: {
+        size: { type: "integer", minimum: 1 },
+        enabled: { type: "boolean" },
+      },
+    },
+  });
+}
+const hostImports =
+  "import {configure as configureHost} from '@absolutejs/queue/server'; import {fromEnv as select} from '@absolutejs/queue'; import * as d from '@vendor/jobs';";
+test("explicit host bindings cover subpaths, optional slots, literal limits and selected environment keys", async () => {
+  explicitBindings();
+  write(
+    join(root, "app.ts"),
+    hostImports +
+      "const list={service:{}};configureHost({store:d.jobs(),transport:d.mailer(),size:0,enabled:'PRIVATE_MARKER',providers:select(list)});throw Error('NEVER')",
+  );
+  const { runDiagnostics } = await import("../src/index.js");
+  const inspect = (envKeys: string[]) =>
+    runDiagnostics({ root, packages: [queue], envKeys });
+  const report = await inspect([]);
+  expect(
+    report.checks.filter((c) => c.source?.kind === "slot").map((c) => c.status),
+  ).toEqual(["ok", "ok"]);
+  expect(
+    report.checks
+      .filter((c) => c.id.includes("/setting/"))
+      .map((c) => c.status),
+  ).toEqual(["warn", "warn"]);
+  const key = queue + "/env/ABS_PROVIDER_KEY";
+  expect(report.checks.find((c) => c.id === key)?.status).toBe("warn");
+  expect(
+    (await inspect(["ABS_PROVIDER_KEY"])).checks.find((c) => c.id === key)
+      ?.status,
+  ).toBe("ok");
+  expect(JSON.stringify(report)).not.toContain("PRIVATE_MARKER");
+  for (const options of [{ metadataOnly: true, packages: [queue] }, {}]) {
+    const result = await runDiagnostics({ root, ...options, envKeys: [] });
+    expect(result.checks.find((c) => c.id === key)?.status).toBe("skip");
+    expect(result.checks.some((c) => c.source)).toBe(false);
+  }
+  write(
+    join(root, "app.ts"),
+    hostImports + "configureHost({transport:d.jobs(),size:1,enabled:true})",
+  );
+  const mismatch = await inspect([]);
+  expect(mismatch.exitCode).toBe(1);
+  expect(
+    mismatch.checks.find((c) => c.source?.slot === "transport")?.status,
+  ).toBe("fail");
+  expect(
+    mismatch.checks.some(
+      (c) => c.id.endsWith("/store/default") && c.status === "warn",
+    ),
+  ).toBe(true);
+  expect(mismatch.checks.some((c) => c.id.includes("/setting/"))).toBe(false);
+});
+test("dynamic and manual selections, custom environments and unsupported binding versions stay unverified", async () => {
+  explicitBindings();
+  const { runDiagnostics } = await import("../src/index.js");
+  for (const expression of [
+    "select({service:{}},customEnv)",
+    "select(dynamic)",
+    "select({other:{}})",
+    "{service:{credentials:'PRIVATE_MARKER'}}",
+    "unrelated({service:{}})",
+    "select({...providers})",
+  ]) {
+    write(
+      join(root, "app.ts"),
+      hostImports +
+        "configureHost({store:custom,providers:" +
+        expression +
+        "})",
+    );
+    const report = await runDiagnostics({ root, all: true, envKeys: [] });
+    expect(
+      report.checks.find((c) => c.label === "ABS_PROVIDER_KEY")?.status,
+    ).toBe("skip");
+    expect(JSON.stringify(report)).not.toContain("PRIVATE_MARKER");
+  }
+  explicitBindings(2);
+  write(
+    join(root, "app.ts"),
+    hostImports +
+      "configureHost({providers:select({service:{}}),transport:d.jobs()})",
+  );
+  const report = await runDiagnostics({ root, packages: [queue] });
+  expect(
+    report.checks.find((c) => c.label === "ABS_PROVIDER_KEY")?.status,
+  ).toBe("skip");
+  expect(report.checks.some((c) => c.source)).toBe(false);
+});
+
+test("self references count only as explicitly opted-in built-in factories", async () => {
+  explicitBindings();
+  extend(queue, {
+    slots: {
+      store: { ...store, known: [queue + "#owned", custom + "#mailer"] },
+    },
+  });
+  const file = join(folder(queue), "package.json");
+  const metadata = JSON.parse(readFileSync(file, "utf8"));
+  const { runDiagnostics } = await import("../src/index.js");
+  write(
+    join(root, "index.ts"),
+    "import {configure,owned} from '@absolutejs/queue';configure({store:owned(db)})",
+  );
+  const inspect = async () =>
+    (await runDiagnostics({ root, packages: [queue] })).checks.find(
+      (c) => c.source?.kind === "slot",
+    );
+  expect((await inspect())?.status).toBe("skip");
+  metadata.absolutejs.doctorWiring.builtInFactories = true;
+  write(file, metadata);
+  expect((await inspect())?.status).toBe("ok");
+  write(
+    join(root, "index.ts"),
+    hostImports + "configureHost({store:d.mailer()})",
+  );
+  expect((await inspect())?.status).toBe("fail");
+});

@@ -453,11 +453,30 @@ async function inspectProject(
     entries.some(
       (e) =>
         !e.providerPath &&
-        (e.manifest?.slots || e.manifest?.implements?.length),
+        (e.manifest?.slots ||
+          e.manifest?.implements?.length ||
+          (e.manifest &&
+            record(e.metadata.absolutejs) &&
+            record(e.metadata.absolutejs.doctorWiring))),
     )
   ) {
     const { wiring } = await import("./wiring.js");
-    checks.push(...wiring(scope.all, entries, options));
+    const active = new Set<string>();
+    checks.push(...wiring(scope.all, entries, options, active));
+    for (const entry of entries) {
+      const name = entry.info.name;
+      for (const env of entry.manifest?.requires?.env ?? []) {
+        const id = name + "/env/" + env.key;
+        if (!env.when || !active.has(id)) continue;
+        const check = checks.find((c) => c.id === id);
+        if (!check) continue;
+        const present = keys.has(env.key);
+        check.status = present ? "ok" : env.optional ? "skip" : "warn";
+        check.detail = present
+          ? "Selected environment key present. Value unverified."
+          : "Selected environment key absent. Check the deployment environment.";
+      }
+    }
   }
   if (
     entries.length &&

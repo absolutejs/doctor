@@ -6,6 +6,26 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Expose an optional selection lookup for directly bound single-argument configuration helpers.",
+					"symbols": [
+						"ImportedCall"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Read opt-in package entry points for adapter wiring, manifest settings and conditional environment checks.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.13.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Protect dynamic imports and test-only references during alias removal. Track matching aliases independently in customized root configs.",
 					"symbols": [
 						"runDiagnostics"

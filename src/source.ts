@@ -156,6 +156,8 @@ export type ImportedCall = Reference & {
   ): string | number | boolean | null | typeof absent | typeof unknown;
   factory(key: string): Factory;
   factories(key: string): Factory[];
+  /** A direct helper called with one selection object containing this member. */
+  selection?(key: string, member: string): Reference | undefined;
 };
 
 function moduleExports(file: string, code: string, graph: Graph): Exports {
@@ -289,6 +291,16 @@ function calls(
         line: path.node.loc!.start.line,
         literal: (key) => literal(field(options, key, graph)),
         factory: (key) => factory(value(key), graph),
+        selection(key, member) {
+          const item = value(key);
+          if (typeof item === "symbol" || !item.isCallExpression()) return;
+          const args = item.get("arguments");
+          if (args.length !== 1 || !args[0]?.isExpression()) return;
+          const option = field(unwrap(args[0], graph), member, graph);
+          if (typeof option === "symbol" || !option.isObjectExpression())
+            return;
+          return imported(item.get("callee"), graph);
+        },
         factories(key) {
           const item = value(key);
           if (typeof item === "symbol" || !item.isArrayExpression())

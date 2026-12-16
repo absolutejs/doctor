@@ -1,4 +1,68 @@
-# Diagnostic inventory
+# Doctor coverage and review queue
+
+Use the [coverage matrix](coverage.md) to look up a package and the
+[machine-readable snapshot](coverage.json) for exact versions, archive
+digests, declared slots and observed calls. This is a maintained sample of
+published versions. A new release can be checked before moving the pin.
+The initial census matched 262 distinct public package names in the
+AbsoluteJS checkouts, including workspace members and the BVM launcher.
+Private projects, worktrees, duplicate app copies and generated platform
+binaries are excluded. A package can have several kinds of evidence.
+
+## Reproducing the matrix
+
+From a checkout with Bun, Python 3 and the frozen dependencies installed,
+use the following commands. They require network access to the npm registry.
+
+```sh
+bun scripts/coverage.ts --check
+bun scripts/coverage.ts
+bun scripts/coverage.ts @absolutejs/auth@0.113.3
+```
+
+The first compares both committed files. The second regenerates them with
+the existing pins. The last updates or adds exact versions. Review changes
+in Git before committing. Keep the previous pins for unpublished work.
+When adding a repository, include all published workspace members, even
+those outside declared workspace globs. Review removals explicitly.
+
+The collector verifies SHA-512 and package identity. It reads JSON and
+records whether exported files exist without installing package dependencies,
+loading application modules or invoking providers. It rejects conflicting
+archive entries. The scanner runs Doctor's metadata checks against a
+synthetic project with no environment keys, then tries direct named calls
+from each manifest, including unresolved arguments for slots. It records
+recognition even when the correct result is a skip. It does not infer
+adapter validity from a successful parse. Provider exports are listed
+separately because those packages handle their own host checks.
+
+## Review queue
+
+- **Auth, Auth Twilio and Auth Expo** have a [package review](auth-review.md).
+  Repeat the consumer checks after changing the scanner or Auth manifests.
+- **Storage and persistence** come next. Start with Blob. Review its store
+  selection, default behavior, required services, and local versus remote
+  prerequisites using a small consumer per supported backend.
+- **Other hosts needing inspection** include Agent Reputation, Commerce,
+  Commerce Barcodes, Discover, Engagement, Outcomes, Policy and Sync. Like
+  Blob, their first probe yielded no direct host slot result. Check recipe
+  shape and actual usage before deciding whether a source rule is appropriate.
+- **Queue and Compute**, payments, AI and Voice, messaging, deployment,
+  frontend and tooling follow. Prioritize high-impact configuration errors
+  and use the original helper inventory below to find existing validators.
+- **Manifest-only rows** need a decision too. The first census found 61
+  with no additional checks in this probe. For pure libraries, document why
+  discovery or type checks suffice. For operational packages, record an
+  example of a preventable failure before adding a check.
+
+For every review, record the evidence, the owner of validation, one passing
+and one broken application where meaningful, behavior on unknown input,
+and remaining runtime obligations. Exercise metadata-only and unrelated
+projects. Recheck the packaged export, update the pins after publishing
+and link the review here. Discovery alone never closes a review.
+
+## Original diagnostic inventory
+
 
 [The inventory](./diagnostic-inventory.json) covers the 262 exact npm versions in
 [the discovery snapshot](https://github.com/absolutejs/manifest/blob/a7743283d170f73c7bb6950128566ad72a7ea31a/docs/coverage-2026-12-16.json).
