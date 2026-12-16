@@ -7,11 +7,17 @@ export function format(report: Report) {
     for (const c of report.checks)
       if (c.package === pkg.name)
         lines.push(
-          "  " + c.status.toUpperCase() + "  " + c.label + " — " + c.detail,
+          "  " +
+            c.status.toUpperCase() +
+            "  " +
+            c.label +
+            " — " +
+            c.detail +
+            (c.proposal ? " — Suggested fix: " + c.proposal.summary : ""),
         );
   }
   if (!lines.length)
-    return "No installed direct dependencies declare AbsoluteJS manifests.";
+    return "No installed direct dependencies participate in Doctor.";
   lines.push(
     ["ok", "warn", "fail", "skip"]
       .map((s) => report.checks.filter((c) => c.status === s).length + " " + s)
@@ -31,7 +37,10 @@ export function formatList(list: PackageInfo[]) {
           "  manifest " +
           p.contract +
           "  " +
-          p.state,
+          p.state +
+          (p.provider
+            ? "  provider " + p.provider.contract + "  " + p.provider.state
+            : ""),
       )
       .join("\n") || "No participating packages installed."
   );

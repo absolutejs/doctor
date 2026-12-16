@@ -10,13 +10,15 @@ export type PackageInfo = {
   name: string;
   version: string;
   contract: number;
-  state: "ready" | "unsupported" | "invalid";
+  state: "ready" | "unsupported" | "invalid" | "absent";
+  provider?: { contract: number; state: "ready" | "unsupported" | "invalid" };
 };
 export type Entry = {
   info: PackageInfo;
   directory: string;
   metadata: Data;
   manifest?: Manifest;
+  providerPath?: string;
 };
 
 export class DoctorError extends Error {}
@@ -48,14 +50,21 @@ export function locate(root: string, name: string) {
   }
 }
 
-function manifestPath(directory: string, exports: unknown) {
+function exportPath(directory: string, exports: unknown, key: string) {
   if (!record(exports)) return;
-  let target = exports["./manifest.json"];
+  let target = exports[key];
   if (record(target)) target = target.bun ?? target.import ?? target.default;
   if (typeof target !== "string" || !target.startsWith("./")) return;
   try {
     const file = realpathSync(resolve(directory, target));
-    if (file.startsWith(directory + sep) && file.endsWith(".json")) return file;
+    if (
+      file.startsWith(directory + sep) &&
+      statSync(file).isFile() &&
+      (key === "./manifest.json"
+        ? file.endsWith(".json")
+        : /\.[cm]?[jt]s$/.test(file))
+    )
+      return file;
   } catch {}
 }
 
@@ -81,7 +90,8 @@ export function discover(root: string): Entry[] {
     const metadata = installed?.metadata;
     if (!installed || !metadata || !record(metadata.absolutejs)) continue;
     const contract = metadata.absolutejs.manifestContract;
-    if (contract === undefined) continue;
+    const provider = metadata.absolutejs.doctorContract;
+    if (contract === undefined && provider === undefined) continue;
     const version =
       typeof metadata.version === "string" &&
       /^[0-9][a-z0-9.+-]{0,80}$/i.test(metadata.version)
@@ -98,13 +108,42 @@ export function discover(root: string): Entry[] {
     };
     const entry: Entry = { info, directory: installed.directory, metadata };
     entries.push(entry);
-    if (metadata.name !== name || info.contract < 1 || version === "unknown")
+    const identity = metadata.name === name && version !== "unknown";
+    if (provider !== undefined) {
+      const number =
+        typeof provider === "number" &&
+        Number.isSafeInteger(provider) &&
+        provider > 0
+          ? provider
+          : 0;
+      const path =
+        identity && provider === 1
+          ? exportPath(installed.directory, metadata.exports, "./diagnostics")
+          : undefined;
+      info.provider = {
+        contract: number,
+        state: path
+          ? "ready"
+          : identity && number > 1
+            ? "unsupported"
+            : "invalid",
+      };
+      if (path) entry.providerPath = path;
+    }
+    if (contract === undefined) {
+      info.state = "absent";
       continue;
+    }
+    if (!identity || info.contract < 1) continue;
     if (contract !== 1 && contract !== 2) {
       info.state = "unsupported";
       continue;
     }
-    const path = manifestPath(installed.directory, metadata.exports);
+    const path = exportPath(
+      installed.directory,
+      metadata.exports,
+      "./manifest.json",
+    );
     const json = path && read(path);
     if (!json) continue;
     try {

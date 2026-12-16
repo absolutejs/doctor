@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 import {
-  diagnose,
+  runDiagnostics,
   DoctorError,
   listPackages,
   format,
@@ -30,7 +30,7 @@ async function main() {
     );
     return;
   }
-  const report = diagnose(options);
+  const report = await runDiagnostics(options);
   console.log(json ? JSON.stringify(report) : format(report));
   process.exitCode = report.exitCode;
 }

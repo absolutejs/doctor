@@ -17,7 +17,7 @@ requires an installed `@absolutejs/queue`. Use the exact npm name after
 names have short selectors. Repeated selections are combined. An unknown
 selection fails with exit code 2.
 
-## What 0.1 checks
+## Manifest checks
 
 - Reads installed dependencies, dev dependencies and optional dependencies
   from this project, including hoisted installs and linked workspaces.
@@ -32,10 +32,53 @@ selection fails with exit code 2.
 - Checks environment key presence in the current process. Empty values count as
   present. Missing required keys warn because deployment settings may differ.
   Conditional keys and service connectivity stay unverified.
-- Leaves application code, provider modules, manifest tools and configuration
-  scripts unloaded. Doctor does not install dependencies, change files or make
-  service requests. This is a metadata check. It cannot diagnose packages
-  without published manifests or infer whether runtime features are enabled.
+
+## Package providers
+
+Doctor 0.2 automatically runs compatible diagnostics from installed direct
+dependencies, including third-party packages. Treat them as trusted project
+code. Use `--list` for discovery or `--metadata-only` to skip execution.
+The library function `diagnose()` remains metadata-only. Use
+`await runDiagnostics()` for executable checks.
+
+Declare `"absolutejs": { "doctorContract": 1 }` in package.json and export
+`"./diagnostics": "./dist/checks.js"`. A package can also publish its manifest.
+The default export must conform to the provider contract.
+
+```ts
+import type { DiagnosticsProvider } from "@absolutejs/doctor";
+
+export default {
+  contract: 1,
+  check({ root, scope, signal }) {
+    if (signal.aborted) return [];
+    return [
+      {
+        id: "settings",
+        status: "ok",
+        label: "Settings",
+        detail: "Local settings checked in " + scope + " mode.",
+      },
+    ];
+  },
+} satisfies DiagnosticsProvider;
+```
+
+The host assigns package names and prefixes IDs. Return at most 100 findings
+and 64 KiB of JSON. IDs start with a lowercase letter and use lowercase
+letters, digits, dots, dashes and underscores. Keep labels within 128 characters
+and details within 1024. Optional `proposal: { id, summary }` is advisory.
+Never return secrets or terminal controls. Validated text is shown to users.
+
+Checks run sequentially. The default scope is `quick` with a three-second
+deadline per package. A selector requests `focused` and `--all` requests
+detailed local checks across packages. Both have ten seconds per package.
+Only the `local` capability is granted. Providers should read local evidence,
+skip inapplicable checks, honor cancellation and avoid writes, installs,
+network access and launching services. Use the supplied project root. The
+child runs in a temporary directory with a reduced environment and its own
+output streams discarded. This contains crashes. It is not an OS sandbox.
+A timeout or malformed response fails that package and remaining checks run.
 
 Exit code 0 means no failures, 1 means failed checks and 2 means invalid input
 or an unreadable project. `--json` emits one JSON document. Inspect

@@ -10,7 +10,16 @@ import {
 } from "./discover.js";
 export { DoctorError, type PackageInfo } from "./discover.js";
 
+import { runProvider, type Proposal } from "./provider.js";
+export {
+  defineDiagnostics,
+  type DiagnosticsProvider,
+  type Finding,
+  type ProviderContext,
+  type Proposal,
+} from "./provider.js";
 export type Check = {
+  proposal?: Proposal;
   id: string;
   package: string;
   label: string;
@@ -36,7 +45,7 @@ function selected({ root = process.cwd(), packages = [] }: Options) {
   for (const name of names)
     if (!packageName(name) || !all.some((e) => e.info.name === name))
       throw new DoctorError(
-        "Unknown package selection. Run --list for installed packages with manifests.",
+        "Unknown package selection. Run --list for participating packages.",
       );
   return names.size ? all.filter((e) => names.has(e.info.name)) : all;
 }
@@ -61,6 +70,7 @@ function inspect(entry: Entry, keys: Set<string>): Check[] {
       detail,
     });
   };
+  if (info.state === "absent") return checks;
   if (!manifest) {
     if (info.state === "unsupported")
       add(
@@ -176,10 +186,7 @@ function inspect(entry: Entry, keys: Set<string>): Check[] {
   }
   return checks;
 }
-export function diagnose(options: Options = {}): Report {
-  const entries = selected(options);
-  const keys = new Set(options.envKeys ?? Object.keys(process.env));
-  const checks = entries.flatMap((entry) => inspect(entry, keys));
+function report(entries: Entry[], checks: Check[]): Report {
   return {
     schemaVersion: 1,
     packages: entries.map((e) => e.info),
@@ -187,5 +194,54 @@ export function diagnose(options: Options = {}): Report {
     exitCode: checks.some((c) => c.status === "fail") ? 1 : 0,
   };
 }
+function baseline(entry: Entry, keys: Set<string>, execute: boolean) {
+  const checks = inspect(entry, keys);
+  const { name, provider } = entry.info;
+  if (provider && (!execute || provider.state !== "ready")) {
+    const skipped = provider.state === "ready";
+    checks.push({
+      package: name,
+      id: name + "/provider",
+      label: "Diagnostics provider",
+      status: skipped ? "skip" : "fail",
+      detail: skipped
+        ? "Metadata only. Provider execution skipped."
+        : provider.state === "unsupported"
+          ? "Unsupported Doctor contract. Update Doctor."
+          : "Check package identity and the ./diagnostics export.",
+    });
+  }
+  return checks;
+}
+export function diagnose(options: Options = {}): Report {
+  const entries = selected(options);
+  const keys = new Set(options.envKeys ?? Object.keys(process.env));
+  return report(
+    entries,
+    entries.flatMap((entry) => baseline(entry, keys, false)),
+  );
+}
 
+export type RunOptions = Options & {
+  metadataOnly?: boolean;
+  all?: boolean;
+  timeoutMs?: number;
+  signal?: AbortSignal;
+};
+export async function runDiagnostics(
+  options: RunOptions = {},
+): Promise<Report> {
+  if (options.metadataOnly) return diagnose(options);
+  const entries = selected(options);
+  const keys = new Set(options.envKeys ?? Object.keys(process.env));
+  const checks: Check[] = [];
+  for (const entry of entries) {
+    checks.push(...baseline(entry, keys, true));
+    if (entry.providerPath)
+      checks.push(
+        ...(await runProvider(entry.info.name, entry.providerPath, options)),
+      );
+  }
+  return report(entries, checks);
+}
 export { format, formatList, parseDoctorArgs } from "./command.js";

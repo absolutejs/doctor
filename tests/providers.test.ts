@@ -1,0 +1,169 @@
+import { expect, test, beforeEach, afterEach } from "bun:test";
+import {
+  mkdtempSync,
+  mkdirSync,
+  writeFileSync,
+  existsSync,
+  rmSync,
+  readFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  runDiagnostics,
+  diagnose,
+  listPackages,
+  parseDoctorArgs,
+} from "../src/index.js";
+let root: string;
+const good = {
+  id: "local",
+  status: "ok" as const,
+  label: "Local",
+  detail: "ready",
+  proposal: { id: "refresh", summary: "Refresh metadata" },
+};
+const ok = JSON.stringify(good);
+function provider(
+  name: string,
+  body: string,
+  version = 1,
+  path = "./checks.js",
+) {
+  const dir = join(root, "node_modules", name);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, "package.json"),
+    JSON.stringify({
+      name,
+      version: "1.0.0",
+      absolutejs: { doctorContract: version },
+      exports: { ".": "./bad.js", "./diagnostics": { import: path } },
+    }),
+  );
+  writeFileSync(
+    join(dir, "checks.js"),
+    'import fs from "node:fs";export default {contract:1, async check({scope,signal,root,capabilities}){' +
+      body +
+      "}}",
+  );
+}
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), "doctor-provider-"));
+  writeFileSync(
+    join(root, "package.json"),
+    JSON.stringify({
+      dependencies: { "@vendor/jobs": "1", "@absolutejs/demo": "1" },
+    }),
+  );
+  provider("@vendor/jobs", "return [" + ok + "];");
+});
+afterEach(() => rmSync(root, { force: true, recursive: true }));
+test("direct providers run once with scopes, proposals and host-owned IDs", async () => {
+  provider(
+    "@vendor/jobs",
+    "return [" +
+      ok +
+      "," +
+      ok +
+      '].map(c=>({...c,detail:scope+" "+capabilities.join(",")}));',
+  );
+  const report = await runDiagnostics({ root });
+  expect(report.checks).toEqual([
+    {
+      ...good,
+      package: "@vendor/jobs",
+      id: "@vendor/jobs/provider/local",
+      detail: "quick local",
+    },
+  ]);
+  expect((await runDiagnostics({ root, all: true })).checks[0]?.detail).toBe(
+    "all local",
+  );
+  expect(
+    (await runDiagnostics({ root, packages: ["@vendor/jobs"] })).checks[0]
+      ?.detail,
+  ).toBe("focused local");
+  expect(() => parseDoctorArgs(["--queue", "--fix"], "framework")).toThrow();
+});
+test("listing and metadata paths bypass code and unknown contracts are blocked", async () => {
+  provider("@vendor/jobs", 'fs.writeFileSync(root+"/ran","1");return [];');
+  provider("@absolutejs/demo", "throw Error()", 2);
+  expect(listPackages({ root })).toHaveLength(2);
+  expect(diagnose({ root }).checks.map((c) => c.status)).toEqual([
+    "fail",
+    "skip",
+  ]);
+  expect(
+    (await runDiagnostics({ root, metadataOnly: true })).checks[1]?.status,
+  ).toBe("skip");
+  expect(existsSync(join(root, "ran"))).toBe(false);
+  provider("@absolutejs/demo", "return [];", 1, "./../jobs/checks.js");
+  expect(
+    (await runDiagnostics({ root, packages: ["@absolutejs/demo"] })).exitCode,
+  ).toBe(1);
+});
+test("provider console, exceptions, project .env and inherited secrets stay out of JSON", () => {
+  writeFileSync(join(root, ".env"), "DOCTOR_SECRET=local-secret");
+  provider(
+    "@absolutejs/demo",
+    'console.log("hidden");console.error("hidden");throw Error("hidden");',
+  );
+  provider(
+    "@vendor/jobs",
+    'console.log("hidden");if(process.env.DOCTOR_SECRET)throw Error();return [' +
+      ok +
+      "];",
+  );
+  const result = Bun.spawnSync(
+    [process.execPath, join(import.meta.dir, "../src/cli.ts"), "--json"],
+    { cwd: root, env: { ...process.env, DOCTOR_SECRET: "parent-secret" } },
+  );
+  expect(result.exitCode).toBe(1);
+  expect(result.stderr.toString()).toBe("");
+  expect(result.stdout.toString()).not.toContain("hidden");
+  expect(JSON.parse(result.stdout.toString()).checks[1].status).toBe("ok");
+});
+test("malformed, oversize, spoofed and conflicting findings cannot replace another package", async () => {
+  for (const body of [
+    "return {}",
+    "return [{..." + ok + ',package:"@vendor/jobs"}]',
+    "return [{..." + ok + ',detail:"x".repeat(70000)}]',
+    "return [" + ok + ",{..." + ok + ',status:"fail"}]',
+    "process.exit(0)",
+  ]) {
+    provider("@absolutejs/demo", body);
+    const report = await runDiagnostics({ root });
+    expect(report.checks.map((c) => c.status)).toEqual(["fail", "ok"]);
+  }
+});
+test("timeout and cancellation stop the provider, later packages still run", async () => {
+  provider("@absolutejs/demo", "while(true){}");
+  const report = await runDiagnostics({ root, timeoutMs: 800 });
+  expect(report.checks[0]?.detail).toContain("timed out");
+  expect(report.checks[1]?.status).toBe("ok");
+  const cancel = new AbortController();
+  setTimeout(() => cancel.abort(), 120);
+  expect(
+    (await runDiagnostics({ root, signal: cancel.signal })).checks[0]?.detail,
+  ).toContain("Cancelled");
+}, 10000);
+test.skipIf(process.platform === "win32")(
+  "timeout kills the provider process group",
+  async () => {
+    provider(
+      "@absolutejs/demo",
+      `const child=Bun.spawn([process.execPath,'-e','setTimeout(()=>Bun.write(process.argv[1],"survived"),1700)',root+'/leak']);fs.writeFileSync(root+'/started',String(child.pid));await child.exited;`,
+    );
+    await runDiagnostics({
+      root,
+      timeoutMs: 850,
+      packages: ["@absolutejs/demo"],
+    });
+    expect(Number(readFileSync(join(root, "started"), "utf8"))).toBeGreaterThan(
+      0,
+    );
+    await Bun.sleep(1450);
+    expect(existsSync(join(root, "leak"))).toBe(false);
+  },
+);
