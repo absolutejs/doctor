@@ -99,3 +99,43 @@ test("permissions are explicit", () => {
     parseDoctorArgs(["--fix", "--install", "--dry-run"], "framework"),
   ).toMatchObject({ install: true, dryRun: true, fix: true });
 });
+
+test("a config edit rolls back with the rest of the transaction, preserving newer changes", async () => {
+  const { transaction } = await import("../src/repairs.js");
+  const target = "tsconfig.json",
+    path = join(root, target),
+    before = "{}",
+    after = '{"compilerOptions":{}}';
+  writeFileSync(path, before);
+  const edits = [{ target, action: "Add aliases", before, after }];
+  await expect(
+    transaction(
+      root,
+      [dir, env],
+      false,
+      async () => {
+        throw Error();
+      },
+      edits,
+    ),
+  ).rejects.toThrow("reverted");
+  expect(readFileSync(path, "utf8")).toBe(before);
+  expect(existsSync(file)).toBe(false);
+  expect(existsSync(join(root, "src"))).toBe(false);
+  await expect(
+    transaction(
+      root,
+      [],
+      false,
+      async () => {
+        writeFileSync(path, "new");
+      },
+      edits,
+    ),
+  ).rejects.toThrow("incomplete");
+  expect(readFileSync(path, "utf8")).toBe("new");
+  await expect(transaction(root, [], false, noop, edits)).rejects.toThrow(
+    "reverted",
+  );
+  expect(readFileSync(path, "utf8")).toBe("new");
+});

@@ -43,7 +43,7 @@ export type Check = {
   status: "ok" | "warn" | "fail" | "skip";
 };
 import {
-  repairLocal,
+  transaction,
   validOperation,
   type Operation,
   type Repair,
@@ -477,12 +477,44 @@ export async function runDiagnostics(
   }
   if (options.signal?.aborted) throw new DoctorError("Cancelled.");
   let result = initial;
-  const repairs = await repairLocal(
+  const aliases =
+    options.packages?.length &&
+    initial.checks.some((c) => c.id.endsWith("/preset") && c.status === "warn")
+      ? (await import("./aliasRepair.js")).aliasRepairs(
+          options.root ?? process.cwd(),
+          initial,
+          selected(options).entries,
+          options.signal,
+        )
+      : { edits: [], skipped: [] };
+  if (options.signal?.aborted) throw new DoctorError("Cancelled.");
+  const repairs = await transaction(
     options.root ?? process.cwd(),
     operations,
     !!options.dryRun,
     async () => {
       result = await inspectProject(options);
+      if (aliases.edits.length) {
+        const current = new Map(result.checks.map((c) => [c.id, c]));
+        if (
+          initial.checks.some(
+            (c) =>
+              (c.source || c.id.includes("/provider/call.")) &&
+              current.get(c.id)?.status !== c.status,
+          ) ||
+          result.checks.some(
+            (c) =>
+              c.id.endsWith("/source/partial") ||
+              c.id.endsWith("/provider/limit") ||
+              c.id.endsWith("/provider/partial"),
+          ) ||
+          (!aliases.skipped.length &&
+            result.checks.some(
+              (c) => c.id.endsWith("/preset") && c.status === "warn",
+            ))
+        )
+          throw Error();
+      }
       if (
         options.signal?.aborted ||
         result.checks.some(
@@ -495,6 +527,8 @@ export async function runDiagnostics(
       )
         throw Error();
     },
+    aliases.edits,
   );
+  repairs.push(...aliases.skipped);
   return { ...result, repairs };
 }

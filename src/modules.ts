@@ -29,7 +29,25 @@ type Rule = {
   exact: boolean;
   targets: string[];
 };
+export type PresetUse = {
+  file: string;
+  base?: string;
+  presetBase: boolean;
+  paths?: Config["paths"];
+  document: Record<string, unknown>;
+};
+// Keep source evidence private to the scanner. A provider cannot submit
+// a config path, a replacement or a repair instruction over its protocol.
+export const callPresets = new WeakMap<object, Set<PresetUse>>();
+export function template(value: string) {
+  return /^\$\{configDir\}(?:\/|$)/i.test(value);
+}
+export function expand(value: string, dir: string) {
+  return join(dir, value.slice("${configDir}".length));
+}
 type Config = {
+  file?: string;
+  use?: PresetUse;
   consumer?: string;
   base?: string;
   presetBase?: boolean;
@@ -150,12 +168,6 @@ export function projectModules(
     return config;
   }
   // Expand configDir at the consuming project, never in the shared cache.
-  function template(value: string) {
-    return /^\$\{configDir\}(?:\/|$)/i.test(value);
-  }
-  function expand(value: string, dir: string) {
-    return join(dir, value.slice("${configDir}".length));
-  }
   function nearest(dir: string): Config | null {
     const visited: string[] = [];
     let found: Config | null = {};
@@ -170,7 +182,7 @@ export function projectModules(
         .find((f) => json.has(f) || blocked.has(f));
       if (file) {
         try {
-          found = { ...load(file), consumer: dir };
+          found = { ...load(file), consumer: dir, file };
         } catch {
           invalidConfig();
           found = null;
@@ -224,7 +236,7 @@ export function projectModules(
   return (
     file: string,
     from: string,
-    inherited?: () => void,
+    inherited?: (use: PresetUse) => void,
   ): string | null | undefined => {
     if (!from || !safe(from)) return;
     const dir = dirname(file);
@@ -235,6 +247,18 @@ export function projectModules(
       config.base && template(config.base)
         ? expand(config.base, config.consumer!)
         : config.base;
+    const mark = () => {
+      if (config.file && inherited)
+        inherited(
+          (config.use ??= {
+            file: config.file,
+            base,
+            presetBase: !!config.presetBase,
+            paths: config.paths,
+            document: documents.get(config.file)!,
+          }),
+        );
+    };
     const paths = config.paths;
     if (paths) {
       const rule = paths.rules.find((r) =>
@@ -261,7 +285,7 @@ export function projectModules(
             result &&
             (paths.preset || (!template(value) && config.presetBase))
           )
-            inherited?.();
+            mark();
           if (result !== null) return result;
         }
       }
@@ -270,7 +294,7 @@ export function projectModules(
       const rel = relative(root, base);
       if (!isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + sep)) {
         const result = candidate(join(base, from));
-        if (result && config.presetBase) inherited?.();
+        if (result && config.presetBase) mark();
         return result;
       }
     }

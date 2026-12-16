@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/doctor",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "type": "module",
   "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
   "license": "BUSL-1.1",
@@ -59,10 +59,11 @@
   },
   "dependencies": {
     "@absolutejs/manifest": "^0.10.0",
-    "semver": "^7",
-    "typebox": "^1.4.8",
     "@babel/parser": "7.29.20",
-    "@babel/traverse": "7.29.20"
+    "@babel/traverse": "7.29.20",
+    "jsonc-parser": "3.3.1",
+    "semver": "^7",
+    "typebox": "^1.4.8"
   },
   "devDependencies": {
     "@absolutejs/changelog": "^0.10.3",

@@ -1,5 +1,5 @@
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
-import { projectModules } from "./modules.js";
+import { projectModules, callPresets, type PresetUse } from "./modules.js";
 import { join, relative, sep } from "node:path";
 import { parse } from "@babel/parser";
 import type { NodePath } from "@babel/traverse";
@@ -13,6 +13,7 @@ const {
 type Target = NodePath | Reference | undefined;
 type Exports = Map<string, NodePath | Reference>;
 type Graph = {
+  uses: Set<PresetUse>;
   origins: WeakMap<object, string>;
   lookup(file: string, from: string, name: string): Target;
 };
@@ -223,6 +224,7 @@ function moduleGraph(
   let resident = 0,
     parsed = 0;
   const graph: Graph = {
+    uses: new Set(),
     origins: new WeakMap(),
     lookup(file, from, name) {
       for (let hop = 0; hop < 16; hop++) {
@@ -231,7 +233,10 @@ function moduleGraph(
           incomplete();
           return;
         }
-        const next = locate(file, from, inherited);
+        const next = locate(file, from, (use) => {
+          graph.uses.add(use);
+          inherited();
+        });
         if (next === null)
           return name === "default"
             ? undefined
@@ -279,6 +284,7 @@ function calls(
   graph?.origins.set(ast.program, file);
   traverse(ast, {
     CallExpression(path) {
+      if (graph) graph.uses = new Set();
       const fn = imported(path.get("callee"), graph);
       if (!fn) return;
       const first = path.get("arguments")[0];
@@ -291,7 +297,7 @@ function calls(
             : key === "$self"
               ? options
               : field(options, key, graph);
-      onCall({
+      const call: ImportedCall = {
         ...fn,
         offset: path.node.start!,
         line: path.node.loc!.start.line,
@@ -309,7 +315,9 @@ function calls(
                 : unknown,
             );
         },
-      });
+      };
+      if (graph) callPresets.set(call, graph.uses);
+      onCall(call);
     },
   });
 }
@@ -464,7 +472,7 @@ export function scanCalls(
         locate,
         () => {
           presetWarning =
-            "The scan followed a TypeScript alias inherited from a package preset. Verify it in Bun. If resolution fails, declare the alias in the app config.";
+            "The scan followed a TypeScript alias inherited from a package preset. Verify it in Bun. If resolution fails, preview local aliases with a package selector and --fix --dry-run.";
         },
         () => {
           truncated = true;

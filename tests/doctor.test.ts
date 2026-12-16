@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import {
   mkdirSync,
+  linkSync,
   readFileSync,
   existsSync,
   mkdtempSync,
@@ -822,4 +823,116 @@ test("blocked exports, escapes, missing packages and preset cycles stay incomple
     expect(run.code).toBe(0);
     expect(run.out).toContain("/source/partial");
   }
+}, 20000);
+
+function repairFixture() {
+  wiring();
+  pkg("@team/config");
+  const path = join(folder("@team/config"), "tsconfig.json");
+  const config = join(root, "tsconfig.json");
+  const paths = {
+    "@/*": ["${configDir}/src/*"],
+    "~/other": ["${configDir}/missing", "${configDir}/src/other"],
+  };
+  write(path, { compilerOptions: { paths } });
+  write(
+    config,
+    '{\r\n  // PRIVATE_MARKER\r\n  "extends": "@team/config",\r\n  "compilerOptions": {\r\n    "strict": true, // keep\r\n  },\r\n}\r\n',
+  );
+  write(
+    join(root, "app.ts"),
+    imports + "import {opts} from '@/settings';apply(opts)",
+  );
+  write(
+    join(root, "src/settings.ts"),
+    "import {jobs} from '@vendor/jobs';export const opts={store:jobs()};",
+  );
+  write(join(root, "src/other.ts"), "export const value=42;");
+  return { config, path, paths };
+}
+test("focused repair previews the entire table and preserves JSONC, local fields and the original preset", () => {
+  const { config, path } = repairFixture();
+  const original = readFileSync(config, "utf8"),
+    preset = readFileSync(path, "utf8");
+  const args = ["--queue", "--fix", "--json"];
+  expect(cli("--fix", "--json").out).not.toContain("compilerOptions");
+  const preview = cli(...args, "--dry-run");
+  expect(readFileSync(config, "utf8")).toBe(original);
+  expect(preview.out).not.toContain("PRIVATE_MARKER");
+  expect(JSON.parse(preview.out).repairs).toContainEqual(
+    expect.objectContaining({
+      status: "planned",
+      target: "tsconfig.json",
+      action: expect.stringContaining("~/other"),
+    }),
+  );
+  const applied = cli(...args);
+  expect(applied.code).toBe(0);
+  expect(applied.out).not.toContain("/source/preset");
+  const after = readFileSync(config, "utf8");
+  expect(after).toContain("// PRIVATE_MARKER\r\n");
+  expect(after).toContain('"strict": true, // keep\r\n');
+  expect(after.replaceAll("\r\n", "")).not.toContain("\n");
+  expect(Bun.JSONC.parse(after)).toEqual({
+    extends: "@team/config",
+    compilerOptions: {
+      strict: true,
+      paths: { "@/*": ["./src/*"], "~/other": ["./missing", "./src/other"] },
+    },
+  });
+  expect(readFileSync(path, "utf8")).toBe(preset);
+  expect(cli(...args).out).not.toContain("Add compilerOptions");
+  expect(readFileSync(config, "utf8")).toBe(after);
+  write(
+    join(root, "probe.ts"),
+    "import {value} from '~/other';console.log(value)",
+  );
+  const probe = Bun.spawnSync([process.execPath, "probe.ts"], { cwd: root });
+  expect(probe.stdout.toString().trim()).toBe("42");
+}, 20000);
+test("materialize inherited baseUrl and paths in the app, without editing unrelated configs", () => {
+  const { config, path } = repairFixture();
+  write(path, {
+    compilerOptions: { baseUrl: "${configDir}/src", paths: { "@/*": ["./*"] } },
+  });
+  write(config, { extends: "@team/config" });
+  write(join(root, "other/tsconfig.json"), { extends: "@team/config" });
+  const result = cli("--queue", "--fix", "--json");
+  expect(result.code).toBe(0);
+  expect(Bun.JSONC.parse(readFileSync(config, "utf8"))).toMatchObject({
+    compilerOptions: { baseUrl: "src", paths: { "@/*": ["./*"] } },
+  });
+  expect(
+    JSON.parse(readFileSync(join(root, "other/tsconfig.json"), "utf8")),
+  ).toEqual({ extends: "@team/config" });
+});
+test("unsafe siblings, duplicate keys and hard links prevent materialization", () => {
+  const { config, path, paths } = repairFixture();
+  const run = () => {
+    const original = readFileSync(config, "utf8");
+    const result = cli("--queue", "--fix", "--json");
+    expect(JSON.parse(result.out).repairs).toContainEqual(
+      expect.objectContaining({ status: "skipped", target: "tsconfig.json" }),
+    );
+    expect(readFileSync(config, "utf8")).toBe(original);
+  };
+  write(path, {
+    compilerOptions: { paths: { ...paths, "*": ["${configDir}/overrides/*"] } },
+  });
+  run();
+  write(path, {
+    compilerOptions: {
+      paths: { ...paths, "~/unsafe": ["../outside"] },
+    },
+  });
+  run();
+  write(path, { compilerOptions: { paths } });
+  write(
+    config,
+    '{"extends":"@team/config","compilerOptions":{},"compilerOptions":{}}',
+  );
+  run();
+  write(config, { extends: "@team/config" });
+  linkSync(config, join(root, "backup"));
+  run();
 }, 20000);

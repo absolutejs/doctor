@@ -8,7 +8,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { DoctorError, record } from "./discover.js";
 
@@ -46,7 +46,7 @@ export function validOperation(op: unknown): op is Operation {
   );
 }
 const stat = (path: string) => lstatSync(path, { throwIfNoEntry: false });
-function example(path: string) {
+export function readTarget(path: string) {
   const file = stat(path);
   if (!file) return;
   if (!file.isFile() || file.nlink !== 1 || file.size > 1024 * 1024)
@@ -62,7 +62,7 @@ function replace(
   before: string | undefined,
   after: string | undefined,
 ) {
-  if (example(path) !== before) throw Error();
+  if (readTarget(path) !== before) throw Error();
   if (after === undefined) {
     unlinkSync(path);
     return;
@@ -74,7 +74,7 @@ function replace(
   const tmp = path + "." + randomUUID();
   writeFileSync(tmp, after, { flag: "wx", mode: lstatSync(path).mode & 0o777 });
   try {
-    if (example(path) !== before) throw Error();
+    if (readTarget(path) !== before) throw Error();
     renameSync(tmp, path);
   } finally {
     if (stat(tmp)) unlinkSync(tmp);
@@ -113,6 +113,22 @@ export async function repairLocal(
   dryRun: boolean,
   verify: () => Promise<void>,
 ) {
+  return transaction(root, ops, dryRun, verify, []);
+}
+
+export type ConfigEdit = {
+  target: string;
+  action: string;
+  before: string;
+  after: string;
+};
+export async function transaction(
+  root: string,
+  ops: readonly Operation[],
+  dryRun: boolean,
+  verify: () => Promise<void>,
+  edits: readonly ConfigEdit[],
+) {
   if (ops.length > 1024)
     throw new DoctorError("Too many repairs. Select one package.");
   root = realpathSync(root);
@@ -145,7 +161,7 @@ export async function repairLocal(
         if (!inspectDir(root, target).length) continue;
         dirs.push(target);
       } else {
-        if (!keys.size) before = example(file);
+        if (!keys.size) before = readTarget(file);
         if (
           new RegExp("^\\s*(?:export\\s+)?" + op.key + "\\s*=", "m").test(
             before ?? "",
@@ -165,7 +181,14 @@ export async function repairLocal(
       });
     }
   }
-  if (dryRun || (!dirs.length && !keys.size)) return results;
+  function configPath(target: string) {
+    const path = join(root, target);
+    if (realpathSync(dirname(path)) !== dirname(path)) throw Error();
+    return path;
+  }
+  for (const { target, action } of edits)
+    results.push({ action, target, status: "planned" });
+  if (dryRun || (!dirs.length && !keys.size && !edits.length)) return results;
   try {
     for (const dir of dirs) {
       for (const path of inspectDir(root, dir)) {
@@ -193,8 +216,16 @@ export async function repairLocal(
       replace(file, before, after);
       undo.push(() => replace(file, after, before));
     }
+    for (const edit of edits) {
+      replace(configPath(edit.target), edit.before, edit.after);
+      undo.push(() =>
+        replace(configPath(edit.target), edit.after, edit.before),
+      );
+    }
     await verify();
-    if (keys.size && example(file) !== postimage) throw Error();
+    for (const edit of edits)
+      if (readTarget(configPath(edit.target)) !== edit.after) throw Error();
+    if (keys.size && readTarget(file) !== postimage) throw Error();
     if (dirs.some((d) => inspectDir(root, d).length)) throw Error();
     for (const r of results) if (r.status === "planned") r.status = "applied";
     return results;
@@ -212,7 +243,11 @@ export async function repairLocal(
           ? "Rollback incomplete. Inspect changed targets."
           : "Owned changes reverted.") +
         " Targets: " +
-        [...dirs, ...(keys.size ? [".env.example"] : [])].join(", "),
+        [
+          ...dirs,
+          ...edits.map((e) => e.target),
+          ...(keys.size ? [".env.example"] : []),
+        ].join(", "),
     );
   }
 }

@@ -32,6 +32,31 @@ The host also supports creating missing project directories. Links and
 conflicting paths are skipped. After writes, Doctor checks the results and
 reruns diagnostics. On error it attempts to undo only its own unchanged edits.
 
+### Repairing inherited aliases
+
+With Doctor 0.10 or later, preview the app config changes for a specific
+package before applying them.
+
+```sh
+bun run absolute-doctor --queue --fix --dry-run
+bun run absolute-doctor --queue --fix
+```
+
+Use the same flags with `absolute doctor` from beta.526. A general `--fix`
+leaves aliases alone. For a selected package, Doctor traces the affected
+calls again and can add missing `compilerOptions.paths` or `baseUrl` to the
+consuming `tsconfig.json` or `jsconfig.json`. The preview shows each file
+and the proposed settings. Check the full table because a local `paths`
+table replaces inherited mappings. Future preset changes to those settings
+must be reconciled with your local copy.
+
+Doctor keeps comments, existing options and fallback order. It skips unsafe
+or ambiguous edits, including linked configs, package-name remaps and
+catch-all keys. Automatic copying is limited to local targets with alias
+keys beginning with `@/`, `~/` or `#`. A failed verification triggers
+rollback. The shared preset stays untouched. Test the import with Bun
+afterward. Doctor never starts your app to verify it.
+
 Providers can return a warning or failure with a structured proposal.
 For compatibility, check `context.repairOperations?.includes("mkdir")`
 before adding the optional operation. The other supported form is
@@ -254,7 +279,7 @@ Source files still have to be inside the scanned project.
 
 An inherited alias is evidence of TypeScript wiring. Bun may resolve it
 differently. Doctor warns when it follows one. If Bun cannot load the
-module, declare the mapping in the app's own config. Providers can show
+module, preview a focused repair or declare the mapping in the app's own config. Providers can show
 the optional `presetWarning` returned by `scanCalls`.
 
 Missing, inaccessible, cyclic or unsupported presets produce a coverage

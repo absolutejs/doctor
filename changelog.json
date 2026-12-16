@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Preview and apply safe inherited alias tables to the consuming app config during focused repairs, with verification and rollback.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.10.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Read installed JSON presets for TypeScript path aliases and return a presetWarning when Bun resolution needs verification.",
 					"symbols": [
 						"scanCalls"
