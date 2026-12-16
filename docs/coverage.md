@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.528 | Bun, peers 37 | — | — |
+| absolute | 0.20.0-beta.529 | Bun, peers 37 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -59,9 +59,9 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | audit-elysia | 0.3.3 | peers 2 | — | — |
 | audit-postgres | 0.3.0 | peers 3, env 1, services 2, factories 2 | createDrizzleAuditSink(), createPostgresAuditSink() | — |
 | audit-s3 | 0.1.3 | peers 2, env 2, factories 1 | createS3AuditSink() | — |
-| auth | 0.113.2 | peers 8, env 21, conditional 20, services 1, slots 2, factories 2 | auth.sessionStore, createInMemoryAuthSessionStore(), createNeonAuthSessionStore() | — |
-| auth-expo | 0.0.9 | peers 4 | — | — |
-| auth-twilio | 0.4.1 | peers 2, env 3, factories 1 | createTwilioVerificationProvider() | — |
+| auth | 0.113.3 | peers 8, env 21, conditional 20, services 1, slots 2, factories 2 | auth.sessionStore, auth.verificationProvider, createAuthApplications.sessionStore, createAuthApplications.verificationProvider, createInMemoryAuthSessionStore(), createNeonAuthSessionStore(), createPostgresAuthSessionStore(), createRedisAuthSessionStore() | — |
+| auth-expo | 0.0.10 | peers 4 | — | — |
+| auth-twilio | 0.4.2 | peers 2, env 3, factories 1 | createTwilioVerificationProvider() | — |
 | autoscaler | 0.2.4 | manifest | — | — |
 | beacon | 0.7.0-beta.45 | peers 1 | — | — |
 | billing | 0.20.2 | peers 1, env 2 | — | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.12.0 | manifest | — | — |
+| doctor | 0.13.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -169,7 +169,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | onchain | 0.1.4 | slots 1, factories 1 | createOnchain.adapters, localAdapter() | — |
 | onchain-base | 0.0.4 | env 4, factories 1 | baseAdapter() | — |
 | outcomes | 0.4.0 | peers 2, services 1, slots 1, factories 2 | createDrizzleOutcomeStore(), createMemoryOutcomeStore() | — |
-| partnership | 0.28.0 | manifest | — | — |
+| partnership | 0.29.1 | manifest | — | — |
 | performance | 0.1.1-beta.6 | peers 1 | — | — |
 | policy | 0.5.0 | peers 2, services 1, slots 1, factories 2 | createDrizzlePolicyStore(), createMemoryPolicyStore() | — |
 | procore | 0.2.1 | manifest | — | — |

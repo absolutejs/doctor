@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.528",
-    "integrity": "sha512-exqwQsRo9w1WLChXY6KlH9CZRFfyS9C/CNdwpvlmgW9XLbPqlWoAKJ/6vDhTK5J3HK8HSeXdacnm5Bj5HNbhBQ==",
+    "version": "0.20.0-beta.529",
+    "integrity": "sha512-eS0FN949nAhElZrq0lIah+kv7MSAaC7BUw2PMBOE1qPCL8dpyqExAj35gcfkMFbwN43cqX90ZYr2iiUAKfRf8g==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -839,8 +839,8 @@
   },
   {
     "name": "@absolutejs/auth",
-    "version": "0.113.2",
-    "integrity": "sha512-E1i0rK+IxjbW6O/v0TVSGaWorUW2XkV0jOvSGx63gNlD5EkokCqGh12nrXMW+Dv0HloVGVMTsM4lltbtGdiB4A==",
+    "version": "0.113.3",
+    "integrity": "sha512-VplvXXj0uf04ZSOZiTOEN0PVVAwLM0Hzr6KpWqQzSYqseuvUcpOcFTgbwrGmgtVKsi9WhNqxH+eFoSgNEgGIKg==",
     "category": "auth",
     "contract": 2,
     "bun": false,
@@ -856,14 +856,19 @@
     "provider": null,
     "source": [
       "auth.sessionStore",
+      "auth.verificationProvider",
+      "createAuthApplications.sessionStore",
+      "createAuthApplications.verificationProvider",
       "createInMemoryAuthSessionStore()",
-      "createNeonAuthSessionStore()"
+      "createNeonAuthSessionStore()",
+      "createPostgresAuthSessionStore()",
+      "createRedisAuthSessionStore()"
     ]
   },
   {
     "name": "@absolutejs/auth-expo",
-    "version": "0.0.9",
-    "integrity": "sha512-NIdAFQ2Wppj63tefNnNBHWTw2B0n90vGam8PjDsLrwIQaIvErpaADEq3wd3g31lUtAyaUpnNy4rck0tGxQ4vLA==",
+    "version": "0.0.10",
+    "integrity": "sha512-y8e9P+OUk6FMa5ZmmNPRP4VTwaeDjSQzRJaPrOq0egxDXFuieLZvCJ8Fy1vyddASlbCJwKzI4zf0t0susdVgfA==",
     "category": "auth",
     "contract": 2,
     "bun": false,
@@ -878,8 +883,8 @@
   },
   {
     "name": "@absolutejs/auth-twilio",
-    "version": "0.4.1",
-    "integrity": "sha512-+8+QrAciYMf3fMMyHrZ+jR3/I9Xpu4WJwqOgQzRKyqT3Yb79vRLuvRlR7fpaQGl9Zb4l3ZtJ3cFbLa+1KiOvPQ==",
+    "version": "0.4.2",
+    "integrity": "sha512-tqgthw1ugNyobTaAsTCuPCCB1OF6DMCXhx0VQOrI3gHWD+TtAvxXQZ5Z4sxw0eKmcnGbL0A8XDJtTVtrYE8KkQ==",
     "category": "auth",
     "contract": 2,
     "bun": false,
@@ -1960,8 +1965,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.12.0",
-    "integrity": "sha512-E1wKwtpVXXRl8pAioKqnm1nN+juhUQD6/Eg03kPdYBJluqQOKJjGAGpfSeJEelAcXeLycJf+743+l+6X+og+1w==",
+    "version": "0.13.0",
+    "integrity": "sha512-AF7VkIRTRiGjfJlnpbhlzEWl57BIlNphTli9WKVALWu33LRiHtVTv0/PjklIkA7nK9xWe/fLqLs61erDOwOXtA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2745,8 +2750,8 @@
   },
   {
     "name": "@absolutejs/partnership",
-    "version": "0.28.0",
-    "integrity": "sha512-1VrK5DurUkX6KhJHAtzKn2migXsasRWTONO2r6HCqBp3rxE8ObFbSMGEPGo7gUsSspQEDoqVOUkiYwSjoJJiVQ==",
+    "version": "0.29.1",
+    "integrity": "sha512-JLML9slhThOll2v4EqawmmrJWf+z8zYfPvv6I3CDkrqCOpbBzLwlzPyrb4GRvPalcdSoSoBH5l6EM/KNDW40rA==",
     "category": "growth",
     "contract": 2,
     "bun": false,

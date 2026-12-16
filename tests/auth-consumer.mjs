@@ -36,6 +36,8 @@ try {
     JSON.stringify({ private: true, dependencies }),
   );
   run(root, ["install", "--ignore-scripts", "--omit=optional"]);
+  if (process.env.ABSOLUTE_SPEC)
+    writeFileSync(join(root, "absolute.config.ts"), "export default {}");
   const host =
     "import {auth as setup} from '@absolutejs/auth/server';import * as a from '@absolutejs/auth';import {createTwilioVerificationProvider as sms} from '@absolutejs/auth-twilio';";
   function check(code, flags = ["--auth"], exit = 0, extra = {}) {
@@ -58,7 +60,7 @@ try {
   const configured =
     "const options={google:{}};setup({authSessionStore:a.createRedisAuthSessionStore(client,decode),verificationProvider:sms(opts),providersConfiguration:a.providersFromEnv(options),maxSessions:0,cookieSecure:'PRIVATE_MARKER'})";
   const status = (checks, suffix) =>
-    checks.find((c) => c.id.endsWith("/" + suffix))?.status;
+    checks.find((c) => c.id?.endsWith("/" + suffix))?.status;
   const missing = check(configured);
   const sms = check(configured, ["--auth-twilio"]);
   for (const key of [

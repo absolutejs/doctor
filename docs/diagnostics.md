@@ -9,6 +9,17 @@ AbsoluteJS checkouts, including workspace members and the BVM launcher.
 Private projects, worktrees, duplicate app copies and generated platform
 binaries are excluded. A package can have several kinds of evidence.
 
+## Comparing local checkouts
+
+Run `python3 scripts/workspace.py ~/abs` locally to compare the pinned
+names against tracked package files in primary checkouts. This reads
+committed HEAD trees, including nested packages outside workspace globs.
+It deduplicates by package name and never sends unpublished names to npm.
+A missing or extra name exits nonzero. Version differences are advisory
+because checkouts can lag or generate versions at release time. Confirm
+ownership and publication before adding a name. Review malformed JSON and
+repositories with no committed HEAD separately.
+
 ## Reproducing the matrix
 
 From a checkout with Bun, Python 3 and the frozen dependencies installed,

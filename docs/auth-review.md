@@ -31,6 +31,17 @@ Twilio's adapter suite with both newly admitted Auth minor versions. Run
 Expo's typecheck, tests, browser build and package checks. Keep live OAuth,
 SMS and device checks separate from this offline source analysis.
 
+### Recorded release checks
+
+- Doctor 0.13.0 and AbsoluteJS 0.20.0-beta.529 both passed the consumer
+  suite from npm. The framework fixture supplies a minimal config for
+  `--all`. Both swapped adapter contracts failed as expected.
+- Auth's 809 ordinary tests passed. The ten database tests also passed
+  separately with isolated Postgres databases and the agent schema migrated.
+- All 22 Twilio tests passed with Auth 0.112.0 and 0.113.3. Expo's seven
+  tests passed. A fresh Expo consumer reported four missing peers before
+  linking the matching packages and four successful peer checks afterward.
+
 ## Follow-up
 
 Auth's existing runtime checks for push and OIDC combinations, agent
