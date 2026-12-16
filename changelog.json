@@ -5,6 +5,23 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Focused and all checks can attach optional source locations and imported factory evidence to Check.",
+					"symbols": [
+						"Check"
+					]
+				},
+				{
+					"kind": "added",
+					"summary": "Use published wiring recipes to check local adapter selections and expose shared source analysis for providers."
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.6.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Check adapter contracts, implementation requirements and Bun versions. Include structured recommendations and focused blank environment key repairs."
 				},

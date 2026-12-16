@@ -217,7 +217,11 @@ const adapter = {
   wiring: { code: "jobs()", imports: [] },
   requires: {
     env: [
-      { key: "ABS_TEST_ADAPTER_DATABASE_URL", description: "Secret", secret: true },
+      {
+        key: "ABS_TEST_ADAPTER_DATABASE_URL",
+        description: "Secret",
+        secret: true,
+      },
       { key: "MAYBE", when: "x", description: "Conditional" },
     ],
     peers: [{ name: "driver", range: "^1" }],
@@ -293,4 +297,132 @@ test("Bun ranges are advisory and invalid text never appears in reports", () => 
   expect(diagnose({ root }).checks.at(-1)?.proposal?.id).toBe("review-runtime");
   install(queue, {}, { engines: { bun: "bad\nsecret" } });
   expect(JSON.stringify(diagnose({ root }))).not.toContain("secret");
+});
+
+function wiring() {
+  install(custom);
+  extend(custom, {
+    implements: [
+      adapter,
+      { ...adapter, contract: "mail/sink", factory: "mailer" },
+    ],
+  });
+  extend(queue, {
+    slots: { store },
+    wiring: [
+      {
+        id: "jobs",
+        title: "Jobs",
+        server: {
+          code: "const db = ${slot.store}; const engine = useJobs({store: db, ...${settings}});",
+          imports: [{ from: queue, names: ["useJobs"] }],
+        },
+      },
+    ],
+  });
+}
+const imports =
+  "import {useJobs as apply} from '@absolutejs/queue';import * as drivers from '@vendor/jobs';\n";
+test("focused analysis follows renamed calls, namespaces and immutable options without evaluating source", () => {
+  wiring();
+  write(
+    join(root, "src/main.tsx"),
+    imports +
+      "const store=drivers.jobs('DO_NOT_LOG'); const opts={store} as const; apply(opts);throw Error('NEVER');",
+  );
+  const focused = cli("--queue", "--json");
+  expect(focused.code).toBe(0);
+  expect(focused.out).not.toContain("DO_NOT_LOG");
+  const report = JSON.parse(focused.out);
+  expect(report.packages).toHaveLength(1);
+  expect(report.checks.at(-1)).toMatchObject({
+    status: "ok",
+    source: {
+      file: "src/main.tsx",
+      line: 2,
+      from: custom,
+      factory: "jobs",
+      kind: "slot",
+      contract: "queue/job-store",
+    },
+  });
+  expect(cli("--queue", "--metadata-only", "--json").out).not.toContain(
+    '"source"',
+  );
+  expect(cli("--json").out).not.toContain('"source"');
+  const all = JSON.parse(cli("--all", "--json").out);
+  expect(
+    all.checks.map((c: { source?: { kind: string } }) => c.source?.kind),
+  ).toContain("factory");
+});
+test("only provable contract conflicts fail, uncertain wiring stays unknown", () => {
+  wiring();
+  write(
+    join(root, "main.ts"),
+    imports +
+      `
+ // apply({store:drivers.mailer()})
+ function nested(apply:any){apply({store:drivers.mailer()})}
+ const opts={store:drivers.mailer()};opts.store=other;apply(opts);
+ apply({store:drivers.mailer(),...overrides});
+ apply({store:custom()});
+ apply({...overrides,store:drivers.mailer()});
+ `,
+  );
+  const result = cli("--queue", "--json");
+  expect(result.code).toBe(1);
+  const checks = JSON.parse(result.out).checks.filter(
+    (c: { source?: unknown }) => c.source,
+  );
+  expect(checks.map((c: { status: string }) => c.status)).toEqual([
+    "skip",
+    "skip",
+    "skip",
+    "fail",
+  ]);
+  expect(checks.at(-1).proposal.id).toBe("review-adapter");
+  expect(cli("--package", custom, "--json").code).toBe(0);
+});
+test("array slots, incomplete files, exclusions and caps", () => {
+  wiring();
+  write(
+    join(root, "src/ok.js"),
+    imports + "apply({store:[drivers.jobs(),drivers.jobs()]})",
+  );
+  write(
+    join(root, "ignored.test.js"),
+    imports + "apply({store:drivers.mailer()})",
+  );
+  write(
+    join(root, "tests/example.ts"),
+    imports + "apply({store:drivers.mailer()})",
+  );
+  write(join(root, "src/bad.ts"), imports + "PRIVATE_MARKER ???");
+  const out = cli("--queue", "--json");
+  expect(out.code).toBe(0);
+  expect(out.out).not.toContain("PRIVATE_MARKER");
+  expect(
+    JSON.parse(out.out).checks.filter((c: { source?: unknown }) => c.source),
+  ).toHaveLength(2);
+  expect(out.out).toContain("/source/partial");
+  write(
+    join(root, "src/ok.js"),
+    imports + "apply({store:drivers.jobs()});".repeat(110),
+  );
+  expect(
+    JSON.parse(cli("--queue", "--json").out).checks.filter(
+      (c: { source?: unknown }) => c.source,
+    ),
+  ).toHaveLength(96);
+});
+test("a nested version cannot inherit contracts from another installation", () => {
+  wiring();
+  write(join(root, "src/main.ts"), imports + "apply({store:drivers.mailer()})");
+  write(join(root, "src/node_modules", custom, "package.json"), {
+    name: custom,
+    version: "2.0.0",
+  });
+  const run = cli("--queue", "--json");
+  expect(run.code).toBe(0);
+  expect(JSON.parse(run.out).checks.at(-1).status).toBe("skip");
 });

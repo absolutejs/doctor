@@ -171,3 +171,42 @@ an adapter, writes credentials or contacts a declared service.
 
 See the [diagnostic inventory](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
 for the package-by-package survey and the boundaries of local checks.
+
+## Application wiring in Doctor 0.6
+
+Run `absolute-doctor --voice --json` to inspect direct calls to Voice, or
+`absolute-doctor --all` to include all participating dependencies. The shared
+source scan runs on focused and all checks. Metadata-only runs never parse
+application code. Quick checks keep their existing provider behavior.
+
+Doctor reads the host's server wiring recipes and matches imported calls to
+adapter factories by exact module and export. For example, with Voice and
+Voice Deepgram installed directly, this reports the source line and the
+`voice/stt` contract.
+
+```ts
+import { voice } from "@absolutejs/voice";
+import { deepgram as speech } from "@absolutejs/voice-deepgram";
+
+const stt = speech(options);
+voice({ ...settings, stt });
+```
+
+A `source.kind` of `slot` identifies a host call and its slot. An incompatible
+declared contract fails with a review proposal. A `factory` result identifies
+a call alone. It does not establish which service uses it. No source text,
+argument values or credentials are copied to the report. Doctor never
+rewrites the application based on these observations.
+
+The scan handles named and namespace imports, simple same-file constants,
+direct object properties and arrays. Later spreads, computed keys, wrappers,
+different nested installations and cross-file configuration can leave
+selection unknown. Missing evidence does not mean an adapter is unused.
+Availability and environment requirements remain visible independently.
+
+The shared scanner visits up to 50,000 directory entries and 32 MiB of
+JS/TS source, with a 1 MiB per-file limit and 96 observations. It skips
+symlinks, hidden files, dependencies, common test and output directories.
+Incomplete scans warn. Packages with dedicated providers keep their own
+checks. Provider authors can reuse `visitCalls` and `scanCalls` from
+`@absolutejs/doctor/source` without importing application modules.

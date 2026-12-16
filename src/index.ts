@@ -20,6 +20,16 @@ export {
 } from "./provider.js";
 export type Check = {
   proposal?: Proposal;
+  source?: {
+    file: string;
+    line: number;
+    kind: "slot" | "factory";
+    api?: string;
+    slot?: string;
+    contract?: string;
+    from?: string;
+    factory?: string;
+  };
   adapter?: {
     contract: string;
     required: boolean;
@@ -74,6 +84,7 @@ function selected({ root = process.cwd(), packages = [] }: Options) {
       adapters.set(impl.contract, candidates);
     }
   return {
+    all,
     entries: names.size ? all.filter((e) => names.has(e.info.name)) : all,
     adapters,
     focused: names.size > 0,
@@ -429,6 +440,19 @@ async function inspectProject(options: RunOptions = {}): Promise<Report> {
       checks.push(
         ...(await runProvider(entry.info.name, entry.providerPath, options)),
       );
+  }
+  if (
+    (scope.focused || options.all) &&
+    !options.build &&
+    !options.signal?.aborted &&
+    entries.some(
+      (e) =>
+        !e.providerPath &&
+        (e.manifest?.slots || e.manifest?.implements?.length),
+    )
+  ) {
+    const { wiring } = await import("./wiring.js");
+    checks.push(...wiring(scope.all, entries, options));
   }
   return report(entries, checks);
 }

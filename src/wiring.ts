@@ -1,0 +1,265 @@
+import { locate, type Entry } from "./discover.js";
+import { dirname } from "node:path";
+import type { Check, RunOptions } from "./index.js";
+import { visitCalls, scanCalls, absent, type Reference } from "./source.js";
+
+const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
+function owned(name: string, from: string) {
+  return (
+    from === name ||
+    (from.startsWith(name + "/") &&
+      from.length <= 256 &&
+      from
+        .slice(name.length + 1)
+        .split("/")
+        .every((part) => /^[a-z0-9_-][a-z0-9_.-]*$/i.test(part)))
+  );
+}
+type Rule = { host: string; slot: string; key: string; contract: string };
+type Implementation = { pkg: string; contract: string };
+const keyOf = (ref: Reference) => JSON.stringify([ref.from, ref.name]);
+
+// Turn recipe holes into synthetic calls, then use the same lexical binding
+// rules for the recipe and the application. Never compile or run either one.
+function recipes(entry: Entry) {
+  const host = entry.info.name,
+    manifest = entry.manifest;
+  const rules = new Map<string, Map<string, Rule>>();
+  if (!manifest?.slots) return rules;
+  const slots = Object.entries(manifest.slots)
+    .filter(
+      ([name, s]) => identifier.test(name) && identifier.test(s.configPath),
+    )
+    .slice(0, 64);
+  if (!slots.length) return rules;
+  for (const recipe of manifest.wiring.slice(0, 32)) {
+    const snippet = recipe.server;
+    if (
+      !snippet ||
+      snippet.code.length > 65536 ||
+      !snippet.code.includes("${slot.")
+    )
+      continue;
+    const imports = snippet.imports
+      .filter((i) => !i.typeOnly && owned(host, i.from))
+      .flatMap((i) =>
+        i.names
+          .filter((n) => identifier.test(n))
+          .map(
+            (n) => "import {" + n + "} from " + JSON.stringify(i.from) + ";",
+          ),
+      )
+      .slice(0, 128);
+    if (!imports.length) continue;
+    // A settings placeholder in a recipe is not a spread in the user's code.
+    const template = snippet.code
+      .replace(/\.\.\.\$\{settings\}/g, "__settings:undefined")
+      .replace(/\$\{slot\.([\w$]+)\}/g, "__slots.$1()")
+      .replace(/\$\{settings(?:\.[\w$]+)*\}/g, "undefined")
+      .trim();
+    try {
+      visitCalls(
+        "recipe.ts",
+        imports.join("\n") +
+          '\nimport * as __slots from "doctor:slots";\n' +
+          (template.startsWith(".") ? "app" : "") +
+          template,
+        (call) => {
+          if (!owned(host, call.from) || !identifier.test(call.name)) return;
+          for (const [slot, spec] of slots) {
+            // Some recipes bind a standalone slot before passing it by name.
+            const keys =
+              spec.configPath === "$self" ? ["$self", slot] : [spec.configPath];
+            const key = keys.find((k) =>
+              call
+                .factories(k)
+                .some(
+                  (item) =>
+                    typeof item !== "symbol" &&
+                    item.from === "doctor:slots" &&
+                    item.name === slot,
+                ),
+            );
+            if (!key) continue;
+            const id = keyOf(call),
+              map = rules.get(id) ?? new Map<string, Rule>();
+            map.set(slot, {
+              host,
+              slot,
+              key,
+              contract: spec.contract,
+            });
+            rules.set(id, map);
+          }
+        },
+      );
+    } catch {
+      /* Templates can be fragments. Unsupported syntax gives no evidence. */
+    }
+  }
+  return rules;
+}
+
+export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
+  const hosts = new Map<string, Map<string, Rule>>();
+  const factories = new Map<string, Implementation[]>();
+  const focus = new Set(selected.map((e) => e.info.name));
+  const standalone = new Set<string>();
+  const participants = new Set<string>();
+  for (const entry of all) {
+    const pkg = entry.info.name;
+    if (!entry.manifest) continue;
+    for (const impl of entry.manifest.implements ?? []) {
+      if (!owned(pkg, impl.from) || !identifier.test(impl.factory)) continue;
+      const id = keyOf({ from: impl.from, name: impl.factory });
+      const list = factories.get(id) ?? [];
+      if (!list.some((x) => x.contract === impl.contract))
+        list.push({ pkg, contract: impl.contract });
+      factories.set(id, list);
+      if (focus.has(pkg) && !entry.providerPath) {
+        standalone.add(pkg);
+        participants.add(pkg);
+      }
+    }
+    // Dedicated providers such as Queue already inspect the host's calls.
+    if (!focus.has(pkg) || entry.providerPath) continue;
+    for (const [id, rules] of recipes(entry)) {
+      hosts.set(id, rules);
+      participants.add(pkg);
+    }
+  }
+  if (!participants.size) return [];
+  const directories = new Map(all.map((e) => [e.info.name, e.directory]));
+  const resolutions = new Map<string, boolean>();
+  function sameInstallation(file: string, name: string) {
+    const dir = dirname(file),
+      key = dir + "\0" + name;
+    let match = resolutions.get(key);
+    if (match === undefined) {
+      try {
+        match = locate(dir, name)?.directory === directories.get(name);
+      } catch {
+        match = false;
+      }
+      resolutions.set(key, match);
+    }
+    return match;
+  }
+  const checks: Check[] = [];
+  const observed = new Set<string>();
+  const result = scanCalls(
+    options.root ?? process.cwd(),
+    (code) => {
+      for (const name of participants) if (code.includes(name)) return true;
+      return false;
+    },
+    (call, loc) => {
+      const id = keyOf(call);
+      const source = { file: loc.path, line: loc.line };
+      const direct = factories.get(id)?.[0];
+      if (
+        direct &&
+        standalone.has(direct.pkg) &&
+        sameInstallation(loc.file, direct.pkg)
+      ) {
+        observed.add(direct.pkg);
+        checks.push({
+          id: direct.pkg + "/source/" + loc.id,
+          package: direct.pkg,
+          label: loc.label + " " + call.name,
+          status: "ok",
+          detail:
+            "Direct factory call found. Execution and host selection are unverified.",
+          source: {
+            ...source,
+            kind: "factory",
+            factory: call.name,
+            from: call.from,
+          },
+        });
+        if (checks.length >= 96) return false;
+      }
+      for (const rule of hosts.get(id)?.values() ?? []) {
+        const values = call.factories(rule.key);
+        for (const [index, value] of values.entries()) {
+          if (value === absent) continue;
+          const ref = typeof value === "symbol" ? undefined : value;
+          const impls = ref ? factories.get(keyOf(ref)) : undefined;
+          const known =
+            ref &&
+            impls?.length &&
+            sameInstallation(loc.file, rule.host) &&
+            sameInstallation(loc.file, impls[0]!.pkg)
+              ? ref
+              : undefined;
+          const match = impls?.some((i) => i.contract === rule.contract);
+          const status = !known ? "skip" : match ? "ok" : "fail";
+          observed.add(rule.host);
+          const name = known ? known.from + "." + known.name : "";
+          checks.push({
+            id: rule.host + "/source/" + loc.id + "/" + rule.slot + "/" + index,
+            package: rule.host,
+            label: loc.label + " " + call.name + "." + rule.slot,
+            status,
+            detail: !known
+              ? "Dynamic, custom or undocumented adapter. Verify " +
+                rule.contract +
+                " at runtime."
+              : match
+                ? name +
+                  " declares " +
+                  rule.contract +
+                  ". Runtime use unverified."
+                : name +
+                  " declares " +
+                  impls!.map((i) => i.contract).join(", ") +
+                  ". Expected " +
+                  rule.contract +
+                  ".",
+            source: {
+              ...source,
+              kind: "slot",
+              api: call.name,
+              slot: rule.slot,
+              contract: rule.contract,
+              ...(known ? { from: known.from, factory: known.name } : {}),
+            },
+            ...(status === "fail"
+              ? {
+                  proposal: {
+                    id: "review-adapter",
+                    summary:
+                      "Review this call and select a factory implementing " +
+                      rule.contract +
+                      ".",
+                  },
+                }
+              : {}),
+          });
+          if (checks.length >= 96) return false;
+        }
+      }
+    },
+    options.signal,
+  );
+  for (const pkg of participants) {
+    if (result.truncated || result.skipped)
+      checks.push({
+        id: pkg + "/source/partial",
+        package: pkg,
+        label: "Source coverage",
+        status: "warn",
+        detail:
+          "Incomplete scan. Some files could not be parsed or a scan limit was reached.",
+      });
+    else if (!observed.has(pkg) && options.packages?.length)
+      checks.push({
+        id: pkg + "/source/unknown",
+        package: pkg,
+        label: "Source coverage",
+        status: "skip",
+        detail: "No supported direct calls found. Usage remains unknown.",
+      });
+  }
+  return checks;
+}
