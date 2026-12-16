@@ -11,13 +11,24 @@ withConsumer(
     "@absolutejs/sync-bus-pg": pack("bus-pg", "0.2.7"),
     "@absolutejs/sync-bus-redis": pack("redis", "0.1.6"),
     "@absolutejs/sync-pack-comments": "0.7.4",
+    "@absolutejs/metering": "0.8.2",
     "@absolutejs/sync-yjs": "0.1.3",
     "@absolutejs/sync-loro": "0.0.7",
     "@absolutejs/sync-automerge": "0.0.7",
+    "bun-types": "1.3.14",
     elysia: "2.0.0-rc.1",
     postgres: "3.4.9",
   },
   ({ check }) => {
+    const calls = check(
+      "import {consoleSink} from '@absolutejs/metering'; consoleSink(event)",
+      ["--metering"],
+    );
+    assert(
+      calls.some(
+        (c) => c.source?.factory === "consoleSink" && c.status === "skip",
+      ),
+    );
     const pre =
       "import * as s from '@absolutejs/sync/engine';const e=s.createSyncEngine({});const engine=e;";
     const memory =

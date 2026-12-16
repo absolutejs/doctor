@@ -377,11 +377,13 @@ export function wiring(
             id: direct.pkg + "/source/" + loc.id,
             package: direct.pkg,
             label: loc.label + " " + call.name,
-            status: direct.value && !call.asValue ? "fail" : "ok",
+            // A recipe that passes an export by reference does not establish
+            // that the export is non-callable (for example, a metrics sink).
+            status: direct.value && !call.asValue ? "skip" : "ok",
             detail: direct.value
               ? call.asValue
                 ? "Exported adapter reference found. Runtime use unverified."
-                : "Pass this exported adapter directly without calling it."
+                : "The recipe passes this adapter directly. Standalone calls are unverified."
               : "Direct factory call found. Execution and host selection are unverified.",
             source: {
               ...source,

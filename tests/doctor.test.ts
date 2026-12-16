@@ -1743,4 +1743,19 @@ test("only declared receiver methods accept adapter values through module aliase
   expect(
     r.checks.filter((c) => c.source?.slot === "store").map((c) => c.status),
   ).toEqual(["ok", "fail"]);
+
+  write(
+    join(root, "index.ts"),
+    "import {jobs as sink} from '@vendor/jobs';sink(event)",
+  );
+  const result = await runDiagnostics({
+    root,
+    packages: [custom],
+    envKeys: [],
+  });
+  expect(
+    result.checks
+      .filter((c) => c.source?.factory === "jobs")
+      .map((c) => c.status),
+  ).toEqual(["skip"]);
 });
