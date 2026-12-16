@@ -187,3 +187,5 @@ export function diagnose(options: Options = {}): Report {
     exitCode: checks.some((c) => c.status === "fail") ? 1 : 0,
   };
 }
+
+export { format, formatList, parseDoctorArgs } from "./command.js";

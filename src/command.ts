@@ -1,0 +1,95 @@
+import { DoctorError, type Report, type PackageInfo } from "./index.js";
+
+export function format(report: Report) {
+  const lines: string[] = [];
+  for (const pkg of report.packages) {
+    lines.push(pkg.name + "@" + pkg.version);
+    for (const c of report.checks)
+      if (c.package === pkg.name)
+        lines.push(
+          "  " + c.status.toUpperCase() + "  " + c.label + " — " + c.detail,
+        );
+  }
+  if (!lines.length)
+    return "No installed direct dependencies declare AbsoluteJS manifests.";
+  lines.push(
+    ["ok", "warn", "fail", "skip"]
+      .map((s) => report.checks.filter((c) => c.status === s).length + " " + s)
+      .join(" · "),
+  );
+  return lines.join("\n");
+}
+
+export function formatList(list: PackageInfo[]) {
+  return (
+    list
+      .map(
+        (p) =>
+          p.name +
+          "@" +
+          p.version +
+          "  manifest " +
+          p.contract +
+          "  " +
+          p.state,
+      )
+      .join("\n") || "No participating packages installed."
+  );
+}
+
+const common = ["--list", "--json", "--all", "--metadata-only"];
+const framework = ["--framework-only", "--fix", "--types"];
+const reserved = [...framework, "--help", "--install", "--build", "--dry-run"];
+
+export function parseDoctorArgs(
+  args: readonly string[],
+  host: "framework" | "standalone" = "standalone",
+) {
+  const packages: string[] = [];
+  const flags = new Set<string>();
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i]!;
+    if (arg === "--package") {
+      const name = args[++i];
+      if (!name || name.startsWith("-"))
+        throw new DoctorError("Expected a package name after --package.");
+      packages.push(name);
+    } else if (
+      common.includes(arg) ||
+      (host === "framework" && framework.includes(arg))
+    )
+      flags.add(arg);
+    else if (/^--[a-z0-9][a-z0-9-]*$/.test(arg) && !reserved.includes(arg))
+      packages.push("@absolutejs/" + arg.slice(2));
+    else throw new DoctorError("Invalid arguments. See --help.");
+  }
+  const list = flags.has("--list"),
+    json = flags.has("--json"),
+    metadataOnly = flags.has("--metadata-only"),
+    all = flags.has("--all"),
+    frameworkOnly = flags.has("--framework-only"),
+    types = flags.has("--types"),
+    fix = flags.has("--fix");
+  const focused = packages.length > 0;
+  if (
+    (all && (focused || metadataOnly || list)) ||
+    ((frameworkOnly || fix || types) && (list || focused || metadataOnly)) ||
+    (frameworkOnly && all) ||
+    (fix && all)
+  )
+    throw new DoctorError(
+      "Conflicting Doctor flags. Select one scope. Framework fixes and type checks require framework checks.",
+    );
+  return {
+    packages: [...new Set(packages)],
+    json,
+    list,
+    metadataOnly,
+    all,
+    frameworkOnly,
+    fix,
+    types,
+    includeFramework:
+      host === "framework" && !list && !metadataOnly && !focused,
+  };
+}
