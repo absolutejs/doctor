@@ -58,7 +58,7 @@
     "typebox": "^1.4.8"
   },
   "devDependencies": {
-    "@absolutejs/changelog": "^0.10.1",
+    "@absolutejs/changelog": "^0.10.3",
     "@types/bun": "1.4.2",
     "@types/semver": "^7",
     "prettier": "3.5.3",

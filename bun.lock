@@ -10,7 +10,7 @@
         "typebox": "^1.4.8",
       },
       "devDependencies": {
-        "@absolutejs/changelog": "^0.10.1",
+        "@absolutejs/changelog": "^0.10.3",
         "@types/bun": "1.4.2",
         "@types/semver": "^7",
         "prettier": "3.5.3",
@@ -19,7 +19,7 @@
     },
   },
   "packages": {
-    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.1", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-o57H/Kl/SlA20wd46e1WKRlBJR7EEZ75T6ieA/7T1lVDpmPxg58DMSfAttz4Qx74mbVRjnO4aYZiWx5bebbh1g=="],
+    "@absolutejs/changelog": ["@absolutejs/changelog@0.10.3", "", { "dependencies": { "typescript": "^5.8.3" }, "bin": { "absolute-changelog": "dist/cli.js" } }, "sha512-gmDppNrcxGyyymcGBQ4odDmL3vYxGTlRposTprIe4T8fjJ+PHL6YGr0USeB21wdrYPCReC+DC2RfQU/eb2QMmQ=="],
 
     "@absolutejs/manifest": ["@absolutejs/manifest@0.10.0", "", { "peerDependencies": { "typebox": ">=1.3.0 <2" }, "bin": { "absolute-manifest": "dist/cli.js" } }, "sha512-aBzi7PPFfEl51DdJfB2XXT5KHBiLlB0KeNHsU68XnfeqZmjOtFdxlcxYjbGep94sDTCgAbapNLCT+D4azDL5Eg=="],
 
