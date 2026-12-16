@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.531",
-    "integrity": "sha512-btXpZs5FUM+qX4arZY1Ht9lKdTzC4PV3WVftPnK7PH99BxNXnNrrSO2xPLGHpRg/ovnETMvJ1f9j5Mp+g2altQ==",
+    "version": "0.20.0-beta.532",
+    "integrity": "sha512-MIVlFpxVrKEFsJltNq0mIdOu3wSsGT4Pu2nRKdQM2NlPbeWi58aQu8DD9DYxSn9FzeA0yWB3P37rigRXC59vjw==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -513,23 +513,25 @@
   },
   {
     "name": "@absolutejs/agent-reputation",
-    "version": "0.4.0",
-    "integrity": "sha512-HmClpirY+fu/3YwJ1UG5JXdRrShWUpZlxr0WhMATTVYBUTnYP8AyTimVkdwz9duVhiUGsinZfnL82jJq8ifMrQ==",
+    "version": "0.4.1",
+    "integrity": "sha512-fZm77ZcUfdK4OTlb2NVMlu4T33Lo7LN+1qHsbhK4fuGMn3hHdz4bEuneQYNu/Pe/lOQU3CbKK4vOiCbEEPxzWw==",
     "category": "ai",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
-    "services": 1,
+    "services": 2,
     "slots": [
       "store"
     ],
-    "implementations": 2,
+    "implementations": 3,
     "provider": null,
     "source": [
-      "createDrizzleAgentReputationStore()",
-      "createMemoryAgentReputationStore()"
+      "createAgentReputation.store",
+      "createDrizzleAgentReputationStore.store",
+      "createMemoryAgentReputationStore.store",
+      "createPostgresAgentReputationStore.store"
     ]
   },
   {
@@ -1975,8 +1977,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.15.0",
-    "integrity": "sha512-rEsD781PzBYxjT/2wQmDHsdT5Ea1DwvTzv5r035X50GAQ5pP95RyWIlgLt7UMe9SXAldvq9ciGWkdMUATyOvRA==",
+    "version": "0.16.0",
+    "integrity": "sha512-iyvwSshQ6/60IfLxDSfc9g4CMbnQbURasOoPs52syjXMgHw31SYZFmqVOzYLH/+9PvsjVeojcakbQe7GLsGqhw==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2739,12 +2741,12 @@
   },
   {
     "name": "@absolutejs/outcomes",
-    "version": "0.4.0",
-    "integrity": "sha512-focPYZOnYGTaLC3ksKa9C81+Ekqg6LFUPfPSRYCqRR85vSheHKrvAo2iofonzg6pDjH9xBRq0Rippj9Gfo5jhg==",
+    "version": "0.4.1",
+    "integrity": "sha512-q86jFiX+9OcDjC7+MkqmG1uM5tKOfu7ts7YJO7ycGzfVSTHLgtxU5vayD62dIU0aH0jheaUNwWjITKZcPxFKbA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 1,
@@ -2754,14 +2756,14 @@
     "implementations": 2,
     "provider": null,
     "source": [
-      "createDrizzleOutcomeStore()",
-      "createMemoryOutcomeStore()"
+      "createDrizzleOutcomeStore.store",
+      "createMemoryOutcomeStore.store"
     ]
   },
   {
     "name": "@absolutejs/partnership",
-    "version": "0.29.2",
-    "integrity": "sha512-fWM8K5OLEipf2nZVcWU98chDPIVSldDegZ7nR14sXzyImmdxY0dIhGhobsXq2i32wsLOsBmCchRg36H1WXjNHw==",
+    "version": "0.30.0",
+    "integrity": "sha512-8kAyjcRGcq2giBxN2hSp0sKUA57HkkZ/n694kHpYkZlGnot05Y87cistGr1VIbCsLjgbwQNEBSN/pzfj99mcSQ==",
     "category": "growth",
     "contract": 2,
     "bun": false,
@@ -2792,23 +2794,25 @@
   },
   {
     "name": "@absolutejs/policy",
-    "version": "0.5.0",
-    "integrity": "sha512-GmJYH0HBzHwT7cGa3WKmt1j4SNU7bgDCB4jn3WKXXzxddnLOz16bxfaU5ReDCe7lrCCkkG5ArXiglv7JAo5EmA==",
+    "version": "0.5.1",
+    "integrity": "sha512-uFOZF1F143dSOFd5bmb+tdSnhwO5HTz0QA9Segd6F8WmiSbUnPXFyTH6Znx6e1ouqRDfxCS6LWaQ9f7Dh9Zcrw==",
     "category": "security",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
-    "services": 1,
+    "services": 2,
     "slots": [
       "store"
     ],
-    "implementations": 2,
+    "implementations": 3,
     "provider": null,
     "source": [
-      "createDrizzlePolicyStore()",
-      "createMemoryPolicyStore()"
+      "createDrizzlePolicyStore.store",
+      "createMemoryPolicyStore.store",
+      "createPolicyEngine.store",
+      "createPostgresPolicyStore.store"
     ]
   },
   {
