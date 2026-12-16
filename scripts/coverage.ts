@@ -1,3 +1,4 @@
+import { selfRules } from "../src/self";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -29,6 +30,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
     for (const imp of recipe.server?.imports ?? [])
       if (!imp.typeOnly) for (const name of imp.names) add(imp.from, name);
   for (const impl of manifest.implements ?? []) add(impl.from, impl.factory);
+  for (const impl of selfRules(entry).values()) add(impl.from, impl.factory);
   for (const impl of builtIns(entry)) add(impl.from, impl.factory);
   for (const id of bindings(entry).keys()) {
     const [from, name] = JSON.parse(id);

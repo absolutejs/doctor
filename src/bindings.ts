@@ -5,6 +5,7 @@ import {
   type ImportedCall,
   type SourceLocation,
 } from "./source.js";
+import { factoryKey, type SelfRule } from "./self.js";
 import type { Check } from "./index.js";
 
 const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
@@ -67,7 +68,6 @@ export function inspectBinding(
   const { entry, environment } = binding,
     manifest = entry.manifest!,
     name = entry.info.name;
-  const checks: Check[] = [];
   for (const env of (manifest.requires?.env ?? []).slice(0, 128)) {
     const parts = env.when?.split(".");
     if (!parts || parts.length !== 2 || !parts.every((k) => identifier.test(k)))
@@ -83,21 +83,40 @@ export function inspectBinding(
     )
       active.add(name + "/env/" + env.key);
   }
-  const settings = manifest.settings;
+  return inspectSettings(name, manifest.settings, call, loc);
+}
+
+function inspectSettings(
+  name: string,
+  settings: unknown,
+  call: ImportedCall,
+  loc: SourceLocation,
+) {
+  const checks: Check[] = [];
+
   if (!record(settings) || !record(settings.properties)) return checks;
   for (const [key, spec] of Object.entries(settings.properties).slice(0, 64)) {
     if (!identifier.test(key) || !record(spec)) continue;
     const numeric = spec.type === "number" || spec.type === "integer";
-    if (!numeric && spec.type !== "boolean") continue;
+    const choices =
+      Array.isArray(spec.anyOf) &&
+      spec.anyOf.length > 0 &&
+      spec.anyOf.length <= 32 &&
+      spec.anyOf.every((v) => record(v) && typeof v.const === "string")
+        ? spec.anyOf
+        : undefined;
+    if (!numeric && spec.type !== "boolean" && !choices) continue;
     const value = call.literal(key);
     if (value === absent) continue;
-    const valid = numeric
-      ? typeof value === "number" &&
-        Number.isFinite(value) &&
-        (spec.type !== "integer" || Number.isInteger(value)) &&
-        (typeof spec.minimum !== "number" || value >= spec.minimum) &&
-        (typeof spec.maximum !== "number" || value <= spec.maximum)
-      : typeof value === "boolean";
+    const valid = choices
+      ? choices.some((c) => c.const === value)
+      : numeric
+        ? typeof value === "number" &&
+          Number.isFinite(value) &&
+          (spec.type !== "integer" || Number.isInteger(value)) &&
+          (typeof spec.minimum !== "number" || value >= spec.minimum) &&
+          (typeof spec.maximum !== "number" || value <= spec.maximum)
+        : typeof value === "boolean";
     if (valid) continue;
     const range =
       (numeric && typeof spec.minimum === "number"
@@ -114,7 +133,9 @@ export function inspectBinding(
       detail:
         value === unknown
           ? "Dynamic setting. Verify at runtime."
-          : "Manifest expects " + String(spec.type) + range + ".",
+          : choices
+            ? "Choose a declared string option."
+            : "Manifest expects " + String(spec.type) + range + ".",
     });
   }
   return checks;
@@ -143,4 +164,67 @@ export function builtIns(entry: Entry) {
     }
   }
   return result;
+}
+
+export function inspectSelf(
+  pkg: string,
+  rule: SelfRule,
+  call: ImportedCall,
+  loc: SourceLocation,
+  active: Set<string>,
+) {
+  const empty = call.factory("$self") === absent;
+  const value = (key: string) => (empty ? absent : call.literal(key));
+  const impl = rule.implementation;
+  for (const peer of impl?.requires?.peers ?? [])
+    active.add(pkg + "/peer/" + peer.name);
+  for (const [key, overrides] of rule.fallback) {
+    if (
+      overrides.every((k) => {
+        const v = value(k);
+        return v === absent || v === null || v === "";
+      })
+    )
+      active.add(factoryKey(rule.from, rule.factory) + "/env/" + key);
+  }
+  const invalid: string[] = [],
+    unresolved: string[] = [];
+  for (const key of rule.strings) {
+    const v = value(key);
+    if (v === unknown) unresolved.push(key);
+    else if (typeof v !== "string" || !v.trim())
+      invalid.push(key + " needs a nonblank string");
+  }
+  for (const key of rule.clients) {
+    const v = value(key);
+    if (v === unknown) unresolved.push(key);
+    else invalid.push(key + " needs a client");
+  }
+  const check: Check = {
+    id: pkg + "/source/" + loc.id,
+    package: pkg,
+    label: loc.label + " " + call.name + "." + rule.slot,
+    status: invalid.length ? "fail" : unresolved.length ? "skip" : "ok",
+    detail: [
+      ...invalid,
+      ...(unresolved.length
+        ? ["Verify at runtime: " + unresolved.join(", ")]
+        : []),
+      "Direct " + rule.contract + " factory. Runtime availability unverified.",
+    ].join(". "),
+    source: {
+      file: loc.path,
+      line: loc.line,
+      kind: "slot",
+      slot: rule.slot,
+      contract: rule.contract,
+      api: call.name,
+      factory: call.name,
+      from: call.from,
+    },
+  };
+  return [
+    check,
+    ...(empty ? [] : inspectSettings(pkg, impl?.settings, call, loc)),
+  ];
 }

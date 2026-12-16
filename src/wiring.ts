@@ -1,4 +1,5 @@
-import { bindings, builtIns, inspectBinding } from "./bindings.js";
+import { selfRules, factoryKey, type SelfRule } from "./self.js";
+import { bindings, builtIns, inspectBinding, inspectSelf } from "./bindings.js";
 import { locate, type Entry } from "./discover.js";
 import { dirname } from "node:path";
 import type { Check, RunOptions } from "./index.js";
@@ -24,7 +25,7 @@ type Rule = {
   required?: boolean;
 };
 type Implementation = { pkg: string; contract: string };
-const keyOf = (ref: Reference) => JSON.stringify([ref.from, ref.name]);
+const keyOf = (ref: Reference) => factoryKey(ref.from, ref.name);
 
 // Turn recipe holes into synthetic calls, then use the same lexical binding
 // rules for the recipe and the application. Never compile or run either one.
@@ -113,6 +114,8 @@ export function wiring(
   options: RunOptions,
   active = new Set<string>(),
 ) {
+  const helpers = new Map<string, { pkg: string; rule: SelfRule }[]>();
+  const directSlots = new Map<string, SelfRule>();
   const configured: ReturnType<typeof bindings> = new Map();
   const hosts = new Map<string, Map<string, Rule>>();
   const factories = new Map<string, Implementation[]>();
@@ -122,7 +125,9 @@ export function wiring(
   for (const entry of all) {
     const pkg = entry.info.name;
     if (!entry.manifest) continue;
+    const self = selfRules(entry);
     for (const impl of [
+      ...self.values(),
       ...(entry.manifest.implements ?? []),
       ...builtIns(entry),
     ]) {
@@ -139,6 +144,15 @@ export function wiring(
     }
     // Dedicated providers such as Queue already inspect the host's calls.
     if (!focus.has(pkg) || entry.providerPath) continue;
+    for (const [id, rule] of self) {
+      directSlots.set(id, rule);
+      for (const name of rule.peerHelpers) {
+        const key = factoryKey(rule.from, name);
+        const matches = helpers.get(key) ?? [];
+        matches.push({ pkg, rule });
+        helpers.set(key, matches);
+      }
+    }
     for (const [id, rules] of recipes(entry)) {
       hosts.set(id, rules);
       participants.add(pkg);
@@ -195,6 +209,11 @@ export function wiring(
     (call, loc) => {
       const id = keyOf(call);
       const source = { file: loc.path, line: loc.line };
+      for (const { pkg, rule } of helpers.get(id) ?? []) {
+        if (sameInstallation(call.importFile ?? loc.file, pkg))
+          for (const peer of rule.implementation?.requires?.peers ?? [])
+            active.add(pkg + "/peer/" + peer.name);
+      }
       const binding = configured.get(id);
       if (binding) {
         const pkg = binding.entry.info.name;
@@ -215,20 +234,29 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, direct.pkg)
       ) {
         observed.add(direct.pkg);
-        checks.push({
-          id: direct.pkg + "/source/" + loc.id,
-          package: direct.pkg,
-          label: loc.label + " " + call.name,
-          status: "ok",
-          detail:
-            "Direct factory call found. Execution and host selection are unverified.",
-          source: {
-            ...source,
-            kind: "factory",
-            factory: call.name,
-            from: call.from,
-          },
-        });
+        const self = directSlots.get(id);
+        if (self)
+          checks.push(
+            ...inspectSelf(direct.pkg, self, call, loc, active).slice(
+              0,
+              96 - checks.length,
+            ),
+          );
+        else
+          checks.push({
+            id: direct.pkg + "/source/" + loc.id,
+            package: direct.pkg,
+            label: loc.label + " " + call.name,
+            status: "ok",
+            detail:
+              "Direct factory call found. Execution and host selection are unverified.",
+            source: {
+              ...source,
+              kind: "factory",
+              factory: call.name,
+              from: call.from,
+            },
+          });
         if (checks.length >= 96) return false;
       }
       for (const rule of hosts.get(id)?.values() ?? []) {

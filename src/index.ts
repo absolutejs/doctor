@@ -1,3 +1,4 @@
+import { selfRules, factoryKey } from "./self.js";
 import type { DriftPlan } from "./drift.js";
 import { satisfies, valid, validRange } from "semver";
 import {
@@ -96,7 +97,12 @@ export function listPackages(options: Options = {}): PackageInfo[] {
 }
 
 type Scope = ReturnType<typeof selected>;
-function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
+function inspect(
+  entry: Entry,
+  keys: Set<string>,
+  scope: Scope,
+  active?: Set<string>,
+): Check[] {
   const checks: Check[] = [];
   const { info, metadata, manifest, directory } = entry;
   const add = (
@@ -165,6 +171,7 @@ function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
   function requirementsFor(
     requirements: NonNullable<Entry["manifest"]>["requires"],
     prefix: string,
+    self?: string,
   ) {
     if (prefix && !requirements) return;
     const peers = new Map<string, string>();
@@ -185,15 +192,19 @@ function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
         !prefix && record(metadata.peerDependenciesMeta)
           ? metadata.peerDependenciesMeta[name]
           : undefined;
-      const optional = record(meta) && meta.optional === true;
+      const optional =
+        record(meta) &&
+        meta.optional === true &&
+        !active?.has(info.name + "/peer/" + name);
       if (
         prefix &&
         basePeers.get(name) === range &&
-        !(
-          record(metadata.peerDependenciesMeta) &&
-          record(metadata.peerDependenciesMeta[name]) &&
-          metadata.peerDependenciesMeta[name].optional === true
-        )
+        (self ||
+          !(
+            record(metadata.peerDependenciesMeta) &&
+            record(metadata.peerDependenciesMeta[name]) &&
+            metadata.peerDependenciesMeta[name].optional === true
+          ))
       )
         continue;
       const peer = locate(directory, name);
@@ -259,7 +270,14 @@ function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
         continue;
       seen.add(id);
       const op = { kind: "env-example", key: env.key } as const;
-      if (env.when)
+      if (self && !active?.has(self + "/env/" + env.key))
+        add(
+          id,
+          "skip",
+          env.key,
+          "Recipe key. Direct use of this environment key was not established.",
+        );
+      else if (env.when)
         add(
           id,
           "skip",
@@ -310,6 +328,7 @@ function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
     }
   }
   requirementsFor(manifest.requires, "");
+  const self = selfRules(entry);
   for (const [index, impl] of (manifest.implements ?? []).entries()) {
     const multiple = (manifest.implements?.length ?? 0) > 1;
     const qualifier = multiple ? "/" + index : "";
@@ -317,6 +336,9 @@ function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
     requirementsFor(
       impl.requires,
       "adapter/" + impl.contract + qualifier + "/",
+      self.has(factoryKey(impl.from, impl.factory))
+        ? factoryKey(impl.from, impl.factory)
+        : undefined,
     );
     if (multiple) {
       const label = /^[A-Za-z_$][A-Za-z0-9_$]{0,79}$/.test(impl.factory)
@@ -379,8 +401,9 @@ function baseline(
   keys: Set<string>,
   execute: boolean,
   scope: Scope,
+  active?: Set<string>,
 ) {
-  const checks = inspect(entry, keys, scope);
+  const checks = inspect(entry, keys, scope, active);
   const { name, provider } = entry.info;
   if (provider && (!execute || provider.state !== "ready")) {
     const skipped = provider.state === "ready";
@@ -439,13 +462,8 @@ async function inspectProject(
       "Selected package does not declare build support. Run --list.",
     );
   const checks: Check[] = [];
-  for (const entry of entries) {
-    checks.push(...baseline(entry, keys, true, scope));
-    if (entry.providerPath)
-      checks.push(
-        ...(await runProvider(entry.info.name, entry.providerPath, options)),
-      );
-  }
+  const active = new Set<string>();
+  let source: Check[] = [];
   if (
     (scope.focused || options.all) &&
     !options.build &&
@@ -461,8 +479,17 @@ async function inspectProject(
     )
   ) {
     const { wiring } = await import("./wiring.js");
-    const active = new Set<string>();
-    checks.push(...wiring(scope.all, entries, options, active));
+    source = wiring(scope.all, entries, options, active);
+  }
+  for (const entry of entries) {
+    checks.push(...baseline(entry, keys, true, scope, active));
+    if (entry.providerPath)
+      checks.push(
+        ...(await runProvider(entry.info.name, entry.providerPath, options)),
+      );
+  }
+  checks.push(...source);
+  if (active.size) {
     for (const entry of entries) {
       const name = entry.info.name;
       for (const env of entry.manifest?.requires?.env ?? []) {

@@ -369,3 +369,39 @@ automatically written. Quick and metadata-only modes skip this analysis.
 Use explicit bindings for shared manifest checks. Dedicated providers own
 their host analysis and can add deeper runtime-specific checks. Test a
 packed integration with `bun tests/auth-consumer.mjs` after building Doctor.
+
+## Factories that return the store directly
+
+With Blob 0.8, run `absolute doctor --blob` or `bunx @absolutejs/doctor --blob`.
+Doctor 0.14 recognizes direct store calls through named imports and aliases.
+For example, a local store with a blank root fails even if no upload has run.
+
+For a manifest slot with `configPath` set to `$self`, declare the exported
+factory in package.json under `absolutejs`.
+
+```json
+{
+  "doctorWiring": {
+    "contract": 1,
+    "self": [
+      {
+        "path": "./aws-s3",
+        "name": "awsS3BlobStore",
+        "slot": "store",
+        "strings": ["bucket"],
+        "clients": ["client"],
+        "peerHelpers": ["awsS3Client"]
+      }
+    ]
+  }
+}
+```
+
+The path must be an export of this package. Strings must be nonblank.
+Clients reject missing or primitive values. Doctor cannot prove a dynamic
+client is usable. A matching manifest recipe supplies settings and SDK
+requirements. Calling the factory or one of its listed helpers on that
+subpath activates those optional package peers. Recipe credentials can
+depend on how a client was built. Declare a fallback such as
+`"envFallback": { "UPLOADTHING_TOKEN": ["api", "token"] }` to check that
+recipe key only when both overrides are absent. See the [Blob review](docs/blob-review.md).

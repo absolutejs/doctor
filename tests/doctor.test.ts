@@ -1311,3 +1311,152 @@ test("self references count only as explicitly opted-in built-in factories", asy
   );
   expect((await inspect())?.status).toBe("fail");
 });
+
+function selfFixture() {
+  const rule = {
+    path: "./store",
+    name: "build",
+    slot: "store",
+    strings: ["bucket"],
+    clients: ["client"],
+    envFallback: { ACCESS: ["token", "api"] },
+  };
+  const metadata = {
+    manifestContract: 2,
+    doctorWiring: { contract: 1, self: [rule] },
+  };
+  install(
+    queue,
+    {},
+    {
+      absolutejs: metadata,
+      exports: {
+        ".": "./boom.js",
+        "./store": "./boom.js",
+        "./manifest.json": "./manifest.json",
+      },
+      peerDependencies: { driver: "^1" },
+      peerDependenciesMeta: { driver: { optional: true } },
+    },
+  );
+  extend(queue, {
+    slots: { store: { ...store, configPath: "$self" } },
+    implements: [
+      {
+        ...adapter,
+        factory: "build",
+        from: queue + "/store",
+        requires: {
+          env: [{ key: "ACCESS", description: "Default token", secret: true }],
+          peers: [{ name: "driver", range: "^1" }],
+        },
+        settings: {
+          type: "object",
+          properties: {
+            mode: { type: "integer", minimum: 0 },
+            level: { anyOf: [{ const: "one" }, { const: "two" }] },
+          },
+        },
+      },
+    ],
+  });
+  return metadata;
+}
+test("self factories scope optional peers and fallback keys without running the app", async () => {
+  selfFixture();
+  const { runDiagnostics } = await import("../src/index.js");
+  const inspect = (extra: object = {}) =>
+    runDiagnostics({ root, packages: [queue], envKeys: [], ...extra });
+  const source = (body: string) =>
+    write(
+      join(root, "main.ts"),
+      "import {build as selected} from '@absolutejs/queue/store';" +
+        body +
+        ";throw Error('NEVER')",
+    );
+  const state = (report: Awaited<ReturnType<typeof inspect>>, suffix: string) =>
+    report.checks.find((c) => c.id.endsWith("/" + suffix))?.status;
+  source(
+    "const opts={bucket:'PRIVATE_MARKER',client:client(),level:'PRIVATE_MARKER',mode:-1};selected(opts)",
+  );
+  for (const report of [
+    await inspect({ metadataOnly: true }),
+    await inspect({ packages: [] }),
+  ]) {
+    expect(state(report, "peer/driver")).toBe("skip");
+    expect(state(report, "env/ACCESS")).toBe("skip");
+    expect(report.checks.some((c) => c.source)).toBe(false);
+  }
+  const missing = await inspect();
+  expect(missing.exitCode).toBe(1);
+  expect(state(missing, "peer/driver")).toBe("fail");
+  expect(state(missing, "env/ACCESS")).toBe("warn");
+  expect(state(missing, "setting/mode")).toBe("warn");
+  expect(state(missing, "setting/level")).toBe("warn");
+  expect(
+    missing.checks.filter((c) => c.id.endsWith("peer/driver")),
+  ).toHaveLength(1);
+  expect(JSON.stringify(missing)).not.toContain("PRIVATE_MARKER");
+  expect(missing.checks.find((c) => c.source)?.source).toMatchObject({
+    kind: "slot",
+    slot: "store",
+    factory: "build",
+  });
+  pkg("driver", { version: "2.0.0" });
+  expect(state(await inspect(), "peer/driver")).toBe("fail");
+  pkg("driver");
+  expect(state(await inspect({ envKeys: ["ACCESS"] }), "env/ACCESS")).toBe(
+    "ok",
+  );
+  source(
+    "selected({client:db,bucket:'ok',token:'PRIVATE_MARKER',mode:0,level:'one'})",
+  );
+  const valid = await inspect({ packages: [], all: true });
+  expect(valid.exitCode).toBe(0);
+  expect(state(valid, "env/ACCESS")).toBe("skip");
+  expect(valid.checks.some((c) => c.id.includes("/setting/"))).toBe(false);
+  expect(JSON.stringify(valid)).not.toContain("PRIVATE_MARKER");
+  source("selected({bucket:'  ',client:null})");
+  const bad = await inspect();
+  expect(bad.exitCode).toBe(1);
+  expect(bad.checks.find((c) => c.source)?.detail).toContain("client needs");
+  source("selected({...unknown})");
+  const dynamic = await inspect();
+  expect(dynamic.exitCode).toBe(0);
+  expect(state(dynamic, "env/ACCESS")).toBe("skip");
+  expect(dynamic.checks.find((c) => c.source)?.status).toBe("skip");
+  source("selected()");
+  expect((await inspect()).exitCode).toBe(1);
+  source("void 0");
+  expect(state(await inspect(), "peer/driver")).toBe("ok");
+}, 15000);
+
+test("self rules reject undeclared slots, other packages, duplicates and unsupported contracts", async () => {
+  const metadata = selfFixture();
+  const file = join(folder(queue), "package.json");
+  const original = JSON.parse(readFileSync(file, "utf8"));
+  write(
+    join(root, "app.ts"),
+    "import {build} from '@absolutejs/queue/store';build({})",
+  );
+  const rule = metadata.doctorWiring.self[0]!;
+  const { runDiagnostics } = await import("../src/index.js");
+  for (const self of [
+    [rule, rule],
+    [{ ...rule, path: "../other" }],
+    [{ ...rule, slot: "invalid" }],
+    [{ ...rule, name: "bad\nname" }],
+    [{ ...rule, strings: "invalid" }],
+  ]) {
+    write(file, {
+      ...original,
+      absolutejs: { manifestContract: 2, doctorWiring: { contract: 1, self } },
+    });
+    const report = await runDiagnostics({
+      root,
+      packages: [queue],
+      envKeys: [],
+    });
+    expect(report.checks.some((c) => c.source?.kind === "slot")).toBe(false);
+  }
+});

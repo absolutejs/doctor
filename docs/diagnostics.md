@@ -51,9 +51,8 @@ separately because those packages handle their own host checks.
 
 - **Auth, Auth Twilio and Auth Expo** have a [package review](auth-review.md).
   Repeat the consumer checks after changing the scanner or Auth manifests.
-- **Storage and persistence** come next. Start with Blob. Review its store
-  selection, default behavior, required services, and local versus remote
-  prerequisites using a small consumer per supported backend.
+- **Blob** has a [storage adapter review](blob-review.md). Run the packed
+  consumer after changing direct factory detection or storage manifests.
 - **Other hosts needing inspection** include Agent Reputation, Commerce,
   Commerce Barcodes, Discover, Engagement, Outcomes, Policy and Sync. Like
   Blob, their first probe yielded no direct host slot result. Check recipe
@@ -74,7 +73,6 @@ and link the review here. Discovery alone never closes a review.
 
 ## Original diagnostic inventory
 
-
 [The inventory](./diagnostic-inventory.json) covers the 262 exact npm versions in
 [the discovery snapshot](https://github.com/absolutejs/manifest/blob/a7743283d170f73c7bb6950128566ad72a7ea31a/docs/coverage-2026-12-16.json).
 The package metadata comes from archives verified against the recorded SHA-512
@@ -85,16 +83,16 @@ A matching name alone never authorizes a call.
 
 ## Where checks belong
 
-| Evidence | Who checks it |
-| --- | --- |
+| Evidence                                                                     | Who checks it                                                                                                                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Package requirements, Bun range, adapter contracts and declared requirements | Doctor reads metadata. 84 packages declare implementations, including 58 with environment requirements, 27 with peers and 16 with services. 26 hosts declare slots. |
-| Queue wiring and Compute native artifacts | Existing providers inspect project source or local build outputs. |
-| Project package exports | Manifest reuses its coverage validator. |
-| Release history | Changelog parses local JSON without loading pending entries or querying npm. |
-| JavaScriptCore support | Isolated JSC reuses the resolver behind its CLI on focused and all runs. |
-| Messaging registration, consent and durable storage | Dispatch readiness helpers need operator assertions or authenticated APIs. Do not infer those from installed SDKs. |
-| Commerce launch readiness and health checks | Require an application configuration or running services. Keep these in application tests until the caller can supply explicit evidence. |
-| HAR capture and diagnostic archives | Require an explicit capture target and privacy review. Never start capture during package discovery. |
+| Queue wiring and Compute native artifacts                                    | Existing providers inspect project source or local build outputs.                                                                                                   |
+| Project package exports                                                      | Manifest reuses its coverage validator.                                                                                                                             |
+| Release history                                                              | Changelog parses local JSON without loading pending entries or querying npm.                                                                                        |
+| JavaScriptCore support                                                       | Isolated JSC reuses the resolver behind its CLI on focused and all runs.                                                                                            |
+| Messaging registration, consent and durable storage                          | Dispatch readiness helpers need operator assertions or authenticated APIs. Do not infer those from installed SDKs.                                                  |
+| Commerce launch readiness and health checks                                  | Require an application configuration or running services. Keep these in application tests until the caller can supply explicit evidence.                            |
+| HAR capture and diagnostic archives                                          | Require an explicit capture target and privacy review. Never start capture during package discovery.                                                                |
 
 Run the CLI against representative consumers when adding a provider. Include a
 missing prerequisite, a working case, an unrelated app and metadata-only mode.

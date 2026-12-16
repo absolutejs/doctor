@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Recognize direct store factories and check selected SDK peers and configuration.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.14.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Expose an optional selection lookup for directly bound single-argument configuration helpers.",
 					"symbols": [
 						"ImportedCall"
