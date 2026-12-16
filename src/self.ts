@@ -8,7 +8,10 @@ const fields = (v: unknown): v is string[] =>
 export type SelfRule = {
   from: string;
   factory: string;
-  slot: string;
+  slot?: string;
+  optionalStrings: string[];
+  optionalCallbacks: string[];
+  alternativeLists: Map<string, string>;
   contract: string;
   strings: string[];
   clients: string[];
@@ -45,6 +48,8 @@ export function selfRules(entry: Entry) {
       strings = [],
       clients = [],
       peerHelpers = [],
+      optionalStrings = [],
+      optionalCallbacks = [],
     } = spec;
     if (
       typeof path !== "string" ||
@@ -53,15 +58,17 @@ export function selfRules(entry: Entry) {
       !Object.hasOwn(exports, path) ||
       typeof name !== "string" ||
       !identifier.test(name) ||
-      typeof slot !== "string" ||
-      !identifier.test(slot) ||
+      (slot !== undefined &&
+        (typeof slot !== "string" || !identifier.test(slot))) ||
+      !fields(optionalStrings) ||
+      !fields(optionalCallbacks) ||
       !fields(strings) ||
       !fields(clients) ||
       !fields(peerHelpers)
     )
       continue;
-    const declared = entry.manifest?.slots?.[slot];
-    if (!declared || declared.configPath !== "$self") continue;
+    const declared = slot ? entry.manifest?.slots?.[slot] : undefined;
+    if (slot && declared?.configPath !== "$self") continue;
     const from = entry.info.name + path.slice(1),
       key = factoryKey(from, name);
     if (ambiguous.has(key)) continue;
@@ -76,7 +83,10 @@ export function selfRules(entry: Entry) {
     const implementation = impls[0];
     if (
       impls.length > 1 ||
-      (implementation && implementation.contract !== declared.contract)
+      (!declared && !implementation) ||
+      (declared &&
+        implementation &&
+        implementation.contract !== declared.contract)
     )
       continue;
     const fallback = new Map<string, string[]>();
@@ -87,10 +97,20 @@ export function selfRules(entry: Entry) {
           fallback.set(env.key, list);
       }
     }
+    const alternativeLists = new Map<string, string>();
+    if (record(spec.alternativeLists))
+      for (const field of strings) {
+        const key = spec.alternativeLists[field];
+        if (typeof key === "string" && identifier.test(key))
+          alternativeLists.set(field, key);
+      }
     rules.set(key, {
       from,
       factory: name,
-      contract: declared.contract,
+      contract: declared?.contract ?? implementation!.contract,
+      optionalStrings,
+      optionalCallbacks,
+      alternativeLists,
       slot,
       strings,
       clients,
@@ -100,4 +120,23 @@ export function selfRules(entry: Entry) {
     });
   }
   return rules;
+}
+
+// Hosts opt in to reporting compatible standalone factories. A match
+// describes construction only, never assignment to a particular host.
+export function standaloneSlots(entry: Entry) {
+  const meta = entry.metadata.absolutejs,
+    wiring = record(meta) && meta.doctorWiring;
+  if (
+    !record(wiring) ||
+    wiring.contract !== 1 ||
+    !fields(wiring.standaloneSlots)
+  )
+    return [];
+  return [...new Set(wiring.standaloneSlots)].flatMap((slot) => {
+    const spec = entry.manifest?.slots?.[slot];
+    return spec?.configPath === "$self"
+      ? [{ slot, contract: spec.contract }]
+      : [];
+  });
 }

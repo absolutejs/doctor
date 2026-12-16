@@ -15,6 +15,34 @@ type Graph = {
 function origin(path: NodePath, graph?: Graph) {
   return graph?.origins.get(path.scope.getProgramParent().block);
 }
+function environmentKey(p: NodePath): string | undefined {
+  // Manifest snippets commonly use an empty string fallback. A nonempty
+  // fallback might be sufficient by itself and cannot prove a required key.
+  if (
+    p.isLogicalExpression() &&
+    ["??", "||"].includes(p.node.operator) &&
+    p.get("right").isStringLiteral({ value: "" })
+  )
+    p = p.get("left");
+
+  if (!p.isMemberExpression() || p.node.computed) return;
+  const obj = p.get("object"),
+    prop = p.get("property");
+  if (
+    !obj.isMemberExpression() ||
+    obj.node.computed ||
+    !obj.get("property").isIdentifier({ name: "env" }) ||
+    !prop.isIdentifier()
+  )
+    return;
+  const base = obj.get("object");
+  if (
+    base.isIdentifier() &&
+    ["Bun", "process"].includes(base.node.name) &&
+    !base.scope.getBinding(base.node.name)
+  )
+    return prop.node.name;
+}
 function resolve(input: NodePath, graph?: Graph, options = false): Target {
   let path = input;
   for (let depth = 0; depth < 24; depth++) {
@@ -27,6 +55,7 @@ function resolve(input: NodePath, graph?: Graph, options = false): Target {
       path = path.get("expression") as NodePath;
       continue;
     }
+    if (options && environmentKey(path)) return path;
     let member: string | undefined;
     if (path.isMemberExpression() && !path.node.computed) {
       const key = path.get("property");
@@ -154,6 +183,11 @@ export type ImportedCall = Reference & {
   literal(
     key: string,
   ): string | number | boolean | null | typeof absent | typeof unknown;
+  stringList?(key: string): boolean | typeof unknown | typeof absent;
+  envKey?(key: string): string | undefined;
+  invalidOptions?: boolean;
+  isArray?(key: string): boolean;
+  callback?(key: string): boolean | typeof unknown | typeof absent;
   factory(key: string): Factory;
   factories(key: string): Factory[];
   /** A direct helper called with one selection object containing this member. */
@@ -289,8 +323,48 @@ function calls(
         ...fn,
         offset: path.node.start!,
         line: path.node.loc!.start.line,
+        invalidOptions:
+          !!options &&
+          (options.isArrayExpression() ||
+            options.isFunction() ||
+            literal(options) !== unknown),
         literal: (key) => literal(field(options, key, graph)),
         factory: (key) => factory(value(key), graph),
+        envKey(key) {
+          const p = value(key);
+          return typeof p === "symbol" ? undefined : environmentKey(p);
+        },
+        isArray(key) {
+          const p = value(key);
+          return typeof p !== "symbol" && p.isArrayExpression();
+        },
+        callback(key) {
+          const p = value(key);
+          if (typeof p === "symbol") return p;
+          if (p.isFunction()) return true;
+          return p.isObjectExpression() ||
+            p.isArrayExpression() ||
+            literal(p) !== unknown
+            ? false
+            : unknown;
+        },
+        stringList(key) {
+          const p = value(key);
+          if (typeof p === "symbol") return p;
+          if (!p.isArrayExpression())
+            return literal(p) === unknown ? unknown : false;
+          if (p.node.elements.length > 64) return unknown;
+          let valid = false,
+            dynamic = false;
+          for (const e of p.get("elements")) {
+            const v = e.isExpression()
+              ? literal(unwrap(e, graph) ?? unknown)
+              : unknown;
+            if (v === unknown) dynamic = true;
+            else if (typeof v === "string" && v.trim()) valid = true;
+          }
+          return valid ? true : dynamic ? unknown : false;
+        },
         selection(key, member) {
           const item = value(key);
           if (typeof item === "symbol" || !item.isCallExpression()) return;

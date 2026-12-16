@@ -488,6 +488,27 @@ async function inspectProject(
         ...(await runProvider(entry.info.name, entry.providerPath, options)),
       );
   }
+  // A focused host can observe an external factory. Limit this to peer
+  // and directly referenced recipe keys. Never run an unselected provider.
+  for (const adapter of scope.all) {
+    const name = adapter.info.name;
+    if (!active.has(name + "/constructed") || entries.includes(adapter))
+      continue;
+    for (const check of inspect(adapter, keys, scope, active)) {
+      if (
+        !check.id.startsWith(name + "/peer/") &&
+        !(
+          check.id.startsWith(name + "/adapter/") &&
+          check.id.includes("/env/") &&
+          check.status !== "skip" &&
+          active.has(name + "/observed/" + check.label)
+        )
+      )
+        continue;
+      const { proposal, ...safe } = check;
+      checks.push(safe);
+    }
+  }
   checks.push(...source);
   if (active.size) {
     for (const entry of entries) {

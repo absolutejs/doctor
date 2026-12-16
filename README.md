@@ -405,3 +405,49 @@ subpath activates those optional package peers. Recipe credentials can
 depend on how a client was built. Declare a fallback such as
 `"envFallback": { "UPLOADTHING_TOKEN": ["api", "token"] }` to check that
 recipe key only when both overrides are absent. See the [Blob review](docs/blob-review.md).
+
+## Standalone providers across packages
+
+With Doctor 0.15, run `absolute doctor --commerce` or
+`absolute doctor --commerce-barcodes`. Standalone Bun projects can use
+`bunx @absolutejs/doctor` with the same selectors. See the
+[Commerce review](docs/commerce-review.md) for compatible versions.
+
+For an app-owned provider, the host can declare these package.json fields
+under `absolutejs.doctorWiring`.
+
+```json
+{
+  "contract": 1,
+  "standaloneSlots": ["payment", "shipping", "email"],
+  "calls": { ".": ["createStorefrontCheckout"] },
+  "inputs": { "createStorefrontCheckout": { "payment": "payment" } }
+}
+```
+
+Each standalone slot must declare `configPath: "$self"`. The input map
+connects a required slot to the corresponding property in a specific
+function's first argument. Omit that map for independent factories.
+
+An external adapter can use a self rule without a slot. Its export and
+factory must match one implementation in its own manifest. For example,
+Stripe supports a single webhook secret or a list during rotation.
+
+```json
+{
+  "contract": 1,
+  "self": [
+    {
+      "path": ".",
+      "name": "createStripePayment",
+      "strings": ["secretKey", "webhookSecret"],
+      "alternativeLists": { "webhookSecret": "webhookSecrets" }
+    }
+  ]
+}
+```
+
+Use `optionalStrings` for nonblank IDs and `optionalCallbacks` for transports.
+Doctor checks simple literals and direct references to declared environment
+keys. A factory call establishes construction. An input check separately
+establishes whether a known factory matches the requested contract.

@@ -1,4 +1,4 @@
-import { selfRules } from "../src/self";
+import { selfRules, standaloneSlots } from "../src/self";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -36,6 +36,14 @@ function probe(root: string, all: Entry[], entry: Entry) {
     const [from, name] = JSON.parse(id);
     add(from, name);
   }
+  const contracts = new Set(standaloneSlots(entry).map((s) => s.contract));
+  if (contracts.size)
+    for (const other of all) {
+      if (other === entry || other.providerPath) continue;
+      for (const [id, spec] of selfRules(other))
+        if (!spec.slot && contracts.has(spec.contract))
+          imports.set(id, [spec.from, spec.factory]);
+    }
   if (!imports.size) return [];
   const keys = Object.entries(manifest.slots ?? {}).map(
     ([slot, s]) =>

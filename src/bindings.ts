@@ -9,7 +9,11 @@ import { factoryKey, type SelfRule } from "./self.js";
 import type { Check } from "./index.js";
 
 const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
-type Binding = { entry: Entry; environment: Map<string, string> };
+type Binding = {
+  inputs: Map<string, string>;
+  entry: Entry;
+  environment: Map<string, string>;
+};
 
 // Explicit host opt-in. Recipe fragments alone cannot prove which other
 // calls or optional slots share the same first-argument configuration.
@@ -48,11 +52,24 @@ export function bindings(entry: Entry) {
       continue;
     if (!Array.isArray(names)) continue;
     for (const name of names.slice(0, 32)) {
-      if (typeof name === "string" && identifier.test(name))
-        result.set(JSON.stringify([entry.info.name + path.slice(1), name]), {
-          entry,
-          environment,
-        });
+      if (typeof name !== "string" || !identifier.test(name)) continue;
+      const inputs = new Map<string, string>();
+      const fields = record(rules.inputs) && rules.inputs[name];
+      if (record(fields))
+        for (const [slot, key] of Object.entries(fields).slice(0, 32)) {
+          if (
+            identifier.test(slot) &&
+            typeof key === "string" &&
+            identifier.test(key) &&
+            entry.manifest.slots?.[slot]?.configPath === "$self"
+          )
+            inputs.set(slot, key);
+        }
+      result.set(JSON.stringify([entry.info.name + path.slice(1), name]), {
+        entry,
+        environment,
+        inputs,
+      });
     }
   }
   return result;
@@ -172,28 +189,69 @@ export function inspectSelf(
   call: ImportedCall,
   loc: SourceLocation,
   active: Set<string>,
+  owner = pkg,
 ) {
   const empty = call.factory("$self") === absent;
   const value = (key: string) => (empty ? absent : call.literal(key));
   const impl = rule.implementation;
   for (const peer of impl?.requires?.peers ?? [])
-    active.add(pkg + "/peer/" + peer.name);
+    active.add(owner + "/peer/" + peer.name);
+  function activateKey(key: string) {
+    active.add(factoryKey(rule.from, rule.factory) + "/env/" + key);
+    active.add(owner + "/observed/" + key);
+  }
+  for (const field of rule.strings) {
+    const alt = rule.alternativeLists.get(field);
+    if (alt && call.stringList?.(alt) === true) continue;
+    const key = call.envKey?.(field);
+    if (key && impl?.requires?.env?.some((e) => e.key === key && !e.when)) {
+      activateKey(key);
+    }
+  }
   for (const [key, overrides] of rule.fallback) {
     if (
       overrides.every((k) => {
         const v = value(k);
         return v === absent || v === null || v === "";
       })
-    )
-      active.add(factoryKey(rule.from, rule.factory) + "/env/" + key);
+    ) {
+      activateKey(key);
+    }
   }
   const invalid: string[] = [],
     unresolved: string[] = [];
+  if (call.invalidOptions) invalid.push("Expected an options object");
+  for (const key of rule.optionalCallbacks) {
+    const state = call.callback?.(key);
+    if (state === false) invalid.push(key + " needs a function");
+    else if (state === unknown) unresolved.push(key);
+  }
+  for (const key of rule.optionalStrings) {
+    const v = value(key);
+    if (v === unknown) unresolved.push(key);
+    else if (v !== absent && (typeof v !== "string" || !v.trim()))
+      invalid.push(key + " needs a nonblank string");
+  }
   for (const key of rule.strings) {
+    const alt = rule.alternativeLists.get(key);
+    if (alt) {
+      const state = call.stringList?.(alt);
+      if (state === true) continue;
+      if (state === unknown && value(key) === absent) {
+        unresolved.push(alt);
+        continue;
+      }
+      if (state === false && call.isArray?.(alt) === false)
+        invalid.push(alt + " needs an array");
+    }
     const v = value(key);
     if (v === unknown) unresolved.push(key);
     else if (typeof v !== "string" || !v.trim())
-      invalid.push(key + " needs a nonblank string");
+      invalid.push(
+        alt
+          ? "Supply " + key + " or a nonblank entry in " + alt
+          : key + " needs a nonblank string",
+      );
   }
   for (const key of rule.clients) {
     const v = value(key);
@@ -201,21 +259,23 @@ export function inspectSelf(
     else invalid.push(key + " needs a client");
   }
   const check: Check = {
-    id: pkg + "/source/" + loc.id,
+    id: pkg + "/source/" + loc.id + (pkg !== owner ? "/" + rule.slot : ""),
     package: pkg,
-    label: loc.label + " " + call.name + "." + rule.slot,
+    label: loc.label + " " + call.name + (rule.slot ? "." + rule.slot : ""),
     status: invalid.length ? "fail" : unresolved.length ? "skip" : "ok",
     detail: [
       ...invalid,
       ...(unresolved.length
         ? ["Verify at runtime: " + unresolved.join(", ")]
         : []),
-      "Direct " + rule.contract + " factory. Runtime availability unverified.",
+      "Direct " +
+        rule.contract +
+        " factory. Host selection and runtime availability unverified.",
     ].join(". "),
     source: {
       file: loc.path,
       line: loc.line,
-      kind: "slot",
+      kind: rule.slot ? "slot" : "factory",
       slot: rule.slot,
       contract: rule.contract,
       api: call.name,

@@ -1460,3 +1460,120 @@ test("self rules reject undeclared slots, other packages, duplicates and unsuppo
     expect(report.checks.some((c) => c.source?.kind === "slot")).toBe(false);
   }
 });
+
+test("standalone host checks external constructors separately from required inputs", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  const absolutejs = (options: object) => ({
+    manifestContract: 2,
+    doctorWiring: { contract: 1, ...options },
+  });
+  install(
+    queue,
+    {},
+    {
+      absolutejs: absolutejs({
+        standaloneSlots: ["store"],
+        calls: { ".": ["start"] },
+        inputs: { start: { store: "backend" } },
+      }),
+    },
+  );
+  extend(queue, { slots: { store: { ...store, configPath: "$self" } } });
+  install(
+    custom,
+    {},
+    {
+      absolutejs: absolutejs({
+        self: [
+          {
+            name: "jobs",
+            path: ".",
+            strings: ["token"],
+            alternativeLists: { token: "tokens" },
+            optionalCallbacks: ["send"],
+          },
+        ],
+      }),
+    },
+  );
+  extend(custom, {
+    implements: [
+      {
+        ...adapter,
+        requires: {
+          env: [{ key: "ACCESS", secret: true, description: "Credential" }],
+        },
+      },
+    ],
+  });
+  const inspect = async (code: string, options: object = {}) => {
+    write(
+      join(root, "main.ts"),
+      "import {jobs as make} from '@vendor/jobs';import {start} from '@absolutejs/queue';" +
+        code +
+        ";throw Error('NEVER')",
+    );
+    const r = await runDiagnostics({
+      root,
+      packages: [queue],
+      envKeys: [],
+      ...options,
+    });
+    expect(JSON.stringify(r)).not.toContain("PRIVATE_MARKER");
+    return r.checks;
+  };
+  const valid = await inspect(
+    "const backend=make({tokens:['PRIVATE_MARKER'],send:async()=>{}});start({backend})",
+  );
+  expect(valid.filter((c) => c.source).map((c) => c.status)).toEqual([
+    "ok",
+    "ok",
+  ]);
+  expect(valid.some((c) => c.id.endsWith("/env/ACCESS"))).toBe(false);
+  for (const code of [
+    "make(null)",
+    "make({tokens:[]})",
+    "make({token:'',tokens:[' ']})",
+    "make({token:'ok',send:1})",
+    "start()",
+    "start({backend:null})",
+    "start({backend:[]})",
+    "start({backend:1})",
+  ]) {
+    expect((await inspect(code)).some((c) => c.status === "fail")).toBe(true);
+  }
+  for (const code of [
+    "make({tokens:dynamic})",
+    "make({...dynamic})",
+    "start({backend:custom()})",
+  ]) {
+    expect((await inspect(code)).find((c) => c.source)?.status).toBe("skip");
+  }
+  const read = "make({token:process.env.ACCESS})";
+  expect(
+    (await inspect(read)).find((c) => c.id.endsWith("/env/ACCESS"))?.status,
+  ).toBe("warn");
+  expect(
+    (await inspect(read, { envKeys: ["ACCESS"] })).find((c) =>
+      c.id.endsWith("/env/ACCESS"),
+    )?.status,
+  ).toBe("ok");
+  expect(
+    (await inspect("function f(process){" + read + "}")).some((c) =>
+      c.id.endsWith("/env/ACCESS"),
+    ),
+  ).toBe(false);
+  expect(
+    (await inspect(read, { metadataOnly: true })).some((c) => c.source),
+  ).toBe(false);
+  expect(
+    (
+      await inspect("make({token:'ok',tokens:[]})", { all: true, packages: [] })
+    ).filter((c) => c.source),
+  ).toHaveLength(1);
+  extend(custom, { implements: [{ ...adapter, contract: "wrong/contract" }] });
+  expect(
+    (await inspect("start({backend:make({token:'ok'})})")).find((c) => c.source)
+      ?.status,
+  ).toBe("fail");
+}, 20000);

@@ -1,9 +1,20 @@
-import { selfRules, factoryKey, type SelfRule } from "./self.js";
+import {
+  standaloneSlots,
+  selfRules,
+  factoryKey,
+  type SelfRule,
+} from "./self.js";
 import { bindings, builtIns, inspectBinding, inspectSelf } from "./bindings.js";
 import { locate, type Entry } from "./discover.js";
 import { dirname } from "node:path";
 import type { Check, RunOptions } from "./index.js";
-import { visitCalls, scanCalls, absent, type Reference } from "./source.js";
+import {
+  visitCalls,
+  scanCalls,
+  unknown,
+  absent,
+  type Reference,
+} from "./source.js";
 
 const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
 function owned(name: string, from: string) {
@@ -121,6 +132,16 @@ export function wiring(
   const factories = new Map<string, Implementation[]>();
   const focus = new Set(selected.map((e) => e.info.name));
   const standalone = new Set<string>();
+  const compatible = new Map<
+    string,
+    { pkg: string; slot: string; rule: SelfRule }[]
+  >();
+  const consumers = selected
+    .filter((e) => !e.providerPath)
+    .flatMap((e) =>
+      standaloneSlots(e).map((s) => ({ ...s, pkg: e.info.name })),
+    );
+
   const participants = new Set<string>();
   for (const entry of all) {
     const pkg = entry.info.name;
@@ -142,6 +163,20 @@ export function wiring(
         participants.add(pkg);
       }
     }
+    if (!entry.providerPath)
+      for (const [id, rule] of self) {
+        if (rule.slot) continue;
+        const matches = consumers.filter(
+          (s) => s.pkg !== pkg && s.contract === rule.contract,
+        );
+        if (!matches.length) continue;
+        compatible.set(
+          id,
+          matches.map((s) => ({ ...s, rule })),
+        );
+        participants.add(pkg);
+        for (const match of matches) participants.add(match.pkg);
+      }
     // Dedicated providers such as Queue already inspect the host's calls.
     if (!focus.has(pkg) || entry.providerPath) continue;
     for (const [id, rule] of self) {
@@ -164,6 +199,17 @@ export function wiring(
       for (const [slot, spec] of Object.entries(
         entry.manifest.slots ?? {},
       ).slice(0, 64)) {
+        const input = binding.inputs.get(slot);
+        if (input) {
+          rules.set(slot, {
+            host: pkg,
+            slot,
+            key: input,
+            contract: spec.contract,
+            required: true,
+          });
+          continue;
+        }
         if (
           !identifier.test(slot) ||
           !identifier.test(spec.configPath) ||
@@ -228,7 +274,28 @@ export function wiring(
         if (checks.length >= 96) return false;
       }
       const direct = factories.get(id)?.[0];
+      const adapters = compatible.get(id);
       if (
+        adapters &&
+        direct &&
+        sameInstallation(call.importFile ?? loc.file, direct.pkg)
+      ) {
+        observed.add(direct.pkg);
+        active.add(direct.pkg + "/constructed");
+        for (const { pkg, slot, rule } of adapters) {
+          observed.add(pkg);
+          const results = inspectSelf(
+            pkg,
+            { ...rule, slot },
+            call,
+            loc,
+            active,
+            direct.pkg,
+          );
+          checks.push(...results.slice(0, 96 - checks.length));
+          if (checks.length >= 96) return false;
+        }
+      } else if (
         direct &&
         standalone.has(direct.pkg) &&
         sameInstallation(call.importFile ?? loc.file, direct.pkg)
@@ -260,10 +327,23 @@ export function wiring(
         if (checks.length >= 96) return false;
       }
       for (const rule of hosts.get(id)?.values() ?? []) {
-        const values = call.factories(rule.key);
+        const explicit = configured.get(id)?.inputs.has(rule.slot);
+        const v = explicit ? call.literal(rule.key) : unknown;
+        const values = explicit
+          ? [
+              call.isArray?.(rule.key) || (v !== unknown && v !== absent)
+                ? absent
+                : call.factory(rule.key),
+            ]
+          : call.factories(rule.key);
         for (const [index, value] of values.entries()) {
           if (value === absent) {
-            if (rule.required && values.length === 1) {
+            if (
+              rule.required &&
+              values.length === 1 &&
+              sameInstallation(call.importFile ?? loc.file, rule.host)
+            ) {
+              observed.add(rule.host);
               checks.push({
                 id:
                   rule.host +
@@ -274,13 +354,18 @@ export function wiring(
                   "/default",
                 package: rule.host,
                 label: loc.label + " " + call.name + "." + rule.slot,
-                status: "warn",
-                detail:
-                  "No explicit " +
-                  rule.key +
-                  ". Review the package default or supply " +
-                  rule.contract +
-                  ".",
+                status: explicit ? "fail" : "warn",
+                detail: explicit
+                  ? "Supply " +
+                    rule.key +
+                    " implementing " +
+                    rule.contract +
+                    "."
+                  : "No explicit " +
+                    rule.key +
+                    ". Review the package default or supply " +
+                    rule.contract +
+                    ".",
               });
               if (checks.length >= 96) return false;
             }
@@ -347,6 +432,7 @@ export function wiring(
     { followImports: true },
   );
   for (const pkg of participants) {
+    if (!focus.has(pkg)) continue;
     if (result.presetWarning && observed.has(pkg))
       checks.push({
         id: pkg + "/source/preset",

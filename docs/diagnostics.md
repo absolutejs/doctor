@@ -53,8 +53,9 @@ separately because those packages handle their own host checks.
   Repeat the consumer checks after changing the scanner or Auth manifests.
 - **Blob** has a [storage adapter review](blob-review.md). Run the packed
   consumer after changing direct factory detection or storage manifests.
-- **Other hosts needing inspection** include Agent Reputation, Commerce,
-  Commerce Barcodes, Discover, Engagement, Outcomes, Policy and Sync. Like
+- **Commerce and Commerce Barcodes** have a [provider review](commerce-review.md).
+- **Other hosts needing inspection** include Agent Reputation,
+  Discover, Engagement, Outcomes, Policy and Sync. Like
   Blob, their first probe yielded no direct host slot result. Check recipe
   shape and actual usage before deciding whether a source rule is appropriate.
 - **Queue and Compute**, payments, AI and Voice, messaging, deployment,
