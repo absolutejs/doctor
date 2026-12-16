@@ -936,3 +936,129 @@ test("unsafe siblings, duplicate keys and hard links prevent materialization", (
   linkSync(config, join(root, "backup"));
   run();
 }, 20000);
+
+test("drift is read-only by default, focused, previewable and reconciled per alias", () => {
+  const { config, path, paths } = repairFixture();
+  const state = config + ".doctor.json";
+  const args = ["--queue", "--fix", "--json"];
+  expect(cli(...args, "--dry-run").out).toContain("Track inherited");
+  expect(existsSync(state)).toBe(false);
+  expect(cli(...args).code).toBe(0);
+  const initial = readFileSync(state, "utf8");
+  expect(initial).not.toContain("PRIVATE_MARKER");
+  const local = readFileSync(config, "utf8").replace('"./missing"', '"./mine"');
+  write(config, local);
+  write(
+    join(root, "replacement/settings.ts"),
+    readFileSync(join(root, "src/settings.ts"), "utf8"),
+  );
+  write(path, {
+    compilerOptions: {
+      paths: {
+        ...paths,
+        "@/*": ["${configDir}/replacement/*"],
+        "~/other": ["${configDir}/theirs"],
+        "#extra": ["${configDir}/src/other"],
+      },
+    },
+  });
+  expect(cli("--queue", "--json").out).toContain("Preset drift");
+  expect(cli("--all", "--json").out).toContain("Preset drift");
+  expect(cli("--queue", "--metadata-only", "--json").out).not.toContain(
+    "Preset drift",
+  );
+  expect(cli("--fix", "--json").out).not.toContain("Preset drift");
+  expect(cli("--package", custom, "--fix", "--json").out).not.toContain(
+    "Preset drift",
+  );
+  const preview = cli(...args, "--dry-run");
+  expect(preview.out).toContain("Update @/*");
+  expect(preview.out).toContain("Add #extra");
+  expect(preview.out).toContain("local change");
+  expect(preview.out).not.toContain("PRIVATE_MARKER");
+  expect(readFileSync(config, "utf8")).toBe(local);
+  expect(readFileSync(state, "utf8")).toBe(initial);
+  const applied = cli(...args);
+  expect(applied.code).toBe(0);
+  expect(applied.out).toContain("applied");
+  const after = readFileSync(config, "utf8");
+  expect(after).toContain("// keep\r\n");
+  expect(after).toContain("PRIVATE_MARKER");
+  expect(Bun.JSONC.parse(after)).toMatchObject({
+    compilerOptions: {
+      paths: {
+        "@/*": ["./replacement/*"],
+        "~/other": ["./mine", "./src/other"],
+        "#extra": ["./src/other"],
+      },
+    },
+  });
+  expect(cli(...args).out).not.toContain("applied");
+  expect(readFileSync(config, "utf8")).toBe(after);
+}, 30000);
+
+test("remove unused aliases, retain possible uses and never recreate a local deletion", () => {
+  const { config, path, paths } = repairFixture();
+  const apply = () => cli("--queue", "--fix", "--json");
+  expect(apply().code).toBe(0);
+  write(path, {
+    compilerOptions: {
+      paths: { "@/*": paths["@/*"], "#new": ["${configDir}/src/new"] },
+    },
+  });
+  expect(apply().out).toContain("Remove ~/other");
+  const obj: any = Bun.JSONC.parse(readFileSync(config, "utf8"));
+  expect(obj.compilerOptions.paths["~/other"]).toBeUndefined();
+  delete obj.compilerOptions.paths["#new"];
+  write(config, obj);
+  write(path, {
+    compilerOptions: { paths: { "#new": ["${configDir}/src/changed"] } },
+  });
+  const run = apply();
+  expect(run.out).toContain("possibly in use");
+  expect(run.out).toContain("local change");
+  expect(JSON.parse(readFileSync(config, "utf8"))).toEqual(obj);
+}, 20000);
+
+test("failed post-update wiring restores config and baseline, and corrupt tracking cannot write", () => {
+  const { config, path, paths } = repairFixture();
+  const state = config + ".doctor.json",
+    args = ["--queue", "--fix", "--json"];
+  expect(cli(...args).code).toBe(0);
+  const before = readFileSync(config, "utf8"),
+    snapshot = readFileSync(state, "utf8");
+  write(path, {
+    compilerOptions: { paths: { ...paths, "@/*": ["${configDir}/broken/*"] } },
+  });
+  const run = cli(...args);
+  expect(run.code).toBe(2);
+  expect(run.out).toContain("reverted");
+  expect(readFileSync(config, "utf8")).toBe(before);
+  expect(readFileSync(state, "utf8")).toBe(snapshot);
+  write(state, "{PRIVATE_MARKER");
+  const invalid = cli(...args);
+  expect(invalid.out).toContain("skipped");
+  expect(invalid.out).not.toContain("PRIVATE_MARKER");
+  expect(readFileSync(config, "utf8")).toBe(before);
+}, 20000);
+
+test("tracking an older matching config requires explicit focused opt-in", () => {
+  const { config } = repairFixture();
+  const state = config + ".doctor.json";
+  const args = ["--queue", "--fix", "--json"];
+  expect(cli(...args).code).toBe(0);
+  rmSync(state);
+  const original = readFileSync(config, "utf8");
+  expect(cli("--track-aliases", "--fix").code).toBe(2);
+  expect(cli(...args).code).toBe(0);
+  expect(existsSync(state)).toBe(false);
+  write(config, original.replace('"./missing"', '"./local"'));
+  expect(cli(...args, "--track-aliases").out).toContain("skipped");
+  expect(existsSync(state)).toBe(false);
+  write(config, original);
+  expect(cli(...args, "--track-aliases", "--dry-run").out).toContain("planned");
+  expect(existsSync(state)).toBe(false);
+  expect(cli(...args, "--track-aliases").code).toBe(0);
+  expect(existsSync(state)).toBe(true);
+  expect(readFileSync(config, "utf8")).toBe(original);
+}, 30000);

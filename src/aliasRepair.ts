@@ -1,73 +1,12 @@
-import { lstatSync, realpathSync } from "node:fs";
-import { dirname, relative, join, sep, isAbsolute } from "node:path";
-import { parseTree, type Node, type ParseError } from "jsonc-parser";
-import { callPresets, expand, template, type PresetUse } from "./modules.js";
+import { baselineEdit } from "./aliasState.js";
+import { realpathSync } from "node:fs";
+import { local, fields, additions } from "./aliasSettings.js";
+import { parseTree, type ParseError } from "jsonc-parser";
+import { callPresets, type PresetUse } from "./modules.js";
 import { readTarget, type ConfigEdit, type Repair } from "./repairs.js";
 import { scanCalls } from "./source.js";
 import { record, type Entry } from "./discover.js";
 import type { Report } from "./index.js";
-
-function local(root: string, path: string) {
-  const rel = relative(root, path);
-  if (isAbsolute(rel) || rel.length > 512) throw Error();
-  let current = root;
-  for (const part of rel ? rel.split(sep) : []) {
-    if (
-      !/^[\w@*-][\w@. *-]*$/.test(part) ||
-      /[ .]$/.test(part) ||
-      part.toLowerCase() === "node_modules"
-    )
-      throw Error();
-    current = join(current, part);
-    if (current.includes("*")) continue;
-    if (lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink())
-      throw Error();
-  }
-  return rel.split(sep).join("/") || ".";
-}
-
-// paths replaces the whole inherited table. Never copy only the alias
-// seen in a call, drop fallbacks, or redirect ordinary package names.
-function additions(root: string, use: PresetUse) {
-  const dir = dirname(use.file);
-  const add: Record<string, unknown> = {};
-  const base = use.base ?? dir;
-  if (base.includes("*") || use.file.includes("*")) throw Error();
-  local(root, base);
-  if (use.presetBase) add.baseUrl = local(dir, base);
-  if (use.paths?.preset) {
-    const paths: Record<string, string[]> = {};
-    for (const rule of use.paths.rules) {
-      const key = rule.exact ? rule.prefix : rule.prefix + "*" + rule.suffix;
-      if (!/^(?:[@~]\/|#)[\w./*-]+$/.test(key) || key.includes(".."))
-        throw Error();
-      paths[key] = rule.targets.map((t) => {
-        const path = template(t)
-          ? expand(t, dir)
-          : join(use.base ?? use.paths!.dir, t);
-        local(root, path);
-        const rel = local(base, path);
-        if (rel.includes("*") && rule.exact) throw Error();
-        return rel === "." ? "." : "./" + rel;
-      });
-    }
-    add.paths = paths;
-  }
-  if (!Object.keys(add).length || JSON.stringify(add).length > 8192)
-    throw Error();
-  return add;
-}
-
-function fields(node: Node) {
-  if (node.type !== "object") throw Error();
-  const map = new Map<string, Node>();
-  for (const prop of node.children ?? []) {
-    const [key, value] = prop.children ?? [];
-    if (!key || !value || map.has(key.value)) throw Error();
-    map.set(key.value, value);
-  }
-  return map;
-}
 
 // Insert just inside the existing braces. Leave comments, trailing commas,
 // the BOM, and every other original byte untouched.
@@ -144,6 +83,7 @@ export function aliasRepairs(
   const edits: ConfigEdit[] = [];
   const skipped: Repair[] = [];
   const pending = new Map<string, PresetUse>();
+  const owners = new Map<string, Set<string>>();
   const selected = entries.filter((e) =>
     initial.checks.some(
       (c) =>
@@ -198,7 +138,12 @@ export function aliasRepairs(
           64,
         ))
           call.literal(key);
-      for (const use of callPresets.get(call) ?? []) pending.set(use.file, use);
+      for (const use of callPresets.get(call) ?? []) {
+        pending.set(use.file, use);
+        const packages = owners.get(use.file) ?? new Set<string>();
+        packages.add(entry.info.name);
+        owners.set(use.file, packages);
+      }
     },
     signal,
     { followImports: true },
@@ -219,7 +164,15 @@ export function aliasRepairs(
     let target = "project";
     try {
       target = local(root, use.file);
-      edits.push(plan(root, use));
+      const edit = plan(root, use);
+      const state = baselineEdit(
+        root,
+        target,
+        use.document.extends,
+        [...owners.get(use.file)!],
+        additions(root, use),
+      );
+      edits.push(edit, state);
     } catch {
       skip(
         target,

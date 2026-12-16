@@ -53,6 +53,7 @@ export function formatList(list: PackageInfo[]) {
 
 const common = [
   "--fix",
+  "--track-aliases",
   "--dry-run",
   "--build",
   "--list",
@@ -97,6 +98,10 @@ export function parseDoctorArgs(
     dryRun = flags.has("--dry-run");
   if ((install || dryRun) && !fix)
     throw new DoctorError("--dry-run and --install require --fix.");
+  if (flags.has("--track-aliases") && (!fix || new Set(packages).size !== 1))
+    throw new DoctorError(
+      "--track-aliases requires --fix and one selected package.",
+    );
   if (install && focused)
     throw new DoctorError(
       "--install is limited to framework dependency repairs.",
@@ -128,6 +133,7 @@ export function parseDoctorArgs(
     all,
     frameworkOnly,
     fix,
+    ...(flags.has("--track-aliases") ? { trackAliases: true } : {}),
     install,
     dryRun,
     types,

@@ -1,6 +1,6 @@
-import { lstatSync, readdirSync, readFileSync } from "node:fs";
+import { inventory } from "./inventory.js";
 import { projectModules, callPresets, type PresetUse } from "./modules.js";
-import { join, relative, sep } from "node:path";
+import { relative, sep } from "node:path";
 import { parse } from "@babel/parser";
 import type { NodePath } from "@babel/traverse";
 // Babel exposes its visitor as a CommonJS default in the packed Bun build.
@@ -329,18 +329,6 @@ export function visitCalls(
   calls(file, code, onCall);
 }
 
-const ignored = new Set([
-  "node_modules",
-  "target",
-  "dist",
-  "build",
-  "coverage",
-  "test",
-  "tests",
-  "__tests__",
-  "fixtures",
-  "vendor",
-]);
 export type SourceLocation = {
   file: string;
   path: string;
@@ -355,77 +343,10 @@ export function scanCalls(
   signal?: AbortSignal,
   options: { followImports?: boolean } = {},
 ) {
-  const files = new Map<string, string>();
-  const json = new Set<string>(),
-    blocked = new Set<string>();
-  let truncated = false;
+  const { files, json, blocked, ...coverage } = inventory(root, signal);
+  let { truncated, skipped } = coverage;
   let configIssues = 0;
   let presetWarning: string | undefined;
-  const directories = [root];
-  let entries = 0,
-    bytes = 0,
-    skipped = 0;
-  walk: for (const dir of directories) {
-    let children;
-    try {
-      children = readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
-        a.name.localeCompare(b.name),
-      );
-    } catch {
-      skipped++;
-      continue;
-    }
-    for (const entry of children) {
-      if (signal?.aborted)
-        return { skipped, truncated: true, configIssues, presetWarning };
-      if (++entries > 50000) {
-        truncated = true;
-        break walk;
-      }
-      const name = entry.name;
-      const file = join(dir, name);
-      if (
-        name.startsWith(".") ||
-        entry.isSymbolicLink() ||
-        (entry.isDirectory() && ignored.has(name))
-      ) {
-        blocked.add(file);
-        continue;
-      }
-      if (entry.isFile() && name.endsWith(".json")) {
-        json.add(file);
-        continue;
-      }
-      if (entry.isDirectory()) {
-        directories.push(file);
-        continue;
-      }
-      if (!entry.isFile() || !/\.[cm]?[jt]sx?$/.test(name)) continue;
-      if (/\.(test|spec|d)\.[cm]?[jt]sx?$/.test(name)) {
-        blocked.add(file);
-        continue;
-      }
-      let code: string;
-      try {
-        const stat = lstatSync(file);
-        if (!stat.isFile() || stat.size > 1024 * 1024) {
-          blocked.add(file);
-          skipped++;
-          continue;
-        }
-        if ((bytes += stat.size) > 32 * 1024 * 1024) {
-          truncated = true;
-          break walk;
-        }
-        code = readFileSync(file, "utf8");
-      } catch {
-        blocked.add(file);
-        skipped++;
-        continue;
-      }
-      files.set(file, code);
-    }
-  }
   const locate = projectModules(
     root,
     files,

@@ -1,3 +1,4 @@
+import type { DriftPlan } from "./drift.js";
 import { satisfies, valid, validRange } from "semver";
 import {
   discover,
@@ -409,6 +410,7 @@ export function diagnose(options: Options = {}): Report {
 
 export type RunOptions = Options & {
   fix?: boolean;
+  trackAliases?: boolean;
   dryRun?: boolean;
   localOperations?: readonly Operation[];
   metadataOnly?: boolean;
@@ -417,7 +419,10 @@ export type RunOptions = Options & {
   timeoutMs?: number;
   signal?: AbortSignal;
 };
-async function inspectProject(options: RunOptions = {}): Promise<Report> {
+async function inspectProject(
+  options: RunOptions = {},
+  plan?: DriftPlan,
+): Promise<Report> {
   if (
     options.build &&
     (options.metadataOnly ||
@@ -454,6 +459,21 @@ async function inspectProject(options: RunOptions = {}): Promise<Report> {
     const { wiring } = await import("./wiring.js");
     checks.push(...wiring(scope.all, entries, options));
   }
+  if (
+    entries.length &&
+    (scope.focused || options.all) &&
+    !options.build &&
+    !options.signal?.aborted
+  ) {
+    const { drift } = await import("./drift.js");
+    checks.push(
+      ...drift(
+        options,
+        entries.map((e) => e.info.name),
+        plan,
+      ),
+    );
+  }
   return report(entries, checks);
 }
 export { format, formatList, parseDoctorArgs } from "./command.js";
@@ -463,21 +483,31 @@ export async function runDiagnostics(
 ): Promise<Report> {
   if (options.dryRun && !options.fix)
     throw new DoctorError("--dry-run requires --fix.");
+  if (
+    options.trackAliases &&
+    (!options.fix || new Set(options.packages).size !== 1)
+  )
+    throw new DoctorError(
+      "--track-aliases requires --fix and one selected package.",
+    );
   if (!options.fix) return inspectProject(options);
   if (options.build || options.metadataOnly || options.all)
     throw new DoctorError("Repairs require local diagnostics.");
-  const initial = await inspectProject(options);
+  const sync: DriftPlan = { edits: [], skipped: [] };
+  const initial = await inspectProject(options, sync);
   const operations: Operation[] = options.packages?.length
     ? []
     : [...(options.localOperations ?? [])];
-  for (const check of initial.checks) {
-    if (check.status !== "warn" && check.status !== "fail") continue;
-    const op = check.proposal?.operation;
-    if (op) operations.push(op);
-  }
+  if (!options.trackAliases)
+    for (const check of initial.checks) {
+      if (check.status !== "warn" && check.status !== "fail") continue;
+      const op = check.proposal?.operation;
+      if (op) operations.push(op);
+    }
   if (options.signal?.aborted) throw new DoctorError("Cancelled.");
   let result = initial;
   const aliases =
+    !options.trackAliases &&
     options.packages?.length &&
     initial.checks.some((c) => c.id.endsWith("/preset") && c.status === "warn")
       ? (await import("./aliasRepair.js")).aliasRepairs(
@@ -493,8 +523,26 @@ export async function runDiagnostics(
     operations,
     !!options.dryRun,
     async () => {
-      result = await inspectProject(options);
-      if (aliases.edits.length) {
+      const remaining: DriftPlan = { edits: [], skipped: [] };
+      result = await inspectProject(
+        { ...options, trackAliases: false },
+        remaining,
+      );
+      if (aliases.edits.length || sync.edits.length) {
+        const changed = new Set(
+          [...aliases.edits, ...sync.edits].map((e) => e.target),
+        );
+        if (
+          remaining.edits.some((e) => changed.has(e.target)) ||
+          remaining.skipped.some(
+            (e) =>
+              (changed.has(e.target) || e.target === "project") &&
+              !sync.skipped.some(
+                (s) => s.target === e.target && s.reason === e.reason,
+              ),
+          )
+        )
+          throw Error();
         const current = new Map(result.checks.map((c) => [c.id, c]));
         if (
           initial.checks.some(
@@ -508,7 +556,8 @@ export async function runDiagnostics(
               c.id.endsWith("/provider/limit") ||
               c.id.endsWith("/provider/partial"),
           ) ||
-          (!aliases.skipped.length &&
+          (aliases.edits.length > 0 &&
+            !aliases.skipped.length &&
             result.checks.some(
               (c) => c.id.endsWith("/preset") && c.status === "warn",
             ))
@@ -527,8 +576,8 @@ export async function runDiagnostics(
       )
         throw Error();
     },
-    aliases.edits,
+    [...aliases.edits, ...sync.edits],
   );
-  repairs.push(...aliases.skipped);
+  repairs.push(...aliases.skipped, ...sync.skipped);
   return { ...result, repairs };
 }

@@ -47,8 +47,22 @@ leaves aliases alone. For a selected package, Doctor traces the affected
 calls again and can add missing `compilerOptions.paths` or `baseUrl` to the
 consuming `tsconfig.json` or `jsconfig.json`. The preview shows each file
 and the proposed settings. Check the full table because a local `paths`
-table replaces inherited mappings. Future preset changes to those settings
-must be reconciled with your local copy.
+table replaces inherited mappings. From Doctor 0.11 and AbsoluteJS beta.527,
+commit the generated `tsconfig.json.doctor.json` or `jsconfig.json.doctor.json`
+alongside the config. It records fingerprints of the settings Doctor copied.
+
+After a preset upgrade, run `bun run absolute-doctor --all` or select the
+original package. Repeat the preview and repair above to update untouched
+mappings. Doctor preserves local edits and deletions. It flags conflicting
+changes and skips removals when scanned JS/TS files mention the alias prefix.
+This check can miss dynamic imports or files outside the scan. Review removals
+before applying them.
+
+For an existing copy, explicitly opt in with
+`bun run absolute-doctor --queue --fix --track-aliases --dry-run`.
+Remove `--dry-run` to create only the tracking file. Adoption requires a single
+root config with a full alias table matching the current preset. Review any
+differences manually before opting in.
 
 Doctor keeps comments, existing options and fallback order. It skips unsafe
 or ambiguous edits, including linked configs, package-name remaps and

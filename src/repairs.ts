@@ -119,7 +119,7 @@ export async function repairLocal(
 export type ConfigEdit = {
   target: string;
   action: string;
-  before: string;
+  before: string | undefined;
   after: string;
 };
 export async function transaction(

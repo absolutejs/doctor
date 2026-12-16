@@ -6,6 +6,33 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Accept --track-aliases with --fix and one selected package.",
+					"symbols": [
+						"parseDoctorArgs"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Detect and reconcile inherited alias drift with per-key ownership and rollback.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Use trackAliases to adopt a matching pre-existing root alias table during a focused repair.",
+					"symbols": [
+						"RunOptions"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.11.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Preview and apply safe inherited alias tables to the consuming app config during focused repairs, with verification and rollback.",
 					"symbols": [
 						"runDiagnostics"

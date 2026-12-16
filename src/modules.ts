@@ -87,21 +87,10 @@ function rules(paths: unknown): Rule[] {
     );
 }
 
-// Application files come only from the project walk. Package presets may
-// contribute JSON settings, never additional application source.
-// A child inherits the paths declaration's directory unless baseUrl overrides it.
-export function projectModules(
-  root: string,
-  files: Map<string, string>,
-  json: Set<string>,
-  blocked: Set<string>,
-  partial: () => void,
-  invalidConfig: () => void,
-) {
+function configsFor(json: Set<string>) {
   const configs = new Map<string, Config | null>();
-  const byDir = new Map<string, Config | null>();
-  let bytes = 0,
-    attempts = 0;
+
+  let bytes = 0;
   const documents = new Map<string, Record<string, unknown>>();
   let requests = 0;
   function read(file: string) {
@@ -119,10 +108,10 @@ export function projectModules(
     documents.set(file, raw);
     return raw;
   }
-  function load(file: string, depth = 0, boundary?: string): Config {
+  function load(file: string, depth = 0, boundary?: string, omit = ""): Config {
     if (++requests > 4096 || depth >= 12 || (!boundary && !json.has(file)))
       throw Error();
-    const key = (boundary ?? "") + "\0" + file;
+    const key = omit + "\0" + (boundary ?? "") + "\0" + file;
     if (configs.has(key)) {
       const known = configs.get(key);
       if (!known) throw Error();
@@ -154,7 +143,7 @@ export function projectModules(
     const options =
       raw.compilerOptions === undefined ? {} : raw.compilerOptions;
     if (!record(options)) throw Error();
-    if (options.baseUrl !== undefined) {
+    if (!omit.includes("base") && options.baseUrl !== undefined) {
       if (typeof options.baseUrl !== "string" || !safe(options.baseUrl))
         throw Error();
       config.presetBase = !!boundary;
@@ -162,11 +151,52 @@ export function projectModules(
         ? options.baseUrl
         : join(dir, options.baseUrl);
     }
-    if (options.paths !== undefined)
+    if (!omit.includes("paths") && options.paths !== undefined)
       config.paths = { preset: !!boundary, dir, rules: rules(options.paths) };
     configs.set(key, config);
     return config;
   }
+  return { load, documents };
+}
+
+// Read the effective preset again as if the settings Doctor copied were
+// absent. Keep local options that Doctor never owned in the resolution.
+export function inheritedSettings(json: Set<string>) {
+  const { load, documents } = configsFor(json);
+  return (file: string, paths: boolean, base: boolean): PresetUse => {
+    const config = load(
+      file,
+      0,
+      undefined,
+      (paths ? "paths" : "") + (base ? "base" : ""),
+    );
+    return {
+      file,
+      base:
+        config.base && template(config.base)
+          ? expand(config.base, dirname(file))
+          : config.base,
+      presetBase: !!config.presetBase,
+      paths: config.paths,
+      document: documents.get(file)!,
+    };
+  };
+}
+
+// Application files come only from the project walk. Package presets may
+// contribute JSON settings, never additional application source.
+// A child inherits the paths declaration's directory unless baseUrl overrides it.
+export function projectModules(
+  root: string,
+  files: Map<string, string>,
+  json: Set<string>,
+  blocked: Set<string>,
+  partial: () => void,
+  invalidConfig: () => void,
+) {
+  const { load, documents } = configsFor(json);
+  const byDir = new Map<string, Config | null>();
+  let attempts = 0;
   // Expand configDir at the consuming project, never in the shared cache.
   function nearest(dir: string): Config | null {
     const visited: string[] = [];
