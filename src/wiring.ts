@@ -160,7 +160,7 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
       if (
         direct &&
         standalone.has(direct.pkg) &&
-        sameInstallation(loc.file, direct.pkg)
+        sameInstallation(call.importFile ?? loc.file, direct.pkg)
       ) {
         observed.add(direct.pkg);
         checks.push({
@@ -188,8 +188,8 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
           const known =
             ref &&
             impls?.length &&
-            sameInstallation(loc.file, rule.host) &&
-            sameInstallation(loc.file, impls[0]!.pkg)
+            sameInstallation(call.importFile ?? loc.file, rule.host) &&
+            sameInstallation(ref.importFile ?? loc.file, impls[0]!.pkg)
               ? ref
               : undefined;
           const match = impls?.some((i) => i.contract === rule.contract);
@@ -241,6 +241,7 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
       }
     },
     options.signal,
+    { followImports: true },
   );
   for (const pkg of participants) {
     if (result.truncated || result.skipped)

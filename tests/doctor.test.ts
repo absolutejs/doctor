@@ -426,3 +426,97 @@ test("a nested version cannot inherit contracts from another installation", () =
   expect(run.code).toBe(0);
   expect(JSON.parse(run.out).checks.at(-1).status).toBe("skip");
 });
+
+test("trace host and factory re-exports and default options without executing modules", () => {
+  wiring();
+  write(
+    join(root, "src/api/index.ts"),
+    "export {useJobs as jobs} from '@absolutejs/queue';export {mailer as bad, jobs as good} from '@vendor/jobs'",
+  );
+  write(
+    join(root, "src/driver.ts"),
+    "import * as api from './api'; export const store=api.good('PRIVATE_MARKER');",
+  );
+  write(
+    join(root, "src/options.ts"),
+    "import {store as selected} from './driver.js';throw Error('PRIVATE_MARKER');export default {store:selected} as const",
+  );
+  write(
+    join(root, "src/main.ts"),
+    "import {jobs as apply,bad} from './api'; import opts from './options';\napply(opts);\napply({store:bad()})",
+  );
+  const run = cli("--queue", "--json");
+  expect(run.code).toBe(1);
+  expect(run.out).not.toContain("PRIVATE_MARKER");
+  expect(
+    JSON.parse(run.out).checks.filter((c: { source?: unknown }) => c.source),
+  ).toMatchObject([
+    { status: "ok", source: { file: "src/main.ts", line: 2, factory: "jobs" } },
+    {
+      status: "fail",
+      source: { file: "src/main.ts", line: 3, factory: "mailer" },
+    },
+  ]);
+});
+
+test("cross-module cycles, mutations, ambiguous names, type imports and excluded files stay unknown", () => {
+  wiring();
+  write(join(root, "a.ts"), "export {opts} from './b'");
+  write(join(root, "b.ts"), "export {opts} from './a'");
+  const code =
+    "import {mailer} from '@vendor/jobs';export const opts={store:mailer()};";
+  for (const file of ["amb.ts", "amb.js", "tests/config.ts", "types.ts"])
+    write(join(root, file), code);
+  write(join(root, "changed.ts"), code + "opts.store=other;");
+  write(
+    join(root, "src/main.ts"),
+    imports +
+      "import {opts as a} from '../a'; import {opts as b} from '../amb';import {opts as c} from '../changed';import {opts as d} from '../tests/config'; import type {opts as e} from '../types';import {opts as f} from '../types';f.store=custom;apply(a);apply(b);apply(c);apply(d);apply(e);apply(f);",
+  );
+  const run = cli("--queue", "--json");
+  expect(run.code).toBe(0);
+  expect(
+    JSON.parse(run.out)
+      .checks.filter((c: { source?: unknown }) => c.source)
+      .map((c: { status: string }) => c.status),
+  ).toEqual(Array(6).fill("skip"));
+});
+test("resolve packages at the real import site across modules", () => {
+  wiring();
+  write(join(root, "sub/node_modules", custom, "package.json"), {
+    name: custom,
+    version: "2.0.0",
+  });
+  write(
+    join(root, "sub/factory.ts"),
+    "export {mailer as make} from '@vendor/jobs'",
+  );
+  write(
+    join(root, "app.ts"),
+    imports + "import {make} from './sub/factory';apply({store:make()})",
+  );
+  expect(JSON.parse(cli("--queue", "--json").out).checks.at(-1).status).toBe(
+    "skip",
+  );
+});
+test("relative imports never load excluded, linked or out-of-root modules", () => {
+  wiring();
+  write(
+    join(temp, "external.ts"),
+    "import {mailer} from '@vendor/jobs';export default {store:mailer()};",
+  );
+  if (process.platform !== "win32")
+    symlinkSync(join(temp, "external.ts"), join(root, "linked.ts"));
+  write(
+    join(root, "app.ts"),
+    imports +
+      "import a from '../external';import b from './linked';apply(a);apply(b);",
+  );
+  const result = cli("--queue", "--json");
+  expect(result.code).toBe(0);
+  expect(
+    JSON.parse(result.out)
+      .checks.filter((c: { source?: unknown }) => c.source)
+      .map((c: { status: string }) => c.status),
+  ).toEqual(["skip", "skip"]);
+});

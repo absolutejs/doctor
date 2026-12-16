@@ -6,6 +6,33 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Expose the single-file visitor directly with the same arguments and no filesystem access.",
+					"symbols": [
+						"visitCalls"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Opt into local ESM imports and explicit re-exports with the optional followImports setting.",
+					"symbols": [
+						"scanCalls"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "References can identify the file that imported the package in a project scan.",
+					"symbols": [
+						"Reference"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.7.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Focused and all checks can attach optional source locations and imported factory evidence to Check.",
 					"symbols": [
 						"Check"
