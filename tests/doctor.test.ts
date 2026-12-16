@@ -1052,7 +1052,12 @@ test("tracking an older matching config requires explicit focused opt-in", () =>
   expect(cli("--track-aliases", "--fix").code).toBe(2);
   expect(cli(...args).code).toBe(0);
   expect(existsSync(state)).toBe(false);
-  write(config, original.replace('"./missing"', '"./local"'));
+  write(
+    config,
+    original
+      .replace('"./missing"', '"./local"')
+      .replace("./src/*", "./local/*"),
+  );
   expect(cli(...args, "--track-aliases").out).toContain("skipped");
   expect(existsSync(state)).toBe(false);
   write(config, original);
@@ -1061,4 +1066,78 @@ test("tracking an older matching config requires explicit focused opt-in", () =>
   expect(cli(...args, "--track-aliases").code).toBe(0);
   expect(existsSync(state)).toBe(true);
   expect(readFileSync(config, "utf8")).toBe(original);
+}, 30000);
+
+test("partial adoption tracks only matching keys and never fills local gaps", () => {
+  const { config, path, paths } = repairFixture();
+  const args = ["--queue", "--fix", "--json"];
+  const state = config + ".doctor.json";
+  const customPaths = {
+    "@/*": ["./src/*"],
+    "~/other": ["./custom"],
+    "#local": ["./mine"],
+  };
+  write(config, {
+    extends: "@team/config",
+    compilerOptions: { paths: customPaths },
+  });
+  write(path, {
+    compilerOptions: {
+      paths: { ...paths, "#missing": ["${configDir}/src/other"] },
+    },
+  });
+  const before = readFileSync(config, "utf8");
+  expect(cli(...args, "--track-aliases", "--dry-run").out).toContain(
+    "Track matching aliases only: @/*",
+  );
+  expect(existsSync(state)).toBe(false);
+  expect(cli(...args, "--track-aliases").code).toBe(0);
+  expect(readFileSync(config, "utf8")).toEqual(before);
+  expect(Object.keys(JSON.parse(readFileSync(state, "utf8")).paths)).toEqual([
+    "@/*",
+  ]);
+  write(
+    join(root, "next/settings.ts"),
+    readFileSync(join(root, "src/settings.ts"), "utf8"),
+  );
+  write(path, {
+    compilerOptions: {
+      paths: {
+        "@/*": ["${configDir}/next/*"],
+        "~/other": ["${configDir}/changed"],
+        "#missing": ["${configDir}/changed"],
+        "#extra": ["${configDir}/new"],
+      },
+    },
+  });
+  expect(cli(...args).out).toContain("Update @/*");
+  expect(
+    JSON.parse(readFileSync(config, "utf8")).compilerOptions.paths,
+  ).toEqual({ ...customPaths, "@/*": ["./next/*"] });
+  expect(cli(...args).out).not.toContain("applied");
+}, 30000);
+
+test("removal guards follow assembled imports, include tests and preserve unknown loads", () => {
+  const { config, path, paths } = repairFixture();
+  const args = ["--queue", "--fix", "--json"];
+  expect(cli(...args).code).toBe(0);
+  write(path, { compilerOptions: { paths: { "@/*": paths["@/*"] } } });
+  const before = readFileSync(config, "utf8");
+  const file = join(root, "tests/only.test.ts");
+  for (const code of [
+    "const p='~' as const; import(p+'/other')",
+    "const p='~/'; require.resolve(p + name)",
+    "const p='~'; import(\u0060\u0024{p}/\u0024{name}\u0060)",
+    "import('\\x7e/other')",
+    "import(runtimeName)",
+    "let path='./safe'; require(path)",
+    "const x = ;",
+    "import.meta.resolve(specifier)",
+  ]) {
+    write(file, code);
+    expect(cli(...args).out).toContain("possibly in use");
+    expect(readFileSync(config, "utf8")).toEqual(before);
+  }
+  write(file, "const p='./local/'; import(p+name)");
+  expect(cli(...args).out).toContain("Remove ~/other");
 }, 30000);

@@ -55,14 +55,18 @@ After a preset upgrade, run `bun run absolute-doctor --all` or select the
 original package. Repeat the preview and repair above to update untouched
 mappings. Doctor preserves local edits and deletions. It flags conflicting
 changes and skips removals when scanned JS/TS files mention the alias prefix.
-This check can miss dynamic imports or files outside the scan. Review removals
-before applying them.
+From Doctor 0.12 and AbsoluteJS beta.528, the removal check also scans tests
+and follows constants, string concatenation and template literals in imports
+and common loaders. An unknown runtime prefix or incomplete scan blocks
+automatic removal. Review custom loaders and files outside the scan yourself.
 
 For an existing copy, explicitly opt in with
 `bun run absolute-doctor --queue --fix --track-aliases --dry-run`.
 Remove `--dry-run` to create only the tracking file. Adoption requires a single
-root config with a full alias table matching the current preset. Review any
-differences manually before opting in.
+root config. From Doctor 0.12, one matching alias is enough. With a partial
+match, Doctor tracks only the matching keys shown in the preview. It leaves
+the base URL, custom entries, missing keys and future additions alone. Full
+matches still follow the entire table.
 
 Doctor keeps comments, existing options and fallback order. It skips unsafe
 or ambiguous edits, including linked configs, package-name remaps and

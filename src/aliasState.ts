@@ -6,7 +6,9 @@ export const suffix = ".doctor.json";
 export const hash = (value: unknown) =>
   Bun.SHA256.hash(JSON.stringify(value), "hex");
 type State = {
-  version: 1;
+  // v2 owns a subset only. Older readers must reject it, otherwise
+  // they would fill in intentionally omitted aliases on the next fix.
+  version: 1 | 2;
   config: string;
   packages: string[];
   extendsHash: string;
@@ -27,7 +29,8 @@ export function decode(text: string, target: string): State {
     typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
   if (
     digest !== hash(s) ||
-    s.version !== 1 ||
+    (s.version !== 1 && s.version !== 2) ||
+    (s.version === 2 && (!s.paths || s.baseUrl !== undefined)) ||
     s.config !== target ||
     !fingerprint(s.extendsHash) ||
     !Array.isArray(s.packages) ||
@@ -53,11 +56,12 @@ export function baselineEdit(
   parents: unknown,
   packages: string[],
   add: Record<string, unknown>,
+  partial = false,
 ): ConfigEdit {
   const target = config + suffix;
   if (readTarget(join(root, target)) !== undefined) throw Error();
   const state: State = {
-    version: 1,
+    version: partial ? 2 : 1,
     config,
     packages: packages.sort(),
     extendsHash: hash(parents),
@@ -73,6 +77,8 @@ export function baselineEdit(
     target,
     before: undefined,
     after,
-    action: "Track inherited alias settings",
+    action: partial
+      ? "Track matching aliases only: " + Object.keys(state.paths!).join(", ")
+      : "Track inherited alias settings",
   };
 }

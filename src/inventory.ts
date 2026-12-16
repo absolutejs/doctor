@@ -6,13 +6,14 @@ const ignored = new Set([
   "dist",
   "build",
   "coverage",
-  "test",
-  "tests",
-  "__tests__",
-  "fixtures",
   "vendor",
 ]);
-export function inventory(root: string, signal?: AbortSignal, source = true) {
+const testDirs = new Set(["test", "tests", "__tests__", "fixtures"]);
+export function inventory(
+  root: string,
+  signal?: AbortSignal,
+  source: boolean | "removals" = true,
+) {
   const files = new Map<string, string>();
   const json = new Set<string>(),
     blocked = new Set<string>();
@@ -46,7 +47,8 @@ export function inventory(root: string, signal?: AbortSignal, source = true) {
       if (
         name.startsWith(".") ||
         entry.isSymbolicLink() ||
-        (entry.isDirectory() && ignored.has(name))
+        (entry.isDirectory() &&
+          (ignored.has(name) || (source !== "removals" && testDirs.has(name))))
       ) {
         blocked.add(file);
         continue;
@@ -59,8 +61,17 @@ export function inventory(root: string, signal?: AbortSignal, source = true) {
         directories.push(file);
         continue;
       }
+      if (
+        source === "removals" &&
+        entry.isFile() &&
+        /\.(vue|svelte|astro|mdx)$/.test(name)
+      )
+        skipped++;
       if (!entry.isFile() || !/\.[cm]?[jt]sx?$/.test(name)) continue;
-      if (/\.(test|spec|d)\.[cm]?[jt]sx?$/.test(name)) {
+      if (
+        source !== "removals" &&
+        /\.(test|spec|d)\.[cm]?[jt]sx?$/.test(name)
+      ) {
         blocked.add(file);
         continue;
       }

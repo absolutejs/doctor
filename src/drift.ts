@@ -10,6 +10,7 @@ import {
 import type { Check, RunOptions } from "./index.js";
 import { record } from "./discover.js";
 import { readTarget, type ConfigEdit, type Repair } from "./repairs.js";
+import { removalGuard } from "./usage.js";
 import { inventory } from "./inventory.js";
 import { inheritedSettings } from "./modules.js";
 import { local, fields, additions } from "./aliasSettings.js";
@@ -63,18 +64,27 @@ function adopt(
   for (const base of [true, false]) {
     try {
       const values = additions(root, resolve(file, true, base));
-      if (
-        !record(values.paths) ||
-        !record(opts.paths) ||
-        Object.keys(values.paths).length !== Object.keys(opts.paths).length
-      )
-        continue;
       const paths = opts.paths;
-      if (Object.entries(values.paths).some(([k, v]) => !same(paths[k], v)))
-        continue;
+      if (!record(values.paths) || !record(paths)) continue;
       if (values.baseUrl !== undefined && !same(opts.baseUrl, values.baseUrl))
         continue;
-      return baselineEdit(root, local(root, file), raw.extends, [pkg], values);
+      const entries = Object.entries(values.paths);
+      const matching = entries.filter(([k, v]) => same(paths[k], v));
+      if (!matching.length) continue;
+      const partial =
+        matching.length !== entries.length ||
+        matching.length !== Object.keys(paths).length;
+      // Never take ownership of a shared base URL for a partial table.
+      // Resolve again with the local base so subsequent reads agree.
+      if (partial && base) continue;
+      return baselineEdit(
+        root,
+        local(root, file),
+        raw.extends,
+        [pkg],
+        partial ? { paths: Object.fromEntries(matching) } : values,
+        partial,
+      );
     } catch {
       /* A previous repair may have retained a local baseUrl. */
     }
@@ -122,7 +132,8 @@ function compare(
     throw Error();
   if (paths) {
     if (!record(existing) || !record(next)) throw Error();
-    const keys = new Set([...Object.keys(paths), ...Object.keys(next)]);
+    const keys = new Set(Object.keys(paths));
+    if (state.version === 1) for (const key of Object.keys(next)) keys.add(key);
     if (keys.size > 256) throw Error();
     for (const key of keys) {
       const old = paths[key],
@@ -222,23 +233,12 @@ export function drift(
     } catch {
       skip(
         "project",
-        "Tracking requires one untracked root config matching the full inherited alias table.",
+        "Tracking requires one untracked root config with at least one matching inherited alias.",
       );
     }
     return checks;
   }
-  let sources: ReturnType<typeof inventory> | undefined;
-  let work = 0;
-  function referenced(key: string) {
-    sources ??= inventory(root, options.signal);
-    if (sources.truncated || sources.skipped) return true;
-    const prefix = key.split("*")[0]!;
-    for (const code of sources.files.values()) {
-      work += code.length;
-      if (work > 128 * 1024 * 1024 || code.includes(prefix)) return true;
-    }
-    return false;
-  }
+  const referenced = removalGuard(root, options.signal);
   for (const path of targets) {
     let pkg = packages[0]!,
       target = "project";

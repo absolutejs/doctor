@@ -1,13 +1,8 @@
 import { inventory } from "./inventory.js";
 import { projectModules, callPresets, type PresetUse } from "./modules.js";
 import { relative, sep } from "node:path";
-import { parse } from "@babel/parser";
 import type { NodePath } from "@babel/traverse";
-// Babel exposes its visitor as a CommonJS default in the packed Bun build.
-const {
-  default: traverse,
-}: typeof import("@babel/traverse") = require("@babel/traverse");
-
+import { parseSource, traverse } from "./syntax.js";
 // An edge is only followed through an explicit ESM binding. The graph owns
 // the file list, so even a malicious import cannot trigger a filesystem read.
 type Target = NodePath | Reference | undefined;
@@ -162,16 +157,7 @@ export type ImportedCall = Reference & {
   factory(key: string): Factory;
   factories(key: string): Factory[];
 };
-function parseSource(file: string, code: string) {
-  return parse(code, {
-    sourceType: "unambiguous",
-    plugins: [
-      "typescript",
-      "decorators-legacy",
-      ...(/\.[cm]?ts$/.test(file) ? [] : ["jsx" as const]),
-    ],
-  });
-}
+
 function moduleExports(file: string, code: string, graph: Graph): Exports {
   const names: Exports = new Map();
   traverse(parseSource(file, code), {
