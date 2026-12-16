@@ -149,3 +149,25 @@ Do not pass environment values. The library only needs names.
 
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
+
+## Adapter checks in Doctor 0.5
+
+Doctor matches each slot against the contracts implemented by validated direct
+dependencies, including when you focus on one host. JSON includes the slot
+contract, candidate packages, required flag and any advertised built-in option.
+These are available choices. Doctor cannot confirm runtime wiring from metadata.
+An unmatched required slot is a warning because application code can supply it.
+
+Checks under `adapter/<contract>/` cover declared peer ranges, environment keys
+and services. A package with several implementations also includes the zero-based
+implementation index. Adapter-only issues are advisory. A missing required host
+peer still fails. Doctor checks `engines.bun` against the running Bun version.
+
+Use `absolute-doctor --voice-deepgram --fix --dry-run --json` to preview blank
+keys for a directly installed adapter. Only explicitly selected packages with
+one implementation can propose adapter key edits. A general fix leaves those
+keys alone. Conditional and optional keys are never added. No command installs
+an adapter, writes credentials or contacts a declared service.
+
+See the [diagnostic inventory](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
+for the package-by-package survey and the boundaries of local checks.

@@ -1,0 +1,2582 @@
+[
+  {
+    "package": "@absolutejs/a2a",
+    "version": "0.4.0",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/absolute",
+    "version": "0.20.0-beta.520",
+    "bun": ">=1.4.4",
+    "npmPeers": 37,
+    "requirements": {
+      "peers": 1
+    },
+    "relatedExports": [
+      "src/cli/scripts/dev.ts#formatServerBootDiagnostic",
+      "src/cli/scripts/doctor.ts#runDoctor",
+      "src/cli/scripts/typecheckDiagnostics.ts#diagnosticKeys",
+      "src/cli/scripts/typecheckDiagnostics.ts#isAccessibilityDiagnostic",
+      "src/cli/scripts/typecheckDiagnostics.ts#svelteDiagnosticKey",
+      "src/cli/scripts/typecheckDiagnostics.ts#formatSvelteDiagnostics",
+      "src/core/healthChecks.ts#clearHealthChecks",
+      "src/core/healthChecks.ts#registerHealthCheck",
+      "src/core/healthChecks.ts#runHealthChecks",
+      "src/mobile/nativeReleaseReadiness.ts#applyAbsoluteNativeReleaseReadiness",
+      "src/plugins/health.ts#DEFAULT_READINESS_PATH"
+    ],
+    "scripts": [
+      "test:native:android:readiness"
+    ],
+    "bins": [
+      "absolute"
+    ]
+  },
+  {
+    "package": "@absolutejs/admin",
+    "version": "0.3.2"
+  },
+  {
+    "package": "@absolutejs/agency",
+    "version": "0.8.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent",
+    "version": "0.38.2",
+    "npmPeers": 3
+  },
+  {
+    "package": "@absolutejs/agent-conformance",
+    "version": "0.15.3"
+  },
+  {
+    "package": "@absolutejs/agent-control",
+    "version": "0.7.0",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/agent-discovery",
+    "version": "0.2.6"
+  },
+  {
+    "package": "@absolutejs/agent-exchange",
+    "version": "0.6.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent-exchange-a2a",
+    "version": "0.3.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-broker",
+    "version": "0.3.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-browser",
+    "version": "0.3.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-destinations",
+    "version": "0.3.3"
+  },
+  {
+    "package": "@absolutejs/agent-exchange-discovery",
+    "version": "0.1.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-email",
+    "version": "0.6.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent-exchange-google",
+    "version": "0.2.2"
+  },
+  {
+    "package": "@absolutejs/agent-exchange-http-destination",
+    "version": "0.3.1"
+  },
+  {
+    "package": "@absolutejs/agent-exchange-local",
+    "version": "0.1.3",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-mandate-stores",
+    "version": "0.2.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-mandate-webcrypto",
+    "version": "0.2.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-microsoft",
+    "version": "0.2.2"
+  },
+  {
+    "package": "@absolutejs/agent-exchange-oauth",
+    "version": "0.3.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-oauth-stores",
+    "version": "0.2.1",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-oauth-webcrypto",
+    "version": "0.2.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-permissions",
+    "version": "0.2.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-postgres",
+    "version": "0.1.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-provider-conformance",
+    "version": "0.3.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-secure-messaging",
+    "version": "0.1.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-secure-messaging-stores",
+    "version": "0.0.3",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-exchange-webauthn",
+    "version": "0.6.3",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/agent-inbox",
+    "version": "0.4.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent-memory",
+    "version": "0.2.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent-reputation",
+    "version": "0.4.0",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "agent-reputation/store",
+        "factory": "createMemoryAgentReputationStore"
+      },
+      {
+        "contract": "agent-reputation/store",
+        "factory": "createDrizzleAgentReputationStore",
+        "peers": 1,
+        "services": 1
+      }
+    ],
+    "slots": {
+      "store": "agent-reputation/store"
+    }
+  },
+  {
+    "package": "@absolutejs/agent-runtime",
+    "version": "0.3.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/agent-sandbox",
+    "version": "0.2.4"
+  },
+  {
+    "package": "@absolutejs/agent-trust",
+    "version": "0.2.4"
+  },
+  {
+    "package": "@absolutejs/agents-mcp",
+    "version": "0.2.4",
+    "bins": [
+      "absolute-agents-mcp"
+    ]
+  },
+  {
+    "package": "@absolutejs/ai",
+    "version": "0.10.1",
+    "npmPeers": 7,
+    "requirements": {
+      "peers": 2
+    },
+    "relatedExports": [
+      "src/ai/inputPreflight.ts#AIInputPreflightError",
+      "src/ai/inputPreflight.ts#isAIInputPreflightError",
+      "src/ai/inputPreflight.ts#requestInputPreflight",
+      "src/ai/structuredOutputError.ts#structuredOutputDiagnostics"
+    ]
+  },
+  {
+    "package": "@absolutejs/analytics",
+    "version": "0.1.3"
+  },
+  {
+    "package": "@absolutejs/angular-check",
+    "version": "0.1.3",
+    "bun": ">=1.4.4",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    },
+    "bins": [
+      "angular-check"
+    ]
+  },
+  {
+    "package": "@absolutejs/arazzo",
+    "version": "0.1.5"
+  },
+  {
+    "package": "@absolutejs/artifacts",
+    "version": "0.7.0",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "artifacts/store",
+        "factory": "createMemoryArtifactStore"
+      },
+      {
+        "contract": "artifacts/store",
+        "factory": "createDrizzleArtifactStore",
+        "peers": 1,
+        "services": 1
+      }
+    ],
+    "slots": {
+      "store": "artifacts/store"
+    }
+  },
+  {
+    "package": "@absolutejs/attach",
+    "version": "0.1.0-beta.2"
+  },
+  {
+    "package": "@absolutejs/attest",
+    "version": "0.2.5",
+    "bins": [
+      "absolute-attest"
+    ]
+  },
+  {
+    "package": "@absolutejs/attribution",
+    "version": "0.3.3"
+  },
+  {
+    "package": "@absolutejs/audience",
+    "version": "0.0.6"
+  },
+  {
+    "package": "@absolutejs/audience-audiense",
+    "version": "0.0.4"
+  },
+  {
+    "package": "@absolutejs/audit",
+    "version": "0.2.5",
+    "adapters": [
+      {
+        "contract": "audit/sink",
+        "factory": "memorySink"
+      },
+      {
+        "contract": "audit/sink",
+        "factory": "consoleSink"
+      }
+    ],
+    "slots": {
+      "sink": "audit/sink"
+    }
+  },
+  {
+    "package": "@absolutejs/audit-elysia",
+    "version": "0.3.3",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/audit-postgres",
+    "version": "0.3.0",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "audit/sink",
+        "factory": "createDrizzleAuditSink",
+        "peers": 1,
+        "services": 1
+      },
+      {
+        "contract": "audit/sink",
+        "factory": "createPostgresAuditSink",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/audit-s3",
+    "version": "0.1.3",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "audit/sink",
+        "factory": "createS3AuditSink",
+        "env": 2,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/auth",
+    "version": "0.113.2",
+    "npmPeers": 8,
+    "requirements": {
+      "env": 20,
+      "peers": 1,
+      "services": 1
+    },
+    "adapters": [
+      {
+        "contract": "auth/session-store",
+        "factory": "createNeonAuthSessionStore",
+        "env": 1
+      },
+      {
+        "contract": "auth/session-store",
+        "factory": "createInMemoryAuthSessionStore"
+      }
+    ],
+    "slots": {
+      "sessionStore": "auth/session-store",
+      "verificationProvider": "auth/verification-provider"
+    },
+    "bins": [
+      "absolute-auth"
+    ]
+  },
+  {
+    "package": "@absolutejs/auth-expo",
+    "version": "0.0.9",
+    "npmPeers": 4,
+    "requirements": {
+      "peers": 4
+    }
+  },
+  {
+    "package": "@absolutejs/auth-twilio",
+    "version": "0.4.1",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "auth/verification-provider",
+        "factory": "createTwilioVerificationProvider",
+        "env": 3,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/autoscaler",
+    "version": "0.2.4"
+  },
+  {
+    "package": "@absolutejs/beacon",
+    "version": "0.7.0-beta.45",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/billing",
+    "version": "0.20.2",
+    "npmPeers": 1,
+    "requirements": {
+      "env": 2
+    }
+  },
+  {
+    "package": "@absolutejs/blob",
+    "version": "0.7.3",
+    "npmPeers": 4,
+    "adapters": [
+      {
+        "contract": "blob/store",
+        "factory": "localBlobStore"
+      },
+      {
+        "contract": "blob/store",
+        "factory": "s3BlobStore",
+        "env": 2,
+        "peers": 3
+      }
+    ],
+    "slots": {
+      "store": "blob/store"
+    }
+  },
+  {
+    "package": "@absolutejs/blog",
+    "version": "0.2.2",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/browser-session",
+    "version": "0.2.3"
+  },
+  {
+    "package": "@absolutejs/bvm",
+    "version": "0.1.7",
+    "bins": [
+      "bvm"
+    ]
+  },
+  {
+    "package": "@absolutejs/calendar",
+    "version": "0.4.2"
+  },
+  {
+    "package": "@absolutejs/changelog",
+    "version": "0.10.3",
+    "bins": [
+      "absolute-changelog"
+    ]
+  },
+  {
+    "package": "@absolutejs/chat",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/chat-matrix",
+    "version": "0.1.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/chat-slack",
+    "version": "0.1.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/cli",
+    "version": "0.3.0-beta.4",
+    "npmPeers": 7,
+    "requirements": {
+      "peers": 1
+    },
+    "relatedExports": [
+      "src/commands/diagnostics.ts#runDiagnostics"
+    ],
+    "bins": [
+      "absolutejs"
+    ]
+  },
+  {
+    "package": "@absolutejs/collectibles",
+    "version": "0.1.4"
+  },
+  {
+    "package": "@absolutejs/commerce",
+    "version": "0.40.1-beta.65",
+    "npmPeers": 5,
+    "requirements": {
+      "peers": 1,
+      "services": 1
+    },
+    "slots": {
+      "email": "commerce/email-provider",
+      "payment": "commerce/payment-provider",
+      "shipping": "commerce/shipping-provider"
+    },
+    "relatedExports": [
+      "src/core/productionPackage.ts#productionReadinessIssues"
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-barcode-adapter-browser",
+    "version": "0.1.0",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    },
+    "adapters": [
+      {
+        "contract": "commerce/barcode-printer",
+        "factory": "createBrowserPrintAdapter"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-barcode-adapter-zpl",
+    "version": "0.1.0",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "commerce/barcode-printer",
+        "factory": "createZplPrintAdapter"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-barcodes",
+    "version": "0.1.0",
+    "slots": {
+      "printer": "commerce/barcode-printer"
+    }
+  },
+  {
+    "package": "@absolutejs/commerce-barcodes-bwip",
+    "version": "0.1.0",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/commerce-customcat",
+    "version": "0.6.20-beta.8",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "commerce/catalog-source-provider",
+        "factory": "createCustomCatCatalog",
+        "env": 1
+      },
+      {
+        "contract": "commerce/fulfillment-provider",
+        "factory": "createCustomCatFulfillment",
+        "env": 1
+      },
+      {
+        "contract": "execution/effect-adapter-driver",
+        "factory": "createCustomCatEffectAdapterDriver",
+        "env": 1,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-dubow",
+    "version": "0.2.0-beta.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/commerce-easypost",
+    "version": "0.19.19-beta.4",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "commerce/shipping-provider",
+        "factory": "createEasyPostProvider",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-machines",
+    "version": "0.3.0-beta.3",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "commerce/machine-registry",
+        "factory": "createMachineRegistry"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-operations",
+    "version": "0.1.0"
+  },
+  {
+    "package": "@absolutejs/commerce-operations-procurement",
+    "version": "0.1.0"
+  },
+  {
+    "package": "@absolutejs/commerce-operations-promostandards",
+    "version": "0.3.0"
+  },
+  {
+    "package": "@absolutejs/commerce-programs",
+    "version": "0.2.0-beta.1"
+  },
+  {
+    "package": "@absolutejs/commerce-resend",
+    "version": "0.19.19-beta.5",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "commerce/email-provider",
+        "factory": "createResendEmailProvider",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-square",
+    "version": "0.1.0-beta.3",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "commerce/terminal-provider",
+        "factory": "createSquareTerminal",
+        "env": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-stores",
+    "version": "0.4.0-beta.5",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "relatedExports": [
+      "src/index.ts#storeLaunchReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-stripe",
+    "version": "0.25.1-beta.15",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "commerce/payment-provider",
+        "factory": "createStripePayment",
+        "env": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/commerce-wishes",
+    "version": "0.2.0-beta.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/compliance",
+    "version": "0.7.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/compute",
+    "version": "0.12.1",
+    "bun": ">=1.4.2",
+    "npmPeers": 1,
+    "provider": 1,
+    "bins": [
+      "absolute-compute"
+    ]
+  },
+  {
+    "package": "@absolutejs/consent",
+    "version": "0.2.5"
+  },
+  {
+    "package": "@absolutejs/crm",
+    "version": "0.0.10-alpha.14",
+    "npmPeers": 3,
+    "requirements": {
+      "peers": 2,
+      "services": 1
+    },
+    "adapters": [
+      {
+        "contract": "crm/token-store",
+        "factory": "createInMemoryCRMTokenStore"
+      },
+      {
+        "contract": "crm/token-store",
+        "factory": "createPostgresCRMTokenStore",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      },
+      {
+        "contract": "crm/sync-queue",
+        "factory": "createInMemoryCRMSyncQueue"
+      },
+      {
+        "contract": "crm/sync-queue",
+        "factory": "createPostgresCRMSyncQueue",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      },
+      {
+        "contract": "crm/local-entity-store",
+        "factory": "createInMemoryCRMLocalEntityStore"
+      },
+      {
+        "contract": "crm/local-entity-store",
+        "factory": "createPostgresCRMLocalEntityStore",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      }
+    ],
+    "slots": {
+      "localEntityStore": "crm/local-entity-store",
+      "syncQueue": "crm/sync-queue",
+      "tokenStore": "crm/token-store"
+    }
+  },
+  {
+    "package": "@absolutejs/dataset-github",
+    "version": "0.0.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "discover/dataset-source",
+        "factory": "githubSource"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dataset-gleif",
+    "version": "0.0.4",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "discover/dataset-source",
+        "factory": "gleifSource"
+      }
+    ],
+    "bins": [
+      "gleif-snapshot"
+    ]
+  },
+  {
+    "package": "@absolutejs/dataset-sec-edgar",
+    "version": "0.0.4",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "discover/dataset-source",
+        "factory": "secEdgarSource"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dbml",
+    "version": "0.5.2",
+    "npmPeers": 3,
+    "bins": [
+      "absolute-dbml"
+    ]
+  },
+  {
+    "package": "@absolutejs/demo",
+    "version": "0.0.1-beta.3",
+    "npmPeers": 6
+  },
+  {
+    "package": "@absolutejs/deploy",
+    "version": "0.34.3"
+  },
+  {
+    "package": "@absolutejs/devices",
+    "version": "0.7.3"
+  },
+  {
+    "package": "@absolutejs/devices-capacitor",
+    "version": "0.8.3",
+    "npmPeers": 12,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/devices-expo",
+    "version": "0.0.14",
+    "npmPeers": 14,
+    "requirements": {
+      "peers": 3
+    }
+  },
+  {
+    "package": "@absolutejs/diagnostics",
+    "version": "0.6.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    },
+    "relatedExports": [
+      "src/blob.ts#createDiagnosticBlobCaptureStore",
+      "src/browser.ts#createBrowserDiagnostics",
+      "src/contracts.ts#DIAGNOSTIC_ARCHIVE_VERSION",
+      "src/elysia.ts#diagnosticCorrelationPlugin",
+      "src/elysia.ts#diagnosticsPlugin",
+      "src/har.ts#diagnosticArchiveToHar",
+      "src/har.ts#serializeDiagnosticHar",
+      "src/har.ts#downloadDiagnosticHar",
+      "src/redact.ts#redactDiagnosticArchive",
+      "src/redact.ts#auditDiagnosticText",
+      "src/run.ts#createDiagnosticRunLifecycle",
+      "src/run.ts#createDiagnosticResourceBudget",
+      "src/worker.ts#createWorkerDiagnosticReporter",
+      "src/worker.ts#createWorkerDiagnosticReceiver"
+    ]
+  },
+  {
+    "package": "@absolutejs/discover",
+    "version": "0.3.3",
+    "slots": {
+      "sources": "discover/dataset-source"
+    }
+  },
+  {
+    "package": "@absolutejs/dispatch",
+    "version": "0.9.5",
+    "npmPeers": 1,
+    "slots": {
+      "email": "dispatch/email-adapter",
+      "push": "dispatch/push-adapter",
+      "messaging": "dispatch/messaging-adapter"
+    }
+  },
+  {
+    "package": "@absolutejs/dispatch-apns",
+    "version": "0.2.2",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/push-adapter",
+        "factory": "createApnsAdapter",
+        "env": 4
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-aws-end-user-messaging",
+    "version": "0.1.2",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createAwsEndUserMessagingAdapter",
+        "env": 2
+      }
+    ],
+    "relatedExports": [
+      "src/index.ts#inspectAwsEndUserMessagingReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-fcm",
+    "version": "0.2.2",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "dispatch/push-adapter",
+        "factory": "createFcmAdapter",
+        "env": 1,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-infobip",
+    "version": "0.1.2",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createInfobipAdapter",
+        "env": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-postmark",
+    "version": "0.1.2",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "dispatch/email-adapter",
+        "factory": "createPostmarkAdapter",
+        "env": 1,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-push-postgres",
+    "version": "0.2.1",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/push-subscription-store",
+        "factory": "createPostgresPushSubscriptionStore",
+        "env": 1
+      },
+      {
+        "contract": "dispatch/push-fanout-claim-store",
+        "factory": "createPostgresPushFanoutClaimStore"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-resend",
+    "version": "0.8.0",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "dispatch/email-adapter",
+        "factory": "createResendAdapter",
+        "env": 1,
+        "peers": 1
+      },
+      {
+        "contract": "execution/effect-adapter-driver",
+        "factory": "createResendEffectAdapterDriver",
+        "peers": 2
+      },
+      {
+        "contract": "execution/effect-adapter-query-driver",
+        "factory": "createResendEffectQueryDriver",
+        "peers": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-sinch",
+    "version": "0.3.2",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createSinchAdapter",
+        "env": 4,
+        "peers": 1
+      }
+    ],
+    "relatedExports": [
+      "src/readiness.ts#inspectSinchMessagingReadiness",
+      "src/readiness.ts#checkSinchMessagingReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-smsboosting",
+    "version": "0.1.1",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createSmsBoostingAdapter",
+        "env": 3
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-telnyx",
+    "version": "0.3.2",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createTelnyxAdapter",
+        "env": 2,
+        "peers": 1
+      }
+    ],
+    "relatedExports": [
+      "src/readiness.ts#inspectTelnyxMessagingReadiness",
+      "src/readiness.ts#checkTelnyxMessagingReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-twilio",
+    "version": "0.7.3",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createTwilioAdapter",
+        "env": 2,
+        "peers": 1
+      }
+    ],
+    "relatedExports": [
+      "src/readiness.ts#checkTwilioMessagingReadiness",
+      "src/readiness.ts#inspectTwilioMessagingReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-vonage",
+    "version": "0.2.2",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createVonageAdapter",
+        "env": 3,
+        "peers": 1
+      }
+    ],
+    "relatedExports": [
+      "src/readiness.ts#inspectVonageMessagingReadiness",
+      "src/readiness.ts#checkVonageMessagingReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/dispatch-whatsapp-cloud",
+    "version": "0.1.1",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "dispatch/messaging-adapter",
+        "factory": "createWhatsAppCloudAdapter",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/doctor",
+    "version": "0.4.1",
+    "relatedExports": [
+      "src/command.ts#parseDoctorArgs",
+      "src/discover.ts#DoctorError",
+      "src/index.ts#diagnose",
+      "src/index.ts#runDiagnostics",
+      "src/provider.ts#defineDiagnostics"
+    ],
+    "bins": [
+      "absolute-doctor"
+    ]
+  },
+  {
+    "package": "@absolutejs/documents",
+    "version": "0.1.3"
+  },
+  {
+    "package": "@absolutejs/e2ee",
+    "version": "0.8.1"
+  },
+  {
+    "package": "@absolutejs/e2ee-mls",
+    "version": "0.6.0",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/e2ee-webcrypto",
+    "version": "0.3.0",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/eden",
+    "version": "0.3.3"
+  },
+  {
+    "package": "@absolutejs/egress",
+    "version": "0.3.5"
+  },
+  {
+    "package": "@absolutejs/email",
+    "version": "0.12.2",
+    "requirements": {
+      "env": 4
+    }
+  },
+  {
+    "package": "@absolutejs/engagement",
+    "version": "0.0.13",
+    "slots": {
+      "source": "engagement/source"
+    }
+  },
+  {
+    "package": "@absolutejs/engagement-apollo",
+    "version": "0.0.19",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "engagement/source",
+        "factory": "apolloSource",
+        "env": 1,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/engagement-moltsets",
+    "version": "0.0.2",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "engagement/source",
+        "factory": "moltsetsSource",
+        "env": 1,
+        "peers": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/enrich",
+    "version": "0.1.7"
+  },
+  {
+    "package": "@absolutejs/errors",
+    "version": "0.12.3",
+    "npmPeers": 3,
+    "requirements": {
+      "peers": 2
+    },
+    "adapters": [
+      {
+        "contract": "errors/issue-store",
+        "factory": "createMemoryIssueStore"
+      }
+    ],
+    "slots": {
+      "store": "errors/issue-store"
+    }
+  },
+  {
+    "package": "@absolutejs/errors-postgres",
+    "version": "0.5.0",
+    "npmPeers": 3,
+    "adapters": [
+      {
+        "contract": "errors/issue-store",
+        "factory": "createDrizzleIssueStore",
+        "peers": 2,
+        "services": 1
+      },
+      {
+        "contract": "errors/issue-store",
+        "factory": "createPostgresIssueStore",
+        "env": 1,
+        "peers": 2,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/esign",
+    "version": "0.0.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/esign-docusign",
+    "version": "0.0.4",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/esign-dropbox-sign",
+    "version": "0.0.4",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/execution",
+    "version": "0.15.0",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/git",
+    "version": "0.30.3",
+    "relatedExports": [
+      "src/github-app.ts#getGitHubPullRequestReadiness"
+    ]
+  },
+  {
+    "package": "@absolutejs/handoff",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/hcss",
+    "version": "0.1.1"
+  },
+  {
+    "package": "@absolutejs/health",
+    "version": "0.5.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "relatedExports": [
+      "src/index.ts#createHealthChecker"
+    ]
+  },
+  {
+    "package": "@absolutejs/hotkeys",
+    "version": "0.1.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/http",
+    "version": "0.0.3"
+  },
+  {
+    "package": "@absolutejs/incidents",
+    "version": "0.1.7"
+  },
+  {
+    "package": "@absolutejs/insights",
+    "version": "0.1.0-beta.5",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/isolated-jsc",
+    "version": "0.15.3",
+    "bins": [
+      "isolated-jsc",
+      "isolated-jsc-doctor"
+    ]
+  },
+  {
+    "package": "@absolutejs/job-sources",
+    "version": "0.2.2"
+  },
+  {
+    "package": "@absolutejs/key-transparency",
+    "version": "0.2.1"
+  },
+  {
+    "package": "@absolutejs/key-transparency-memory",
+    "version": "0.2.1",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/linked-providers",
+    "version": "0.0.10"
+  },
+  {
+    "package": "@absolutejs/logs",
+    "version": "0.2.3",
+    "adapters": [
+      {
+        "contract": "logs/sink",
+        "factory": "consoleJsonSink"
+      },
+      {
+        "contract": "logs/sink",
+        "factory": "consolePrettySink"
+      },
+      {
+        "contract": "logs/sink",
+        "factory": "rotatingFileSink"
+      }
+    ],
+    "slots": {
+      "sink": "logs/sink"
+    }
+  },
+  {
+    "package": "@absolutejs/machines-bridge",
+    "version": "0.2.0-beta.2",
+    "bun": ">=1.1",
+    "bins": [
+      "absolutejs-machines-bridge"
+    ]
+  },
+  {
+    "package": "@absolutejs/manifest",
+    "version": "0.10.1",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "bins": [
+      "absolute-manifest"
+    ]
+  },
+  {
+    "package": "@absolutejs/marketplace",
+    "version": "0.1.11",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/mcp",
+    "version": "0.34.1",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/media",
+    "version": "0.0.1-beta.26",
+    "requirements": {
+      "services": 1
+    }
+  },
+  {
+    "package": "@absolutejs/meeting",
+    "version": "0.0.1-beta.15",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "meeting/source-factory",
+        "factory": "createBufferMeetingSourceFactory"
+      }
+    ],
+    "slots": {
+      "source": "meeting/source-factory",
+      "stt": "voice/stt"
+    }
+  },
+  {
+    "package": "@absolutejs/meeting-discord",
+    "version": "0.0.1-beta.19",
+    "npmPeers": 4,
+    "adapters": [
+      {
+        "contract": "meeting/source-factory",
+        "factory": "createDiscordMeetingSourceFactory",
+        "env": 1,
+        "peers": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/meeting-recall",
+    "version": "0.0.1-beta.17",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "meeting/source-factory",
+        "factory": "createRecallMeetingSourceFactory",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/metering",
+    "version": "0.8.2",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "metering/sink",
+        "factory": "consoleSink"
+      }
+    ],
+    "slots": {
+      "sink": "metering/sink"
+    }
+  },
+  {
+    "package": "@absolutejs/metrics",
+    "version": "0.6.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/observability",
+    "version": "0.8.3",
+    "npmPeers": 1,
+    "requirements": {
+      "env": 3,
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/onchain",
+    "version": "0.1.4",
+    "adapters": [
+      {
+        "contract": "onchain/adapters",
+        "factory": "localAdapter"
+      }
+    ],
+    "slots": {
+      "adapters": "onchain/adapters"
+    }
+  },
+  {
+    "package": "@absolutejs/onchain-base",
+    "version": "0.0.4",
+    "adapters": [
+      {
+        "contract": "onchain/adapters",
+        "factory": "baseAdapter",
+        "env": 4
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/outcomes",
+    "version": "0.4.0",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "outcomes/store",
+        "factory": "createMemoryOutcomeStore"
+      },
+      {
+        "contract": "outcomes/store",
+        "factory": "createDrizzleOutcomeStore",
+        "peers": 1,
+        "services": 1
+      }
+    ],
+    "slots": {
+      "store": "outcomes/store"
+    }
+  },
+  {
+    "package": "@absolutejs/partnership",
+    "version": "0.24.0"
+  },
+  {
+    "package": "@absolutejs/performance",
+    "version": "0.1.1-beta.6",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/policy",
+    "version": "0.5.0",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "policy/store",
+        "factory": "createMemoryPolicyStore"
+      },
+      {
+        "contract": "policy/store",
+        "factory": "createDrizzlePolicyStore",
+        "peers": 1,
+        "services": 1
+      }
+    ],
+    "slots": {
+      "store": "policy/store"
+    }
+  },
+  {
+    "package": "@absolutejs/procore",
+    "version": "0.2.1"
+  },
+  {
+    "package": "@absolutejs/product-analytics",
+    "version": "0.6.6"
+  },
+  {
+    "package": "@absolutejs/pwa",
+    "version": "0.18.5",
+    "requirements": {
+      "env": 2
+    }
+  },
+  {
+    "package": "@absolutejs/queue",
+    "version": "0.10.5",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "queue/job-store",
+        "factory": "createInMemoryJobStore"
+      }
+    ],
+    "slots": {
+      "store": "queue/job-store"
+    },
+    "provider": 1,
+    "scripts": [
+      "test:doctor"
+    ]
+  },
+  {
+    "package": "@absolutejs/queue-postgres",
+    "version": "0.2.1",
+    "npmPeers": 4,
+    "adapters": [
+      {
+        "contract": "queue/job-store",
+        "factory": "createPostgresJobStore",
+        "env": 1,
+        "peers": 2,
+        "services": 1
+      },
+      {
+        "contract": "queue/job-store",
+        "factory": "createNeonJobStore",
+        "env": 1,
+        "peers": 2,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/queue-redis",
+    "version": "0.0.6",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "queue/job-store",
+        "factory": "createRedisJobStore",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/quickbooks",
+    "version": "0.2.1"
+  },
+  {
+    "package": "@absolutejs/rag",
+    "version": "0.28.5",
+    "npmPeers": 8,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "rag/vector-store",
+        "factory": "createInMemoryRAGStore"
+      },
+      {
+        "contract": "rag/embedding-provider",
+        "factory": "openaiEmbeddings",
+        "env": 1
+      },
+      {
+        "contract": "rag/embedding-provider",
+        "factory": "geminiEmbeddings",
+        "env": 1
+      },
+      {
+        "contract": "rag/embedding-provider",
+        "factory": "ollamaEmbeddings"
+      },
+      {
+        "contract": "rag/reranker",
+        "factory": "createHeuristicRAGReranker"
+      },
+      {
+        "contract": "rag/reranker",
+        "factory": "createCohereRAGReranker",
+        "env": 1
+      },
+      {
+        "contract": "rag/reranker",
+        "factory": "createVoyageRAGReranker",
+        "env": 1
+      },
+      {
+        "contract": "rag/reranker",
+        "factory": "createJinaRAGReranker",
+        "env": 1
+      }
+    ],
+    "slots": {
+      "embedding": "rag/embedding-provider",
+      "rerank": "rag/reranker",
+      "store": "rag/vector-store"
+    },
+    "relatedExports": [
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticChannels",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticAttributionFocus",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticPipeline",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticStageFlow",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticStageBounds",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticStageWeightRows",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticStageWeightReasons",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticCompetition",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticTopEntry",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticReasons",
+      "src/presentation/htmxCitationFragments.ts#formatSectionDiagnosticDistributionRows",
+      "src/presentation/presentation.ts#buildRAGReadinessPresentation",
+      "src/presentation/presentation.ts#buildRAGSectionRetrievalDiagnostics",
+      "src/research/schema.ts#researchValidationDiagnostics"
+    ]
+  },
+  {
+    "package": "@absolutejs/rag-pinecone",
+    "version": "0.1.1",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "rag/vector-store",
+        "factory": "createPineconeStore",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/rag-postgres",
+    "version": "0.1.1",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "rag/vector-store",
+        "factory": "createPostgresRAGStore",
+        "env": 1,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/rag-sqlite",
+    "version": "0.0.14",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "rag/vector-store",
+        "factory": "createSQLiteRAGStore"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/rapier3d",
+    "version": "0.22.1"
+  },
+  {
+    "package": "@absolutejs/rate-limit",
+    "version": "0.8.3",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "rate-limit/algorithm",
+        "factory": "gcra"
+      },
+      {
+        "contract": "rate-limit/algorithm",
+        "factory": "tokenBucket"
+      },
+      {
+        "contract": "rate-limit/algorithm",
+        "factory": "slidingWindow"
+      },
+      {
+        "contract": "rate-limit/store",
+        "factory": "memoryStore"
+      }
+    ],
+    "slots": {
+      "algorithm": "rate-limit/algorithm",
+      "store": "rate-limit/store"
+    }
+  },
+  {
+    "package": "@absolutejs/reliability",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/rendering",
+    "version": "0.15.1",
+    "npmPeers": 7,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/renown",
+    "version": "0.3.13",
+    "bins": [
+      "renown"
+    ]
+  },
+  {
+    "package": "@absolutejs/replay",
+    "version": "0.5.0",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/reports",
+    "version": "0.1.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/router",
+    "version": "0.11.3"
+  },
+  {
+    "package": "@absolutejs/rules",
+    "version": "0.1.2",
+    "adapters": [
+      {
+        "contract": "rules/store",
+        "factory": "createMemoryRuleStore"
+      }
+    ],
+    "slots": {
+      "store": "rules/store"
+    }
+  },
+  {
+    "package": "@absolutejs/runtime",
+    "version": "0.7.6",
+    "bun": ">=1.3.0"
+  },
+  {
+    "package": "@absolutejs/scoped-state",
+    "version": "0.3.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/search",
+    "version": "0.5.3",
+    "npmPeers": 1,
+    "requirements": {
+      "env": 1
+    },
+    "relatedExports": [
+      "src/web/transport.ts#webReadDiagnostics"
+    ]
+  },
+  {
+    "package": "@absolutejs/secrets",
+    "version": "0.10.0",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "secrets/adapter",
+        "factory": "envAdapter"
+      },
+      {
+        "contract": "secrets/adapter",
+        "factory": "inMemoryAdapter"
+      },
+      {
+        "contract": "secrets/adapter",
+        "factory": "encryptedFileAdapter",
+        "env": 1
+      }
+    ],
+    "slots": {
+      "adapter": "secrets/adapter"
+    }
+  },
+  {
+    "package": "@absolutejs/secure-messaging",
+    "version": "0.6.2"
+  },
+  {
+    "package": "@absolutejs/secure-messaging-federation",
+    "version": "0.1.1"
+  },
+  {
+    "package": "@absolutejs/secure-messaging-federation-delivery",
+    "version": "0.0.2",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/secure-messaging-federation-https",
+    "version": "0.0.4",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/secure-messaging-federation-mimi",
+    "version": "0.0.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/secure-messaging-federation-webcrypto",
+    "version": "0.0.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/secure-messaging-postgres",
+    "version": "0.2.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/secure-messaging-redis",
+    "version": "0.4.1",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/secure-messaging-store-conformance",
+    "version": "0.2.1",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/secure-transfer",
+    "version": "0.3.2"
+  },
+  {
+    "package": "@absolutejs/secure-transfer-local",
+    "version": "0.2.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/secure-transfer-s3",
+    "version": "0.2.3",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/secure-transfer-webcrypto",
+    "version": "0.1.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/slo",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/stock-images",
+    "version": "0.1.3"
+  },
+  {
+    "package": "@absolutejs/stock-images-pexels",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/stock-images-unsplash",
+    "version": "0.1.2"
+  },
+  {
+    "package": "@absolutejs/support",
+    "version": "0.2.0-beta.6",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "relatedExports": [
+      "src/drizzle.ts#supportDiagnostics"
+    ]
+  },
+  {
+    "package": "@absolutejs/svg-parts",
+    "version": "0.1.0-beta.4",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync",
+    "version": "4.0.1",
+    "npmPeers": 10,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "sync/crdt-adapter",
+        "factory": "rgaText"
+      },
+      {
+        "contract": "sync/cluster-bus",
+        "factory": "createInMemoryClusterBus"
+      }
+    ],
+    "slots": {
+      "clusterBus": "sync/cluster-bus",
+      "crdt": "sync/crdt-adapter"
+    }
+  },
+  {
+    "package": "@absolutejs/sync-automerge",
+    "version": "0.0.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "sync/crdt-adapter",
+        "factory": "automergeText"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/sync-bus-pg",
+    "version": "0.2.6",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "sync/cluster-bus",
+        "factory": "createPostgresClusterBus",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      },
+      {
+        "contract": "messaging/channel-bus",
+        "factory": "createPostgresChannelBus",
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/sync-bus-redis",
+    "version": "0.1.5",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "sync/cluster-bus",
+        "factory": "createRedisClusterBus",
+        "env": 1,
+        "services": 1
+      },
+      {
+        "contract": "messaging/channel-bus",
+        "factory": "createRedisChannelBus",
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/sync-capacitor",
+    "version": "0.9.7",
+    "npmPeers": 5,
+    "requirements": {
+      "peers": 5
+    }
+  },
+  {
+    "package": "@absolutejs/sync-expo",
+    "version": "0.0.8",
+    "npmPeers": 8,
+    "requirements": {
+      "peers": 8
+    }
+  },
+  {
+    "package": "@absolutejs/sync-loro",
+    "version": "0.0.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "sync/crdt-adapter",
+        "factory": "loroText"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/sync-pack-chat",
+    "version": "0.1.2",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/sync-pack-comments",
+    "version": "0.7.4",
+    "npmPeers": 1,
+    "slots": {
+      "bodyCrdt": "sync/crdt-adapter"
+    }
+  },
+  {
+    "package": "@absolutejs/sync-pack-counters",
+    "version": "0.2.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-digest",
+    "version": "0.3.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-favorites",
+    "version": "0.4.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-mentions",
+    "version": "0.3.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-notifications",
+    "version": "0.5.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-presence",
+    "version": "0.6.3",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pack-triage",
+    "version": "0.5.1",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/sync-pack-utils",
+    "version": "0.1.7",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/sync-pubsub",
+    "version": "0.1.2",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "sync/change-source",
+        "factory": "createPubSubReaction"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/sync-yjs",
+    "version": "0.1.3",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "sync/crdt-adapter",
+        "factory": "yjsText"
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/telemetry",
+    "version": "0.4.1",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/theme",
+    "version": "0.1.2",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/tour",
+    "version": "0.3.0-beta.11",
+    "npmPeers": 2,
+    "requirements": {
+      "peers": 2
+    }
+  },
+  {
+    "package": "@absolutejs/voice",
+    "version": "0.0.22-beta.690",
+    "npmPeers": 6,
+    "requirements": {
+      "peers": 1
+    },
+    "adapters": [
+      {
+        "contract": "voice/session-store",
+        "factory": "createVoiceMemoryStore"
+      },
+      {
+        "contract": "voice/session-store",
+        "factory": "createVoiceSQLiteSessionStore"
+      },
+      {
+        "contract": "voice/session-store",
+        "factory": "createVoicePostgresSessionStore",
+        "env": 1,
+        "services": 1
+      },
+      {
+        "contract": "voice/session-store",
+        "factory": "createVoiceFileSessionStore"
+      }
+    ],
+    "slots": {
+      "realtime": "voice/realtime",
+      "session": "voice/session-store",
+      "stt": "voice/stt",
+      "tts": "voice/tts"
+    },
+    "relatedExports": [
+      "src/angular/voice-readiness-failures.service.ts#VoiceReadinessFailuresService",
+      "src/client/readinessFailures.ts#createVoiceReadinessFailuresStore",
+      "src/client/readinessFailures.ts#fetchVoiceReadinessFailures",
+      "src/client/readinessFailuresWidget.ts#createVoiceReadinessFailuresViewModel",
+      "src/client/readinessFailuresWidget.ts#defineVoiceReadinessFailuresElement",
+      "src/client/readinessFailuresWidget.ts#getVoiceReadinessFailuresCSS",
+      "src/client/readinessFailuresWidget.ts#mountVoiceReadinessFailures",
+      "src/client/readinessFailuresWidget.ts#renderVoiceReadinessFailuresHTML",
+      "src/core/campaign.ts#assertVoiceCampaignReadinessEvidence",
+      "src/core/campaign.ts#evaluateVoiceCampaignReadinessEvidence",
+      "src/core/campaign.ts#runVoiceCampaignReadinessProof",
+      "src/core/diagnosticsRoutes.ts#resolveVoiceDiagnosticsTraceFilter",
+      "src/core/diagnosticsRoutes.ts#buildVoiceDiagnosticsMarkdown",
+      "src/core/diagnosticsRoutes.ts#createVoiceDiagnosticsRoutes",
+      "src/core/incidentTimeline.ts#buildVoiceIncidentRecoveryOutcomeReadinessCheck",
+      "src/core/incidentTimeline.ts#buildVoiceIncidentRecoveryTrendSLOReadinessCheck",
+      "src/core/mediaPipelineSurfaces.ts#buildVoiceMediaPipelineReadinessChecks",
+      "src/core/multilingualProof.ts#buildVoiceMultilingualProofReadinessCheck",
+      "src/core/opsRecovery.ts#buildVoiceOpsRecoveryReadinessCheck",
+      "src/core/productionReadiness.ts#buildVoiceReadinessRecoveryActions",
+      "src/core/productionReadiness.ts#createVoiceProductionReadinessProofRuntime",
+      "src/core/productionReadiness.ts#assertVoiceProductionReadinessEvidence",
+      "src/core/productionReadiness.ts#evaluateVoiceProductionReadinessEvidence",
+      "src/core/productionReadiness.ts#summarizeVoiceProductionReadinessGate",
+      "src/core/productionReadiness.ts#buildVoiceProductionReadinessGate",
+      "src/core/productionReadiness.ts#buildVoiceProductionReadinessReport",
+      "src/core/productionReadiness.ts#createVoiceProductionReadinessRoutes",
+      "src/core/productionReadiness.ts#renderVoiceProductionReadinessHTML",
+      "src/core/profileSwitchRecommendation.ts#buildVoiceProfileSwitchReadinessReport",
+      "src/core/profileSwitchRecommendation.ts#createVoiceProfileSwitchReadinessRoutes",
+      "src/core/profileSwitchRecommendation.ts#renderVoiceProfileSwitchReadinessHTML",
+      "src/core/proofPack.ts#createVoiceProofPackProductionReadinessSection",
+      "src/core/proofTrends.ts#buildVoiceRealCallEvidenceRuntimeReadinessCheck",
+      "src/core/proofTrends.ts#buildVoiceRealCallEvidenceRuntimeWorkerReadinessCheck",
+      "src/core/proofTrends.ts#buildVoiceRealCallProfileReadinessCheck",
+      "src/core/readinessProfiles.ts#createVoiceReadinessProfile",
+      "src/core/readinessProfiles.ts#recommendVoiceReadinessProfile",
+      "src/core/sloCalibration.ts#buildVoiceSloReadinessThresholdReport",
+      "src/core/sloCalibration.ts#createVoiceSloReadinessThresholdOptions",
+      "src/core/sloCalibration.ts#createVoiceSloReadinessThresholdRoutes",
+      "src/core/sloCalibration.ts#renderVoiceSloReadinessThresholdHTML",
+      "src/core/sloCalibration.ts#renderVoiceSloReadinessThresholdMarkdown",
+      "src/react/VoiceReadinessFailures.tsx#VoiceReadinessFailures",
+      "src/react/useVoiceReadinessFailures.tsx#useVoiceReadinessFailures",
+      "src/svelte/createVoiceReadinessFailures.ts#createVoiceReadinessFailures",
+      "src/vue/VoiceReadinessFailures.ts#VoiceReadinessFailures",
+      "src/vue/useVoiceReadinessFailures.ts#useVoiceReadinessFailures"
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-assemblyai",
+    "version": "0.0.19-beta.128",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "assemblyai",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-azure",
+    "version": "0.0.1-beta.8",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "azureSTT",
+        "env": 1
+      },
+      {
+        "contract": "voice/tts",
+        "factory": "azureTTS",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-cartesia",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "cartesia",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-deepgram",
+    "version": "0.0.20-beta.108",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "deepgram",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-elevenlabs",
+    "version": "0.0.27",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "elevenlabs",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-gemini",
+    "version": "0.0.1-beta.45",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/realtime",
+        "factory": "gemini",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-gladia",
+    "version": "0.0.1-beta.6",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "gladia",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-google-speech",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "googleSpeech",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-lmnt",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "lmnt",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-neets",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "neets",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-openai",
+    "version": "0.0.7-beta.47",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/realtime",
+        "factory": "openai",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-openai-whisper",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "openaiWhisper",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-playht",
+    "version": "0.0.1-beta.8",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "playht",
+        "env": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-rime",
+    "version": "0.0.1-beta.8",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "rime",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-smallest",
+    "version": "0.0.1-beta.8",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/tts",
+        "factory": "smallest",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-soniox",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "soniox",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-speechmatics",
+    "version": "0.0.1-beta.7",
+    "npmPeers": 1,
+    "adapters": [
+      {
+        "contract": "voice/stt",
+        "factory": "speechmatics",
+        "env": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/voice-tester",
+    "version": "0.0.4-beta.8",
+    "bun": ">=1.1.0",
+    "npmPeers": 5,
+    "requirements": {
+      "peers": 1
+    },
+    "bins": [
+      "voice-tester"
+    ]
+  },
+  {
+    "package": "@absolutejs/vue-check",
+    "version": "0.4.1",
+    "bun": ">=1.4.4",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    },
+    "bins": [
+      "vue-check"
+    ]
+  },
+  {
+    "package": "@absolutejs/vue-composables",
+    "version": "0.4.2",
+    "npmPeers": 1,
+    "requirements": {
+      "peers": 1
+    }
+  },
+  {
+    "package": "@absolutejs/vulnerabilities",
+    "version": "0.17.7",
+    "bins": [
+      "absolute-vulnerability-evidence"
+    ]
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-epss",
+    "version": "0.1.11",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-kev",
+    "version": "0.1.11",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-osv",
+    "version": "0.1.14",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-postgres",
+    "version": "0.10.0",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "vulnerabilities/persistence",
+        "factory": "createDrizzleVulnerabilityStore",
+        "peers": 1,
+        "services": 1
+      },
+      {
+        "contract": "vulnerabilities/persistence",
+        "factory": "createPostgresVulnerabilityStore",
+        "env": 1,
+        "peers": 1,
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-report",
+    "version": "0.1.7",
+    "npmPeers": 1
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-ubuntu",
+    "version": "0.1.10",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-witness",
+    "version": "0.7.15",
+    "bins": [
+      "absolute-vulnerability-witness",
+      "absolute-vulnerability-witness-backup"
+    ]
+  },
+  {
+    "package": "@absolutejs/vulnerabilities-worker",
+    "version": "0.3.0",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "vulnerabilities/worker",
+        "factory": "createVulnerabilityIntelligenceWorker",
+        "services": 1
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/wallet",
+    "version": "0.11.0",
+    "npmPeers": 2
+  },
+  {
+    "package": "@absolutejs/wallet-stripe",
+    "version": "0.5.0",
+    "npmPeers": 2,
+    "adapters": [
+      {
+        "contract": "wallet/funding-adapter",
+        "factory": "createStripeWalletAdapter",
+        "env": 2,
+        "peers": 2
+      }
+    ]
+  },
+  {
+    "package": "@absolutejs/webmcp",
+    "version": "0.3.2",
+    "npmPeers": 3
+  }
+]

@@ -6,6 +6,23 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check adapter contracts, implementation requirements and Bun versions. Include structured recommendations and focused blank environment key repairs."
+				},
+				{
+					"kind": "changed",
+					"summary": "Check can include optional adapter candidates with the slot contract and built-in availability.",
+					"symbols": [
+						"Check"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.5.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Expose a contract 2 package manifest for discovery by developers, agent catalogs and Doctor."
 				}
 			],

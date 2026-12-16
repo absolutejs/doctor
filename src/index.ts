@@ -20,6 +20,12 @@ export {
 } from "./provider.js";
 export type Check = {
   proposal?: Proposal;
+  adapter?: {
+    contract: string;
+    required: boolean;
+    packages: string[];
+    builtIn: boolean;
+  };
   id: string;
   package: string;
   label: string;
@@ -60,13 +66,25 @@ function selected({ root = process.cwd(), packages = [] }: Options) {
       throw new DoctorError(
         "Unknown package selection. Run --list for participating packages.",
       );
-  return names.size ? all.filter((e) => names.has(e.info.name)) : all;
+  const adapters = new Map<string, Set<string>>();
+  for (const e of all)
+    for (const impl of e.manifest?.implements ?? []) {
+      const candidates = adapters.get(impl.contract) ?? new Set<string>();
+      candidates.add(e.info.name);
+      adapters.set(impl.contract, candidates);
+    }
+  return {
+    entries: names.size ? all.filter((e) => names.has(e.info.name)) : all,
+    adapters,
+    focused: names.size > 0,
+  };
 }
 export function listPackages(options: Options = {}): PackageInfo[] {
-  return selected(options).map((e) => e.info);
+  return selected(options).entries.map((e) => e.info);
 }
 
-function inspect(entry: Entry, keys: Set<string>): Check[] {
+type Scope = ReturnType<typeof selected>;
+function inspect(entry: Entry, keys: Set<string>, scope: Scope): Check[] {
   const checks: Check[] = [];
   const { info, metadata, manifest, directory } = entry;
   const add = (
@@ -74,6 +92,7 @@ function inspect(entry: Entry, keys: Set<string>): Check[] {
     status: Check["status"],
     label: string,
     detail: string,
+    extra: Pick<Check, "proposal" | "adapter"> = {},
   ) => {
     checks.push({
       id: info.name + "/" + id,
@@ -81,6 +100,7 @@ function inspect(entry: Entry, keys: Set<string>): Check[] {
       status,
       label,
       detail,
+      ...extra,
     });
   };
   if (info.state === "absent") return checks;
@@ -107,95 +127,230 @@ function inspect(entry: Entry, keys: Set<string>): Check[] {
     "Manifest",
     "Contract " + info.contract + " validated.",
   );
-  const peers = new Map<string, string>();
-  for (const peer of manifest.requires?.peers ?? []) {
-    if (packageName(peer.name)) peers.set(peer.name, peer.range);
-  }
-  if (record(metadata.peerDependencies)) {
-    for (const [name, range] of Object.entries(metadata.peerDependencies)) {
-      if (packageName(name) && typeof range === "string")
-        peers.set(name, range);
-    }
-  }
-  for (const [name, range] of [...peers].sort(([a], [b]) =>
-    a < b ? -1 : a > b ? 1 : 0,
-  )) {
-    const meta = record(metadata.peerDependenciesMeta)
-      ? metadata.peerDependenciesMeta[name]
-      : undefined;
-    const optional = record(meta) && meta.optional === true;
-    const peer = locate(directory, name);
-    const version = peer?.metadata?.version;
-    const id = "peer/" + name;
-    if (!peer) {
-      add(
-        id,
-        optional ? "skip" : "fail",
-        name,
-        optional
-          ? "Optional peer absent."
-          : "Install the required peer in the host project.",
-      );
-      continue;
-    }
-    if (
-      typeof version !== "string" ||
-      !valid(version) ||
-      peer.metadata?.name !== name
-    ) {
-      add(id, "warn", name, "Could not verify installed peer metadata.");
-      continue;
-    }
-    if (range.length > 160 || !validRange(range)) {
-      add(id, "warn", name, "Inspect the declared peer range manually.");
-      continue;
-    }
-    const accepted = satisfies(version, range);
+  const engine = record(metadata.engines) ? metadata.engines.bun : undefined;
+  if (typeof engine === "string") {
+    const range = engine.length <= 160 ? validRange(engine) : null;
+    const ok = !!range && satisfies(Bun.version, range);
     add(
-      id,
-      accepted ? "ok" : optional ? "warn" : "fail",
-      name,
-      "Installed " +
-        valid(version) +
-        ", expected " +
-        validRange(range) +
-        "." +
-        (accepted
-          ? ""
-          : optional
-            ? " Check whether this optional integration is in use."
-            : " Align the host dependency."),
+      "runtime/bun",
+      ok ? "ok" : "warn",
+      "Bun runtime",
+      range
+        ? "Running " + Bun.version + ", expected " + range + "."
+        : "Cannot verify the declared Bun range.",
+      ok
+        ? {}
+        : {
+            proposal: {
+              id: "review-runtime",
+              summary: "Review engines.bun and select a compatible runtime.",
+            },
+          },
     );
   }
-  for (const env of manifest.requires?.env ?? []) {
-    const id = "env/" + env.key;
-    if (env.when)
+  const seen = new Set<string>();
+  let basePeers = new Map<string, string>();
+  function requirementsFor(
+    requirements: NonNullable<Entry["manifest"]>["requires"],
+    prefix: string,
+  ) {
+    if (prefix && !requirements) return;
+    const peers = new Map<string, string>();
+    for (const peer of requirements?.peers ?? []) {
+      if (packageName(peer.name)) peers.set(peer.name, peer.range);
+    }
+    if (!prefix && record(metadata.peerDependencies)) {
+      for (const [name, range] of Object.entries(metadata.peerDependencies)) {
+        if (packageName(name) && typeof range === "string")
+          peers.set(name, range);
+      }
+    }
+    if (!prefix) basePeers = peers;
+    for (const [name, range] of [...peers].sort(([a], [b]) =>
+      a < b ? -1 : a > b ? 1 : 0,
+    )) {
+      const meta =
+        !prefix && record(metadata.peerDependenciesMeta)
+          ? metadata.peerDependenciesMeta[name]
+          : undefined;
+      const optional = record(meta) && meta.optional === true;
+      if (
+        prefix &&
+        basePeers.get(name) === range &&
+        !(
+          record(metadata.peerDependenciesMeta) &&
+          record(metadata.peerDependenciesMeta[name]) &&
+          metadata.peerDependenciesMeta[name].optional === true
+        )
+      )
+        continue;
+      const peer = locate(directory, name);
+      const version = peer?.metadata?.version;
+      const id = prefix + "peer/" + name;
+      const advice = {
+        proposal: {
+          id: "align-peer",
+          summary: prefix
+            ? "Check the peer dependency if you use this adapter."
+            : "Review this peer dependency in the host package.json.",
+        },
+      };
+      if (!peer) {
+        add(
+          id,
+          optional ? "skip" : prefix ? "warn" : "fail",
+          name,
+          optional ? "Optional peer absent." : "Required peer absent.",
+          optional ? {} : advice,
+        );
+        continue;
+      }
+      if (
+        typeof version !== "string" ||
+        !valid(version) ||
+        peer.metadata?.name !== name
+      ) {
+        add(id, "warn", name, "Could not verify installed peer metadata.");
+        continue;
+      }
+      if (range.length > 160 || !validRange(range)) {
+        add(id, "warn", name, "Inspect the declared peer range manually.");
+        continue;
+      }
+      const accepted = satisfies(version, range);
       add(
         id,
-        "skip",
-        env.key,
-        "Conditional requirement. Active settings are unknown.",
+        accepted ? "ok" : optional || prefix ? "warn" : "fail",
+        name,
+        "Installed " +
+          valid(version) +
+          ", expected " +
+          validRange(range) +
+          "." +
+          (accepted
+            ? ""
+            : optional
+              ? " Check whether this optional integration is in use."
+              : " Align the host dependency."),
+        accepted ? {} : advice,
       );
-    else if (keys.has(env.key))
-      add(id, "ok", env.key, "Environment key present.");
-    else
-      add(
-        id,
-        env.optional ? "skip" : "warn",
-        env.key,
-        env.optional
-          ? "Optional key absent."
-          : "Check the environment for this deployment.",
-      );
+    }
+    for (const env of requirements?.env ?? []) {
+      const id = prefix + "env/" + env.key;
+      if (
+        seen.has(id) ||
+        (prefix &&
+          manifest?.requires?.env?.some(
+            (base) => base.key === env.key && !base.optional && !base.when,
+          ))
+      )
+        continue;
+      seen.add(id);
+      const op = { kind: "env-example", key: env.key } as const;
+      if (env.when)
+        add(
+          id,
+          "skip",
+          env.key,
+          "Conditional requirement. Active settings are unknown.",
+        );
+      else if (keys.has(env.key))
+        add(id, "ok", env.key, "Environment key present.");
+      else
+        add(
+          id,
+          env.optional ? "skip" : "warn",
+          env.key,
+          env.optional
+            ? "Optional key absent."
+            : prefix
+              ? "Key absent. Check whether this adapter is enabled."
+              : "Check the environment for this deployment.",
+          env.optional
+            ? {}
+            : {
+                proposal: {
+                  id: "configure-env",
+                  summary:
+                    "Set the key in the deployment environment if required.",
+                  ...((!prefix ||
+                    (scope.focused && manifest?.implements?.length === 1)) &&
+                  validOperation(op)
+                    ? { operation: op }
+                    : {}),
+                },
+              },
+        );
+    }
+    for (const service of requirements?.services ?? []) {
+      if (
+        packageName(service.id) &&
+        !seen.has(prefix + "service/" + service.id)
+      ) {
+        seen.add(prefix + "service/" + service.id);
+        add(
+          prefix + "service/" + service.id,
+          "skip",
+          service.id,
+          "Service declared. Connectivity was not tested.",
+        );
+      }
+    }
   }
-  for (const service of manifest.requires?.services ?? []) {
-    if (packageName(service.id))
-      add(
-        "service/" + service.id,
-        "skip",
-        service.id,
-        "Service declared. Connectivity was not tested.",
-      );
+  requirementsFor(manifest.requires, "");
+  for (const [index, impl] of (manifest.implements ?? []).entries()) {
+    const multiple = (manifest.implements?.length ?? 0) > 1;
+    const qualifier = multiple ? "/" + index : "";
+    const start = checks.length;
+    requirementsFor(
+      impl.requires,
+      "adapter/" + impl.contract + qualifier + "/",
+    );
+    if (multiple) {
+      const label = /^[A-Za-z_$][A-Za-z0-9_$]{0,79}$/.test(impl.factory)
+        ? impl.factory
+        : "Implementation " + (index + 1);
+      for (const check of checks.slice(start))
+        check.detail = label + " — " + check.detail;
+    }
+  }
+  for (const [slot, spec] of Object.entries(manifest.slots ?? {})) {
+    if (!/^[a-zA-Z0-9_.-]{1,128}$/.test(slot)) continue;
+    const matches = scope.adapters.get(spec.contract);
+    const packages = [...(matches ?? [])].filter((name) => name !== info.name);
+    const builtIn =
+      matches?.has(info.name) ||
+      spec.known?.some(
+        (name) =>
+          name.startsWith(info.name + "#") &&
+          name.length > info.name.length + 1,
+      ) ||
+      false;
+    const required = spec.required === true;
+    const options = [...(builtIn ? ["built-in"] : []), ...packages];
+    const missing = !options.length;
+    add(
+      "slot/" + slot,
+      missing ? (required ? "warn" : "skip") : "ok",
+      slot,
+      spec.contract +
+        (missing
+          ? " has no declared direct adapter."
+          : " candidates: " + options.join(", ") + ".") +
+        " Runtime wiring was not inspected.",
+      {
+        adapter: { contract: spec.contract, packages, builtIn, required },
+        ...(missing && required
+          ? {
+              proposal: {
+                id: "configure-adapter",
+                summary:
+                  "Check for a custom implementation or add a compatible direct dependency.",
+              },
+            }
+          : {}),
+      },
+    );
   }
   return checks;
 }
@@ -207,8 +362,13 @@ function report(entries: Entry[], checks: Check[]): Report {
     exitCode: checks.some((c) => c.status === "fail") ? 1 : 0,
   };
 }
-function baseline(entry: Entry, keys: Set<string>, execute: boolean) {
-  const checks = inspect(entry, keys);
+function baseline(
+  entry: Entry,
+  keys: Set<string>,
+  execute: boolean,
+  scope: Scope,
+) {
+  const checks = inspect(entry, keys, scope);
   const { name, provider } = entry.info;
   if (provider && (!execute || provider.state !== "ready")) {
     const skipped = provider.state === "ready";
@@ -227,11 +387,12 @@ function baseline(entry: Entry, keys: Set<string>, execute: boolean) {
   return checks;
 }
 export function diagnose(options: Options = {}): Report {
-  const entries = selected(options);
+  const scope = selected(options);
+  const { entries } = scope;
   const keys = new Set(options.envKeys ?? Object.keys(process.env));
   return report(
     entries,
-    entries.flatMap((entry) => baseline(entry, keys, false)),
+    entries.flatMap((entry) => baseline(entry, keys, false, scope)),
   );
 }
 
@@ -254,7 +415,8 @@ async function inspectProject(options: RunOptions = {}): Promise<Report> {
   )
     throw new DoctorError("Select one build-capable package explicitly.");
   if (options.metadataOnly) return diagnose(options);
-  const entries = selected(options);
+  const scope = selected(options);
+  const { entries } = scope;
   const keys = new Set(options.envKeys ?? Object.keys(process.env));
   if (options.build && !entries[0]?.info.provider?.build)
     throw new DoctorError(
@@ -262,7 +424,7 @@ async function inspectProject(options: RunOptions = {}): Promise<Report> {
     );
   const checks: Check[] = [];
   for (const entry of entries) {
-    checks.push(...baseline(entry, keys, true));
+    checks.push(...baseline(entry, keys, true, scope));
     if (entry.providerPath)
       checks.push(
         ...(await runProvider(entry.info.name, entry.providerPath, options)),
@@ -288,10 +450,6 @@ export async function runDiagnostics(
     if (check.status !== "warn" && check.status !== "fail") continue;
     const op = check.proposal?.operation;
     if (op) operations.push(op);
-    if (check.id === check.package + "/env/" + check.label) {
-      const env = { kind: "env-example", key: check.label } as const;
-      if (validOperation(env)) operations.push(env);
-    }
   }
   if (options.signal?.aborted) throw new DoctorError("Cancelled.");
   let result = initial;

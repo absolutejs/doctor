@@ -204,3 +204,93 @@ test("empty projects and invalid input", () => {
   write(join(root, "package.json"), "invalid");
   expect(JSON.parse(cli("--json").out).exitCode).toBe(2);
 });
+
+function extend(name: string, fields: object) {
+  const file = join(folder(name), "manifest.json");
+  write(file, { ...JSON.parse(readFileSync(file, "utf8")), ...fields });
+}
+const adapter = {
+  contract: "queue/job-store",
+  factory: "jobs",
+  from: custom,
+  title: "Jobs",
+  wiring: { code: "jobs()", imports: [] },
+  requires: {
+    env: [
+      { key: "ABS_TEST_ADAPTER_DATABASE_URL", description: "Secret", secret: true },
+      { key: "MAYBE", when: "x", description: "Conditional" },
+    ],
+    peers: [{ name: "driver", range: "^1" }],
+    services: [{ id: "postgres", description: "db" }],
+  },
+};
+const store = {
+  description: "store",
+  contract: "queue/job-store",
+  configPath: "store",
+  required: true,
+};
+test("focused host uses exact contracts of direct validated adapters without executing them", () => {
+  install(custom);
+  extend(queue, { slots: { store } });
+  const slot = () =>
+    diagnose({ root, packages: [queue] }).checks.find((c) =>
+      c.id.endsWith("/slot/store"),
+    );
+  expect(slot()?.status).toBe("warn");
+  expect(slot()?.proposal?.id).toBe("configure-adapter");
+  extend(custom, { implements: [adapter] });
+  expect(slot()?.adapter?.packages).toEqual([custom]);
+  expect(slot()?.status).toBe("ok");
+  expect(
+    diagnose({ root, packages: [queue] }).checks.some(
+      (c) => c.package === custom,
+    ),
+  ).toBe(false);
+  extend(custom, { implements: [{ ...adapter, contract: "queue/other" }] });
+  expect(slot()?.status).toBe("warn");
+  extend(queue, { slots: { store: { ...store, known: [queue + "#memory"] } } });
+  expect(slot()?.adapter?.builtIn).toBe(true);
+  project({ dependencies: { [queue]: "*" } });
+  extend(custom, { implements: [adapter] });
+  expect(slot()?.adapter?.packages).toEqual([]);
+});
+test("adapter checks are advisory and only focused, unambiguous repairs add blank keys", () => {
+  install(custom);
+  extend(custom, { implements: [adapter] });
+  const report = diagnose({ root, envKeys: [] });
+  expect(report.exitCode).toBe(0);
+  expect(
+    report.checks
+      .filter((c) => c.id.includes("/adapter/"))
+      .map((c) => c.status),
+  ).toEqual(["warn", "warn", "skip", "skip"]);
+  expect(
+    diagnose({ root, envKeys: ["ABS_TEST_ADAPTER_DATABASE_URL"] }).checks.find(
+      (c) => c.label === "ABS_TEST_ADAPTER_DATABASE_URL",
+    )?.status,
+  ).toBe("ok");
+  const file = join(root, ".env.example");
+  expect(cli("--fix").code).toBe(0);
+  expect(existsSync(file)).toBe(false);
+  const args = ["--package", custom, "--fix", "--json"];
+  expect(JSON.parse(cli(...args, "--dry-run").out).repairs[0].status).toBe(
+    "planned",
+  );
+  expect(existsSync(file)).toBe(false);
+  extend(custom, {
+    implements: [adapter, { ...adapter, factory: "alternative" }],
+  });
+  expect(JSON.parse(cli(...args).out).repairs).toEqual([]);
+  const ids = diagnose({ root }).checks.map((c) => c.id);
+  expect(new Set(ids).size).toBe(ids.length);
+  extend(custom, { implements: [adapter] });
+  expect(cli(...args).code).toBe(0);
+  expect(readFileSync(file, "utf8")).toBe("ABS_TEST_ADAPTER_DATABASE_URL=\n");
+});
+test("Bun ranges are advisory and invalid text never appears in reports", () => {
+  install(queue, {}, { engines: { bun: ">=999.0.0" } });
+  expect(diagnose({ root }).checks.at(-1)?.proposal?.id).toBe("review-runtime");
+  install(queue, {}, { engines: { bun: "bad\nsecret" } });
+  expect(JSON.stringify(diagnose({ root }))).not.toContain("secret");
+});
