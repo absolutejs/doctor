@@ -25,7 +25,10 @@ try {
     "@absolutejs/doctor": process.env.DOCTOR_SPEC ?? "file:" + local,
     "@absolutejs/blob": process.env.BLOB_SPEC ?? "0.8.0",
     ...(process.env.ABSOLUTE_SPEC
-      ? { "@absolutejs/absolute": process.env.ABSOLUTE_SPEC }
+      ? {
+          "@absolutejs/absolute": process.env.ABSOLUTE_SPEC,
+          elysia: "2.0.0-rc.1",
+        }
       : {}),
   };
   function install() {

@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.529 | Bun, peers 37 | — | — |
+| absolute | 0.20.0-beta.530 | Bun, peers 37 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -65,7 +65,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | autoscaler | 0.2.4 | manifest | — | — |
 | beacon | 0.7.0-beta.45 | peers 1 | — | — |
 | billing | 0.20.2 | peers 1, env 2 | — | — |
-| blob | 0.7.3 | peers 7, env 2, slots 1, factories 2 | localBlobStore(), s3BlobStore() | — |
+| blob | 0.8.0 | peers 4, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
 | browser-session | 0.2.3 | manifest | — | — |
 | bvm | 0.1.7 | manifest | — | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.13.0 | manifest | — | — |
+| doctor | 0.14.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |

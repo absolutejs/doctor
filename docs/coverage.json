@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.529",
-    "integrity": "sha512-eS0FN949nAhElZrq0lIah+kv7MSAaC7BUw2PMBOE1qPCL8dpyqExAj35gcfkMFbwN43cqX90ZYr2iiUAKfRf8g==",
+    "version": "0.20.0-beta.530",
+    "integrity": "sha512-8703cp9suB+qMMjQoQJhJe1H6g6pnL0GADcIG9tnzhdRIvWg9dNkwao1a7KiQ0uWTHbzBoDgcXu6aDG70Rt2LQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -949,23 +949,25 @@
   },
   {
     "name": "@absolutejs/blob",
-    "version": "0.7.3",
-    "integrity": "sha512-oPJ3UcbcHyVo08DYYBQvJpUOojoabOH9JiqHj5Ul4BQjKXadyUb7VfzSQ8+uXyUOprEDAMCiHAReNZlC1aUeeg==",
+    "version": "0.8.0",
+    "integrity": "sha512-XW/kjpoX0Mse2KAyj5tPm4yaQtGNnWOA4S+sYHmA3HKPlrjcC4giMqeEN/q3wuzWGbULHJhO82sJYmsXIc8bNg==",
     "category": "storage",
     "contract": 2,
     "bun": false,
-    "peers": 7,
-    "env": 2,
+    "peers": 4,
+    "env": 3,
     "conditional": 0,
     "services": 0,
     "slots": [
       "store"
     ],
-    "implementations": 2,
+    "implementations": 3,
     "provider": null,
     "source": [
-      "localBlobStore()",
-      "s3BlobStore()"
+      "awsS3BlobStore.store",
+      "localBlobStore.store",
+      "s3BlobStore.store",
+      "uploadThingBlobStore.store"
     ]
   },
   {
@@ -1965,8 +1967,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.13.0",
-    "integrity": "sha512-AF7VkIRTRiGjfJlnpbhlzEWl57BIlNphTli9WKVALWu33LRiHtVTv0/PjklIkA7nK9xWe/fLqLs61erDOwOXtA==",
+    "version": "0.14.0",
+    "integrity": "sha512-VdUd5jOXEUvqxG02LzstZ9T/iHgHSstXz4a+5g7oqUli8xYJ9Mk+Atf/Apk0xojo6/EysLet18WZ8ZCt9x8pGA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
