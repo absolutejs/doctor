@@ -1,0 +1,58 @@
+{
+  "name": "@absolutejs/doctor",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
+  "license": "BUSL-1.1",
+  "author": "Alex Kahn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/absolutejs/doctor.git"
+  },
+  "homepage": "https://github.com/absolutejs/doctor",
+  "bugs": {
+    "url": "https://github.com/absolutejs/doctor/issues"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "absolute-doctor": "dist/cli.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "changelog.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests",
+    "format": "prettier --write src tests README.md",
+    "check:package": "bun run typecheck && bun run build && bun run test && absolute-changelog check",
+    "prepublishOnly": "bun run check:package"
+  },
+  "dependencies": {
+    "@absolutejs/manifest": "^0.10.0",
+    "semver": "^7",
+    "typebox": "^1.4.8"
+  },
+  "devDependencies": {
+    "@absolutejs/changelog": "^0.10.1",
+    "@types/bun": "1.4.2",
+    "@types/semver": "^7",
+    "prettier": "3.5.3",
+    "typescript": "5.9.3"
+  }
+}

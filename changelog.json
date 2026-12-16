@@ -1,0 +1,16 @@
+{
+  "contract": 1,
+  "name": "@absolutejs/doctor",
+  "releases": [
+    {
+      "changes": [
+        {
+          "kind": "added",
+          "summary": "Discover direct dependencies with AbsoluteJS manifests and report local peer and environment checks through a Bun library and CLI."
+        }
+      ],
+      "date": "2026-12-16",
+      "version": "0.1.0"
+    }
+  ]
+}
