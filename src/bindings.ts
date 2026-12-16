@@ -10,6 +10,7 @@ import type { Check } from "./index.js";
 
 const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
 type Binding = {
+  productionFlags: string[];
   inputs: Map<string, string>;
   entry: Entry;
   environment: Map<string, string>;
@@ -65,8 +66,23 @@ export function bindings(entry: Entry) {
           )
             inputs.set(slot, key);
         }
+      const flags =
+        record(rules.productionFlags) && rules.productionFlags[name];
+      const productionFlags = Array.isArray(flags)
+        ? [
+            ...new Set(
+              flags
+                .slice(0, 16)
+                .filter(
+                  (k): k is string =>
+                    typeof k === "string" && identifier.test(k),
+                ),
+            ),
+          ]
+        : [];
       result.set(JSON.stringify([entry.info.name + path.slice(1), name]), {
         entry,
+        productionFlags,
         environment,
         inputs,
       });
@@ -81,6 +97,7 @@ export function inspectBinding(
   loc: SourceLocation,
   same: (file: string, name: string) => boolean,
   active: Set<string>,
+  production: boolean,
 ) {
   const { entry, environment } = binding,
     manifest = entry.manifest!,
@@ -100,9 +117,24 @@ export function inspectBinding(
     )
       active.add(name + "/env/" + env.key);
   }
-  return inspectSettings(name, manifest.settings, call, loc);
+  const checks = inspectSettings(name, manifest.settings, call, loc);
+  if (production && binding.productionFlags.length && !call.outsideProduction)
+    for (const key of binding.productionFlags) {
+      if (call.literal(key) !== true) continue;
+      checks.push({
+        id: name + "/source/" + loc.id + "/production/" + key,
+        package: name,
+        status: "warn",
+        label: loc.label + " " + call.name + "." + key,
+        detail:
+          "Development option enabled. Confirm it is disabled in production.",
+      });
+    }
+  return checks;
 }
 
+// Only evaluate this fixed identifier grammar. Never compile a pattern from package metadata.
+const identifiers = [/^[A-Za-z_][A-Za-z0-9_]*$/u, /^[a-z_][a-z0-9_]*$/u];
 function inspectSettings(
   name: string,
   settings: unknown,
@@ -122,18 +154,23 @@ function inspectSettings(
       spec.anyOf.every((v) => record(v) && typeof v.const === "string")
         ? spec.anyOf
         : undefined;
-    if (!numeric && spec.type !== "boolean" && !choices) continue;
+    const schema =
+      spec.type === "string" &&
+      identifiers.find((r) => r.source === spec.pattern);
+    if (!numeric && spec.type !== "boolean" && !choices && !schema) continue;
     const value = call.literal(key);
     if (value === absent) continue;
-    const valid = choices
-      ? choices.some((c) => c.const === value)
-      : numeric
-        ? typeof value === "number" &&
-          Number.isFinite(value) &&
-          (spec.type !== "integer" || Number.isInteger(value)) &&
-          (typeof spec.minimum !== "number" || value >= spec.minimum) &&
-          (typeof spec.maximum !== "number" || value <= spec.maximum)
-        : typeof value === "boolean";
+    const valid = schema
+      ? typeof value === "string" && schema.test(value)
+      : choices
+        ? choices.some((c) => c.const === value)
+        : numeric
+          ? typeof value === "number" &&
+            Number.isFinite(value) &&
+            (spec.type !== "integer" || Number.isInteger(value)) &&
+            (typeof spec.minimum !== "number" || value >= spec.minimum) &&
+            (typeof spec.maximum !== "number" || value <= spec.maximum)
+          : typeof value === "boolean";
     if (valid) continue;
     const range =
       (numeric && typeof spec.minimum === "number"
@@ -146,13 +183,17 @@ function inspectSettings(
       id: name + "/source/" + loc.id + "/setting/" + key,
       package: name,
       label: loc.label + " " + call.name + "." + key,
-      status: value === unknown ? "skip" : "warn",
+      status: value === unknown ? "skip" : schema ? "fail" : "warn",
       detail:
         value === unknown
           ? "Dynamic setting. Verify at runtime."
-          : choices
-            ? "Choose a declared string option."
-            : "Manifest expects " + String(spec.type) + range + ".",
+          : schema
+            ? schema === identifiers[1]
+              ? "Start with a lowercase letter or underscore. Use only lowercase letters, digits and underscores."
+              : "Use letters, digits and underscores, starting with a letter or underscore."
+            : choices
+              ? "Choose a declared string option."
+              : "Manifest expects " + String(spec.type) + range + ".",
     });
   }
   return checks;
@@ -189,6 +230,7 @@ export function inspectSelf(
   call: ImportedCall,
   loc: SourceLocation,
   active: Set<string>,
+  production: boolean,
   owner = pkg,
 ) {
   const empty = call.factory("$self") === absent;
@@ -255,16 +297,37 @@ export function inspectSelf(
   }
   for (const key of rule.clients) {
     const v = value(key);
-    if (v === unknown) unresolved.push(key);
+    if (v === unknown && !call.isArray?.(key)) unresolved.push(key);
     else invalid.push(key + " needs a client");
   }
+  const review = production && rule.ephemeral && !call.outsideProduction;
   const check: Check = {
     id: pkg + "/source/" + loc.id + (pkg !== owner ? "/" + rule.slot : ""),
     package: pkg,
     label: loc.label + " " + call.name + (rule.slot ? "." + rule.slot : ""),
-    status: invalid.length ? "fail" : unresolved.length ? "skip" : "ok",
+    status: invalid.length
+      ? "fail"
+      : review
+        ? "warn"
+        : unresolved.length
+          ? "skip"
+          : "ok",
     detail: [
       ...invalid,
+      ...(review
+        ? [
+            "In-memory data is process-local and lost on restart. Check whether this call runs in production and select a persistent store if needed",
+          ]
+        : []),
+      ...(rule.migrationExport
+        ? [
+            "Review migrations using " +
+              rule.migrationExport +
+              " from " +
+              rule.from +
+              ". Schema and connection unverified",
+          ]
+        : []),
       ...(unresolved.length
         ? ["Verify at runtime: " + unresolved.join(", ")]
         : []),

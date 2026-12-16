@@ -451,3 +451,25 @@ Use `optionalStrings` for nonblank IDs and `optionalCallbacks` for transports.
 Doctor checks simple literals and direct references to declared environment
 keys. A factory call establishes construction. An input check separately
 establishes whether a known factory matches the requested contract.
+
+## Reviewing persistence before deployment
+
+Use Doctor 0.16 or AbsoluteJS beta.532 with a package selector or `--all`.
+
+```sh
+absolute doctor --policy --outcomes --agent-reputation --production
+bunx @absolutejs/doctor --all --production
+```
+
+`NODE_ENV=production` enables the same review for source scans. In code,
+pass `production: true` or `false` to `runDiagnostics` to override it.
+Quick and metadata-only runs still skip application source. A production
+warning asks you to check whether the call can run in deployment. Memory
+stores can be intentional. Doctor leaves them unchanged.
+
+A package can mark a self factory with `"ephemeral": true`. A persistent
+alternative can specify `"clients": ["db"]` and a `migrationExport` naming
+the schema or SQL helper on its own subpath. Reference a manifest
+implementation to reuse its peer checks. For an opted-in application API,
+`"productionFlags": {"createAgentReputation": ["allowUnverified"]}`
+warns on literal true. See the [review and test cases](docs/persistence-review.md).

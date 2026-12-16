@@ -6,6 +6,22 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review production memory stores, database wiring, migration exports and development flags.",
+					"symbols": [
+						"runDiagnostics",
+						"RunOptions",
+						"parseDoctorArgs",
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.16.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check standalone provider inputs across packages and validate explicit checkout wiring.",
 					"symbols": [
 						"runDiagnostics",

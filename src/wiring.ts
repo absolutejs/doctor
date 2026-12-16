@@ -125,6 +125,8 @@ export function wiring(
   options: RunOptions,
   active = new Set<string>(),
 ) {
+  const production =
+    options.production ?? process.env.NODE_ENV === "production";
   const helpers = new Map<string, { pkg: string; rule: SelfRule }[]>();
   const directSlots = new Map<string, SelfRule>();
   const configured: ReturnType<typeof bindings> = new Map();
@@ -266,10 +268,14 @@ export function wiring(
         if (!sameInstallation(call.importFile ?? loc.file, pkg)) return;
         observed.add(pkg);
         checks.push(
-          ...inspectBinding(binding, call, loc, sameInstallation, active).slice(
-            0,
-            96 - checks.length,
-          ),
+          ...inspectBinding(
+            binding,
+            call,
+            loc,
+            sameInstallation,
+            active,
+            production,
+          ).slice(0, 96 - checks.length),
         );
         if (checks.length >= 96) return false;
       }
@@ -290,6 +296,7 @@ export function wiring(
             call,
             loc,
             active,
+            production,
             direct.pkg,
           );
           checks.push(...results.slice(0, 96 - checks.length));
@@ -304,10 +311,14 @@ export function wiring(
         const self = directSlots.get(id);
         if (self)
           checks.push(
-            ...inspectSelf(direct.pkg, self, call, loc, active).slice(
-              0,
-              96 - checks.length,
-            ),
+            ...inspectSelf(
+              direct.pkg,
+              self,
+              call,
+              loc,
+              active,
+              production,
+            ).slice(0, 96 - checks.length),
           );
         else
           checks.push({

@@ -7,10 +7,12 @@ import {
   formatList,
   parseDoctorArgs,
 } from "./index.js";
-const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--build] [--fix [--dry-run] [--track-aliases]]
+const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--build] [--fix [--dry-run] [--track-aliases]]
 
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors.
+--production reviews ephemeral stores and development flags with a package or --all.
+NODE_ENV=production enables the same review during source scans.
 --list and --metadata-only skip executable providers.
 --fix creates missing directories and blank .env.example keys. With a package selected it can also copy inherited aliases into the app config. Preview with --fix --dry-run.
 --track-aliases with one package and --fix tracks matching root aliases and leaves divergent entries alone.

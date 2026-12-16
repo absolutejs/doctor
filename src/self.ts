@@ -9,6 +9,8 @@ export type SelfRule = {
   from: string;
   factory: string;
   slot?: string;
+  ephemeral: boolean;
+  migrationExport?: string;
   optionalStrings: string[];
   optionalCallbacks: string[];
   alternativeLists: Map<string, string>;
@@ -108,6 +110,11 @@ export function selfRules(entry: Entry) {
       from,
       factory: name,
       contract: declared?.contract ?? implementation!.contract,
+      ephemeral: spec.ephemeral === true,
+      ...(typeof spec.migrationExport === "string" &&
+      identifier.test(spec.migrationExport)
+        ? { migrationExport: spec.migrationExport }
+        : {}),
       optionalStrings,
       optionalCallbacks,
       alternativeLists,

@@ -60,6 +60,7 @@ const common = [
   "--json",
   "--all",
   "--metadata-only",
+  "--production",
 ];
 const framework = ["--framework-only", "--install", "--types"];
 const reserved = [...framework, "--help", "--install", "--dry-run"];
@@ -111,6 +112,19 @@ export function parseDoctorArgs(
       "Choose --fix without --types, --build, --list or --metadata-only.",
     );
   const build = flags.has("--build");
+  const production = flags.has("--production");
+  if (
+    production &&
+    (!(focused || all) ||
+      list ||
+      metadataOnly ||
+      build ||
+      frameworkOnly ||
+      types)
+  )
+    throw new DoctorError(
+      "--production requires a source scan. Select a package or use --all.",
+    );
   if (build && (new Set(packages).size !== 1 || list || metadataOnly || all))
     throw new DoctorError(
       "--build requires exactly one selected provider and cannot be used with --all, --list or --metadata-only.",
@@ -127,6 +141,7 @@ export function parseDoctorArgs(
   return {
     packages: [...new Set(packages)],
     build,
+    ...(production ? { production: true } : {}),
     json,
     list,
     metadataOnly,

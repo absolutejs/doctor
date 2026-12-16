@@ -1577,3 +1577,123 @@ test("standalone host checks external constructors separately from required inpu
       ?.status,
   ).toBe("fail");
 }, 20000);
+
+test("production review is opt-in, scoped, bounded and read-only", async () => {
+  const { parseDoctorArgs, runDiagnostics } = await import("../src/index.js");
+  for (const host of ["standalone", "framework"] as const) {
+    expect(parseDoctorArgs(["--production", "--queue"], host).production).toBe(
+      true,
+    );
+    expect(parseDoctorArgs(["--all", "--production"], host).production).toBe(
+      true,
+    );
+    for (const args of [
+      [],
+      ["--queue", "--metadata-only"],
+      ["--queue", "--build"],
+      ["--queue", "--list"],
+    ])
+      expect(() => parseDoctorArgs(["--production", ...args], host)).toThrow();
+  }
+  install(
+    queue,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract: 1,
+          calls: { ".": ["start"] },
+          inputs: { start: { store: "backend" } },
+          productionFlags: { start: ["unsafe", "unsafe", "bad-field", 7] },
+          self: [
+            { path: ".", name: "memory", slot: "store", ephemeral: true },
+            {
+              path: ".",
+              name: "dbStore",
+              slot: "store",
+              clients: ["db"],
+              migrationExport: "dbSchema",
+            },
+            {
+              path: ".",
+              name: "other",
+              slot: "store",
+              ephemeral: "yes",
+              migrationExport: "PRIVATE_MARKER()",
+            },
+          ],
+        },
+      },
+    },
+  );
+  extend(queue, {
+    slots: {
+      store: { ...store, known: [queue + "#memory"], configPath: "$self" },
+    },
+  });
+  const setup =
+    "import {memory as temp,start,dbStore,other} from '@absolutejs/queue';";
+  const src = join(root, "main.ts");
+  write(join(root, "tests", "sample.ts"), setup + "temp()");
+  write(join(root, "other.spec.ts"), setup + "temp()");
+  const inspect = async (code: string, extra: object = {}) => {
+    write(src, setup + code + ";throw Error('NEVER')");
+    const report = await runDiagnostics({
+      root,
+      packages: [queue],
+      production: true,
+      ...extra,
+    });
+    expect(JSON.stringify(report)).not.toContain("PRIVATE_MARKER");
+    return report;
+  };
+  const code = "start({unsafe:true,backend:temp()})";
+  for (const mode of [
+    { production: false },
+    { metadataOnly: true },
+    { packages: [] },
+  ]) {
+    expect(
+      (await inspect(code, mode)).checks.some((c) => c.status === "warn"),
+    ).toBe(false);
+  }
+  for (const branch of [
+    "if(process.env.NODE_ENV!=='production'){" + code + "}",
+    "Bun.env.NODE_ENV==='development'&&temp()",
+    "'production'===process.env.NODE_ENV || temp()",
+    "process.env.NODE_ENV==='production'?other():temp()",
+  ])
+    expect(
+      (await inspect(branch)).checks.some((c) => c.status === "warn"),
+    ).toBe(false);
+  for (const branch of [
+    "if(process.env.NODE_ENV==='production')temp()",
+    "function f(process){if(process.env.NODE_ENV!=='production')temp()}",
+    "if(dynamic)temp()",
+    "process.env.NODE_ENV!=='production'||temp()",
+    "Bun.env.NODE_ENV==='production'?temp():other()",
+  ])
+    expect(
+      (await inspect(branch)).checks.some((c) => c.status === "warn"),
+    ).toBe(true);
+  const review = await inspect(code);
+  expect(review.exitCode).toBe(0);
+  const warnings = review.checks.filter((c) => c.status === "warn");
+  expect(warnings).toHaveLength(2);
+  expect(warnings.some((c) => c.source?.factory === "memory")).toBe(true);
+  expect(warnings.every((c) => !c.proposal)).toBe(true);
+  expect(
+    (await inspect("start({unsafe:false,backend:other()})")).checks.some(
+      (c) => c.status === "warn",
+    ),
+  ).toBe(false);
+  const dynamic = await inspect("dbStore({db:make()})");
+  expect(dynamic.checks.find((c) => c.source)?.detail).toContain("dbSchema");
+  expect(dynamic.checks.find((c) => c.source)?.status).toBe("skip");
+  for (const value of ["[]", "undefined", "null", "'PRIVATE_MARKER'"])
+    expect((await inspect("dbStore({db:" + value + "})")).exitCode).toBe(1);
+  expect(
+    (await inspect("function f(undefined){dbStore({db:undefined})}")).exitCode,
+  ).toBe(0);
+}, 20000);

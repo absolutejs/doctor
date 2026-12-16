@@ -43,6 +43,45 @@ function environmentKey(p: NodePath): string | undefined {
   )
     return prop.node.name;
 }
+// Recognize direct comparisons only. Never evaluate application expressions
+// or assume a local variable named process or Bun refers to the runtime.
+function productionTest(path: NodePath): boolean | undefined {
+  if (!path.isBinaryExpression()) return;
+  const { operator } = path.node;
+  if (operator !== "===" && operator !== "!==") return;
+  const left = path.get("left"),
+    right = path.get("right");
+  const value =
+    environmentKey(left) === "NODE_ENV"
+      ? right
+      : environmentKey(right) === "NODE_ENV"
+        ? left
+        : undefined;
+  if (!value?.isStringLiteral()) return;
+  return (value.node.value === "production") === (operator === "===");
+}
+function outsideProduction(path: NodePath) {
+  for (let depth = 0; depth < 24 && path.parentPath; depth++) {
+    const parent: NodePath = path.parentPath;
+    if (parent.isIfStatement() || parent.isConditionalExpression()) {
+      const expected = productionTest(parent.get("test") as NodePath);
+      if (
+        expected !== undefined &&
+        path.key === (expected ? "alternate" : "consequent")
+      )
+        return true;
+    } else if (parent.isLogicalExpression() && path.key === "right") {
+      const expected = productionTest(parent.get("left"));
+      if (
+        (parent.node.operator === "&&" && expected === false) ||
+        (parent.node.operator === "||" && expected === true)
+      )
+        return true;
+    }
+    path = parent;
+  }
+  return false;
+}
 function resolve(input: NodePath, graph?: Graph, options = false): Target {
   let path = input;
   for (let depth = 0; depth < 24; depth++) {
@@ -56,6 +95,12 @@ function resolve(input: NodePath, graph?: Graph, options = false): Target {
       continue;
     }
     if (options && environmentKey(path)) return path;
+    if (
+      options &&
+      path.isIdentifier({ name: "undefined" }) &&
+      !path.scope.getBinding("undefined")
+    )
+      return path;
     let member: string | undefined;
     if (path.isMemberExpression() && !path.node.computed) {
       const key = path.get("property");
@@ -154,6 +199,11 @@ function literal(path: Field) {
     path.isStringLiteral()
   )
     return path.node.value;
+  if (
+    path.isIdentifier({ name: "undefined" }) &&
+    !path.scope.getBinding("undefined")
+  )
+    return absent;
   if (path.isNullLiteral()) return null;
   if (path.isUnaryExpression({ operator: "-" })) {
     const arg = path.get("argument");
@@ -163,7 +213,7 @@ function literal(path: Field) {
 }
 function factory(path: Field, graph?: Graph): Factory {
   if (typeof path === "symbol") return path;
-  if (path.isNullLiteral()) return absent;
+  if (path.isNullLiteral() || literal(path) === absent) return absent;
   if (path.isCallExpression())
     return imported(path.get("callee"), graph) ?? unknown;
   return unknown;
@@ -185,6 +235,7 @@ export type ImportedCall = Reference & {
   ): string | number | boolean | null | typeof absent | typeof unknown;
   stringList?(key: string): boolean | typeof unknown | typeof absent;
   envKey?(key: string): string | undefined;
+  outsideProduction?: boolean;
   invalidOptions?: boolean;
   isArray?(key: string): boolean;
   callback?(key: string): boolean | typeof unknown | typeof absent;
@@ -323,11 +374,14 @@ function calls(
         ...fn,
         offset: path.node.start!,
         line: path.node.loc!.start.line,
+        get outsideProduction() {
+          return outsideProduction(path);
+        },
         invalidOptions:
           !!options &&
           (options.isArrayExpression() ||
             options.isFunction() ||
-            literal(options) !== unknown),
+            (literal(options) !== unknown && literal(options) !== absent)),
         literal: (key) => literal(field(options, key, graph)),
         factory: (key) => factory(value(key), graph),
         envKey(key) {

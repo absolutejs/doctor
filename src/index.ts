@@ -432,6 +432,8 @@ export function diagnose(options: Options = {}): Report {
 }
 
 export type RunOptions = Options & {
+  /** Review production-sensitive calls. Defaults to NODE_ENV === "production". */
+  production?: boolean;
   fix?: boolean;
   trackAliases?: boolean;
   dryRun?: boolean;
