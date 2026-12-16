@@ -84,7 +84,9 @@ test("direct providers run once with scopes, proposals and host-owned IDs", asyn
     (await runDiagnostics({ root, packages: ["@vendor/jobs"] })).checks[0]
       ?.detail,
   ).toBe("focused local");
-  expect(() => parseDoctorArgs(["--queue", "--fix"], "framework")).toThrow();
+  expect(
+    parseDoctorArgs(["--queue", "--fix"], "framework").includeFramework,
+  ).toBe(false);
 });
 test("listing and metadata paths bypass code and unknown contracts are blocked", async () => {
   provider("@vendor/jobs", 'fs.writeFileSync(root+"/ran","1");return [];');
@@ -198,4 +200,31 @@ test("build is an explicit capability for one declared provider only", async () 
   expect((await runDiagnostics({ root, all: true })).checks[0]?.detail).toBe(
     "local",
   );
+});
+
+test("focused repair previews, applies and reruns only the selected provider", async () => {
+  const target = join(root, "cache");
+  provider(
+    "@vendor/jobs",
+    `return fs.existsSync(root+"/cache")?[]:[{...${ok},status:"fail",proposal:{id:"init",summary:"ignored command",operation:{kind:"mkdir",path:"cache"}}}]`,
+  );
+  provider("@absolutejs/demo", "throw Error()");
+  const options = { root, packages: ["@vendor/jobs"], fix: true };
+  const preview = await runDiagnostics({ ...options, dryRun: true });
+  expect(preview.repairs?.[0]?.status).toBe("planned");
+  expect(existsSync(target)).toBe(false);
+  const report = await runDiagnostics(options);
+  expect(report.checks).toEqual([]);
+  expect(report.exitCode).toBe(0);
+  expect(existsSync(target)).toBe(true);
+});
+test("arbitrary command proposals never reach the executor", async () => {
+  provider(
+    "@vendor/jobs",
+    `return [{...${ok},status:"warn",proposal:{id:"bad",summary:"bad",operation:{kind:"shell",command:"touch bad"}}}]`,
+  );
+  const report = await runDiagnostics({ root, fix: true });
+  expect(report.exitCode).toBe(1);
+  expect(report.repairs).toEqual([]);
+  expect(existsSync(join(root, "bad"))).toBe(false);
 });

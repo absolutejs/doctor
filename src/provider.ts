@@ -4,7 +4,8 @@ import { join, resolve } from "node:path";
 import { record } from "./discover.js";
 import type { Check, RunOptions } from "./index.js";
 
-export type Proposal = { id: string; summary: string };
+import { validOperation, type Operation } from "./repairs.js";
+export type Proposal = { id: string; summary: string; operation?: Operation };
 export type Finding = {
   id: string;
   label: string;
@@ -13,6 +14,7 @@ export type Finding = {
   proposal?: Proposal;
 };
 export type ProviderContext = {
+  repairOperations?: readonly Operation["kind"][];
   root: string;
   scope: "quick" | "focused" | "all";
   capabilities: readonly ["local", "build"?];
@@ -38,7 +40,10 @@ const text = (value: unknown, limit: number): value is string =>
 function proposal(value: unknown): value is Proposal {
   return (
     record(value) &&
-    Object.keys(value).length === 2 &&
+    Object.keys(value).every((k) =>
+      ["id", "summary", "operation"].includes(k),
+    ) &&
+    (!("operation" in value) || validOperation(value.operation)) &&
     identifier(value.id) &&
     text(value.summary, 256)
   );
@@ -70,7 +75,12 @@ function decode(name: string, file: string): Check[] {
   for (const result of response) {
     const id = name + "/provider/" + result.id;
     const previous = unique.get(id);
-    if (previous && previous.status !== result.status) throw Error();
+    if (
+      previous &&
+      (previous.status !== result.status ||
+        JSON.stringify(previous.proposal) !== JSON.stringify(result.proposal))
+    )
+      throw Error();
     if (!previous) unique.set(id, { ...result, id, package: name });
   }
   return [...unique.values()];

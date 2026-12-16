@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import {
   mkdirSync,
+  readFileSync,
+  existsSync,
   mkdtempSync,
   rmSync,
   symlinkSync,
@@ -144,6 +146,24 @@ test("secret values never enter output, conditional keys and services stay unkno
     expect(run.out + run.err).not.toContain("DO_NOT_LOG_THIS_VALUE");
   }
 });
+test("manifest fixes scaffold only required missing unconditional keys", () => {
+  install(queue, {
+    env: [
+      { key: "REPAIR_KEY", description: "Required" },
+      { key: "OPTIONAL", description: "Optional", optional: true },
+      { key: "CONDITIONAL", description: "Conditional", when: "enabled" },
+    ],
+  });
+  const file = join(root, ".env.example");
+  expect(
+    JSON.parse(cli("--queue", "--fix", "--dry-run", "--json").out).repairs[0]
+      .status,
+  ).toBe("planned");
+  expect(existsSync(file)).toBe(false);
+  expect(cli("--queue", "--fix").out).toContain("APPLIED");
+  expect(readFileSync(file, "utf8")).toBe("REPAIR_KEY=\n");
+  expect(JSON.parse(cli("--queue", "--fix", "--json").out).repairs).toEqual([]);
+});
 test("unsupported, malformed and escaped manifests stay isolated", () => {
   install(custom, {}, {}, 9);
   write(join(folder(queue), "manifest.json"), "{");
@@ -169,7 +189,7 @@ test("short official selectors and exact third-party selectors are independent",
     custom,
   ]);
   expect(cli("--jobs").code).toBe(2);
-  expect(cli("--fix").code).toBe(2);
+  expect(cli("--fix").code).toBe(1);
   expect(cli("--list", "--json").code).toBe(0);
   expect(
     JSON.parse(cli("--package", custom, "--queue", "--queue", "--json").out)

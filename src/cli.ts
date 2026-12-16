@@ -7,11 +7,12 @@ import {
   formatList,
   parseDoctorArgs,
 } from "./index.js";
-const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--build]
+const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--build] [--fix [--dry-run]]
 
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors.
 --list and --metadata-only skip executable providers.
+--fix creates missing directories and blank .env.example keys. Preview with --fix --dry-run.
 --build allows one explicitly selected provider to run trusted build tools.
 Exit codes are 0 for no failures, 1 for failed checks and 2 for invalid input.`;
 const args = process.argv.slice(2);

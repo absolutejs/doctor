@@ -26,7 +26,20 @@ export type Check = {
   detail: string;
   status: "ok" | "warn" | "fail" | "skip";
 };
+import {
+  repairLocal,
+  validOperation,
+  type Operation,
+  type Repair,
+} from "./repairs.js";
+export {
+  repairLocal,
+  formatRepairs,
+  type Operation,
+  type Repair,
+} from "./repairs.js";
 export type Report = {
+  repairs?: Repair[];
   schemaVersion: 1;
   packages: PackageInfo[];
   checks: Check[];
@@ -223,15 +236,16 @@ export function diagnose(options: Options = {}): Report {
 }
 
 export type RunOptions = Options & {
+  fix?: boolean;
+  dryRun?: boolean;
+  localOperations?: readonly Operation[];
   metadataOnly?: boolean;
   build?: boolean;
   all?: boolean;
   timeoutMs?: number;
   signal?: AbortSignal;
 };
-export async function runDiagnostics(
-  options: RunOptions = {},
-): Promise<Report> {
+async function inspectProject(options: RunOptions = {}): Promise<Report> {
   if (
     options.build &&
     (options.metadataOnly ||
@@ -257,3 +271,48 @@ export async function runDiagnostics(
   return report(entries, checks);
 }
 export { format, formatList, parseDoctorArgs } from "./command.js";
+
+export async function runDiagnostics(
+  options: RunOptions = {},
+): Promise<Report> {
+  if (options.dryRun && !options.fix)
+    throw new DoctorError("--dry-run requires --fix.");
+  if (!options.fix) return inspectProject(options);
+  if (options.build || options.metadataOnly || options.all)
+    throw new DoctorError("Repairs require local diagnostics.");
+  const initial = await inspectProject(options);
+  const operations: Operation[] = options.packages?.length
+    ? []
+    : [...(options.localOperations ?? [])];
+  for (const check of initial.checks) {
+    if (check.status !== "warn" && check.status !== "fail") continue;
+    const op = check.proposal?.operation;
+    if (op) operations.push(op);
+    if (check.id === check.package + "/env/" + check.label) {
+      const env = { kind: "env-example", key: check.label } as const;
+      if (validOperation(env)) operations.push(env);
+    }
+  }
+  if (options.signal?.aborted) throw new DoctorError("Cancelled.");
+  let result = initial;
+  const repairs = await repairLocal(
+    options.root ?? process.cwd(),
+    operations,
+    !!options.dryRun,
+    async () => {
+      result = await inspectProject(options);
+      if (
+        options.signal?.aborted ||
+        result.checks.some(
+          (c) =>
+            c.status === "fail" &&
+            !initial.checks.some(
+              (old) => old.id === c.id && old.status === "fail",
+            ),
+        )
+      )
+        throw Error();
+    },
+  );
+  return { ...result, repairs };
+}

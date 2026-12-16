@@ -17,6 +17,7 @@ async function main() {
   if (provider?.contract !== 1 || typeof provider.check !== "function")
     throw Error();
   const context: ProviderContext = {
+    repairOperations: ["mkdir", "env-example"],
     root,
     scope,
     capabilities:

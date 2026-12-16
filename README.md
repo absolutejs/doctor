@@ -17,6 +17,39 @@ requires an installed `@absolutejs/queue`. Use the exact npm name after
 names have short selectors. Repeated selections are combined. An unknown
 selection fails with exit code 2.
 
+## Local repairs
+
+With Doctor 0.4 or later, use `bun run absolute-doctor --fix --dry-run` to
+preview changes and `bun run absolute-doctor --fix` to apply them. Add a
+selector such as `--queue` to restrict both checks and changes. JSON includes
+a `repairs` array with planned, applied or skipped actions. Preview leaves
+failing checks visible and retains their exit code.
+
+Doctor adds blank required, unconditional keys to `.env.example` when absent
+from the environment. It preserves existing entries and never fills in a
+secret. The environment warning stays until you configure the actual key.
+The host also supports creating missing project directories. Links and
+conflicting paths are skipped. After writes, Doctor checks the results and
+reruns diagnostics. On error it attempts to undo only its own unchanged edits.
+
+Providers can return a warning or failure with a structured proposal.
+For compatibility, check `context.repairOperations?.includes("mkdir")`
+before adding the optional operation. The other supported form is
+`{ kind: "env-example", key: "MY_API_KEY" }`.
+
+```ts
+const proposal = {
+  id: "cache",
+  summary: "Create the local cache directory",
+  operation: { kind: "mkdir", path: "cache/jobs" },
+} as const;
+```
+
+The host never executes proposal text. Providers are still trusted code and
+can have side effects even during preview. The standalone CLI never installs
+dependencies. Framework dependency alignment requires
+`absolute doctor --fix --install`.
+
 ## Manifest checks
 
 - Reads installed dependencies, dev dependencies and optional dependencies

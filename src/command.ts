@@ -1,7 +1,8 @@
 import { DoctorError, type Report, type PackageInfo } from "./index.js";
 
+import { formatRepairs } from "./repairs.js";
 export function format(report: Report) {
-  const lines: string[] = [];
+  const lines: string[] = report.repairs ? [formatRepairs(report.repairs)] : [];
   for (const pkg of report.packages) {
     lines.push(pkg.name + "@" + pkg.version);
     for (const c of report.checks)
@@ -50,8 +51,16 @@ export function formatList(list: PackageInfo[]) {
   );
 }
 
-const common = ["--build", "--list", "--json", "--all", "--metadata-only"];
-const framework = ["--framework-only", "--fix", "--types"];
+const common = [
+  "--fix",
+  "--dry-run",
+  "--build",
+  "--list",
+  "--json",
+  "--all",
+  "--metadata-only",
+];
+const framework = ["--framework-only", "--install", "--types"];
 const reserved = [...framework, "--help", "--install", "--dry-run"];
 
 export function parseDoctorArgs(
@@ -84,6 +93,18 @@ export function parseDoctorArgs(
     types = flags.has("--types"),
     fix = flags.has("--fix");
   const focused = packages.length > 0;
+  const install = flags.has("--install"),
+    dryRun = flags.has("--dry-run");
+  if ((install || dryRun) && !fix)
+    throw new DoctorError("--dry-run and --install require --fix.");
+  if (install && focused)
+    throw new DoctorError(
+      "--install is limited to framework dependency repairs.",
+    );
+  if (fix && (list || metadataOnly || flags.has("--build") || types))
+    throw new DoctorError(
+      "Choose --fix without --types, --build, --list or --metadata-only.",
+    );
   const build = flags.has("--build");
   if (build && (new Set(packages).size !== 1 || list || metadataOnly || all))
     throw new DoctorError(
@@ -91,12 +112,12 @@ export function parseDoctorArgs(
     );
   if (
     (all && (focused || metadataOnly || list)) ||
-    ((frameworkOnly || fix || types) && (list || focused || metadataOnly)) ||
+    ((frameworkOnly || types) && (list || focused || metadataOnly)) ||
     (frameworkOnly && all) ||
     (fix && all)
   )
     throw new DoctorError(
-      "Conflicting Doctor flags. Select one scope. Framework fixes and type checks require framework checks.",
+      "Conflicting Doctor flags. Select one scope. Choose one compatible scope.",
     );
   return {
     packages: [...new Set(packages)],
@@ -107,6 +128,8 @@ export function parseDoctorArgs(
     all,
     frameworkOnly,
     fix,
+    install,
+    dryRun,
     types,
     includeFramework:
       host === "framework" && !list && !metadataOnly && !focused,
