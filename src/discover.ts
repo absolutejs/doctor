@@ -1,8 +1,10 @@
+import { installation, packageName } from "./installation.js";
+export { packageName };
 import { manifestSchema } from "@absolutejs/manifest";
 import { Value } from "typebox/value";
 import type { Static } from "typebox";
 import { readFileSync, realpathSync, statSync } from "node:fs";
-import { dirname, join, resolve, sep } from "node:path";
+import { join, resolve, sep } from "node:path";
 
 type Data = Record<string, unknown>;
 type Manifest = Static<typeof manifestSchema>;
@@ -28,9 +30,6 @@ export type Entry = {
 export class DoctorError extends Error {}
 export const record = (x: unknown): x is Data =>
   !!x && typeof x === "object" && !Array.isArray(x);
-const safeName = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/i;
-export const packageName = (name: string) =>
-  name.length <= 214 && safeName.test(name);
 function read(file: string): Data | undefined {
   try {
     const stat = statSync(file);
@@ -42,16 +41,9 @@ function read(file: string): Data | undefined {
 
 // Read metadata even if a package hides package.json in its exports map.
 export function locate(root: string, name: string) {
-  if (!packageName(name)) return;
-  for (let cursor = resolve(root); ; cursor = dirname(cursor)) {
-    const path = join(cursor, "node_modules", name);
-    if (statSync(path, { throwIfNoEntry: false })) {
-      const directory = realpathSync(path);
-      const metadata = read(join(directory, "package.json"));
-      return { directory, metadata };
-    }
-    if (dirname(cursor) === cursor) return;
-  }
+  const directory = installation(root, name);
+  if (!directory) return;
+  return { directory, metadata: read(join(directory, "package.json")) };
 }
 
 function exportPath(directory: string, exports: unknown, key: string) {

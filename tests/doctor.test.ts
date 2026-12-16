@@ -679,3 +679,147 @@ test("cyclic, malformed and linked configs warn without leaking config text", ()
     check();
   }
 });
+
+test("hoisted package exports and relative preset chains use the consumer configDir per app", () => {
+  wiring();
+  const name = "@workspace/settings";
+  pkg(name, {
+    exports: {
+      "./profiles/*": {
+        import: "./wrong.json",
+        require: "./profiles/*.json",
+        default: "./wrong.json",
+      },
+    },
+  });
+  write(join(folder(name), "profiles/bun.json"), { extends: "../base" });
+  write(join(folder(name), "base.json"), {
+    compilerOptions: { paths: { "@/*": ["${configDir}/src/*"] } },
+  });
+  for (const [app, fn] of [
+    ["one", "jobs"],
+    ["two", "mailer"],
+  ] as const) {
+    write(join(root, app, "tsconfig.json"), {
+      extends: name + "/profiles/bun",
+    });
+    write(
+      join(root, app, "src/plugin.ts"),
+      "export {useJobs as apply} from '@absolutejs/queue';export {" +
+        fn +
+        " as make} from '@vendor/jobs'",
+    );
+    write(
+      join(root, app, "main.ts"),
+      "import {apply,make} from '@/plugin';apply({store:make()})",
+    );
+  }
+  const result = cli("--queue", "--json");
+  const checks = JSON.parse(result.out).checks;
+  expect(checks.filter((c: { source?: unknown }) => c.source)).toMatchObject([
+    { status: "ok", source: { file: "one/main.ts" } },
+    { status: "fail", source: { file: "two/main.ts" } },
+  ]);
+  expect(checks.at(-1)).toMatchObject({
+    status: "warn",
+    label: "Inherited aliases",
+  });
+  expect(result.out).not.toContain("/source/partial");
+});
+
+test("installed defaults, tsconfig fields, nested dependencies and local overrides", () => {
+  wiring();
+  pkg("shared", { tsconfig: "./settings.json" });
+  pkg("base");
+  write(join(folder("base"), "tsconfig.json"), {
+    compilerOptions: { paths: { "#db": ["./wrong"] } },
+  });
+  const inner = join(folder("shared"), "node_modules/base");
+  write(join(inner, "package.json"), { name: "base", version: "2.0.0" });
+  write(join(inner, "tsconfig.json"), {
+    compilerOptions: { paths: { "#db": ["./db"] } },
+  });
+  write(join(folder("shared"), "settings.json"), { extends: "base" });
+  write(join(root, "tsconfig.json"), {
+    extends: "shared",
+    compilerOptions: { baseUrl: "src" },
+  });
+  write(join(root, "src/db.ts"), "export {jobs as make} from '@vendor/jobs'");
+  write(
+    join(root, "src/wrong.ts"),
+    "export {mailer as make} from '@vendor/jobs'",
+  );
+  write(
+    join(root, "app.ts"),
+    imports + "import {make} from '#db';apply({store:make()})",
+  );
+  const run = () => cli("--queue", "--json");
+  expect(run().out).toContain("/source/preset");
+  write(join(root, "tsconfig.json"), {
+    extends: ["shared", "./override.json"],
+    compilerOptions: { baseUrl: "src" },
+  });
+  write(join(root, "override.json"), {
+    compilerOptions: { paths: { "#db": ["./wrong"] } },
+  });
+  const result = run();
+  expect(result.code).toBe(1);
+  expect(result.out).not.toContain("/source/preset");
+});
+
+test("linked workspace presets support explicit JSON subpaths without importing code", () => {
+  wiring();
+  const name = "@team/tsconfig",
+    dir = join(temp, "packages/tsconfig");
+  write(join(dir, "package.json"), { name, main: "index.js" });
+  write(join(dir, "index.js"), "throw Error('PRIVATE_MARKER')");
+  write(join(dir, "server.json"), {
+    compilerOptions: { baseUrl: "${configDir}/src", paths: { "~/*": ["./*"] } },
+  });
+  mkdirSync(dirname(folder(name)), { recursive: true });
+  symlinkSync(
+    dir,
+    folder(name),
+    process.platform === "win32" ? "junction" : "dir",
+  );
+  write(join(root, "tsconfig.json"), { extends: name + "/server.json" });
+  write(
+    join(root, "src/options.ts"),
+    "import {jobs} from '@vendor/jobs';export default {store:jobs()};",
+  );
+  write(
+    join(root, "main.ts"),
+    imports + "import opts from '~/options';apply(opts)",
+  );
+  const result = cli("--queue", "--json");
+  expect(result.out).not.toContain("PRIVATE_MARKER");
+  expect(
+    JSON.parse(result.out).checks.find((c: { source?: unknown }) => c.source),
+  ).toMatchObject({ status: "ok", source: { factory: "jobs" } });
+});
+
+test("blocked exports, escapes, missing packages and preset cycles stay incomplete", () => {
+  wiring();
+  pkg("private-config", { exports: { ".": "./public.json" } });
+  write(join(folder("private-config"), "hidden.json"), {});
+  pkg("escape", { tsconfig: "../outside.json" });
+  write(join(temp, "node_modules/outside.json"), {});
+  pkg("loop");
+  write(join(folder("loop"), "tsconfig.json"), { extends: "loop" });
+  const specs = ["private-config/hidden.json", "escape", "loop", "missing"];
+  if (process.platform !== "win32") {
+    pkg("linked");
+    symlinkSync(
+      join(temp, "node_modules/outside.json"),
+      join(folder("linked"), "tsconfig.json"),
+    );
+    specs.push("linked");
+  }
+  for (const spec of specs) {
+    write(join(root, "tsconfig.json"), { extends: spec });
+    write(join(root, "main.ts"), imports + "apply({store:drivers.mailer()})");
+    const run = cli("--queue", "--json");
+    expect(run.code).toBe(0);
+    expect(run.out).toContain("/source/partial");
+  }
+}, 20000);

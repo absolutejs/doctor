@@ -212,6 +212,7 @@ function moduleExports(file: string, code: string, graph: Graph): Exports {
 function moduleGraph(
   files: Map<string, string>,
   locate: ReturnType<typeof projectModules>,
+  inherited: () => void,
   incomplete: () => void,
   signal?: AbortSignal,
 ): Graph {
@@ -230,7 +231,7 @@ function moduleGraph(
           incomplete();
           return;
         }
-        const next = locate(file, from);
+        const next = locate(file, from, inherited);
         if (next === null)
           return name === "default"
             ? undefined
@@ -351,6 +352,7 @@ export function scanCalls(
     blocked = new Set<string>();
   let truncated = false;
   let configIssues = 0;
+  let presetWarning: string | undefined;
   const directories = [root];
   let entries = 0,
     bytes = 0,
@@ -366,7 +368,8 @@ export function scanCalls(
       continue;
     }
     for (const entry of children) {
-      if (signal?.aborted) return { skipped, truncated: true, configIssues };
+      if (signal?.aborted)
+        return { skipped, truncated: true, configIssues, presetWarning };
       if (++entries > 50000) {
         truncated = true;
         break walk;
@@ -434,7 +437,8 @@ export function scanCalls(
   const users = new Map<string, string[]>();
   let edges = 0;
   for (const [file, code] of files) {
-    if (signal?.aborted) return { skipped, truncated: true, configIssues };
+    if (signal?.aborted)
+      return { skipped, truncated: true, configIssues, presetWarning };
     if (matches(code)) selected.add(file);
     else if (options.followImports) {
       for (const match of code.matchAll(
@@ -459,13 +463,18 @@ export function scanCalls(
         files,
         locate,
         () => {
+          presetWarning =
+            "The scan followed a TypeScript alias inherited from a package preset. Verify it in Bun. If resolution fails, declare the alias in the app config.";
+        },
+        () => {
           truncated = true;
         },
         signal,
       )
     : undefined;
   for (const [file, code] of files) {
-    if (signal?.aborted) return { skipped, truncated: true, configIssues };
+    if (signal?.aborted)
+      return { skipped, truncated: true, configIssues, presetWarning };
     if (!selected.has(file)) continue;
     const path = relative(root, file).split(sep).join("/");
     const safe = path.replace(
@@ -497,10 +506,11 @@ export function scanCalls(
         graph,
       );
     } catch (e) {
-      if (e === stop) return { skipped, truncated: true, configIssues };
+      if (e === stop)
+        return { skipped, truncated: true, configIssues, presetWarning };
       if (callbackError) throw e;
       skipped++;
     }
   }
-  return { skipped, truncated, configIssues };
+  return { skipped, truncated, configIssues, presetWarning };
 }

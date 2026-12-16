@@ -1,3 +1,4 @@
+import { packageFile, preset } from "./presets.js";
 import { lstatSync, readFileSync } from "node:fs";
 import { dirname, join, relative, isAbsolute, sep } from "node:path";
 
@@ -28,7 +29,12 @@ type Rule = {
   exact: boolean;
   targets: string[];
 };
-type Config = { base?: string; paths?: { dir: string; rules: Rule[] } };
+type Config = {
+  consumer?: string;
+  base?: string;
+  presetBase?: boolean;
+  paths?: { preset: boolean; dir: string; rules: Rule[] };
+};
 function rules(paths: unknown): Rule[] {
   if (!record(paths) || Object.keys(paths).length > 256) throw Error();
   return Object.entries(paths)
@@ -63,7 +69,8 @@ function rules(paths: unknown): Rule[] {
     );
 }
 
-// Configs are read only from regular JSON files inventoried by the project walk.
+// Application files come only from the project walk. Package presets may
+// contribute JSON settings, never additional application source.
 // A child inherits the paths declaration's directory unless baseUrl overrides it.
 export function projectModules(
   root: string,
@@ -77,14 +84,11 @@ export function projectModules(
   const byDir = new Map<string, Config | null>();
   let bytes = 0,
     attempts = 0;
-  function load(file: string, depth = 0): Config {
-    if (depth >= 12 || !json.has(file)) throw Error();
-    if (configs.has(file)) {
-      const known = configs.get(file);
-      if (!known) throw Error();
-      return known;
-    }
-    configs.set(file, null); // also breaks extends cycles
+  const documents = new Map<string, Record<string, unknown>>();
+  let requests = 0;
+  function read(file: string) {
+    const cached = documents.get(file);
+    if (cached) return cached;
     const stat = lstatSync(file);
     if (
       !stat.isFile() ||
@@ -94,23 +98,39 @@ export function projectModules(
       throw Error();
     const raw: unknown = Bun.JSONC.parse(readFileSync(file, "utf8"));
     if (!record(raw)) throw Error();
+    documents.set(file, raw);
+    return raw;
+  }
+  function load(file: string, depth = 0, boundary?: string): Config {
+    if (++requests > 4096 || depth >= 12 || (!boundary && !json.has(file)))
+      throw Error();
+    const key = (boundary ?? "") + "\0" + file;
+    if (configs.has(key)) {
+      const known = configs.get(key);
+      if (!known) throw Error();
+      return known;
+    }
+    configs.set(key, null);
+    const raw = read(file);
     const dir = dirname(file);
     let config: Config = {};
     if (raw.extends !== undefined) {
       const parents = Array.isArray(raw.extends) ? raw.extends : [raw.extends];
       if (parents.length > 12) throw Error();
       for (const parent of parents) {
-        if (
-          typeof parent !== "string" ||
-          !relativeImport(parent) ||
-          !safe(parent)
-        )
-          throw Error();
-        const path = join(dir, parent);
-        Object.assign(
-          config,
-          load(json.has(path) ? path : path + ".json", depth + 1),
-        );
+        if (typeof parent !== "string" || !safe(parent)) throw Error();
+        if (relativeImport(parent)) {
+          const path = join(dir, parent);
+          const next = boundary
+            ? packageFile(boundary, path)
+            : json.has(path)
+              ? path
+              : path + ".json";
+          Object.assign(config, load(next, depth + 1, boundary));
+        } else {
+          const next = preset(dir, parent, read);
+          Object.assign(config, load(next.file, depth + 1, next.boundary));
+        }
       }
     }
     const options =
@@ -119,12 +139,22 @@ export function projectModules(
     if (options.baseUrl !== undefined) {
       if (typeof options.baseUrl !== "string" || !safe(options.baseUrl))
         throw Error();
-      config.base = join(dir, options.baseUrl);
+      config.presetBase = !!boundary;
+      config.base = template(options.baseUrl)
+        ? options.baseUrl
+        : join(dir, options.baseUrl);
     }
     if (options.paths !== undefined)
-      config.paths = { dir, rules: rules(options.paths) };
-    configs.set(file, config);
+      config.paths = { preset: !!boundary, dir, rules: rules(options.paths) };
+    configs.set(key, config);
     return config;
+  }
+  // Expand configDir at the consuming project, never in the shared cache.
+  function template(value: string) {
+    return /^\$\{configDir\}(?:\/|$)/i.test(value);
+  }
+  function expand(value: string, dir: string) {
+    return join(dir, value.slice("${configDir}".length));
   }
   function nearest(dir: string): Config | null {
     const visited: string[] = [];
@@ -140,7 +170,7 @@ export function projectModules(
         .find((f) => json.has(f) || blocked.has(f));
       if (file) {
         try {
-          found = load(file);
+          found = { ...load(file), consumer: dir };
         } catch {
           invalidConfig();
           found = null;
@@ -191,12 +221,20 @@ export function projectModules(
     }
     return found;
   }
-  return (file: string, from: string): string | null | undefined => {
+  return (
+    file: string,
+    from: string,
+    inherited?: () => void,
+  ): string | null | undefined => {
     if (!from || !safe(from)) return;
     const dir = dirname(file);
     if (relativeImport(from)) return candidate(join(dir, from)) ?? undefined;
     const config = nearest(dir);
     if (!config) return;
+    const base =
+      config.base && template(config.base)
+        ? expand(config.base, config.consumer!)
+        : config.base;
     const paths = config.paths;
     if (paths) {
       const rule = paths.rules.find((r) =>
@@ -214,12 +252,28 @@ export function projectModules(
         for (const target of rule.targets) {
           const value = target.replace("*", () => capture);
           if (!safe(value)) return;
-          const result = candidate(join(config.base ?? paths.dir, value));
+          const result = candidate(
+            template(value)
+              ? expand(value, config.consumer!)
+              : join(base ?? paths.dir, value),
+          );
+          if (
+            result &&
+            (paths.preset || (!template(value) && config.presetBase))
+          )
+            inherited?.();
           if (result !== null) return result;
         }
       }
     }
-    if (config.base) return candidate(join(config.base, from));
+    if (base) {
+      const rel = relative(root, base);
+      if (!isAbsolute(rel) && rel !== ".." && !rel.startsWith(".." + sep)) {
+        const result = candidate(join(base, from));
+        if (result && config.presetBase) inherited?.();
+        return result;
+      }
+    }
     return null;
   };
 }

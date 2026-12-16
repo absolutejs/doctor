@@ -244,6 +244,14 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
     { followImports: true },
   );
   for (const pkg of participants) {
+    if (result.presetWarning && observed.has(pkg))
+      checks.push({
+        id: pkg + "/source/preset",
+        package: pkg,
+        label: "Inherited aliases",
+        status: "warn",
+        detail: result.presetWarning,
+      });
     if (result.truncated || result.skipped)
       checks.push({
         id: pkg + "/source/partial",
@@ -251,7 +259,7 @@ export function wiring(all: Entry[], selected: Entry[], options: RunOptions) {
         label: "Source coverage",
         status: "warn",
         detail: result.configIssues
-          ? "Incomplete scan. Check tsconfig.json or jsconfig.json for invalid paths or unsupported extends. Doctor follows only relative config files inside the scanned project."
+          ? "Incomplete scan. Check tsconfig.json or jsconfig.json for invalid paths or unsupported extends. Check that inherited JSON presets are installed and exported."
           : "Incomplete scan. Some files could not be parsed or a scan limit was reached.",
       });
     else if (!observed.has(pkg) && options.packages?.length)

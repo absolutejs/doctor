@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Read installed JSON presets for TypeScript path aliases and return a presetWarning when Bun resolution needs verification.",
+					"symbols": [
+						"scanCalls"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.9.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Resolve local TypeScript and JavaScript path aliases during project scans and report configuration issues in configIssues.",
 					"symbols": [
 						"scanCalls"

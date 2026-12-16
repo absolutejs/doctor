@@ -216,7 +216,7 @@ voice(speech);
 The report points to the host call in `server.ts`. Doctor checks the adapter
 installation from `speech.ts`. It only follows files included in the scan.
 
-Doctor 0.8 uses the nearest `tsconfig.json` or `jsconfig.json` for each
+Doctor 0.9 uses the nearest `tsconfig.json` or `jsconfig.json` for each
 importing file. With the following config, `import { speech } from "@/speech"`
 can find `src/speech.ts`.
 
@@ -231,11 +231,37 @@ can find `src/speech.ts`.
 
 Exact keys take precedence, followed by the longest matching wildcard prefix.
 Targets are tried in order. A missing target allows a fallback. An ambiguous
-or excluded target stops resolution. Local relative `extends` entries can
-inherit settings, including ordered arrays. Doctor warns on invalid or
-unsupported configs, including package-based `extends`, and skips affected
-bare imports. No compiler plugins run. Config reads are limited to 256 KiB
-per file and 2 MiB total, with up to 12 levels of inheritance.
+or excluded target stops resolution.
+
+### Shared TypeScript presets
+
+Doctor follows local and installed JSON presets, including ordered arrays.
+For example, an app can inherit team defaults and set its own aliases.
+
+```json
+{
+  "extends": ["@team/config/bun.json", "./project.json"],
+  "compilerOptions": { "paths": { "@/*": ["./src/*"] } }
+}
+```
+
+The scan looks up each package from the config that references it. This
+includes hoisted dependencies and linked workspaces. It respects JSON
+exports, the package's `tsconfig` field and the default `tsconfig.json`.
+Relative parents of a package preset must stay inside that package. Doctor
+expands `${configDir}` using each consuming project's config directory.
+Source files still have to be inside the scanned project.
+
+An inherited alias is evidence of TypeScript wiring. Bun may resolve it
+differently. Doctor warns when it follows one. If Bun cannot load the
+module, declare the mapping in the app's own config. Providers can show
+the optional `presetWarning` returned by `scanCalls`.
+
+Missing, inaccessible, cyclic or unsupported presets produce a coverage
+warning. Doctor skips affected bare imports. It never installs presets
+or executes compiler plugins. Presets and package metadata share the
+256 KiB per-file and 2 MiB total config limits, with up to 12 levels of
+inheritance.
 
 Ambiguous paths, export stars, cycles, dynamic imports, later
 spreads and wrappers can leave selection unknown. This is static evidence.
