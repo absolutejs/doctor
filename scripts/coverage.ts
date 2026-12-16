@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { discover, type Entry } from "../src/discover";
 import { diagnose } from "../src/index";
 import { builtIns, bindings } from "../src/bindings";
-import { wiring } from "../src/wiring";
+import { wiring, isValue } from "../src/wiring";
 import { valid } from "semver";
 
 const docs = join(import.meta.dir, "../docs");
@@ -50,6 +50,12 @@ function probe(root: string, all: Entry[], entry: Entry) {
       JSON.stringify(s.configPath === "$self" ? slot : s.configPath) +
       ":custom()",
   );
+  const values = new Set(
+    manifest.implements
+      ?.filter(isValue)
+      .map((i) => JSON.stringify([i.from, i.factory])),
+  );
+  const rules = bindings(entry);
   const body = [...imports.values()]
     .map(
       ([from, name], i) =>
@@ -59,11 +65,29 @@ function probe(root: string, all: Entry[], entry: Entry) {
         i +
         "} from " +
         JSON.stringify(from) +
-        "; check" +
-        i +
-        "({" +
-        keys.join(",") +
-        "});",
+        ";" +
+        (values.has(JSON.stringify([from, name]))
+          ? "const reference" + i + "=check" + i + ";"
+          : "check" +
+            i +
+            "({" +
+            keys.join(",") +
+            "});" +
+            [...(rules.get(JSON.stringify([from, name]))?.methods ?? [])]
+              .map(
+                ([method, spec]) =>
+                  "check" +
+                  i +
+                  "({})." +
+                  method +
+                  "(" +
+                  [
+                    "undefined,".repeat(spec.argument),
+                    spec.fields ? "{field:custom()}" : "custom()",
+                  ].join("") +
+                  ");",
+              )
+              .join("")),
     )
     .join("\n");
   writeFileSync(join(root, "probe.ts"), body);
@@ -73,7 +97,14 @@ function probe(root: string, all: Entry[], entry: Entry) {
   return [
     ...new Set(
       checks.flatMap(({ source: s }) =>
-        s ? [s.kind === "slot" ? s.api + "." + s.slot : s.factory! + "()"] : [],
+        s
+          ? [
+              s.kind === "slot"
+                ? s.api + "." + s.slot
+                : s.factory! +
+                  (values.has(JSON.stringify([s.from, s.factory])) ? "" : "()"),
+            ]
+          : [],
       ),
     ),
   ].sort();
@@ -105,6 +136,7 @@ export function measure(root: string) {
         (id) => id.startsWith(part + "/") || id.includes("/" + part + "/"),
       ).length;
     const slots = Object.keys(m.slots ?? {}).sort();
+    const values = m.implements?.filter(isValue).length ?? 0;
     return {
       name: info.name,
       version: info.version,
@@ -123,6 +155,7 @@ export function measure(root: string) {
       services: count("service"),
       slots,
       implementations: m.implements?.length ?? 0,
+      ...(values ? { values } : {}),
       provider: info.provider?.contract ?? null,
       source: probe(root, all, entry),
     };
@@ -139,7 +172,10 @@ export function render(rows: Rows) {
       r.conditional ? "conditional " + r.conditional : "",
       r.services ? "services " + r.services : "",
       r.slots.length ? "slots " + r.slots.length : "",
-      r.implementations ? "factories " + r.implementations : "",
+      r.implementations > (r.values ?? 0)
+        ? "factories " + (r.implementations - (r.values ?? 0))
+        : "",
+      r.values ? "values " + r.values : "",
     ]
       .filter(Boolean)
       .join(", ") || "manifest";
@@ -158,7 +194,7 @@ export function render(rows: Rows) {
       count((r) => r.conditional) +
       " with conditional environment requirements.",
     "",
-    "All names use the @absolutejs scope. Counts describe checks or declarations, never successful app configuration. Conditional entries can be skipped. Services are advisory. Source lists contain detected factory calls and host slots. A dash means no shared source evidence in this probe. Providers are checked for presence only.",
+    "All names use the @absolutejs scope. Counts describe checks or declarations, never successful app configuration. Conditional entries can be skipped. Services are advisory. Source lists contain detected factory calls, exported adapter values and host slots. A dash means no shared source evidence in this probe. Providers are checked for presence only.",
     "",
     "| Package | Version | Metadata | Shared source probe | Provider |",
     "| --- | --- | --- | --- | --- |",

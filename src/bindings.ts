@@ -9,7 +9,11 @@ import { factoryKey, type SelfRule } from "./self.js";
 import type { Check } from "./index.js";
 
 const identifier = /^[A-Za-z_$][A-Za-z_$0-9]{0,79}$/;
+export type Method = { slot: string; argument: number; fields: boolean };
+export type Conflict = { path: string; equals: string };
 type Binding = {
+  methods: Map<string, Method>;
+  optional: Map<string, { key: string; conflict?: Conflict }>;
   productionFlags: string[];
   inputs: Map<string, string>;
   entry: Entry;
@@ -66,6 +70,52 @@ export function bindings(entry: Entry) {
           )
             inputs.set(slot, key);
         }
+      const methods: Binding["methods"] = new Map(),
+        optional: Binding["optional"] = new Map();
+      const declared = record(rules.methods) && rules.methods[name];
+      if (record(declared))
+        for (const [method, spec] of Object.entries(declared).slice(0, 16)) {
+          if (
+            identifier.test(method) &&
+            record(spec) &&
+            typeof spec.slot === "string" &&
+            identifier.test(spec.slot) &&
+            entry.manifest.slots?.[spec.slot]?.configPath === "$self" &&
+            typeof spec.argument === "number" &&
+            Number.isInteger(spec.argument) &&
+            spec.argument >= 0 &&
+            spec.argument < 8
+          )
+            methods.set(method, {
+              slot: spec.slot,
+              argument: spec.argument,
+              fields: spec.fields === true,
+            });
+        }
+      const extras = record(rules.optionalInputs) && rules.optionalInputs[name];
+      if (record(extras))
+        for (const [slot, spec] of Object.entries(extras).slice(0, 16)) {
+          if (
+            !identifier.test(slot) ||
+            entry.manifest.slots?.[slot]?.configPath !== "$self" ||
+            !record(spec) ||
+            typeof spec.key !== "string" ||
+            !identifier.test(spec.key)
+          )
+            continue;
+          const c = spec.unavailableWhen;
+          const conflict =
+            record(c) &&
+            typeof c.path === "string" &&
+            c.path.length <= 161 &&
+            c.path.split(".").length <= 2 &&
+            c.path.split(".").every((p) => identifier.test(p)) &&
+            typeof c.equals === "string" &&
+            identifier.test(c.equals)
+              ? { path: c.path, equals: c.equals }
+              : undefined;
+          optional.set(slot, { key: spec.key, conflict });
+        }
       const flags =
         record(rules.productionFlags) && rules.productionFlags[name];
       const productionFlags = Array.isArray(flags)
@@ -82,6 +132,8 @@ export function bindings(entry: Entry) {
         : [];
       result.set(JSON.stringify([entry.info.name + path.slice(1), name]), {
         entry,
+        methods,
+        optional,
         productionFlags,
         environment,
         inputs,
@@ -140,12 +192,29 @@ function inspectSettings(
   settings: unknown,
   call: ImportedCall,
   loc: SourceLocation,
+  prefix = "",
 ) {
   const checks: Check[] = [];
 
   if (!record(settings) || !record(settings.properties)) return checks;
-  for (const [key, spec] of Object.entries(settings.properties).slice(0, 64)) {
-    if (!identifier.test(key) || !record(spec)) continue;
+  for (const [field, spec] of Object.entries(settings.properties).slice(
+    0,
+    64,
+  )) {
+    if (!identifier.test(field) || !record(spec)) continue;
+    const key = prefix + field;
+    if (
+      !prefix &&
+      Array.isArray(spec.anyOf) &&
+      spec.anyOf.length === 2 &&
+      spec.anyOf.some((v) => record(v) && v.const === false) &&
+      call.literal(key) === unknown
+    ) {
+      const nested = spec.anyOf.find((v) => record(v) && v.type === "object");
+      if (nested)
+        checks.push(...inspectSettings(name, nested, call, loc, key + "."));
+      if (checks.length >= 96) return checks.slice(0, 96);
+    }
     const numeric = spec.type === "number" || spec.type === "integer";
     const choices =
       Array.isArray(spec.anyOf) &&
@@ -300,7 +369,17 @@ export function inspectSelf(
     if (v === unknown && !call.isArray?.(key)) unresolved.push(key);
     else invalid.push(key + " needs a client");
   }
-  const review = production && rule.ephemeral && !call.outsideProduction;
+  if (
+    rule.distinctClients &&
+    rule.clients.some((a, i) =>
+      rule.clients.slice(i + 1).some((b) => call.sameBinding?.(a, b)),
+    )
+  )
+    invalid.push("Use distinct clients for " + rule.clients.join(" and "));
+  const review =
+    production &&
+    (rule.ephemeral || rule.processLocal) &&
+    !call.outsideProduction;
   const check: Check = {
     id: pkg + "/source/" + loc.id + (pkg !== owner ? "/" + rule.slot : ""),
     package: pkg,
@@ -316,7 +395,9 @@ export function inspectSelf(
       ...invalid,
       ...(review
         ? [
-            "In-memory data is process-local and lost on restart. Check whether this call runs in production and select a persistent store if needed",
+            rule.processLocal
+              ? "This bus reaches only this process. Across replicas use a shared bus and a unique stable instanceId per engine"
+              : "In-memory data is process-local and lost on restart. Check whether this call runs in production and select a persistent store if needed",
           ]
         : []),
       ...(rule.migrationExport

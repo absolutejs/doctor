@@ -452,6 +452,21 @@ Doctor checks simple literals and direct references to declared environment
 keys. A factory call establishes construction. An input check separately
 establishes whether a known factory matches the requested contract.
 
+## Checking Sync before scaling out
+
+Use Doctor 0.17 or AbsoluteJS beta.533 with Sync 4.0.2 or later.
+
+```sh
+absolute doctor --sync --production
+absolute-doctor --sync --production --json
+```
+
+A process-local bus can connect engines inside one process. If you run multiple
+replicas, connect them to the same shared bus. Doctor checks the bus contract,
+client wiring and CRDT exports without opening a connection. It cannot count
+replicas or verify live delivery. See the [Sync review](docs/sync-review.md)
+for the checks and a deployment test.
+
 ## Reviewing persistence before deployment
 
 Use Doctor 0.16 or AbsoluteJS beta.532 with a package selector or `--all`.

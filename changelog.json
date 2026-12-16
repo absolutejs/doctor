@@ -6,6 +6,22 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check engine method arguments, adapter values and cross-process bus wiring.",
+					"symbols": [
+						"runDiagnostics",
+						"ImportedCall",
+						"Reference",
+						"scanCalls"
+					]
+				}
+			],
+			"date": "2026-12-16",
+			"version": "0.17.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review production memory stores, database wiring, migration exports and development flags.",
 					"symbols": [
 						"runDiagnostics",

@@ -10,6 +10,8 @@ export type SelfRule = {
   factory: string;
   slot?: string;
   ephemeral: boolean;
+  processLocal: boolean;
+  distinctClients: boolean;
   migrationExport?: string;
   optionalStrings: string[];
   optionalCallbacks: string[];
@@ -110,6 +112,8 @@ export function selfRules(entry: Entry) {
       from,
       factory: name,
       contract: declared?.contract ?? implementation!.contract,
+      processLocal: spec.processLocal === true,
+      distinctClients: spec.distinctClients === true,
       ephemeral: spec.ephemeral === true,
       ...(typeof spec.migrationExport === "string" &&
       identifier.test(spec.migrationExport)

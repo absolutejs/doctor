@@ -1697,3 +1697,50 @@ test("production review is opt-in, scoped, bounded and read-only", async () => {
     (await inspect("function f(undefined){dbStore({db:undefined})}")).exitCode,
   ).toBe(0);
 }, 20000);
+
+test("only declared receiver methods accept adapter values through module aliases", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  install(
+    queue,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract: 1,
+          calls: { ".": ["make"] },
+          methods: {
+            make: {
+              attach: { slot: "store", argument: 1, fields: true },
+              bad: { slot: "store", argument: -1 },
+            },
+          },
+        },
+      },
+    },
+  );
+  extend(queue, { slots: { store: { ...store, configPath: "$self" } } });
+  install(custom);
+  extend(custom, {
+    implements: [
+      {
+        ...adapter,
+        requires: {},
+        wiring: { code: "jobs", imports: [{ from: custom, names: ["jobs"] }] },
+      },
+    ],
+  });
+  write(
+    join(root, "api.ts"),
+    "export {jobs as value} from '@vendor/jobs';import {make} from '@absolutejs/queue';export const engine=make({})",
+  );
+  write(
+    join(root, "index.ts"),
+    "import {engine as e,value} from './api';const alias=e;alias.attach('PRIVATE_MARKER',{a:value,b:value()});e.bad();other.attach();{const e=unknown();e.attach()}",
+  );
+  const r = await runDiagnostics({ root, packages: [queue], envKeys: [] });
+  expect(JSON.stringify(r)).not.toContain("PRIVATE_MARKER");
+  expect(
+    r.checks.filter((c) => c.source?.slot === "store").map((c) => c.status),
+  ).toEqual(["ok", "fail"]);
+});

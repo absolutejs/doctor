@@ -55,7 +55,8 @@ separately because those packages handle their own host checks.
   consumer after changing direct factory detection or storage manifests.
 - **Commerce and Commerce Barcodes** have a [provider review](commerce-review.md).
 - **Policy, Outcomes and Agent Reputation** have a [persistence review](persistence-review.md).
-- **Other hosts needing inspection** include Discover, Engagement and Sync.
+- **Sync** has a [cluster bus and CRDT review](sync-review.md).
+- **Other hosts needing inspection** include Discover and Engagement.
   Their first probe yielded no direct host slot result. Check recipe
   shape and actual usage before deciding whether a source rule is appropriate.
 - **Queue and Compute**, payments, AI and Voice, messaging, deployment,

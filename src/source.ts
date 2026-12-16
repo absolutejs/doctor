@@ -167,11 +167,7 @@ function imported(input: NodePath, graph?: Graph) {
 const unknown = Symbol("unknown");
 const absent = Symbol("absent");
 type Field = NodePath | typeof unknown | typeof absent;
-function field(
-  options: NodePath | undefined,
-  key: string,
-  graph?: Graph,
-): Field {
+function rawField(options: NodePath | undefined, key: string): Field {
   if (!options?.isObjectExpression()) return unknown;
   for (const prop of options.get("properties").reverse()) {
     if (prop.node.type === "SpreadElement" || prop.node.computed)
@@ -185,11 +181,44 @@ function field(
           : null) !== key
     )
       continue;
-    return prop.isObjectProperty()
-      ? (unwrap(prop.get("value"), graph) ?? unknown)
-      : unknown;
+    return prop.isObjectProperty() ? prop.get("value") : unknown;
   }
   return absent;
+}
+function field(
+  options: NodePath | undefined,
+  key: string,
+  graph?: Graph,
+): Field {
+  const item = rawField(options, key);
+  return typeof item === "symbol" ? item : (unwrap(item, graph) ?? unknown);
+}
+function clientBinding(input: Field) {
+  let p = input;
+  for (let i = 0; i < 16 && typeof p !== "symbol" && p.isIdentifier(); i++) {
+    const binding = p.scope.getBinding(p.node.name);
+    if (!binding?.constant || binding.constantViolations.length) return;
+    if (
+      binding.kind === "const" &&
+      binding.path.isVariableDeclarator() &&
+      binding.path.get("id").isIdentifier()
+    ) {
+      const init = binding.path.get("init");
+      if (init.isIdentifier()) {
+        p = init;
+        continue;
+      }
+    }
+    return binding;
+  }
+}
+function adapter(input: Field, graph?: Graph): Factory {
+  if (typeof input === "symbol") return input;
+  const target = resolve(input, graph);
+  if (target && "from" in target) return { ...target, asValue: true };
+  const p = target ?? input;
+  if (literal(p) !== unknown || p.isArrayExpression()) return absent;
+  return factory(p, graph);
 }
 function literal(path: Field) {
   if (typeof path === "symbol") return path;
@@ -221,6 +250,7 @@ function factory(path: Field, graph?: Graph): Factory {
 
 export { absent, unknown };
 export type Reference = {
+  asValue?: boolean;
   from: string;
   name: string;
   /** File containing the package import during project scans. */
@@ -228,6 +258,10 @@ export type Reference = {
 };
 export type Factory = Reference | typeof absent | typeof unknown;
 export type ImportedCall = Reference & {
+  method?: string;
+
+  sameBinding?(a: string, b: string): boolean;
+  argumentAdapters?(index: number, fields: boolean): Factory[];
   offset: number;
   line: number;
   literal(
@@ -347,18 +381,59 @@ function moduleGraph(
   };
   return graph;
 }
+type ScanOptions = {
+  followImports?: boolean;
+  methods?: ReadonlySet<string>;
+  values?: ReadonlySet<string>;
+};
 function calls(
   file: string,
   code: string,
   onCall: (call: ImportedCall) => void,
   graph?: Graph,
+  scan?: ScanOptions,
 ) {
   const ast = parseSource(file, code);
   graph?.origins.set(ast.program, file);
   traverse(ast, {
+    VariableDeclarator(path) {
+      if (!scan?.values?.size) return;
+      const init = path.get("init");
+      if (!init.isIdentifier() && !init.isMemberExpression()) return;
+      if (graph) graph.uses = new Set();
+      const ref = imported(init, graph);
+      if (ref && scan.values.has(JSON.stringify([ref.from, ref.name])))
+        onCall({
+          ...ref,
+          asValue: true,
+          offset: init.node.start!,
+          line: init.node.loc!.start.line,
+          literal: () => unknown,
+          factory: () => unknown,
+          factories: () => [unknown],
+        });
+    },
     CallExpression(path) {
       if (graph) graph.uses = new Set();
-      const fn = imported(path.get("callee"), graph);
+      const callee = path.get("callee");
+      let fn = imported(callee, graph);
+      let method: string | undefined;
+      let location: NodePath["node"] = path.node;
+      if (
+        !fn &&
+        scan?.methods?.size &&
+        callee.isMemberExpression() &&
+        !callee.node.computed
+      ) {
+        const prop = callee.get("property");
+        if (!prop.isIdentifier() || !scan.methods.has(prop.node.name)) return;
+        const receiver = resolve(callee.get("object"), graph);
+        if (!receiver || "from" in receiver || !receiver.isCallExpression())
+          return;
+        fn = imported(receiver.get("callee"), graph);
+        method = prop.node.name;
+        location = prop.node;
+      }
       if (!fn) return;
       const first = path.get("arguments")[0];
       const options = first && unwrap(first, graph);
@@ -372,8 +447,9 @@ function calls(
               : field(options, key, graph);
       const call: ImportedCall = {
         ...fn,
-        offset: path.node.start!,
-        line: path.node.loc!.start.line,
+        method,
+        offset: location.start!,
+        line: location.loc!.start.line,
         get outsideProduction() {
           return outsideProduction(path);
         },
@@ -382,8 +458,60 @@ function calls(
           (options.isArrayExpression() ||
             options.isFunction() ||
             (literal(options) !== unknown && literal(options) !== absent)),
-        literal: (key) => literal(field(options, key, graph)),
-        factory: (key) => factory(value(key), graph),
+        literal(key) {
+          let item: Field = options ?? unknown;
+          for (const part of key.split(".")) {
+            if (typeof item === "symbol") return item;
+            item = field(item, part, graph);
+          }
+          return literal(item);
+        },
+
+        sameBinding(a, b) {
+          const left = clientBinding(rawField(options, a));
+          return !!left && left === clientBinding(rawField(options, b));
+        },
+        argumentAdapters(index, fields) {
+          const args = path.get("arguments");
+          if (args.slice(0, index + 1).some((a) => a.isSpreadElement()))
+            return [unknown];
+          const arg = args[index];
+          if (!arg) return [absent];
+          if (!fields) return [adapter(arg, graph)];
+          const map = unwrap(arg, graph);
+          if (!map) return [unknown];
+          if (!map.isObjectExpression())
+            return [
+              literal(map) !== unknown || map.isArrayExpression()
+                ? absent
+                : unknown,
+            ];
+          const seen = new Set<string>(),
+            items: Factory[] = [];
+          for (const prop of map.get("properties")) {
+            if (
+              !prop.isObjectProperty() ||
+              prop.node.computed ||
+              items.length >= 64
+            )
+              return [unknown];
+            const k = prop.node.key;
+            const key =
+              k.type === "Identifier"
+                ? k.name
+                : k.type === "StringLiteral"
+                  ? k.value
+                  : undefined;
+            if (key === undefined || seen.has(key)) return [unknown];
+            seen.add(key);
+            items.push(adapter(prop.get("value"), graph));
+          }
+          return items.length ? items : [absent];
+        },
+        factory: (key) =>
+          key === "$self"
+            ? factory(value(key), graph)
+            : adapter(first ? rawField(options, key) : absent, graph),
         envKey(key) {
           const p = value(key);
           return typeof p === "symbol" ? undefined : environmentKey(p);
@@ -432,14 +560,10 @@ function calls(
         factories(key) {
           const item = value(key);
           if (typeof item === "symbol" || !item.isArrayExpression())
-            return [factory(item, graph)];
+            return [call.factory(key)];
           return item
             .get("elements")
-            .map((e) =>
-              e.isExpression()
-                ? factory(unwrap(e, graph) ?? unknown, graph)
-                : unknown,
-            );
+            .map((e) => (e.isExpression() ? adapter(e, graph) : unknown));
         },
       };
       if (graph) callPresets.set(call, graph.uses);
@@ -467,7 +591,7 @@ export function scanCalls(
   matches: (code: string) => boolean,
   visit: (call: ImportedCall, location: SourceLocation) => boolean | void,
   signal?: AbortSignal,
-  options: { followImports?: boolean } = {},
+  options: ScanOptions = {},
 ) {
   const { files, json, blocked, ...coverage } = inventory(root, signal);
   let { truncated, skipped } = coverage;
@@ -559,6 +683,7 @@ export function scanCalls(
           if (keepGoing === false) throw stop;
         },
         graph,
+        options,
       );
     } catch (e) {
       if (e === stop)

@@ -4,7 +4,14 @@ import {
   factoryKey,
   type SelfRule,
 } from "./self.js";
-import { bindings, builtIns, inspectBinding, inspectSelf } from "./bindings.js";
+import {
+  type Method,
+  type Conflict,
+  bindings,
+  builtIns,
+  inspectBinding,
+  inspectSelf,
+} from "./bindings.js";
 import { locate, type Entry } from "./discover.js";
 import { dirname } from "node:path";
 import type { Check, RunOptions } from "./index.js";
@@ -34,8 +41,19 @@ type Rule = {
   key: string;
   contract: string;
   required?: boolean;
+  method?: Method;
+  conflict?: Conflict;
 };
-type Implementation = { pkg: string; contract: string };
+type Implementation = { pkg: string; contract: string; value: boolean };
+export function isValue(impl: NonNullable<SelfRule["implementation"]>) {
+  return (
+    impl.wiring?.code.trim() === impl.factory &&
+    impl.wiring.imports.some(
+      (i) =>
+        !i.typeOnly && i.from === impl.from && i.names.includes(impl.factory),
+    )
+  );
+}
 const keyOf = (ref: Reference) => factoryKey(ref.from, ref.name);
 
 // Turn recipe holes into synthetic calls, then use the same lexical binding
@@ -131,6 +149,8 @@ export function wiring(
   const directSlots = new Map<string, SelfRule>();
   const configured: ReturnType<typeof bindings> = new Map();
   const hosts = new Map<string, Map<string, Rule>>();
+  const methods = new Set<string>(),
+    valuesToScan = new Set<string>();
   const factories = new Map<string, Implementation[]>();
   const focus = new Set(selected.map((e) => e.info.name));
   const standalone = new Set<string>();
@@ -149,6 +169,11 @@ export function wiring(
     const pkg = entry.info.name;
     if (!entry.manifest) continue;
     const self = selfRules(entry);
+    const exportsByValue = new Set(
+      entry.manifest.implements
+        ?.filter(isValue)
+        .map((i) => factoryKey(i.from, i.factory)),
+    );
     for (const impl of [
       ...self.values(),
       ...(entry.manifest.implements ?? []),
@@ -156,9 +181,11 @@ export function wiring(
     ]) {
       if (!owned(pkg, impl.from) || !identifier.test(impl.factory)) continue;
       const id = keyOf({ from: impl.from, name: impl.factory });
+      const value = exportsByValue.has(id);
+      if (value && focus.has(pkg) && !entry.providerPath) valuesToScan.add(id);
       const list = factories.get(id) ?? [];
       if (!list.some((x) => x.contract === impl.contract))
-        list.push({ pkg, contract: impl.contract });
+        list.push({ pkg, contract: impl.contract, value });
       factories.set(id, list);
       if (focus.has(pkg) && !entry.providerPath) {
         standalone.add(pkg);
@@ -198,17 +225,39 @@ export function wiring(
       configured.set(id, binding);
       participants.add(pkg);
       const rules = hosts.get(id) ?? new Map<string, Rule>();
+      for (const [name, method] of binding.methods) {
+        const slot = method.slot;
+        methods.add(name);
+        hosts.set(
+          JSON.stringify([id, name]),
+          new Map([
+            [
+              slot,
+              {
+                host: pkg,
+                key: name,
+                slot,
+                method,
+                required: true,
+                contract: entry.manifest.slots![slot]!.contract,
+              },
+            ],
+          ]),
+        );
+      }
       for (const [slot, spec] of Object.entries(
         entry.manifest.slots ?? {},
       ).slice(0, 64)) {
-        const input = binding.inputs.get(slot);
+        const opt = binding.optional.get(slot);
+        const input = binding.inputs.get(slot) ?? opt?.key;
         if (input) {
           rules.set(slot, {
             host: pkg,
             slot,
             key: input,
             contract: spec.contract,
-            required: true,
+            required: !opt,
+            conflict: opt?.conflict,
           });
           continue;
         }
@@ -255,7 +304,10 @@ export function wiring(
       return false;
     },
     (call, loc) => {
-      const id = keyOf(call);
+      const api = call.method ?? call.name;
+      const id = call.method
+        ? JSON.stringify([keyOf(call), call.method])
+        : keyOf(call);
       const source = { file: loc.path, line: loc.line };
       for (const { pkg, rule } of helpers.get(id) ?? []) {
         if (sameInstallation(call.importFile ?? loc.file, pkg))
@@ -325,9 +377,12 @@ export function wiring(
             id: direct.pkg + "/source/" + loc.id,
             package: direct.pkg,
             label: loc.label + " " + call.name,
-            status: "ok",
-            detail:
-              "Direct factory call found. Execution and host selection are unverified.",
+            status: direct.value && !call.asValue ? "fail" : "ok",
+            detail: direct.value
+              ? call.asValue
+                ? "Exported adapter reference found. Runtime use unverified."
+                : "Pass this exported adapter directly without calling it."
+              : "Direct factory call found. Execution and host selection are unverified.",
             source: {
               ...source,
               kind: "factory",
@@ -338,21 +393,28 @@ export function wiring(
         if (checks.length >= 96) return false;
       }
       for (const rule of hosts.get(id)?.values() ?? []) {
-        const explicit = configured.get(id)?.inputs.has(rule.slot);
+        if (!sameInstallation(call.importFile ?? loc.file, rule.host)) continue;
+        const optional = configured.get(id)?.optional.has(rule.slot);
+        const explicit =
+          !!rule.method ||
+          optional ||
+          configured.get(id)?.inputs.has(rule.slot);
         const v = explicit ? call.literal(rule.key) : unknown;
-        const values = explicit
-          ? [
-              call.isArray?.(rule.key) || (v !== unknown && v !== absent)
-                ? absent
-                : call.factory(rule.key),
-            ]
-          : call.factories(rule.key);
+        const values = rule.method
+          ? call.argumentAdapters!(rule.method.argument, rule.method.fields)
+          : explicit
+            ? [
+                call.isArray?.(rule.key) || (v !== unknown && v !== absent)
+                  ? absent
+                  : call.factory(rule.key),
+              ]
+            : call.factories(rule.key);
         for (const [index, value] of values.entries()) {
           if (value === absent) {
             if (
-              rule.required &&
-              values.length === 1 &&
-              sameInstallation(call.importFile ?? loc.file, rule.host)
+              rule.required ||
+              (optional &&
+                (call.isArray?.(rule.key) || (v !== absent && v !== unknown)))
             ) {
               observed.add(rule.host);
               checks.push({
@@ -362,13 +424,21 @@ export function wiring(
                   loc.id +
                   "/" +
                   rule.slot +
-                  "/default",
+                  "/default" +
+                  (rule.method ? "/" + index : ""),
                 package: rule.host,
-                label: loc.label + " " + call.name + "." + rule.slot,
+                label: loc.label + " " + api + "." + rule.slot,
+                source: {
+                  ...source,
+                  api,
+                  kind: "slot",
+                  slot: rule.slot,
+                  contract: rule.contract,
+                },
                 status: explicit ? "fail" : "warn",
                 detail: explicit
                   ? "Supply " +
-                    rule.key +
+                    (rule.method ? rule.slot : rule.key) +
                     " implementing " +
                     rule.contract +
                     "."
@@ -392,43 +462,75 @@ export function wiring(
               ? ref
               : undefined;
           const match = impls?.some((i) => i.contract === rule.contract);
-          const status = !known ? "skip" : match ? "ok" : "fail";
+          const conflict =
+            rule.conflict &&
+            call.literal(rule.conflict.path) === rule.conflict.equals &&
+            known
+              ? rule.conflict
+              : undefined;
+          const wrong =
+            known &&
+            match &&
+            !impls?.some(
+              (i) =>
+                i.contract === rule.contract && i.value === !!known.asValue,
+            );
+          const status =
+            conflict || wrong
+              ? "fail"
+              : !known
+                ? "skip"
+                : match
+                  ? "ok"
+                  : "fail";
           observed.add(rule.host);
           const name = known ? known.from + "." + known.name : "";
           checks.push({
             id: rule.host + "/source/" + loc.id + "/" + rule.slot + "/" + index,
             package: rule.host,
-            label: loc.label + " " + call.name + "." + rule.slot,
+            label: loc.label + " " + api + "." + rule.slot,
             status,
-            detail: !known
-              ? "Dynamic, custom or undocumented adapter. Verify " +
-                rule.contract +
-                " at runtime."
-              : match
-                ? name +
-                  " declares " +
-                  rule.contract +
-                  ". Runtime use unverified."
-                : name +
-                  " declares " +
-                  impls!.map((i) => i.contract).join(", ") +
-                  ". Expected " +
-                  rule.contract +
-                  ".",
+            detail: conflict
+              ? "Omit " +
+                rule.key +
+                " when " +
+                conflict.path +
+                " is " +
+                conflict.equals +
+                "."
+              : wrong
+                ? known?.asValue
+                  ? "Call the adapter factory before passing its result."
+                  : "Pass this exported adapter directly without calling it."
+                : !known
+                  ? "Dynamic, custom or undocumented adapter. Verify " +
+                    rule.contract +
+                    " at runtime."
+                  : match
+                    ? name +
+                      " declares " +
+                      rule.contract +
+                      ". Runtime use unverified."
+                    : name +
+                      " declares " +
+                      impls!.map((i) => i.contract).join(", ") +
+                      ". Expected " +
+                      rule.contract +
+                      ".",
             source: {
               ...source,
               kind: "slot",
-              api: call.name,
+              api,
               slot: rule.slot,
               contract: rule.contract,
               ...(known ? { from: known.from, factory: known.name } : {}),
             },
-            ...(status === "fail"
+            ...(status === "fail" && !conflict && !wrong
               ? {
                   proposal: {
                     id: "review-adapter",
                     summary:
-                      "Review this call and select a factory implementing " +
+                      "Review this call and select an adapter implementing " +
                       rule.contract +
                       ".",
                   },
@@ -440,7 +542,7 @@ export function wiring(
       }
     },
     options.signal,
-    { followImports: true },
+    { followImports: true, methods, values: valuesToScan },
   );
   for (const pkg of participants) {
     if (!focus.has(pkg)) continue;
