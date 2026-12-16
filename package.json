@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/doctor",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "type": "module",
   "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
   "license": "BUSL-1.1",
@@ -18,7 +18,13 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
-    }
+    },
+    "./manifest": {
+      "types": "./manifest.d.mts",
+      "import": "./manifest.mjs",
+      "default": "./manifest.mjs"
+    },
+    "./manifest.json": "./manifest.json"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -33,7 +39,10 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "changelog.json"
+    "changelog.json",
+    "manifest.json",
+    "manifest.mjs",
+    "manifest.d.mts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -54,5 +63,8 @@
     "@types/semver": "^7",
     "prettier": "3.5.3",
     "typescript": "5.9.3"
+  },
+  "absolutejs": {
+    "manifestContract": 2
   }
 }

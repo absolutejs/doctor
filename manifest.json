@@ -1,0 +1,25 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/doctor",
+    "category": "tooling",
+    "tagline": "Check installed packages and diagnose local project configuration",
+    "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
+    "docsUrl": "https://github.com/absolutejs/doctor"
+  },
+  "discovery": {
+    "intents": [
+      "check installed packages and diagnose local project configuration"
+    ],
+    "keywords": ["tooling", "doctor"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Run the absolute-doctor command from the project directory."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": []
+}
