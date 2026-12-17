@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.534",
-    "integrity": "sha512-pdrssDT9LbuyBtShyELa2Vbksi/0h4rlxkCKfHYtQkaspK2M8hU5yIckDsLKwk9ca2jODjSlri9c44vC3ftUsw==",
+    "version": "0.20.0-beta.535",
+    "integrity": "sha512-pm1WIhhwSn2BrRBt6lVkF+gJDbuH9keoKB0VMdMvC0hQxbOeTztYqKesBX2H9q0Z9GTeH9jdUmw8DpAfJR2H6g==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1698,8 +1698,8 @@
   },
   {
     "name": "@absolutejs/discover",
-    "version": "0.3.3",
-    "integrity": "sha512-kN+V/m00ZQGfeTUVXyG9WosH3kzbbkPY4S/tuZkbrB8OehrfUa2M+D6MZGmljGSub+fbE8w61GUQ+CNhdBCN/Q==",
+    "version": "0.3.4",
+    "integrity": "sha512-gF3GjRRTgNb5Of09XvR8CdeNhKqB1jGy7oYasCazNIJR728guwWmwrm9gfm0urXZI+ttekNI83RJVbl8tAee0Q==",
     "category": "growth",
     "contract": 2,
     "bun": false,
@@ -1712,7 +1712,10 @@
     ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "discoverContacts.sources",
+      "discoverContactsWithEvidence.sources"
+    ]
   },
   {
     "name": "@absolutejs/dispatch",
@@ -1977,8 +1980,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.17.1",
-    "integrity": "sha512-UKKqgUjPZOU7DPV0vN533fjWiZVAYtj2VwEZXDkPt0nsAsGpwn7Omc5Lpqug+UP864/k//qNFJ5ZeeFUXlpajQ==",
+    "version": "0.18.0",
+    "integrity": "sha512-ZqU5oMQA/GnbfD+PU10JcTDxTdmCulBhyvfao3drP7vNxtHlRe8STe3B39Zzau38X9nZkwCL1d0E6KAcyy61Nw==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2105,8 +2108,8 @@
   },
   {
     "name": "@absolutejs/engagement",
-    "version": "0.0.13",
-    "integrity": "sha512-ZsWzma49LLQqPwTKusRPLWyDwtSGZzW7fK4hddeBnKtfFPQfpoll8GduxTOJhvszIwS1vx53RX9BPfiO6BgKSA==",
+    "version": "0.0.14",
+    "integrity": "sha512-cLTB3TAJnBYyHQdl1bBh70GnIx51H7Ed/fNrsw5VkwzBSaKfwisgtowaEleN0EYLdpdGOBOTBSwkqLnxohFKkA==",
     "category": "sales",
     "contract": 2,
     "bun": false,
@@ -2119,16 +2122,19 @@
     ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "apolloSource.source",
+      "moltsetsSource.source"
+    ]
   },
   {
     "name": "@absolutejs/engagement-apollo",
-    "version": "0.0.19",
-    "integrity": "sha512-AWI6XBRYha3YgUdt8HZBcNKgv3j4vkz1BTrQSOh9RigGM7X5KvSuNkzbTCvPC96uWxaZf+A7GBYAUArW9Hsd/w==",
+    "version": "0.0.20",
+    "integrity": "sha512-7IioX9r0E1VcjGCPiUqd9mD1DUX05BqLRtel7RxPt2PZ0pxZApipyJeii0xde8GN0CbNCqW0YTPLpn+2kE5ohA==",
     "category": "sales",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 1,
     "env": 1,
     "conditional": 0,
     "services": 0,
@@ -2141,8 +2147,8 @@
   },
   {
     "name": "@absolutejs/engagement-moltsets",
-    "version": "0.0.2",
-    "integrity": "sha512-tq2+DAfJwbpTG7QxFm7O2GChbms9B6+6uSKMq6sfMBEH1uubtRLfmAZht6wY6u0G+VBvebUUnH4S2vEK0K57IA==",
+    "version": "0.0.3",
+    "integrity": "sha512-X2iKXbvfPJ8nL25tlC6qolA963uhDQ2nugTJSlnzPhxwEFbPk5fAPES8IT3uHuV1FJQQmc1rMFHnUjbhs0xdXA==",
     "category": "sales",
     "contract": 2,
     "bun": false,
@@ -3557,8 +3563,8 @@
   },
   {
     "name": "@absolutejs/sync",
-    "version": "4.0.2",
-    "integrity": "sha512-6KUjnoJAez99J9qajphJdT1inO36tPyH7QTTfBvAXM5v74GwH0u/eFSkTWI/gvSNOJrMfH8L0vXhdc4Kz4eiMA==",
+    "version": "4.1.0",
+    "integrity": "sha512-0ZI7zFCXYGLd6lHvqoKxDJ766Yavxp4dDa8yKPG3qMreVeBf78Chpxzde+Qo+Lrgc2zDAJArx9fBq7ijSpufpA==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -3604,8 +3610,8 @@
   },
   {
     "name": "@absolutejs/sync-bus-pg",
-    "version": "0.2.7",
-    "integrity": "sha512-xaEEDGC1JfYkZVm+En8gqh/9jlsqW4c/NfhusvEczhKv2pmY0xcRU3vH+3wxGqVPxNqZSO+DU6L2RC6/5JAwhA==",
+    "version": "0.2.8",
+    "integrity": "sha512-kFmSRSV4eIFi49hurtRkhOgrLcZlc2ojBOETv7c4+8KqaRBTbXWZwztc44u/8TFcyIMjNEFrzHyVmzHFKejY+A==",
     "category": "sync",
     "contract": 2,
     "bun": false,
