@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.537",
-    "integrity": "sha512-fYUTcwpFT8+z+IT7VrrvUkkUZdBYMZ2SDKhMkSIlHqeVaq7+QnjYl0ZnbwNC1AKR6N4j6mN74Y6ZypR2mKHp6A==",
+    "version": "0.20.0-beta.538",
+    "integrity": "sha512-kOgfC23MkcIFOg7sNtSh4G+qWp/ANfTb62DcHSCn9tdsgX5hh9prRK/u5u4O3r8gmXVoqQPAPICpEQ/02tr0Rg==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1980,8 +1980,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.20.0",
-    "integrity": "sha512-ghc86Dwc/2q4a1JjPF+dVj8UzYFHHwfVNGII6MbUMNcolqsCnvsflRXJS2DYHPJQJp8r3UNn3mHBOFlGMbv8jw==",
+    "version": "0.21.0",
+    "integrity": "sha512-CqdZ27iNOfJAnZLwuVcJGmogCUbRl/LZLYWTXgU9RJqqzioBrGaBzv/CrsbZC0e59ETtErvGm9kudIXh0y8O6w==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
