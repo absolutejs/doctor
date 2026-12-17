@@ -1,0 +1,853 @@
+import { factoryReview } from "./factoryReview.js";
+import {
+  absent,
+  unknown,
+  type ImportedCall,
+  type SourceLocation,
+} from "./source.js";
+
+const wallet = [
+  "createWallet",
+  "createAgentWallet",
+  "inspectWalletFunding",
+  "inspectWalletFundingPolicy",
+  "createHmacSpendMandateSigner",
+];
+const checkoutTools = [
+  "createCheckoutHandoffTool",
+  "createPurchaseStatusTool",
+  "createBillingReportTools",
+  "createBillingManagementTool",
+];
+const sources: [string, string[]][] = [
+  ["wallet", wallet],
+  ["agent/wallet", wallet],
+  [
+    "wallet-stripe",
+    [
+      "createStripeWalletAdapter",
+      "createStripeWalletReconciler",
+      "createPostgresStripeWalletReceipts",
+      "probeStripeWalletWebhook",
+      "toWalletFundingEvent",
+    ],
+  ],
+  ["billing/prepaid", ["createCreditAccountLedger", "inspectCreditReceipt"]],
+  ["billing/prepaid-postgres", ["createPostgresCreditAccountStore"]],
+  ["billing/credit-work", ["createPostgresCreditWork"]],
+  [
+    "billing/checkout-handoff",
+    [
+      "createPostgresCheckoutHandoffs",
+      "checkoutHandoffUrl",
+      "checkoutSameOrigin",
+    ],
+  ],
+  ["billing/ledger", ["createUsageLedger"]],
+  ["billing/provider-budget", ["createProviderBudget"]],
+  ["billing/paid-work-policy", ["createPaidWorkPolicy"]],
+  ["commerce", ["createStorefrontCheckout"]],
+  ["commerce/drizzle", ["createStorefrontPaymentService"]],
+  [
+    "commerce-stripe",
+    [
+      "createStripePayment",
+      "createStripeWebhookEndpointManager",
+      "verifyStripeWebhookSigningSecret",
+    ],
+  ],
+  [
+    "commerce-square",
+    ["createSquareTerminal", "createSquareOAuth", "refreshingAccessToken"],
+  ],
+  ["mcp", checkoutTools],
+  ["agent/mcp", checkoutTools],
+];
+const rules = new Map<string, string[]>(
+  sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
+);
+const methods = new Map<string, Record<string, number>>([
+  ["createWallet", { fund: 0, applyFundingEvent: 0 }],
+  ["createAgentWallet", { quoteSpend: 0, requestSpend: 0 }],
+  [
+    "createStripeWalletAdapter",
+    {
+      createFundingCheckout: 0,
+      verifyAndNormalizeWebhook: 0,
+      verifyWebhook: 0,
+    },
+  ],
+  ["createStripeWalletReconciler", { reconcile: 0 }],
+  ["createCreditAccountLedger", { execute: 2, receipt: 0 }],
+  [
+    "createPostgresCheckoutHandoffs",
+    { issue: 1, exchange: 0, authorize: 0, selectQuote: 3, lockPayment: 0 },
+  ],
+  [
+    "createStorefrontPaymentService",
+    {
+      checkout: 0,
+      processWebhook: 0,
+      runWebhookConnectionReconciliationCycle: 0,
+    },
+  ],
+  [
+    "createStripePayment",
+    { createCheckout: 0, refundBySession: 0, verifyWebhook: 0, verifyEvent: 0 },
+  ],
+  ["createStripeWebhookEndpointManager", { create: 0, update: 1 }],
+  ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
+]);
+const positional = new Map([
+  ["inspectWalletFunding", 1],
+  ["inspectCreditReceipt", 3],
+  ["toWalletFundingEvent", 1],
+]);
+export const paymentArguments = new Map<string, number>();
+for (const [from, apis] of rules)
+  for (const name of apis) {
+    const index = positional.get(name);
+    if (index) paymentArguments.set(JSON.stringify([from, name]), index);
+    for (const [method, at] of Object.entries(methods.get(name) ?? {}))
+      if (at) paymentArguments.set(JSON.stringify([from, name, method]), at);
+  }
+export const paymentApis = (pkg: string) =>
+  [...rules].filter(([from]) => from === pkg || from.startsWith(pkg + "/"));
+export const paymentMethods = (pkg: string) =>
+  paymentApis(pkg).flatMap(([, names]) =>
+    names.flatMap((name) => Object.keys(methods.get(name) ?? {})),
+  );
+
+export function inspectPayments(
+  call: ImportedCall,
+  loc: SourceLocation,
+  pkg: string,
+  production: boolean,
+  version?: string,
+) {
+  if (!rules.get(call.from)?.includes(call.name)) return;
+  if (call.method && !Object.hasOwn(methods.get(call.name) ?? {}, call.method))
+    return;
+  const {
+    api,
+    prod,
+    errors,
+    warnings,
+    pending,
+    get,
+    required,
+    object,
+    text,
+    callback,
+    limit,
+    finish,
+  } = factoryReview(call, loc, pkg, production, "payments");
+  const has = (key: string) => get(key) !== absent;
+  const arg = (index: number, key?: string) =>
+    call.argumentLiteral ? call.argumentLiteral(index, key) : unknown;
+  const receiver = (key: string) =>
+    call.receiverLiteral ? call.receiverLiteral(key) : unknown;
+  function stringValue(
+    value: ReturnType<typeof get>,
+    label: string,
+    max = Infinity,
+  ) {
+    if (value === unknown) pending.add(label);
+    else if (typeof value !== "string" || !value.trim() || value.length > max)
+      errors.add(
+        "Provide a nonblank " +
+          label +
+          (max === Infinity ? "" : " of at most " + max + " characters"),
+      );
+  }
+  function number(key: string, min = 1) {
+    if (required(key)) limit(key, min);
+  }
+  function secret(key: string, label = key) {
+    const value = get(key);
+    if (value === unknown) {
+      text(key);
+      return;
+    }
+    if (typeof value !== "string" || !value || /\s/.test(value))
+      errors.add("Provide " + label + " without whitespace");
+    else if (prod) warnings.add("Load " + label + " outside source");
+  }
+  function testKey(key: string) {
+    const value = get(key);
+    if (prod && typeof value === "string" && /^(sk|rk)_test_/.test(value))
+      errors.add("Use a live Stripe server key in production");
+    if (typeof value === "string" && /^(pk_|whsec_)/.test(value))
+      errors.add("Use a Stripe server key for " + key);
+  }
+  function flag(key: string) {
+    const value = get(key);
+    if (value === unknown) pending.add(key);
+    else if (value !== absent && typeof value !== "boolean")
+      errors.add("Use a boolean for " + key);
+    return value;
+  }
+  function gate(key: string, optional = false) {
+    callback(key, optional);
+    if (prod && call.returnLiteral?.(key) === true)
+      errors.add("Replace unconditional approval in " + key);
+  }
+  function endpoint(key: string, label = key, fixed = false, value = get(key)) {
+    if (value === unknown) {
+      pending.add(label);
+      return;
+    }
+    try {
+      if (typeof value !== "string" || value.trim() !== value) throw Error();
+      const u = new URL(value);
+      if (
+        u.username ||
+        u.password ||
+        u.hash ||
+        (fixed && u.search) ||
+        u.protocol !== "https:"
+      ) {
+        if (
+          !prod &&
+          !fixed &&
+          !u.username &&
+          !u.password &&
+          !u.hash &&
+          u.protocol === "http:" &&
+          ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname) &&
+          key !== "endpointUrl"
+        )
+          return;
+        throw Error();
+      }
+    } catch {
+      errors.add(
+        "Use an HTTPS URL without credentials or fragments for " +
+          label +
+          (fixed ? " and omit the query" : ""),
+      );
+    }
+  }
+  function stable(
+    value: ReturnType<typeof get>,
+    label: string,
+    optional = false,
+  ) {
+    if (value === absent && optional) {
+      if (prod) warnings.add("Supply a stable " + label + " for retries");
+      return;
+    }
+    stringValue(value, label);
+    if (prod && typeof value === "string" && value.trim())
+      warnings.add(
+        "Scope " +
+          label +
+          " to one logical operation and reuse it only for retries",
+      );
+  }
+  function distinct(a: string, b: string) {
+    const v = get(a);
+    if ((typeof v === "string" && v === get(b)) || call.sameBinding?.(a, b))
+      errors.add("Use distinct " + a + " and " + b);
+  }
+  function accounts(prefix = "") {
+    text(prefix + "accountId");
+    text(prefix + "clearingAccountId");
+    distinct(prefix + "accountId", prefix + "clearingAccountId");
+  }
+  function funding() {
+    accounts();
+    number("amountCents");
+    stable(get("idempotencyKey"), "idempotencyKey");
+    text("paymentRef");
+    if (call.method !== "fund") {
+      const kind = get("kind");
+      if (kind === unknown) pending.add("kind");
+      else if (
+        typeof kind !== "string" ||
+        !["funding", "refund", "dispute", "dispute-reversal"].includes(kind)
+      )
+        errors.add("Choose a supported funding event kind");
+    }
+  }
+  function currencies(key: string) {
+    const value = get(key);
+    text(key);
+    if (typeof value === "string" && !/^[A-Z]{3}$/.test(value))
+      errors.add("Use a three-letter uppercase currency for " + key);
+  }
+  function credit(offset: number) {
+    stringValue(arg(offset), "accountId", 256);
+    stringValue(arg(offset + 1), "operationId", 256);
+    if (api.endsWith(".receipt")) return;
+    if (prod && typeof arg(offset + 1) === "string" && api.endsWith(".execute"))
+      warnings.add("Scope operationId to one credit command");
+    const kind = get("kind");
+    if (kind === unknown) {
+      pending.add("credit command");
+      return;
+    }
+    switch (kind) {
+      case "grant":
+      case "reverse": {
+        const bucket = get("bucket");
+        if (bucket === unknown) pending.add("bucket");
+        else if (bucket !== "purchased" && bucket !== "promotional")
+          errors.add("Choose purchased or promotional for bucket");
+        break;
+      }
+      case "period":
+        text("periodId");
+        if (get("periodEnd") !== null) text("periodEnd");
+        number("allowance", 0);
+        return;
+      case "reserve_promotional":
+        text("actorId");
+        text("reservationId");
+        break;
+      case "reserve":
+      case "settle":
+        text("reservationId");
+        break;
+      case "release":
+        text("reservationId");
+        return;
+      case "debit":
+        flag("allowDebt");
+        if (has("reference")) stringValue(get("reference"), "reference", 256);
+        break;
+      default:
+        errors.add("Supply a supported credit command kind");
+        return;
+    }
+    number(
+      "credits",
+      kind === "reserve" || kind === "reserve_promotional" ? 1 : 0,
+    );
+  }
+  function token(index: number, name: string) {
+    const value = arg(index);
+    if (value === unknown) pending.add(name);
+    else if (typeof value !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(value))
+      errors.add("Supply a valid checkout " + name);
+    else if (prod) warnings.add("Keep checkout " + name + " outside source");
+  }
+  function session() {
+    token(0, "session");
+    token(1, "CSRF token");
+    if (typeof arg(0) === "string" && arg(0) === arg(1))
+      errors.add("Use distinct session and CSRF tokens");
+  }
+  function quote() {
+    stringValue(get("productId"), "productId", 128);
+    number("credits");
+    number("amountCents");
+    currencies("currency");
+  }
+  function lines(key: string) {
+    const rows = call.members?.(key, "list");
+    if (!rows) {
+      if (get(key) === unknown && !call.objectLiteral?.(key)) pending.add(key);
+      else errors.add("Provide a list for " + key);
+      return;
+    }
+    if (!rows.length) errors.add("Include at least one checkout line");
+    for (const row of rows) {
+      for (const field of key === "lineItems"
+        ? ["quantity", "amountCents"]
+        : ["quantity"]) {
+        const v = row.literal(field);
+        if (v === unknown) pending.add("line " + field);
+        else if (
+          typeof v !== "number" ||
+          !Number.isSafeInteger(v) ||
+          v < (field === "quantity" ? 1 : 0)
+        )
+          errors.add("Check checkout line " + field);
+      }
+    }
+  }
+  function raw(key: string) {
+    if (
+      call.reserialized?.(key) ||
+      call.objectLiteral?.(key) ||
+      call.isArray?.(key)
+    )
+      errors.add(
+        "Verify the original raw webhook bytes before parsing or serializing",
+      );
+    if (key === "$self") stringValue(get(key), "raw payload");
+    else text(key);
+  }
+  function square() {
+    const mode = get("environment");
+    if (mode === unknown) pending.add("environment");
+    else if (mode === "sandbox" && prod)
+      warnings.add("Confirm Square sandbox mode in production");
+    else if (mode !== absent && mode !== "sandbox" && mode !== "production")
+      errors.add("Choose production or sandbox for Square");
+    if (has("baseUrl")) {
+      endpoint("baseUrl");
+      if (prod)
+        warnings.add(
+          "Confirm the Square endpoint override before sending credentials",
+        );
+    }
+    callback("fetchImpl", true);
+  }
+  function storeMethods(key: string, names: string[]) {
+    if (!object(key)) return;
+    for (const name of names)
+      callback(key === "$self" ? name : key + "." + name);
+  }
+  switch (api) {
+    case "createWallet":
+    case "inspectWalletFundingPolicy": {
+      if (
+        prod &&
+        version &&
+        Bun.semver.satisfies(
+          version,
+          pkg === "@absolutejs/agent" ? "<0.41.0" : "<0.12.0",
+        )
+      )
+        warnings.add("Upgrade for atomic funding enforcement");
+      const ref = call.factory("$self");
+      if (
+        typeof ref === "object" &&
+        !ref.asValue &&
+        rules.get(ref.from) === wallet &&
+        [
+          "createPostgresWalletStore",
+          "createDrizzleWalletStore",
+          "createMemoryWalletStore",
+        ].includes(ref.name)
+      ) {
+        if (prod && ref.name === "createMemoryWalletStore")
+          warnings.add("Use a durable wallet store in production");
+      } else if (object("$self")) {
+        const native = flag("atomicFundingPolicy");
+        if (native === true)
+          warnings.add(
+            "Verify the native store enforces policy and journal writes atomically",
+          );
+        else if (native === unknown && !has("withFundingTransaction"))
+          pending.add("funding policy");
+        else if (!has("withFundingTransaction"))
+          warnings.add(
+            "Provide withFundingTransaction before using custom store funding",
+          );
+        else callback("withFundingTransaction");
+      }
+      break;
+    }
+    case "createWallet.fund":
+    case "createWallet.applyFundingEvent":
+    case "inspectWalletFunding":
+      if (
+        call.method &&
+        receiver("withFundingTransaction") === absent &&
+        (receiver("atomicFundingPolicy") === absent ||
+          receiver("atomicFundingPolicy") === false)
+      )
+        errors.add("Provide withFundingTransaction for custom store funding");
+      funding();
+      break;
+    case "toWalletFundingEvent":
+      accounts();
+      break;
+    case "createAgentWallet": {
+      required("wallet");
+      text("revenueAccountId");
+      callback("resolveMerchantAccount");
+      callback("now", true);
+      if (has("agency") && object("agency")) {
+        callback("agency.actor");
+        required("agency.enforcement");
+      }
+      const store = call.factory("store");
+      if (
+        prod &&
+        typeof store === "object" &&
+        rules.get(store.from) === wallet &&
+        store.name === "createMemoryAgentWalletStore"
+      )
+        warnings.add("Use durable mandate storage in production");
+      required("store");
+      if (object("signer")) {
+        callback("signer.sign");
+        gate("signer.verify");
+      }
+      break;
+    }
+    case "createAgentWallet.quoteSpend":
+    case "createAgentWallet.requestSpend":
+      for (const k of [
+        "agentId",
+        "action",
+        "allowanceId",
+        "merchantId",
+        "cartHash",
+        "currency",
+        "expiresAt",
+      ])
+        text(k);
+      number("amountCents");
+      stable(get("idempotencyKey"), "idempotencyKey");
+      break;
+    case "createHmacSpendMandateSigner":
+      if (
+        get("$self") !== unknown ||
+        call.isArray?.("$self") ||
+        call.objectLiteral?.("$self")
+      )
+        errors.add("Supply private key bytes to the mandate signer");
+      else pending.add("signing key bytes");
+      break;
+    case "createStripeWalletAdapter":
+      if (!prod || typeof get("webhookSecret") !== "string") return;
+      warnings.add("Load webhookSecret outside source");
+      break;
+    case "createStripeWalletAdapter.createFundingCheckout":
+      number("amountCents");
+      text("ownerId");
+      text("userSub");
+      endpoint("successUrl");
+      endpoint("cancelUrl");
+      stable(get("idempotencyKey"), "idempotencyKey", true);
+      break;
+    case "createStripeWalletAdapter.verifyWebhook":
+    case "createStripeWalletAdapter.verifyAndNormalizeWebhook":
+    case "createStripePayment.verifyWebhook":
+    case "createStripePayment.verifyEvent":
+    case "createSquareTerminal.verifyWebhook":
+      raw("$self");
+      stringValue(arg(1), "signature");
+      if (api === "createSquareTerminal.verifyWebhook") {
+        if (receiver("webhookSignatureKey") === absent)
+          errors.add("Supply webhookSignatureKey to the terminal");
+        if (arg(2) === absent && receiver("webhookUrl") === absent)
+          errors.add("Supply the signed Square webhook URL");
+      }
+      break;
+    case "createPostgresStripeWalletReceipts":
+      storeMethods("$self", ["query"]);
+      break;
+    case "probeStripeWalletWebhook":
+    case "createStripeWalletReconciler": {
+      required("stripe");
+      secret("webhookSecret");
+      if (api === "probeStripeWalletWebhook") break;
+      text("endpointId");
+      endpoint("endpointUrl");
+      const id = get("endpointId");
+      if (typeof id === "string" && !/^we_[a-zA-Z0-9_]+$/.test(id))
+        errors.add("Use a Stripe endpoint ID");
+      if (required("livemode") && flag("livemode") === false && prod)
+        errors.add("Require live Stripe reconciliation in production");
+      if (has("receipts")) storeMethods("receipts", ["read", "record"]);
+      if (has("receiptSecret")) {
+        secret("receiptSecret");
+        distinct("receiptSecret", "webhookSecret");
+        const value = get("receiptSecret");
+        if (typeof value === "string" && value.length < 32)
+          errors.add("Use a receiptSecret of at least 32 characters");
+      } else if (prod)
+        warnings.add(
+          "Keep a separate stable receiptSecret across endpoint key rotations",
+        );
+      break;
+    }
+    case "createStripeWalletReconciler.reconcile": {
+      required("store");
+      text("eventId");
+      for (const [k, pattern] of [
+        ["eventId", /^evt_[a-zA-Z0-9_]+$/],
+        ["payoutId", /^po_[a-zA-Z0-9_]+$/],
+        ["order.sessionId", /^cs_[a-zA-Z0-9_]+$/],
+      ] as const) {
+        const value = get(k);
+        if (typeof value === "string" && !pattern.test(value))
+          errors.add("Check the Stripe identifier in " + k);
+      }
+      if (object("order")) {
+        accounts("order.");
+        text("order.sessionId");
+        text("order.ownerId");
+        text("order.userSub");
+        number("order.amountCents");
+      }
+      const receipts = receiver("receipts"),
+        proof = get("receipt");
+      if (receipts === absent || receipts === null) {
+        if (proof === unknown) pending.add("receipt");
+        else if (typeof proof !== "string" || !/^[a-f0-9]{64}$/.test(proof))
+          errors.add(
+            "Supply the signed delivery receipt or configure a receipt store",
+          );
+      } else if (receipts === unknown) pending.add("receipt source");
+      break;
+    }
+    case "createPostgresCreditAccountStore":
+    case "createPostgresCreditWork":
+    case "createProviderBudget":
+    case "createPostgresCheckoutHandoffs": {
+      storeMethods("$self", ["query", "transaction"]);
+      if (api === "createPostgresCheckoutHandoffs") {
+        const clock = call.argumentCallback?.(1);
+        if (clock === false) errors.add("Use a clock callback");
+      } else {
+        const ns = arg(1);
+        if (ns === unknown) pending.add("schema or table");
+        else if (
+          ns !== absent &&
+          (typeof ns !== "string" || !/^[a-z][a-z0-9_]*$/.test(ns))
+        )
+          errors.add("Use a simple lowercase schema or table name");
+      }
+      break;
+    }
+    case "createUsageLedger":
+      if (object("store")) {
+        callback("store.commit");
+        callback("store.rollup", true);
+        callback("store.spentSince", true);
+      }
+      limit("creditPegSubUnits");
+      callback("onRollupError", true);
+      break;
+    case "createPaidWorkPolicy":
+      callback("currentWork");
+      callback("withWork");
+      break;
+    case "createCreditAccountLedger":
+      storeMethods("$self", ["transaction", "read", "initialize"]);
+      break;
+    case "createCreditAccountLedger.execute":
+    case "createCreditAccountLedger.receipt":
+      credit(0);
+      break;
+    case "inspectCreditReceipt":
+      credit(1);
+      break;
+    case "checkoutHandoffUrl":
+      endpoint("$self", "checkout landing URL", true);
+      token(1, "code");
+      break;
+    case "checkoutSameOrigin":
+      endpoint("origin", "checkout origin", false, arg(1));
+      break;
+    case "createPostgresCheckoutHandoffs.issue":
+      stringValue(arg(0), "accountId");
+      quote();
+      if (arg(2) !== absent) {
+        stringValue(arg(2, "workId"), "workId", 128);
+        const path = arg(2, "returnPath");
+        if (path === unknown) pending.add("returnPath");
+        else if (
+          typeof path !== "string" ||
+          path.length > 2048 ||
+          !/^\/(?!\/)/.test(path) ||
+          /[\\\x00-\x20]/.test(path)
+        )
+          errors.add("Use a root-relative checkout returnPath");
+      }
+      break;
+    case "createPostgresCheckoutHandoffs.exchange":
+      token(0, "code");
+      break;
+    case "createPostgresCheckoutHandoffs.authorize":
+      session();
+      break;
+    case "createPostgresCheckoutHandoffs.lockPayment":
+      session();
+      stringValue(arg(2), "expectedId");
+      break;
+    case "createPostgresCheckoutHandoffs.selectQuote":
+      session();
+      stringValue(arg(2), "expectedId");
+      quote();
+      break;
+    case "createStorefrontCheckout":
+    case "createStorefrontPaymentService.checkout":
+      if (api === "createStorefrontCheckout") {
+        lines("input");
+      } else {
+        text("ownerKey");
+        text("installationId");
+        text("orderAccessToken");
+        lines("lines");
+        if (receiver("enabled") === false || receiver("enabled") === absent)
+          errors.add("Enable storefront payments before checkout");
+      }
+      required("storefront");
+      stable(get("idempotencyKey"), "idempotencyKey");
+      endpoint("successUrl");
+      endpoint("cancelUrl");
+      if (
+        api === "createStorefrontCheckout" &&
+        !errors.size &&
+        !warnings.size &&
+        !pending.size
+      )
+        return;
+      break;
+    case "createStorefrontPaymentService": {
+      if (prod && version && Bun.semver.satisfies(version, "<0.40.1-beta.67"))
+        warnings.add(
+          "Upgrade Commerce to 0.40.1-beta.67 or later to preserve paid status on late deliveries",
+        );
+      required("db");
+      callback("paymentFor");
+      gate("credentialAvailable");
+      flag("enabled");
+      const inspection = flag("webhookInspectionEnabled"),
+        management = flag("webhookManagementEnabled"),
+        reconcile = flag("webhookReconciliationEnabled");
+      if (reconcile === true && (inspection === absent || inspection === false))
+        errors.add("Enable webhook inspection before reconciliation");
+      callback(
+        "webhookEndpointFor",
+        ![inspection, management, reconcile].includes(true),
+      );
+      gate("verifyWebhookSigningSecret", true);
+      callback("storeWebhookSigningSecret", true);
+      if (management === true && !has("storeWebhookSigningSecret"))
+        warnings.add(
+          "Provide storeWebhookSigningSecret before registering endpoints",
+        );
+      limit("webhookReconciliationIntervalMs");
+      limit("webhookReconciliationLeaseMs");
+      break;
+    }
+    case "createStorefrontPaymentService.processWebhook":
+      text("ownerKey");
+      text("installationId");
+      raw("payload");
+      text("signature");
+      break;
+    case "createStorefrontPaymentService.runWebhookConnectionReconciliationCycle":
+      stringValue(arg(0), "workerId");
+      for (const key of [
+        "webhookInspectionEnabled",
+        "webhookReconciliationEnabled",
+      ]) {
+        const v = receiver(key);
+        if (v === absent || v === false)
+          errors.add("Enable " + key + " before running reconciliation");
+        else if (v === unknown) pending.add(key);
+      }
+      break;
+    case "createStripePayment": {
+      if (prod && version && Bun.semver.satisfies(version, "<0.25.1-beta.17"))
+        warnings.add(
+          "Upgrade Commerce Stripe to 0.25.1-beta.17 or later before fulfilling delayed payments",
+        );
+      callback("onWebhookSecretVerified", true);
+      testKey("secretKey");
+      if (
+        prod &&
+        (typeof get("secretKey") === "string" ||
+          typeof get("webhookSecret") === "string" ||
+          call
+            .members?.("webhookSecrets", "list")
+            ?.some((row) => typeof row.literal("$self") === "string"))
+      )
+        warnings.add("Load Stripe credentials outside source");
+      if (!errors.size && !warnings.size && !pending.size) return;
+      break;
+    }
+    case "createStripePayment.createCheckout": {
+      stable(get("idempotencyKey"), "idempotencyKey", true);
+      lines("lineItems");
+      const mode = get("uiMode");
+      if (mode === "hosted") {
+        endpoint("successUrl");
+        endpoint("cancelUrl");
+      } else if (mode === "embedded" || mode === "elements")
+        endpoint("returnUrl");
+      else if (mode === unknown) pending.add("uiMode");
+      else errors.add("Choose hosted, embedded or elements checkout");
+      break;
+    }
+    case "createStripePayment.refundBySession": {
+      stringValue(arg(0), "sessionId");
+      stable(arg(1), "refund idempotencyKey");
+      const amount = arg(2);
+      if (
+        amount !== absent &&
+        amount !== unknown &&
+        (typeof amount !== "number" ||
+          !Number.isSafeInteger(amount) ||
+          amount < 1)
+      )
+        errors.add("Use positive integer refund cents");
+      break;
+    }
+    case "createStripeWebhookEndpointManager":
+      secret("secretKey");
+      testKey("secretKey");
+      break;
+    case "createStripeWebhookEndpointManager.create":
+    case "createStripeWebhookEndpointManager.update": {
+      if (call.method === "create" || has("url")) endpoint("url");
+      if (call.method === "create" || has("enabledEvents")) {
+        const items = call.members?.("enabledEvents", "list");
+        if (!items && get("enabledEvents") === unknown)
+          pending.add("enabledEvents");
+        else if (!items?.length) errors.add("Subscribe to webhook events");
+      }
+      break;
+    }
+    case "verifyStripeWebhookSigningSecret":
+      secret("$self", "webhook signing secret");
+      break;
+    case "createSquareTerminal":
+    case "createSquareOAuth": {
+      square();
+      if (api === "createSquareOAuth") {
+        text("applicationId");
+        secret("applicationSecret");
+        break;
+      }
+      if (call.callback?.("accessToken") !== true) secret("accessToken");
+      if (has("webhookSignatureKey")) secret("webhookSignatureKey");
+      if (has("webhookUrl")) {
+        endpoint("webhookUrl");
+        if (!has("webhookSignatureKey"))
+          errors.add("Configure the Square webhookSignatureKey");
+      }
+      break;
+    }
+    case "createSquareTerminal.startCheckout":
+      text("deviceId");
+      number("amountCents");
+      stable(get("idempotencyKey"), "idempotencyKey");
+      break;
+    case "refreshingAccessToken":
+      storeMethods("oauth", ["refresh"]);
+      secret("refreshToken");
+      limit("renewAfterMs");
+      callback("now", true);
+      break;
+    case "createCheckoutHandoffTool":
+      endpoint("origin");
+      callback("issue");
+      break;
+    case "createPurchaseStatusTool":
+      callback("read");
+      break;
+    case "createBillingManagementTool":
+      endpoint("$self", "billing management URL", true);
+      break;
+    case "createBillingReportTools":
+      callback("status");
+      callback("receipts");
+      callback("usage");
+      callback("now", true);
+      break;
+    default:
+      return;
+  }
+  return finish();
+}

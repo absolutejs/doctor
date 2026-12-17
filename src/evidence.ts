@@ -231,6 +231,13 @@ export function evidence(
         : aiReport(data);
     return result ? check(result.status, result.detail) : invalid();
   }
+  // Payment snapshots contain no raw payloads, identifiers or extra claims.
+  if (
+    payment &&
+    Object.keys(data).length !==
+      (extra === "stripe-wallet-reconciliation" ? 7 : 5)
+  )
+    return invalid();
   if (extra) {
     const result = paymentReview(extra, data, production);
     return result ? check(result.status, result.detail) : invalid();

@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review wallet funding, prepaid credits, checkout handoffs, payment adapters and reconciliation. Inspect receiver options, positional fields and reserialized webhook payloads.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.34.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review MCP authentication and transport, A2A capabilities, WebMCP actions and Agents MCP registries. Identify the suites behind conformance results. Add optional argumentLiteral to ImportedCall for positional arguments.",
 					"symbols": [
 						"ImportedCall"

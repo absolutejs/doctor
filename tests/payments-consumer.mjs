@@ -125,6 +125,14 @@ withConsumer(
       );
       assert.equal(result?.status, status, JSON.stringify(result));
     }
+    for (const report of [
+      "policy",
+      "settlement",
+      "signed",
+      "matched",
+      "receipt",
+    ])
+      verify(report, "fail", { raw: "PRIVATE_MARKER" });
     verify("policy", "ok");
     verify("policy", "fail", { outcome: "unsupported" });
     verify("settlement", "ok");

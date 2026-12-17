@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--mcp",
   {
-    "@absolutejs/agent": "0.40.0",
+    "@absolutejs/agent": "0.41.0",
     "@absolutejs/agent-conformance": "0.16.0",
     "@absolutejs/agency": "0.8.0",
     "@absolutejs/mcp": "0.34.1",

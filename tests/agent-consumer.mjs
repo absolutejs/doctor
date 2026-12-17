@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--agent",
   {
-    "@absolutejs/agent": process.env.AGENT_SPEC ?? "0.40.0",
+    "@absolutejs/agent": process.env.AGENT_SPEC ?? "0.41.0",
     "@absolutejs/agent-runtime": "0.3.0",
     "@absolutejs/agent-control": "0.7.0",
     "@absolutejs/agent-inbox": "0.4.0",

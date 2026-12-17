@@ -1,3 +1,8 @@
+import {
+  paymentArguments,
+  paymentMethods,
+  inspectPayments,
+} from "./payments.js";
 import { protocolArguments, webRegistries } from "./protocol.js";
 import { controlArguments, inspectControl } from "./control.js";
 import { reviewApis } from "./reviewApis.js";
@@ -182,6 +187,7 @@ export function wiring(
     if (!entry.manifest || entry.providerPath || !reviewApis(pkg).length)
       continue;
     reviewed.add(pkg);
+    for (const method of paymentMethods(pkg)) methods.add(method);
     for (const id of exchangeValues(pkg)) {
       valuesToScan.add(id);
       argumentValues.add(id);
@@ -356,6 +362,7 @@ export function wiring(
       ) {
         const finding =
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
+          inspectPayments(call, loc, owner, production, versions.get(owner)) ??
           inspectAgent(call, loc, owner, production) ??
           inspectControl(call, loc, owner, production, versions.get(owner)) ??
           inspectExchange(call, loc, owner, production, environment);
@@ -622,6 +629,7 @@ export function wiring(
       argumentValues,
       optionsArguments: new Map([
         ...controlArguments,
+        ...paymentArguments,
         ...protocolArguments,
         ...[...configured].map(([key, b]) => [key, b.optionsArgument] as const),
       ]),

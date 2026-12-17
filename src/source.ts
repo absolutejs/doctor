@@ -343,7 +343,9 @@ export type ImportedCall = Reference & {
   ): SourceMember[] | undefined;
   method?: string;
 
-  argumentLiteral?(index: number): ReturnType<typeof literal>;
+  receiverLiteral?(key: string): ReturnType<typeof literal>;
+  reserialized?(key: string): boolean;
+  argumentLiteral?(index: number, key?: string): ReturnType<typeof literal>;
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
   sameBinding?(a: string, b: string): boolean;
   argumentAdapters?(index: number, fields: boolean): Factory[];
@@ -520,6 +522,7 @@ function calls(
       const callee = path.get("callee");
       let fn = imported(callee, graph);
       let method: string | undefined;
+      let receiverOptions: Field = absent;
       let location: NodePath["node"] = path.node;
       if (
         !fn &&
@@ -533,6 +536,12 @@ function calls(
         if (!receiver || "from" in receiver || !receiver.isCallExpression())
           return;
         fn = imported(receiver.get("callee"), graph);
+        const config = receiver.get("arguments")[0];
+        receiverOptions = config
+          ? config.isSpreadElement()
+            ? unknown
+            : (unwrap(config, graph) ?? unknown)
+          : absent;
         method = prop.node.name;
         location = prop.node;
       }
@@ -574,11 +583,35 @@ function calls(
         literal(key) {
           return literal(value(key));
         },
-        argumentLiteral(index) {
+        receiverLiteral(key) {
+          return literal(
+            typeof receiverOptions === "symbol"
+              ? receiverOptions
+              : field(receiverOptions, key, graph),
+          );
+        },
+        reserialized(key) {
+          const body = value(key);
+          if (typeof body === "symbol" || !body.isCallExpression())
+            return false;
+          const target = body.get("callee");
+          if (!target.isMemberExpression() || target.node.computed)
+            return false;
+          const owner = target.get("object");
+          return (
+            owner.isIdentifier({ name: "JSON" }) &&
+            !owner.scope.getBinding("JSON") &&
+            target.get("property").isIdentifier({ name: "stringify" })
+          );
+        },
+        argumentLiteral(index, key) {
           if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))
             return unknown;
           const arg = args[index];
-          return arg ? literal(unwrap(arg, graph) ?? unknown) : absent;
+          if (!arg) return absent;
+          const resolved = unwrap(arg, graph);
+          if (!resolved) return unknown;
+          return literal(key ? field(resolved, key, graph) : resolved);
         },
         argumentCallback(index) {
           if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))

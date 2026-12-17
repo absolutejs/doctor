@@ -554,7 +554,7 @@ Run `absolute-doctor --agent --production` for [agent stacks, runtime budgets, a
 
 Run `absolute-doctor --ai --production` for [AI provider checks](docs/ai-review.md). Use `--ai --evidence ai.json` to review model capacity, fallback readiness or a recorded stream.
 
-Run `absolute-doctor --wallet --production` for store and Stripe adapter wiring. Doctor 0.23 includes [payment checks](docs/payments-review.md) for atomic funding support, signed webhook receipts, available Stripe balance, automatic payout membership, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.
+Run `absolute-doctor --wallet --production` for store wiring. Select `--billing`, `--commerce`, `--commerce-stripe`, `--commerce-square` or `--wallet-stripe` for checkout, webhook and reconciliation checks. Doctor 0.34 includes [payment checks](docs/payments-review.md) for atomic funding support, signed webhook receipts, available Stripe balance, automatic payout membership, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.
 
 ## Observability
 

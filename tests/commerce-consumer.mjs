@@ -7,8 +7,8 @@ const spec = (name, v) =>
 withConsumer(
   "--commerce",
   {
-    "@absolutejs/commerce": spec("commerce", "0.40.1-beta.66"),
-    "@absolutejs/commerce-stripe": spec("stripe", "0.25.1-beta.16"),
+    "@absolutejs/commerce": spec("commerce", "0.40.1-beta.67"),
+    "@absolutejs/commerce-stripe": spec("stripe", "0.25.1-beta.17"),
     "@absolutejs/commerce-resend": spec("resend", "0.19.19-beta.6"),
     "@absolutejs/commerce-easypost": spec("easypost", "0.19.19-beta.5"),
     "@absolutejs/commerce-barcodes": spec("barcodes", "0.1.1"),
@@ -33,10 +33,14 @@ withConsumer(
       checks.find((c) => c.id?.endsWith("/" + suffix))?.status;
     const selected = (checks, api) =>
       checks.find((c) => c.source?.api === api)?.status;
+    const cart =
+      "idempotencyKey:'checkout-one',successUrl:'https://shop.test/paid',cancelUrl:'https://shop.test/back',storefront:catalog,input:[{quantity:1}],";
     const good =
       stripe +
       checkout +
-      "const payment=charge({secretKey:'PRIVATE_MARKER',webhookSecrets:['PRIVATE_MARKER']});checkout({payment})";
+      "const payment=charge({secretKey:'PRIVATE_MARKER',webhookSecrets:['PRIVATE_MARKER']});checkout({" +
+      cart +
+      "payment})";
     assert.equal(status(check(good, undefined, 1), "peer/stripe"), "fail");
     assert.equal(
       status(
@@ -64,7 +68,9 @@ withConsumer(
         check(
           checkout +
             ship +
-            "checkout({payment:ship({apiKey:'PRIVATE_MARKER'})})",
+            "checkout({" +
+            cart +
+            "payment:ship({apiKey:'PRIVATE_MARKER'})})",
           undefined,
           1,
         ),
@@ -74,7 +80,7 @@ withConsumer(
     );
     assert.equal(
       selected(
-        check(checkout + "checkout({payment:custom()})"),
+        check(checkout + "checkout({" + cart + "payment:custom()})"),
         "createStorefrontCheckout",
       ),
       "skip",

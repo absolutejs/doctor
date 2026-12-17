@@ -1,13 +1,24 @@
 # Payment diagnostics
 
-Doctor 0.23 and AbsoluteJS beta.540 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
+Doctor 0.34 and AbsoluteJS beta.553 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
 
-| Package             | Command                                 | Checks                                                                                                |
-| ------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Wallet 0.12.0       | `absolute doctor --wallet --production` | In-memory stores in production, Postgres client input, schema reminder and installed funding adapters |
-| Wallet Stripe 0.6.0 | `absolute doctor --wallet-stripe`       | Direct adapter calls, SDK and Wallet peers, signing secret and Stripe client input                    |
-| Billing 0.20.3      | `absolute doctor --billing`             | Package metadata and optional provider balance configuration                                          |
-| Commerce Stripe     | `absolute doctor --commerce-stripe`     | [Existing Commerce payment checks](commerce-review.md) including rotation lists                       |
+| Package                        | Command                 | Checks                                                                                                    |
+| ------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| Wallet 0.12.0 and Agent 0.41.0 | `--wallet` or `--agent` | Funding store capability, distinct accounts, positive amounts and retry keys                              |
+| Wallet Stripe 0.6.0            | `--wallet-stripe`       | Raw signed bodies, endpoint identity, live mode and durable receipt configuration                         |
+| Billing 0.20.3                 | `--billing`             | Credit commands, quote values, handoff tokens and local return paths                                      |
+| Commerce 0.40.1-beta.67        | `--commerce`            | Checkout lines, redirect URLs, payment service switches and reconciliation                                |
+| Commerce Stripe 0.25.1-beta.17 | `--commerce-stripe`     | [Adapter wiring](commerce-review.md), signing key rotation, hosted or embedded returns and refund amounts |
+| Commerce Square 0.1.0-beta.3   | `--commerce-square`     | Signing key, notification URL and terminal checkout identity                                              |
+| MCP 0.34.1                     | `--mcp`                 | Checkout handoff, purchase status and billing tool callbacks                                              |
+
+## Review a checkout
+
+Run `absolute doctor --billing --commerce --commerce-stripe --production`. Select each direct dependency you use. Doctor follows supported factory results to calls such as `ledger.execute`, `handoffs.issue` and `payment.verifyEvent`. It flags a reserialized webhook body, a missing operation ID or an external return path. Keep the original signed body intact. Use one stable ID per operation and reuse it on retries. Dynamic values can produce skipped checks. Use `--metadata-only` to omit source review.
+
+Agent 0.41 upgrades its Wallet export to 0.12. For custom stores, implement `withFundingTransaction` so policy checks and journal writes commit or roll back together. Only declare `atomicFundingPolicy` when the store already enforces that guarantee. Test retries, conflicting input and rollback before deployment.
+
+Upgrade both Commerce packages above before fulfilling delayed Stripe payments. Subscribe to `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed` alongside completion. An unpaid completion stays pending. Reconcile orders processed by older versions against Stripe before shipping. Doctor does not inspect historical orders.
 
 A direct factory call describes construction. Doctor cannot determine which instance serves traffic or whether an injected client connects. Use the real store in the application to collect the following reports. Save each report privately as compact JSON and check it within one minute. Individual reports are limited to 4 KiB. Doctor does not connect to a database, call Stripe or execute the app to read these reports.
 

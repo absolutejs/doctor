@@ -12,7 +12,7 @@ withConsumer(
     "@absolutejs/agent-conformance": "0.16.0",
     "@absolutejs/agent-trust": "0.2.4",
     "@absolutejs/agent-discovery": "0.2.6",
-    "@absolutejs/agent": "0.40.0",
+    "@absolutejs/agent": "0.41.0",
     "@absolutejs/agent-runtime": "0.3.0",
     "@absolutejs/auth": "0.113.3",
     "drizzle-orm": "1.0.0-rc.6",
