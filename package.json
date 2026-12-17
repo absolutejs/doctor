@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/doctor",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "type": "module",
   "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
   "license": "BUSL-1.1",
@@ -25,6 +25,11 @@
       "default": "./manifest.mjs"
     },
     "./manifest.json": "./manifest.json",
+    "./workers": {
+      "types": "./dist/workers.d.ts",
+      "import": "./dist/workers.js",
+      "default": "./dist/workers.js"
+    },
     "./source": {
       "types": "./dist/source.d.ts",
       "import": "./dist/source.js",

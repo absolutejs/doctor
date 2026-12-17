@@ -6,6 +6,22 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check expected Queue and Compute fleets and verify persisted Queue job recovery.",
+					"symbols": [
+						"runDiagnostics",
+						"workerMember",
+						"workerFleet",
+						"trackJobRecovery"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.21.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Assess Queue and Compute runtime snapshots for availability, lease age, pressure and recovery.",
 					"symbols": [
 						"runDiagnostics"

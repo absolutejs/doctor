@@ -531,3 +531,5 @@ absolute-doctor --compute --evidence compute.json
 ```
 
 Run each command within one minute. The equivalent framework command starts with `absolute doctor`. See [worker checks](docs/worker-review.md) for interpretation and limits.
+
+Doctor 0.21 and AbsoluteJS beta.538 also accept fleet and job recovery reports through the same flags. Import `workerMember`, `workerFleet` and `trackJobRecovery` from `@absolutejs/doctor/workers`. See [the capture examples](docs/worker-review.md#fleet-availability) to check an expected roster or a single persisted Queue retry.

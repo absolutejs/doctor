@@ -8,14 +8,16 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import { record, type Entry } from "./discover.js";
+import { fleetReport, jobReport } from "./fleet.js";
 import { workerReport } from "./workerEvidence.js";
 import type { Check } from "./index.js";
 
 // Only read a small, explicitly selected snapshot. No commands, endpoints,
 // arbitrary labels or error messages can be supplied by the report.
-function snapshot(file: string): unknown {
+function snapshot(file: string, worker: boolean): unknown {
+  const limit = worker ? 131072 : 4096;
   const before = lstatSync(file);
-  if (!before.isFile() || before.size > 4096) return;
+  if (!before.isFile() || before.size > limit) return;
   const fd = openSync(
     file,
     constants.O_RDONLY |
@@ -23,7 +25,7 @@ function snapshot(file: string): unknown {
       (constants.O_NONBLOCK ?? 0),
   );
   try {
-    const data = Buffer.alloc(4097);
+    const data = Buffer.alloc(before.size + 1);
     const opened = fstatSync(fd);
     if (
       !opened.isFile() ||
@@ -33,8 +35,11 @@ function snapshot(file: string): unknown {
     )
       return;
     const bytes = readSync(fd, data);
-    if (bytes !== before.size || bytes > 4096) return;
-    return JSON.parse(data.toString("utf8", 0, bytes));
+    if (bytes !== before.size || bytes > limit) return;
+    const report: unknown = JSON.parse(data.toString("utf8", 0, bytes));
+    if (bytes > 4096 && (!record(report) || report.kind !== "worker-fleet"))
+      return;
+    return report;
   } finally {
     closeSync(fd);
   }
@@ -64,23 +69,30 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let delivery = false;
+  let delivery = false,
+    fleet = false,
+    recovery = false;
   const check = (status: Check["status"], detail: string): Check => ({
     id:
       pkg +
       (worker
-        ? "/evidence/" + kind
+        ? "/evidence/" +
+          (fleet ? "worker-fleet" : recovery ? "job-recovery" : kind)
         : delivery
           ? "/evidence/delivery"
           : "/evidence/roundtrip"),
     package: pkg,
-    label: worker
-      ? kind === "queue-worker"
-        ? "Queue worker"
-        : "Compute pool"
-      : delivery
-        ? "Committed client delivery"
-        : "Replica round trip",
+    label: fleet
+      ? "Worker fleet"
+      : recovery
+        ? "Queue job recovery"
+        : worker
+          ? kind === "queue-worker"
+            ? "Queue worker"
+            : "Compute pool"
+          : delivery
+            ? "Committed client delivery"
+            : "Replica round trip",
     status,
     detail,
   });
@@ -94,10 +106,16 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     return check("fail", "This package does not declare supported reports.");
   let data: unknown;
   try {
-    data = snapshot(resolve(root, file));
+    data = snapshot(resolve(root, file), worker);
   } catch {
     return invalid();
   }
+  fleet = worker && record(data) && data.kind === "worker-fleet";
+  recovery =
+    pkg === "@absolutejs/queue" &&
+    kind === "queue-worker" &&
+    record(data) &&
+    data.kind === "job-recovery";
   delivery =
     !worker &&
     record(data) &&
@@ -106,7 +124,7 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!delivery && data.kind !== w.evidence) ||
+    (!delivery && !fleet && !recovery && data.kind !== w.evidence) ||
     data.contract !== 1
   )
     return invalid();
@@ -130,7 +148,11 @@ export function evidence(entry: Entry, root: string, file: string): Check {
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
   if (worker) {
-    const result = workerReport(pkg, data);
+    const result = fleet
+      ? fleetReport(pkg, kind, data)
+      : recovery
+        ? jobReport(data)
+        : workerReport(pkg, data);
     return result ? check(result.status, result.detail) : invalid();
   }
   if (

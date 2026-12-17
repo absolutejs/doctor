@@ -9,9 +9,10 @@
   },
   "discovery": {
     "intents": [
-      "check installed packages and diagnose local project configuration"
+      "check installed packages and diagnose local project configuration",
+      "review Queue and Compute worker fleets and verify Queue job recovery"
     ],
-    "keywords": ["tooling", "doctor"]
+    "keywords": ["tooling", "doctor", "queue", "compute", "worker health"]
   },
   "integration": {
     "mode": "code-first",
