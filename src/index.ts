@@ -520,7 +520,12 @@ async function inspectProject(
       throw new DoctorError("Select an installed package for evidence.");
     const { evidence } = await import("./evidence.js");
     checks.push(
-      evidence(entries[0]!, options.root ?? process.cwd(), options.evidence),
+      evidence(
+        entries[0]!,
+        options.root ?? process.cwd(),
+        options.evidence,
+        options.production,
+      ),
     );
   }
   if (active.size) {

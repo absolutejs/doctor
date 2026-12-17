@@ -1,11 +1,11 @@
 # Payment diagnostics
 
-Doctor 0.22 and AbsoluteJS beta.539 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
+Doctor 0.23 and AbsoluteJS beta.540 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
 
 | Package             | Command                                 | Checks                                                                                                |
 | ------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Wallet 0.11.1       | `absolute doctor --wallet --production` | In-memory stores in production, Postgres client input, schema reminder and installed funding adapters |
-| Wallet Stripe 0.5.1 | `absolute doctor --wallet-stripe`       | Direct adapter calls, SDK and Wallet peers, signing secret and Stripe client input                    |
+| Wallet 0.12.0       | `absolute doctor --wallet --production` | In-memory stores in production, Postgres client input, schema reminder and installed funding adapters |
+| Wallet Stripe 0.6.0 | `absolute doctor --wallet-stripe`       | Direct adapter calls, SDK and Wallet peers, signing secret and Stripe client input                    |
 | Billing 0.20.3      | `absolute doctor --billing`             | Package metadata and optional provider balance configuration                                          |
 | Commerce Stripe     | `absolute doctor --commerce-stripe`     | [Existing Commerce payment checks](commerce-review.md) including rotation lists                       |
 
@@ -56,7 +56,22 @@ await Bun.write("receipt.json", JSON.stringify(report));
 
 Run `absolute doctor --billing --evidence receipt.json`. This uses the store's account transaction to read a receipt and validate the recorded and current balances. The comparison uses the same command normalization as replay. Later spending can legitimately change the balance. A match confirms the recorded command only.
 
-Reports omit amounts, identifiers, secrets and errors. Local report files are operator-supplied and unauthenticated. Keep them associated with the correct operation privately. Provider settlement, refunds on the provider side and external fulfillment require separate reconciliation.
+Reports omit amounts, identifiers, secrets and errors. Local report files are operator-supplied and unauthenticated. Keep them associated with the correct operation privately. Use the Stripe check below for settlement. Verify external fulfillment separately.
+
+## Atomic funding and Stripe settlement
+
+Wallet 0.12 rejects funding writes on unsupported stores. Save `inspectWalletFundingPolicy(store)` from Wallet as JSON, then run `absolute doctor --wallet --evidence policy.json`. A pass means the store declares native atomic enforcement or provides a funding transaction. For custom stores, implement `withFundingTransaction` with locks on both accounts and the operation key. Bind every query to the transaction and test rollback and concurrent retries across connections. See the [Wallet implementation guide](https://github.com/absolutejs/wallet#readme).
+
+For Wallet Stripe 0.6, configure [receipt storage](https://github.com/absolutejs/wallet-adapters/tree/main/stripe#readme) before accepting payments. Keep the receipt key stable across signing secret rotations. Call `reconciler.receive(request)` in the webhook handler on the original HTTPS POST. Validate the returned session and action against the order before applying funding. After the journal commits, load the expected order independently and run the following in the trusted app.
+
+```ts
+const report = await reconciler.reconcile({ eventId, order, store, payoutId });
+await Bun.write("settlement.json", JSON.stringify(report));
+```
+
+Run `absolute doctor --wallet-stripe --production --evidence settlement.json` within one minute. Production rejects test-mode reconciliation. Doctor reads the redacted report locally. The app verifies the signed receipt against the Stripe event, endpoint configuration, current payment, charge, balance and both journal entries. For the HTTP response observed by Stripe, use endpoint delivery logs.
+
+Omit `payoutId` to check available balance alone. Supply it to require the charge in a paid automatic payout. A pending balance, refund, dispute, incomplete search or unavailable provider fails the check. Investigate before retrying any writes. A report describes one observation and cannot predict later reversals.
 
 ## Regression tests
 

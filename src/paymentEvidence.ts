@@ -75,3 +75,79 @@ export function paymentResult(
   if (typeof outcome === "string" && Object.hasOwn(spec.errors, outcome))
     return { status: "fail", detail: spec.errors[outcome]! };
 }
+
+const settlementErrors: Record<string, string> = {
+  ...journalErrors,
+  endpoint:
+    "Check the Stripe endpoint URL, mode, enabled status and event subscriptions.",
+  event: "Check the Checkout event ID, mode and funding metadata.",
+  delivery:
+    "No matching signed receipt. Check the endpoint, receipt key and event store.",
+  order: "Compare the trusted order, owner and account mapping with Checkout.",
+  payment:
+    "Check the current session, intent and captured charge against the order.",
+  refund:
+    "A refund affects this charge. Reconcile the reversal before crediting.",
+  dispute: "The charge is disputed. Review the dispute and wallet entry.",
+  pending:
+    "The charge balance is not yet available. Check again after settlement.",
+  balance:
+    "Check the charge and balance transaction amounts, source, fees and currency.",
+  journal: "Check wallet connectivity and both sides of the funding entry.",
+  payout:
+    "Check the paid automatic payout and its balance transaction membership.",
+  unavailable:
+    "Check Stripe read permissions, event retention and store connectivity.",
+};
+export function paymentReview(
+  kind: "stripe-wallet-reconciliation" | "wallet-funding-policy",
+  data: Record<string, unknown>,
+  production: boolean,
+): Pick<Check, "status" | "detail"> | undefined {
+  const { outcome, livemode, payoutRequested } = data;
+  if (kind === "wallet-funding-policy") {
+    if (outcome === "native")
+      return {
+        status: "ok",
+        detail: "Store declares native atomic funding policy enforcement.",
+      };
+    if (outcome === "transaction")
+      return {
+        status: "ok",
+        detail:
+          "Store supplies a transaction for funding policy and journal writes.",
+      };
+    if (outcome === "unsupported")
+      return {
+        status: "fail",
+        detail:
+          "Funding is disabled. Use a native store or implement withFundingTransaction.",
+      };
+    return;
+  }
+  if (
+    typeof livemode !== "boolean" ||
+    typeof payoutRequested !== "boolean" ||
+    typeof outcome !== "string"
+  )
+    return;
+  if (outcome === "payout" && !payoutRequested) return;
+  if (Object.hasOwn(settlementErrors, outcome))
+    return { status: "fail", detail: settlementErrors[outcome]! };
+  if (outcome !== (payoutRequested ? "paid" : "available")) return;
+  if (production && !livemode)
+    return {
+      status: "fail",
+      detail:
+        "Test-mode reconciliation cannot verify production. Supply a live-mode report.",
+    };
+  return {
+    status: "ok",
+    detail:
+      (livemode ? "Live mode. " : "Test mode. ") +
+      "Signed receipt, captured charge, available balance and wallet journal match. " +
+      (payoutRequested
+        ? "The paid automatic payout includes this charge."
+        : "Payout was not requested."),
+  };
+}

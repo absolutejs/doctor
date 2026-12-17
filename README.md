@@ -536,4 +536,4 @@ Doctor 0.21 and AbsoluteJS beta.538 also accept fleet and job recovery reports t
 
 ## Payments
 
-Run `absolute-doctor --wallet --production` for store and Stripe adapter wiring. Doctor 0.22 adds [payment checks](docs/payments-review.md) for signed synthetic wallet webhooks, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.
+Run `absolute-doctor --wallet --production` for store and Stripe adapter wiring. Doctor 0.23 includes [payment checks](docs/payments-review.md) for atomic funding support, signed webhook receipts, available Stripe balance, automatic payout membership, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.

@@ -10,7 +10,11 @@ import { resolve } from "node:path";
 import { record, type Entry } from "./discover.js";
 import { fleetReport, jobReport } from "./fleet.js";
 import { workerReport } from "./workerEvidence.js";
-import { paymentSpec, paymentResult } from "./paymentEvidence.js";
+import {
+  paymentReview,
+  paymentSpec,
+  paymentResult,
+} from "./paymentEvidence.js";
 import type { Check } from "./index.js";
 
 // Only read a small, explicitly selected snapshot. No commands, endpoints,
@@ -64,7 +68,12 @@ const outcomes = new Set([
   "aborted",
   "overflow",
 ]);
-export function evidence(entry: Entry, root: string, file: string): Check {
+export function evidence(
+  entry: Entry,
+  root: string,
+  file: string,
+  production = process.env.NODE_ENV === "production",
+): Check {
   const pkg = entry.info.name;
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
@@ -74,7 +83,18 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   let delivery = false,
     fleet = false,
     recovery = false;
+  let extra:
+    | "stripe-wallet-reconciliation"
+    | "wallet-funding-policy"
+    | undefined;
   const description = (): [string, string] => {
+    if (extra)
+      return [
+        extra,
+        extra === "wallet-funding-policy"
+          ? "Wallet funding policy"
+          : "Stripe wallet reconciliation",
+      ];
     if (payment) return [payment.kind, payment.label];
     if (fleet) return ["worker-fleet", "Worker fleet"];
     if (recovery) return ["job-recovery", "Queue job recovery"];
@@ -107,6 +127,20 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   } catch {
     return invalid();
   }
+  if (record(data)) {
+    if (
+      payment?.kind === "stripe-wallet-webhook" &&
+      data.kind === "stripe-wallet-reconciliation" &&
+      w.reconciliationEvidence === data.kind
+    )
+      extra = data.kind;
+    if (
+      payment?.kind === "wallet-funding" &&
+      data.kind === "wallet-funding-policy" &&
+      w.policyEvidence === data.kind
+    )
+      extra = data.kind;
+  }
   fleet = worker && record(data) && data.kind === "worker-fleet";
   recovery =
     pkg === "@absolutejs/queue" &&
@@ -121,7 +155,7 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!delivery && !fleet && !recovery && data.kind !== w.evidence) ||
+    (!extra && !delivery && !fleet && !recovery && data.kind !== w.evidence) ||
     data.contract !== 1
   )
     return invalid();
@@ -144,6 +178,10 @@ export function evidence(entry: Entry, root: string, file: string): Check {
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (extra) {
+    const result = paymentReview(extra, data, production);
+    return result ? check(result.status, result.detail) : invalid();
+  }
   if (payment) {
     const result = paymentResult(payment, outcome);
     return result ? check(result.status, result.detail) : invalid();
