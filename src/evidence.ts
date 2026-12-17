@@ -38,6 +38,17 @@ function snapshot(file: string): unknown {
     closeSync(fd);
   }
 }
+const deliveryOutcomes = new Set([
+  "subscribe",
+  "preflight",
+  "cleanup",
+  "write",
+  "read",
+  "delivery",
+  "complete",
+  "aborted",
+  "timeout",
+]);
 const outcomes = new Set([
   "complete",
   "timeout",
@@ -48,18 +59,16 @@ const outcomes = new Set([
 ]);
 export function evidence(entry: Entry, root: string, file: string): Check {
   const pkg = entry.info.name;
+  let delivery = false;
   const check = (status: Check["status"], detail: string): Check => ({
-    id: pkg + "/evidence/roundtrip",
+    id: pkg + (delivery ? "/evidence/delivery" : "/evidence/roundtrip"),
     package: pkg,
-    label: "Replica round trip",
+    label: delivery ? "Committed client delivery" : "Replica round trip",
     status,
     detail,
   });
   const invalid = () =>
-    check(
-      "fail",
-      "Supply a valid local round-trip report for the selected package.",
-    );
+    check("fail", "Supply a valid local Sync report for the selected package.");
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   if (!record(w) || w.contract !== 1 || w.evidence !== "replica-roundtrip")
@@ -70,10 +79,14 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   } catch {
     return invalid();
   }
+  delivery =
+    record(data) &&
+    data.kind === "committed-delivery" &&
+    w.deliveryEvidence === "committed-delivery";
   if (
     !record(data) ||
     data.package !== pkg ||
-    data.kind !== w.evidence ||
+    (!delivery && data.kind !== w.evidence) ||
     data.contract !== 1
   )
     return invalid();
@@ -90,11 +103,58 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     typeof observedAt !== "number" ||
     !Number.isSafeInteger(observedAt) ||
     typeof outcome !== "string" ||
-    !outcomes.has(outcome)
+    !(delivery ? deliveryOutcomes : outcomes).has(outcome)
   )
     return invalid();
   const count = (n: unknown): n is number =>
     typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 256;
+  const age = Date.now() - observedAt;
+  if (age < 0 || age > 60000)
+    return check(
+      "fail",
+      "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
+    );
+  if (delivery) {
+    const { ready, delivered, committed, cleanup } = data;
+    if (
+      !count(expected) ||
+      expected < 1 ||
+      expected > 32 ||
+      !count(ready) ||
+      ready > expected ||
+      !count(delivered) ||
+      delivered > ready ||
+      typeof committed !== "boolean" ||
+      (cleanup !== "verified" &&
+        cleanup !== "unverified" &&
+        cleanup !== "unnecessary")
+    )
+      return invalid();
+    const ok =
+      outcome === "complete" &&
+      committed &&
+      delivered === expected &&
+      cleanup === "verified";
+    const detail =
+      "Operator snapshot (" +
+      outcome +
+      "). " +
+      ready +
+      "/" +
+      expected +
+      " clients ready. " +
+      delivered +
+      " received the row. Commit visibility " +
+      (committed ? "confirmed" : "unconfirmed") +
+      ". Cleanup " +
+      cleanup +
+      ".";
+    return check(
+      ok ? "ok" : "fail",
+      detail +
+        (cleanup === "unverified" ? " Check for residual probe rows." : ""),
+    );
+  }
   if (
     !count(expected) ||
     expected < 1 ||
@@ -107,12 +167,6 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     received + unexpected + duplicates > 256
   )
     return invalid();
-  const age = Date.now() - observedAt;
-  if (age < 0 || age > 60000)
-    return check(
-      "fail",
-      "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
-    );
   const detail =
     "Operator snapshot (" +
     outcome +

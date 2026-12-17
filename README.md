@@ -452,6 +452,15 @@ Doctor checks simple literals and direct references to declared environment
 keys. A factory call establishes construction. An input check separately
 establishes whether a known factory matches the requested contract.
 
+## Checking delivery to subscribed clients
+
+Doctor 0.19 and AbsoluteJS beta.536 accept Sync 4.2 delivery evidence.
+[Run a controlled write](docs/sync-review.md#testing-a-committed-write)
+against a dedicated test collection, then run
+`absolute doctor --sync --evidence delivery.json` within one minute.
+Doctor checks independent database visibility, client receipts and cleanup.
+Only the explicitly invoked operator task writes data.
+
 ## Checking a running cluster and contact sources
 
 Doctor 0.18 and AbsoluteJS beta.535 add local replica reports and checks

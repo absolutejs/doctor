@@ -64,6 +64,54 @@ manifest wiring code is the export name alone and its runtime import matches.
 Self rules can set `processLocal` for a production advisory or `distinctClients`
 to reject a repeated client binding.
 
+## Testing a committed write
+
+Use Sync 4.2 with Doctor 0.19 or AbsoluteJS beta.536. Run
+`probeSyncDelivery` in a trusted operator task. It opens real WebSocket
+subscriptions and writes one synthetic row. Reserve a separate collection,
+restrict its permissions and expire old test rows. Supply your own trusted
+client routes and credentials. Use the same serializer as the application.
+
+```ts
+import { probeSyncDelivery } from "@absolutejs/sync/engine"
+
+const report = await probeSyncDelivery({
+  collection: "sync_canaries",
+  targets: [{url: localUrl}, {url: remoteUrl}],
+  write: id => engine.runMutation("insertCanary", {id}, operator),
+  read: async id => (await reader`select id from sync_canaries where id = ${id}`)[0] ?? null,
+  remove: id => engine.runMutation("deleteCanary", {id}, operator),
+})
+await Bun.write("delivery.json", JSON.stringify(report))
+```
+
+This example assumes registered mutations and a separate database reader
+outside the writer transaction. Wait for commit in the writer and delete
+only the supplied ID. Forward the second argument (an AbortSignal) to drivers
+that support cancellation. Run within one minute of collecting the report.
+
+```sh
+absolute doctor --sync --evidence delivery.json
+```
+
+Doctor requires all four conditions for success.
+
+1. All requested subscriptions became ready before the write.
+2. The generated ID was absent before insertion and independently visible after commit.
+3. Every fresh client observed that ID without relying on cache or optimistic edits.
+4. Deletion completed and the independent reader confirmed absence.
+
+The default deadline is five seconds. Cleanup has a separate window of up
+to five seconds. An unsettled write can trigger a late cleanup attempt.
+Investigate unverified removal and keep an expiry policy for abandoned rows.
+Reports are unsigned and contain counts and outcomes only. Doctor never
+runs the writer or receives database credentials.
+
+This check does not require replica responders or an engine inventory.
+A load balancer might route multiple clients to one backend. Use distinct
+routes to cover individual replicas. The probe checks the Sync client
+subscription, not rendering or callbacks on a specific user's device.
+
 ## Checking a live bus
 
 With Sync 4.1 on a trusted channel, give every engine a stable unique ID and
@@ -94,6 +142,6 @@ subscriber callbacks or post-disconnect replay. Test those separately.
 For a two-process integration test, set `SYNC_BUS_PG_TEST_URL` and
 `SYNC_BUS_REDIS_TEST_URL` to disposable loopback services and run
 `bun tests/transport-consumer.mjs`. Begin with an empty database to exercise
-simultaneous spill table creation. The test launches two Bun processes per
+simultaneous spill table creation. The fixture creates and drops uniquely named tables for its own rows, forces a rollback and drops forwarded changes to verify failure reporting. The test launches two Bun processes per
 transport and checks both directions through the CLI. Set `ABSOLUTE_SPEC`
 to a framework version to exercise the embedded command.

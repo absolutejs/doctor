@@ -1859,3 +1859,63 @@ test("pipeline checks use the declared options argument and ignore unknown sprea
   expect(await status("{},{...deps}")).toBe("skip");
   expect(await status("{},{search:()=>[],extract:()=>1}")).toBe("ok");
 });
+
+test("committed delivery requires every ready client, independent readback and cleanup", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  const report = {
+    contract: 1,
+    package: queue,
+    kind: "committed-delivery",
+    outcome: "complete",
+    observedAt: Date.now(),
+    ready: 2,
+    expected: 2,
+    delivered: 2,
+    committed: true,
+    cleanup: "verified",
+  };
+  const read = async (change: object) => {
+    write(join(root, "delivery.json"), { ...report, ...change });
+    const result = await runDiagnostics({
+      root,
+      packages: [queue],
+      evidence: "delivery.json",
+    });
+    expect(JSON.stringify(result)).not.toContain("PRIVATE_MARKER");
+    return result.checks.find((c) => c.id.endsWith("/evidence/delivery"))
+      ?.status;
+  };
+  install(
+    queue,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract: 1,
+          evidence: "replica-roundtrip",
+          deliveryEvidence: "committed-delivery",
+        },
+      },
+    },
+  );
+  expect(await read({})).toBe("ok");
+  for (const change of [
+    { cleanup: "unverified" },
+    { cleanup: "unnecessary" },
+    { outcome: "aborted" },
+    { outcome: "timeout" },
+    { outcome: "PRIVATE_MARKER" },
+    { expected: 0 },
+    { expected: 33 },
+    { delivered: 1 },
+    { delivered: -1 },
+    { ready: 1 },
+    { committed: false },
+    { observedAt: 0 },
+    { committed: "true" },
+    { cleanup: "PRIVATE_MARKER" },
+  ]) {
+    expect(await read(change)).toBe("fail");
+  }
+});
