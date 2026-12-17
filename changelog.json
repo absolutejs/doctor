@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Assess Queue and Compute runtime snapshots for availability, lease age, pressure and recovery.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.20.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Verify committed Sync writes, subscribed clients and probe cleanup from local evidence.",
 					"symbols": [
 						"runDiagnostics"

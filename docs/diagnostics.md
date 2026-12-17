@@ -58,7 +58,8 @@ separately because those packages handle their own host checks.
 - **Sync** has a [cluster bus and CRDT review](sync-review.md).
 - **Discover and Engagement** have a [source and capability review](discovery-review.md).
   Repeat the packed consumer checks when changing argument selection or source contracts.
-- **Queue and Compute**, payments, AI and Voice, messaging, deployment,
+- **Queue and Compute** have a [worker health review](worker-review.md).
+- Payments, AI and Voice, messaging, deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61
@@ -87,7 +88,7 @@ A matching name alone never authorizes a call.
 | Evidence                                                                     | Who checks it                                                                                                                                                       |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Package requirements, Bun range, adapter contracts and declared requirements | Doctor reads metadata. 84 packages declare implementations, including 58 with environment requirements, 27 with peers and 16 with services. 26 hosts declare slots. |
-| Queue wiring and Compute native artifacts                                    | Existing providers inspect project source or local build outputs.                                                                                                   |
+| Queue wiring and Compute native artifacts                                    | Providers inspect source or build outputs. Optional worker reports cover leases, pool pressure and recovery.                                                        |
 | Project package exports                                                      | Manifest reuses its coverage validator.                                                                                                                             |
 | Release history                                                              | Changelog parses local JSON without loading pending entries or querying npm.                                                                                        |
 | JavaScriptCore support                                                       | Isolated JSC reuses the resolver behind its CLI on focused and all runs.                                                                                            |

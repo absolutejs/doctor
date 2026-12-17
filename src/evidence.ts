@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { resolve } from "node:path";
 import { record, type Entry } from "./discover.js";
+import { workerReport } from "./workerEvidence.js";
 import type { Check } from "./index.js";
 
 // Only read a small, explicitly selected snapshot. No commands, endpoints,
@@ -59,20 +60,38 @@ const outcomes = new Set([
 ]);
 export function evidence(entry: Entry, root: string, file: string): Check {
   const pkg = entry.info.name;
+  const meta = entry.metadata.absolutejs,
+    w = record(meta) && meta.doctorWiring;
+  const kind = record(w) && w.evidence;
+  const worker = kind === "queue-worker" || kind === "compute-pool";
   let delivery = false;
   const check = (status: Check["status"], detail: string): Check => ({
-    id: pkg + (delivery ? "/evidence/delivery" : "/evidence/roundtrip"),
+    id:
+      pkg +
+      (worker
+        ? "/evidence/" + kind
+        : delivery
+          ? "/evidence/delivery"
+          : "/evidence/roundtrip"),
     package: pkg,
-    label: delivery ? "Committed client delivery" : "Replica round trip",
+    label: worker
+      ? kind === "queue-worker"
+        ? "Queue worker"
+        : "Compute pool"
+      : delivery
+        ? "Committed client delivery"
+        : "Replica round trip",
     status,
     detail,
   });
   const invalid = () =>
-    check("fail", "Supply a valid local Sync report for the selected package.");
-  const meta = entry.metadata.absolutejs,
-    w = record(meta) && meta.doctorWiring;
-  if (!record(w) || w.contract !== 1 || w.evidence !== "replica-roundtrip")
-    return check("fail", "This package does not declare replica reports.");
+    check("fail", "Supply a valid local report for the selected package.");
+  if (
+    !record(w) ||
+    w.contract !== 1 ||
+    (!worker && kind !== "replica-roundtrip")
+  )
+    return check("fail", "This package does not declare supported reports.");
   let data: unknown;
   try {
     data = snapshot(resolve(root, file));
@@ -80,6 +99,7 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     return invalid();
   }
   delivery =
+    !worker &&
     record(data) &&
     data.kind === "committed-delivery" &&
     w.deliveryEvidence === "committed-delivery";
@@ -99,12 +119,7 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     duplicates,
     remoteRuntimes,
   } = data;
-  if (
-    typeof observedAt !== "number" ||
-    !Number.isSafeInteger(observedAt) ||
-    typeof outcome !== "string" ||
-    !(delivery ? deliveryOutcomes : outcomes).has(outcome)
-  )
+  if (typeof observedAt !== "number" || !Number.isSafeInteger(observedAt))
     return invalid();
   const count = (n: unknown): n is number =>
     typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 256;
@@ -114,6 +129,15 @@ export function evidence(entry: Entry, root: string, file: string): Check {
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (worker) {
+    const result = workerReport(pkg, data);
+    return result ? check(result.status, result.detail) : invalid();
+  }
+  if (
+    typeof outcome !== "string" ||
+    !(delivery ? deliveryOutcomes : outcomes).has(outcome)
+  )
+    return invalid();
   if (delivery) {
     const { ready, delivered, committed, cleanup } = data;
     if (

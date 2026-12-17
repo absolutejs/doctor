@@ -512,3 +512,22 @@ the schema or SQL helper on its own subpath. Reference a manifest
 implementation to reuse its peer checks. For an opted-in application API,
 `"productionFlags": {"createAgentReputation": ["allowUnverified"]}`
 warns on literal true. See the [review and test cases](docs/persistence-review.md).
+
+## Worker health
+
+With Doctor 0.20 or AbsoluteJS beta.537, capture a snapshot in the process that owns the worker or pool.
+
+```ts
+await Bun.write("queue.json", JSON.stringify(worker.diagnostics()));
+await Bun.write(
+  "compute.json",
+  JSON.stringify(pool.diagnostics({ stallMs: 30000 })),
+);
+```
+
+```sh
+absolute-doctor --queue --evidence queue.json
+absolute-doctor --compute --evidence compute.json
+```
+
+Run each command within one minute. The equivalent framework command starts with `absolute doctor`. See [worker checks](docs/worker-review.md) for interpretation and limits.
