@@ -16,3 +16,6 @@ Two different managed project IDs cause the relay to reject browser events. A ma
 
 Run `bun tests/observability-consumer.mjs` after building. This installs the packed scanner with all seven published packages. It checks working and broken calls, package isolation, production mode and metadata-only behavior. The fixture throws if executed. Printed findings omit project IDs, destination values, tokens and event data.
 
+Run `bun tests/observability-browser-consumer.mjs` with Playwright 1.59.1 Chromium installed to exercise the published framework CLI. This fixture runs its own loopback app and receiver with a disposable credential. It checks that ordinary browser diagnostics emit no synthetic incident, then checks a correlated error and masked replay, rejection handling and output redaction.
+
+For your own app, `absolute doctor --browser http://127.0.0.1:3000 --probe-observability` sends a real synthetic error and replay. Use a disposable session with recording consent and a dedicated test destination. A local relay can forward to a remote service. A successful probe confirms the relay acknowledged the matching reports and the test input was masked. Verify downstream retention and other sensitive fields separately.

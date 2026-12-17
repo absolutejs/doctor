@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.547",
-    "integrity": "sha512-wBdu+dRGy92d/p+hG22RhBrH2cRoDwl4rXCM77zUpewWY7+fa9UD9nxSTAsh8x64HTvG+dGQ8orQ/wOZ0/sXBQ==",
+    "version": "0.20.0-beta.548",
+    "integrity": "sha512-gkjvtya2eHpfMyGkYRH5ubEBzvUubLP/i6VshPSw53laftH2Wrnbzt4PZBKg4PDsGSOdUrNdIfIUqb5bZV/0sQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -942,8 +942,8 @@
   },
   {
     "name": "@absolutejs/beacon",
-    "version": "0.7.0-beta.45",
-    "integrity": "sha512-l1OoSKqnEWZlfu37S0UgMjLJaJvROKJOPVIVl7GXG/wjzplaEUNpAy33PnQt9IK422hZZM/bC847I7sPz0J6Xg==",
+    "version": "0.7.0-beta.46",
+    "integrity": "sha512-+M1siezoUXaL0M0fstjDmKcnAscUZ4uUHS298i8Dj9k1ATN5eCvQfz7CaDaIYcKWTY0YnOYIhM3xLurc+R/iWw==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -954,7 +954,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBeacon()",
+      "initBeacon()"
+    ]
   },
   {
     "name": "@absolutejs/billing",
@@ -1725,7 +1728,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBrowserDiagnostics()",
+      "createSupportModeController()",
+      "diagnosticsPlugin()"
+    ]
   },
   {
     "name": "@absolutejs/discover",
@@ -2028,8 +2035,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.28.0",
-    "integrity": "sha512-wIPLYaoyk1kmJc7yhZI28BnzYcGHQe30pYjm2tjtCVQ5f7gBtbc8mzUcVraFozM0EoiXdgQkm5xUMvaLvHaJqA==",
+    "version": "0.29.0",
+    "integrity": "sha512-WVVSl1UZhlN1/ZhNt+i4pMGDRUIm2cQFGeGJpPXFkxnaNGvcZn2ir4L47SRY2Z8QmgtPevE4sN9+b3ojellx7w==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2229,8 +2236,8 @@
   },
   {
     "name": "@absolutejs/errors",
-    "version": "0.12.3",
-    "integrity": "sha512-cqpn0gof3C8GoWvhGe6iH5gpHIuI6suwsuUFw0hdhm+TwNOLcWBH+Gn1MHxW5nE+3zfR/132ZAoVWW0GSbxuOw==",
+    "version": "0.12.4",
+    "integrity": "sha512-b8rztJ0Nd9ovAcHLMnJGqyuCgb9CzbKWjI/WlMC9FYIeYVfpSK+LkRtRgA9mdYGZXJpDmsbyoDYbLemHMsnDuA==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -2245,7 +2252,8 @@
     "provider": null,
     "source": [
       "createErrorTracker.store",
-      "createMemoryIssueStore()"
+      "createMemoryIssueStore()",
+      "errorsPlugin()"
     ]
   },
   {
@@ -2737,12 +2745,14 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "metricsPlugin()"
+    ]
   },
   {
     "name": "@absolutejs/observability",
-    "version": "0.8.3",
-    "integrity": "sha512-wfn+xN4xxljLFInETeEuOk1TUcFprbtFWiCDkZme6J3/AqbTJu9l2iNw3wbJucsdbUudsZuVFTFcnNHE/zzdpg==",
+    "version": "0.8.4",
+    "integrity": "sha512-0k85KU/WGGU1JQ6yyn23+9qQBhBGE0cSy0Fi4jGIY3OH2Uac44mm/QFcm416e3fU1jzRhDRKR1Y9sZUshYgmUQ==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -2753,7 +2763,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createManagedObservability()",
+      "createManagedObservabilityRelay()",
+      "createManagedObservabilityRelayFromEnv()"
+    ]
   },
   {
     "name": "@absolutejs/onchain",
@@ -3179,7 +3193,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createRecorder()",
+      "createReplayController()"
+    ]
   },
   {
     "name": "@absolutejs/reports",
@@ -3963,7 +3980,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createOtlpTracerProvider()"
+    ]
   },
   {
     "name": "@absolutejs/theme",
