@@ -48,7 +48,7 @@ test("MCP registry checks stay inert and bind each tool to its handler and schem
     inspect(
       "agent/mcp",
       "mcpServer",
-      '{authorize:async()=>null,issuer:"https://example.test",serverInfo:{name:"test",version:"1"},path:"/mcp",' +
+      '{authorize:async()=>({ok:false,reason:"denied"}),issuer:"https://example.test",serverInfo:{name:"test",version:"1"},path:"/mcp",' +
         tools +
         extra +
         "}",
@@ -126,7 +126,7 @@ test("constant decisions and tenant keys are flagged only with literal evidence"
   const result = inspect(
     "mcp",
     "createMcpHandler",
-    '{path:"/mcp",issuer:"https://example.test",serverInfo:{name:"a",version:"1"},authorize:async()=>null,tools:()=>({}),tasks:{store:db,authorizationKey:async()=>"PRIVATE_MARKER",shouldCreate:()=>true}}',
+    '{path:"/mcp",issuer:"https://example.test",serverInfo:{name:"a",version:"1"},authorize:async()=>({ok:false,reason:"denied"}),tools:()=>({}),tasks:{store:db,authorizationKey:async()=>"PRIVATE_MARKER",shouldCreate:()=>true}}',
   );
   expect(result.status).toBe("warn");
   expect(result.detail).toContain("caller");

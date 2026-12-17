@@ -1,3 +1,4 @@
+import { protocolArguments, webRegistries } from "./protocol.js";
 import { controlArguments, inspectControl } from "./control.js";
 import { reviewApis } from "./reviewApis.js";
 import { exchangeValues, inspectExchange } from "./exchange.js";
@@ -190,6 +191,14 @@ export function wiring(
     )
       methods.add("start");
     participants.add(pkg);
+    if (
+      agentApis(pkg).some(([, names]) =>
+        names.some((n) => webRegistries.includes(n)),
+      )
+    ) {
+      methods.add("register");
+      methods.add("registerAll");
+    }
     if (pkg === "@absolutejs/metrics") methods.add("register");
   }
   for (const entry of all) {
@@ -613,6 +622,7 @@ export function wiring(
       argumentValues,
       optionsArguments: new Map([
         ...controlArguments,
+        ...protocolArguments,
         ...[...configured].map(([key, b]) => [key, b.optionsArgument] as const),
       ]),
     },

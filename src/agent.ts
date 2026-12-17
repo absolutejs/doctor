@@ -1,3 +1,4 @@
+import { protocolRules, reviewProtocol, webRegistries } from "./protocol.js";
 import { factoryReview } from "./factoryReview.js";
 import type { Check } from "./index.js";
 import {
@@ -57,18 +58,14 @@ export function agentReport(
 const rules = new Map<string, string[]>([[agent, ["defineAgentStack"]]]);
 function register(path: string, ...names: string[]) {
   rules.set(agent + "/" + path, names);
-  rules.set(
-    ["a2a", "mcp"].includes(path) ? "@absolutejs/" + path : agent + "-" + path,
-    names,
-  );
+  rules.set(agent + "-" + path, names);
 }
 register("runtime", "createAgentRuntime", "createAgentRuntimeWorker");
 register("memory", "createAgentMemory");
 register("sandbox", "createAgentSandbox");
 register("inbox", "createAgentInbox");
 register("control", "createAgentControlHandler");
-register("mcp", "createMcpHandler", "mcpServer");
-register("a2a", "createA2aHandler");
+for (const [from, names] of protocolRules) rules.set(from, names);
 export function agentApis(pkg: string) {
   return [...rules].filter(
     ([from]) => from === pkg || from.startsWith(pkg + "/"),
@@ -84,9 +81,21 @@ export function inspectAgent(
   if (!rules.get(call.from)?.includes(call.name)) return;
   if (
     call.method &&
+    !(
+      webRegistries.includes(call.name) &&
+      ["register", "registerAll"].includes(call.method)
+    ) &&
     !(call.name === "createAgentRuntime" && call.method === "start")
   )
     return;
+  const review = factoryReview(call, loc, pkg, production, "agent");
+  if (protocolRules.has(call.from)) {
+    reviewProtocol(call, review);
+    if (
+      !["createA2aHandler", "mcpServer", "createMcpHandler"].includes(call.name)
+    )
+      return review.finish();
+  }
   const {
     api,
     prod,
@@ -100,7 +109,7 @@ export function inspectAgent(
     callback: checkCallback,
     limit,
     finish,
-  } = factoryReview(call, loc, pkg, production, "agent");
+  } = review;
   function callback(key: string, optional = false) {
     checkCallback(key, optional);
     if (
@@ -292,38 +301,6 @@ export function inspectAgent(
         callback("authorize");
         callback("sendMessage");
         limit("maxRequestBytes");
-        if (object("agentCard")) {
-          const key = "agentCard.supportedInterfaces";
-          const rows = call.members?.(key, "list");
-          if (get(key) === absent || call.invalidList?.(key))
-            errors.add("Supply agentCard.supportedInterfaces");
-          else if (
-            !rows ||
-            !rows.some(
-              (r) =>
-                r.literal("protocolBinding") === "JSONRPC" &&
-                r.literal("protocolVersion") === "1.0",
-            )
-          ) {
-            if (
-              !rows ||
-              rows.some(
-                (r) =>
-                  r.literal("protocolBinding") === unknown ||
-                  r.literal("protocolVersion") === unknown,
-              )
-            )
-              pending.add(key);
-            else errors.add("Advertise an A2A 1.0 JSONRPC interface");
-          }
-          if (object("agentCard.capabilities")) {
-            for (const k of ["pushNotifications", "extendedAgentCard"]) {
-              const flag = get("agentCard.capabilities." + k);
-              if (flag === true) required(k);
-              if (flag === unknown) pending.add(k);
-            }
-          }
-        }
         if (get("pushNotifications") !== absent && object("pushNotifications"))
           store(
             "pushNotifications.store",
@@ -336,15 +313,11 @@ export function inspectAgent(
         callback("authorize");
         callback("tools");
         text("issuer");
-        text("path");
         limit("listPageSize");
         if (object("serverInfo")) {
           text("serverInfo.name");
           text("serverInfo.version");
         }
-        const path = get("path");
-        if (typeof path === "string" && !/^\/(?!\/)/.test(path))
-          errors.add("Use a root-relative MCP path");
         const issuer = get("issuer");
         if (typeof issuer === "string") {
           try {
@@ -386,6 +359,10 @@ export function inspectAgent(
               "Return a caller key string from tasks.authorizationKey",
             );
           callback("tasks.shouldCreate");
+          callback("tasks.onUpdate", true);
+          const pageSize = get("tasks.listPageSize");
+          if (typeof pageSize === "number" && pageSize > 100)
+            warnings.add("Keep tasks.listPageSize within the 100 task maximum");
           for (const key of ["pollIntervalMs", "listPageSize", "ttlMs"])
             if (key !== "ttlMs" || get("tasks.ttlMs") !== null)
               limit("tasks." + key);

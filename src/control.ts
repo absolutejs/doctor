@@ -120,7 +120,11 @@ export function controlReport(
         detail:
           "Reported suites passed for " +
           profile +
-          ". Verify signed evidence separately.",
+          " (" +
+          Object.keys(conformanceSuites)
+            .filter((name) => Object.hasOwn(suites, name))
+            .join(", ") +
+          "). Verify signed evidence separately.",
       };
 }
 

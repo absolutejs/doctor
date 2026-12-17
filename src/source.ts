@@ -343,6 +343,7 @@ export type ImportedCall = Reference & {
   ): SourceMember[] | undefined;
   method?: string;
 
+  argumentLiteral?(index: number): ReturnType<typeof literal>;
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
   sameBinding?(a: string, b: string): boolean;
   argumentAdapters?(index: number, fields: boolean): Factory[];
@@ -538,7 +539,9 @@ function calls(
       if (!fn) return;
       const args = path.get("arguments");
       const at = method
-        ? 0
+        ? (scan?.optionsArguments?.get(
+            JSON.stringify([fn.from, fn.name, method]),
+          ) ?? 0)
         : (scan?.optionsArguments?.get(JSON.stringify([fn.from, fn.name])) ??
           0);
       const first =
@@ -570,6 +573,12 @@ function calls(
             (literal(options) !== unknown && literal(options) !== absent)),
         literal(key) {
           return literal(value(key));
+        },
+        argumentLiteral(index) {
+          if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))
+            return unknown;
+          const arg = args[index];
+          return arg ? literal(unwrap(arg, graph) ?? unknown) : absent;
         },
         argumentCallback(index) {
           if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))

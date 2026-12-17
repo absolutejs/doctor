@@ -53,7 +53,7 @@ withConsumer(
  createAgentMemory({store:db,authorize:false});
  createAgentInbox({store:db,verifiers:{example:{verify:null}}});
  createAgentSandbox({store:db,adapters:{process:{execute:false}},resolveCredential:async()=>""});
- createMcpHandler({authorize:async()=>null,issuer:"https://PRIVATE_MARKER@example.org",tools:()=>({PRIVATE_MARKER:{inputSchema:{}}})});
+ createMcpHandler({authorize:async()=>({ok:false,reason:"denied"}),issuer:"https://PRIVATE_MARKER@example.org",tools:()=>({PRIVATE_MARKER:{inputSchema:{}}})});
  createA2aHandler({taskStore:db,agentCard:{supportedInterfaces:[],capabilities:{pushNotifications:true}}});`;
     const all = check(broken, flags, 1).filter((c) => c.source);
     for (const api of [
@@ -92,7 +92,7 @@ withConsumer(
       `
  const r=runtime({store:ram(),driver:{next:async()=>{}},effects:{execute:async()=>{}}});
  r.start({goal:"PRIVATE_MARKER",input:1,actor:{userId:"u",agentId:"a",tenantId:"t"},agent:{descriptorId:"1",descriptorVersion:"v",descriptorDigest:"d"},budget:{actions:0}});
- createMcpHandler({authorize:async()=>null,issuer:"https://example.test",path:"/mcp",serverInfo:{name:"n",version:"1"},tools:()=>({PRIVATE_MARKER:{description:"demo",handler:()=>"",inputSchema:{}}}),tasks:{store:createMemoryMcpTaskStore(),authorizationKey:()=>"",shouldCreate:()=>false}});`;
+ createMcpHandler({authorize:async()=>({ok:false,reason:"denied"}),issuer:"https://example.test",path:"/mcp",serverInfo:{name:"n",version:"1"},tools:()=>({PRIVATE_MARKER:{description:"demo",handler:()=>"",inputSchema:{}}}),tasks:{store:createMemoryMcpTaskStore(),authorizationKey:()=>"",shouldCreate:()=>false}});`;
     const scan = check(valid, flags);
     assert(
       scan.some(

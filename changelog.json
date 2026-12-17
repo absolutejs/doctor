@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review MCP authentication and transport, A2A capabilities, WebMCP actions and Agents MCP registries. Identify the suites behind conformance results. Add optional argumentLiteral to ImportedCall for positional arguments.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.33.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review Agency, Execution, Agent Trust, Discovery and Conformance wiring and validate redacted suite reports."
 				}
 			],
