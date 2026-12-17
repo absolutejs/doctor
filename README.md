@@ -219,6 +219,8 @@ for the package-by-package survey and the boundaries of local checks.
 
 ## Application wiring in Doctor 0.6
 
+Run `absolute-doctor --deploy --production` to [review deployment configuration and signed build evidence](docs/deploy-review.md).
+
 Run `absolute-doctor --dispatch --production` to [check messaging, retry settings and notification readiness](docs/dispatch-review.md).
 
 Run `absolute-doctor --voice --json` to inspect direct calls to Voice, or

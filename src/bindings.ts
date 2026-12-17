@@ -1,3 +1,4 @@
+import { deploymentHost } from "./deploy.js";
 import { notificationHost, dispatchHost, dispatchOptions } from "./dispatch.js";
 import { voiceHost, streamOptions } from "./voice.js";
 import { record, type Entry } from "./discover.js";
@@ -314,6 +315,19 @@ export function inspectBinding(
       active.add(name + "/env/" + env.key);
   }
   const checks = inspectSettings(name, manifest.settings, call, loc);
+  if (
+    name === "@absolutejs/deploy" &&
+    [
+      "createDeployer",
+      "localTarget",
+      "sshTarget",
+      "syncEnvToTarget",
+      "createReleaseArtifact",
+      "receiveReleaseArtifact",
+      "extractReleaseArtifact",
+    ].includes(call.name)
+  )
+    checks.push(deploymentHost(call, loc, production));
   if (
     name === "@absolutejs/dispatch" &&
     ["createDispatcher", "createPushLifecycle"].includes(call.name)

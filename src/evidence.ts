@@ -1,3 +1,4 @@
+import { deploymentReport } from "./deploy.js";
 import { dispatchReport } from "./dispatch.js";
 import { voiceReport } from "./voice.js";
 import { aiReport } from "./aiEvidence.js";
@@ -81,6 +82,8 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const deployment =
+    pkg === "@absolutejs/deploy" && kind === "deployment-readiness";
   const dispatch =
     pkg === "@absolutejs/dispatch" && kind === "dispatch-readiness";
   const voice = pkg === "@absolutejs/voice" && kind === "voice-readiness";
@@ -95,6 +98,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (deployment) return ["deployment-readiness", "Deployment readiness"];
     if (dispatch)
       return ["dispatch-readiness", "Dispatch readiness and push delivery"];
     if (voice) return ["voice-readiness", "Voice production readiness"];
@@ -129,7 +133,8 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!dispatch &&
+    (!deployment &&
+      !dispatch &&
       !voice &&
       !ai &&
       !worker &&
@@ -194,6 +199,10 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (deployment) {
+    const result = deploymentReport(data);
+    return result ? check(result.status, result.detail) : invalid();
+  }
   if (dispatch || voice || ai) {
     const result = dispatch
       ? dispatchReport(data)
