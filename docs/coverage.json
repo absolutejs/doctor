@@ -25,8 +25,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.552",
-    "integrity": "sha512-g+4s6ANXGdbtTD1W9OEM3aKloxvk2ELT8ATJ8s0WhVrWknmzLBuWIVOR+CPvIGl98eZsG7//onhj9CKbD3Z+Tw==",
+    "version": "0.20.0-beta.553",
+    "integrity": "sha512-ZwmCje2KzlNpnXYMqByYkvRW56huTwFcEkWCrsHB/mtDTIHC/gmx6e3NSAUYrAI/Kb9b1sUEzLlc0pN+AX08qA==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.40.0",
-    "integrity": "sha512-y9cICSm5tjExhEXJmnVZ6sczxc5GpgCY58kY6pxyp4NGEQ55uHtqzrjCJcEGbXDs7KfdThwiiJgmB0RyRJy0Aw==",
+    "version": "0.41.0",
+    "integrity": "sha512-N8lbEtmOPQIDU+/XGpgFHpgyeDTe/Qtt9U4kj4LTKVSM8tuTXLKV+/rg6bfV3xOZxK9ksAB1l/2PWDO2/bk0Cg==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -113,6 +113,10 @@
       "createAgentRuntime()",
       "createAgentRuntimeWorker()",
       "createAgentSandbox()",
+      "createAgentWallet()",
+      "createBillingManagementTool()",
+      "createBillingReportTools()",
+      "createCheckoutHandoffTool()",
       "createDrizzleA2aTaskStore()",
       "createEffectAdapterExecutionHandler()",
       "createEffectAdapterHealthOperations()",
@@ -124,6 +128,7 @@
       "createEffectWorker()",
       "createExecutionOutboxDispatcher()",
       "createExecutionQueueHandler()",
+      "createHmacSpendMandateSigner()",
       "createManagedEffectReconciliationScheduler()",
       "createMcpAuthorizationRequest()",
       "createMcpClient()",
@@ -132,6 +137,8 @@
       "createPostgresA2aTaskStore()",
       "createPostgresMcpSessionStore()",
       "createPostgresMcpTaskStore()",
+      "createPurchaseStatusTool()",
+      "createWallet()",
       "createWebMcpHttpActionTools()",
       "createWebMcpRegistry()",
       "defineAgentStack()",
@@ -141,6 +148,8 @@
       "enforceAgentTrustPolicy()",
       "fetchAgentDocument()",
       "inspectAgentConformance()",
+      "inspectWalletFunding()",
+      "inspectWalletFundingPolicy()",
       "mcpServer()",
       "parseA2aAgentCard()",
       "runA2aConformance()",
@@ -1187,7 +1196,18 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "checkoutHandoffUrl()",
+      "checkoutSameOrigin()",
+      "createCreditAccountLedger()",
+      "createPaidWorkPolicy()",
+      "createPostgresCheckoutHandoffs()",
+      "createPostgresCreditAccountStore()",
+      "createPostgresCreditWork()",
+      "createProviderBudget()",
+      "createUsageLedger()",
+      "inspectCreditReceipt()"
+    ]
   },
   {
     "name": "@absolutejs/blob",
@@ -1374,8 +1394,8 @@
   },
   {
     "name": "@absolutejs/commerce",
-    "version": "0.40.1-beta.66",
-    "integrity": "sha512-inoXMFekFEdBf5Ugp8jY8jS8sg78vlOW2MS0LoPzFcw1W9QfurGpSdl+jwuw1/vozxzUMUjSa2FFy5W37Q2Aig==",
+    "version": "0.40.1-beta.67",
+    "integrity": "sha512-r4SSf2mQ4+rspMLno6CWDul9pjAHWILwd1z1oTgYbC6Enk24JSixLXoWOxyvXGhmWEkJwXIjuJ3Lj8byka4UYg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1393,7 +1413,9 @@
     "source": [
       "createEasyPostProvider.shipping",
       "createResendEmailProvider.email",
+      "createStorefrontCheckout()",
       "createStorefrontCheckout.payment",
+      "createStorefrontPaymentService()",
       "createStripePayment.payment"
     ]
   },
@@ -1639,7 +1661,9 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createSquareTerminal()"
+      "createSquareOAuth()",
+      "createSquareTerminal()",
+      "refreshingAccessToken()"
     ]
   },
   {
@@ -1660,8 +1684,8 @@
   },
   {
     "name": "@absolutejs/commerce-stripe",
-    "version": "0.25.1-beta.16",
-    "integrity": "sha512-9xQxz5G535cekiWuuIQdjsIZysrnVXztQN1yaglNZqkmQOpiQ6GiC7dgKQCJuQQanxUaL0EwM9yq8LUMItOEvw==",
+    "version": "0.25.1-beta.17",
+    "integrity": "sha512-Lnlg31B9Jt8biYvDmU+XWjwmQ3HYG6n8zrCpjK+X23kMM8GbhR8wDWtyUEzjP7KxujS9WIbbm5hBBOJES5TGww==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1673,7 +1697,9 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createStripePayment()"
+      "createStripePayment()",
+      "createStripeWebhookEndpointManager()",
+      "verifyStripeWebhookSigningSecret()"
     ]
   },
   {
@@ -2249,8 +2275,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.33.0",
-    "integrity": "sha512-q/YmEHOjAXI0jbB0qFAfAFb5iqI1q6X9/n1uPDLOhkOAALt14PQ3SHAOlkzVDMxLlJZjzmK28SYkvz1XSTwNJg==",
+    "version": "0.34.0",
+    "integrity": "sha512-sczMrkUNRt+d7OEkxfmPxCrTCsE52At0UKcVCxioVgmiTPDFnOh6dBrUOef/ougiknSskQ8hfBvowBhFmEq8gQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2859,6 +2885,9 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createBillingManagementTool()",
+      "createBillingReportTools()",
+      "createCheckoutHandoffTool()",
       "createLocalMcpAuthorization()",
       "createMcpAuthorizationRequest()",
       "createMcpClient()",
@@ -2866,6 +2895,7 @@
       "createMcpOAuthProvider()",
       "createPostgresMcpSessionStore()",
       "createPostgresMcpTaskStore()",
+      "createPurchaseStatusTool()",
       "discoverMcpAuthorization()",
       "mcpServer()",
       "serveMcpStdio()",
@@ -4825,10 +4855,15 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createAgentWallet()",
       "createDrizzleWalletStore.store",
+      "createHmacSpendMandateSigner()",
       "createMemoryWalletStore.store",
       "createPostgresWalletStore.store",
-      "createStripeWalletAdapter.funding"
+      "createStripeWalletAdapter.funding",
+      "createWallet()",
+      "inspectWalletFunding()",
+      "inspectWalletFundingPolicy()"
     ]
   },
   {
@@ -4846,7 +4881,11 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createStripeWalletAdapter()"
+      "createPostgresStripeWalletReceipts()",
+      "createStripeWalletAdapter()",
+      "createStripeWalletReconciler()",
+      "probeStripeWalletWebhook()",
+      "toWalletFundingEvent()"
     ]
   },
   {
