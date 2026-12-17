@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.546",
-    "integrity": "sha512-Gj7mpTrUsNEuH3/Fle8Cm+02hf4URpG+3kpT9cmd8gH2QaOsuLaiG0oMwpNDXv9c5sNMJzZr1U8nw8evCmlfIg==",
+    "version": "0.20.0-beta.547",
+    "integrity": "sha512-wBdu+dRGy92d/p+hG22RhBrH2cRoDwl4rXCM77zUpewWY7+fa9UD9nxSTAsh8x64HTvG+dGQ8orQ/wOZ0/sXBQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
