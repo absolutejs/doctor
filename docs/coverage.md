@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.539 | Bun, peers 37 | — | — |
+| absolute | 0.20.0-beta.540 | Bun, peers 37 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.22.0 | manifest | — | — |
+| doctor | 0.23.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -267,6 +267,6 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | vulnerabilities-ubuntu | 0.1.10 | peers 2 | — | — |
 | vulnerabilities-witness | 0.7.15 | manifest | — | — |
 | vulnerabilities-worker | 0.3.0 | peers 2, services 1, factories 1 | createVulnerabilityIntelligenceWorker() | — |
-| wallet | 0.11.1 | peers 2, slots 2 | createDrizzleWalletStore.store, createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding | — |
-| wallet-stripe | 0.5.1 | peers 2, env 2, factories 1 | createStripeWalletAdapter() | — |
+| wallet | 0.12.0 | peers 2, slots 2 | createDrizzleWalletStore.store, createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding | — |
+| wallet-stripe | 0.6.0 | peers 2, env 2, factories 1 | createStripeWalletAdapter() | — |
 | webmcp | 0.3.2 | peers 3 | — | — |

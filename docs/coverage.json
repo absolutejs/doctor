@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.539",
-    "integrity": "sha512-ZXbm8vHgmTACGO2q5FaCU7j5EyTHxS5eviiryEBgMCQg9RTkEqHxJM6stlI+5CKe2W+Xwer54OFDj0mi77+ysA==",
+    "version": "0.20.0-beta.540",
+    "integrity": "sha512-cHLfWLstZyUQfgdpqiSfu5iBNnuoVSbq82Djg4DjtoiYpWF00Ayy7OTUIDd8Up66zKyYwN7JrFvq04WpFHdOOQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1980,8 +1980,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.22.0",
-    "integrity": "sha512-Bu+fqYqIyIFbL63FzsG81jm7Sdl04zF1rzrXLvBkiZonAu0rBd1j6cKWYezFBUSX4CCJN9AIJx9fOfNlTD2nmg==",
+    "version": "0.23.0",
+    "integrity": "sha512-/rlNvtnbWuIvMTOIsMB77kj6NCz0D+eBAPGGQdFQredBfcnQOx0Z3QPyXveCOvTw9sdvPw95Ix8f8f0LVXI8hA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4482,8 +4482,8 @@
   },
   {
     "name": "@absolutejs/wallet",
-    "version": "0.11.1",
-    "integrity": "sha512-m7YjfugQpM/HL3+it1i4KJQ4ce3onKT4sp4i9yO8pr8kMcn1PK2Ldpy5MxWIKxJTw9bf7pkxM1xpv3Txf6VGMw==",
+    "version": "0.12.0",
+    "integrity": "sha512-ulGtyvp26PeLNio/YZk6GCWp2FyEeN/j8i3712khDm/V8arlEAzkgz8Ia3uMAVDvZVViqCAXBO2ev/I0sqNQhA==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -4506,8 +4506,8 @@
   },
   {
     "name": "@absolutejs/wallet-stripe",
-    "version": "0.5.1",
-    "integrity": "sha512-9gTP9LZU3n9b4yvXKsz2fOantExa6CDdsEPjU+cu9UBxizWFfmsmDmF2XeGg5bVP4YhXX7+FAqST2OibCBYMmA==",
+    "version": "0.6.0",
+    "integrity": "sha512-d7jHHFwf+mtFodhx0udBTjqK692MMBynI4GfLXYlpNPdvlwXOTLLnEV7icg4Nf/IgNHXnJSYOqVkiF6jNx96oA==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
