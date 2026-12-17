@@ -17,12 +17,12 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.540",
-    "integrity": "sha512-cHLfWLstZyUQfgdpqiSfu5iBNnuoVSbq82Djg4DjtoiYpWF00Ayy7OTUIDd8Up66zKyYwN7JrFvq04WpFHdOOQ==",
+    "version": "0.20.0-beta.541",
+    "integrity": "sha512-bMY128rNPjJYDFo6fBDeXiSoBxH5P6uTPJGDAvoLK3EGLf/SyUNMJhHTy8P6jTQ9X93mPT3QlLNoNDv3hMqH/w==",
     "category": "framework",
     "contract": 2,
     "bun": true,
-    "peers": 37,
+    "peers": 38,
     "env": 0,
     "conditional": 0,
     "services": 0,
@@ -600,8 +600,8 @@
   },
   {
     "name": "@absolutejs/ai",
-    "version": "0.10.1",
-    "integrity": "sha512-LrjQA5zVHt5HY/HOGFjkqxmVGRB+f36vTvoQ1CjyB6jIxi8zDmRmZ0vA+syik4NV3THDkynVNIPbnnbhl6L71A==",
+    "version": "0.11.0",
+    "integrity": "sha512-ff8kquKZ1cNOH5WhddLW7yhYYn3IyKRn7NBzKWFV7r6h5EbuTy4fR46fqvrjllJwCEx791TEvEtM7vclU1eXqQ==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -609,10 +609,33 @@
     "env": 0,
     "conditional": 0,
     "services": 0,
-    "slots": [],
+    "slots": [
+      "credentials",
+      "provider"
+    ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "alibaba.provider",
+      "anthropic.provider",
+      "createOAuth2ClientCredentialsTokenSource.credentials",
+      "createOpenRouterClient.credentials",
+      "createOpenRouterSDK.credentials",
+      "deepseek.provider",
+      "gemini.provider",
+      "google.provider",
+      "meta.provider",
+      "mistralai.provider",
+      "moonshot.provider",
+      "ollama.provider",
+      "openai.provider",
+      "openaiCompatible.provider",
+      "openaiResponses.provider",
+      "openrouter.provider",
+      "openrouterMessages.provider",
+      "openrouterResponses.provider",
+      "xai.provider"
+    ]
   },
   {
     "name": "@absolutejs/analytics",
@@ -1980,8 +2003,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.23.0",
-    "integrity": "sha512-/rlNvtnbWuIvMTOIsMB77kj6NCz0D+eBAPGGQdFQredBfcnQOx0Z3QPyXveCOvTw9sdvPw95Ix8f8f0LVXI8hA==",
+    "version": "0.24.0",
+    "integrity": "sha512-qrb6hk97gefmegJ4OCvCtWOeNv0+xf835Wc+F4U39jqeuyoMMdRRyQEaHKMfGQcGKzqU4mBZ521TQU0ATAcxEA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
