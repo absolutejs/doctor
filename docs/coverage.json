@@ -14,13 +14,19 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createA2aHandler()"
+      "createA2aClient()",
+      "createA2aHandler()",
+      "createDrizzleA2aTaskStore()",
+      "createPostgresA2aTaskStore()",
+      "discoverA2aAgent()",
+      "parseA2aAgentCard()",
+      "validateA2aPushUrl()"
     ]
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.551",
-    "integrity": "sha512-1BJ3Cm4XhYMeCpT+8ERJfLCwlp22u5I6zvU1m0yzg63JMYnKBV2QWUFR6EXhBsCO0Yp26SflcEVj+wr73CCjEw==",
+    "version": "0.20.0-beta.552",
+    "integrity": "sha512-g+4s6ANXGdbtTD1W9OEM3aKloxvk2ELT8ATJ8s0WhVrWknmzLBuWIVOR+CPvIGl98eZsG7//onhj9CKbD3Z+Tw==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -86,8 +92,10 @@
     "provider": null,
     "source": [
       "assertConformance()",
+      "bootstrapWebMcpHttpActions()",
       "compileAgentContext()",
       "compileGuardedAgentContext()",
+      "createA2aClient()",
       "createA2aHandler()",
       "createAgency()",
       "createAgentCertification()",
@@ -105,6 +113,7 @@
       "createAgentRuntime()",
       "createAgentRuntimeWorker()",
       "createAgentSandbox()",
+      "createDrizzleA2aTaskStore()",
       "createEffectAdapterExecutionHandler()",
       "createEffectAdapterHealthOperations()",
       "createEffectAdapterInstallationRegistry()",
@@ -116,13 +125,24 @@
       "createExecutionOutboxDispatcher()",
       "createExecutionQueueHandler()",
       "createManagedEffectReconciliationScheduler()",
+      "createMcpAuthorizationRequest()",
+      "createMcpClient()",
       "createMcpHandler()",
+      "createMcpOAuthProvider()",
+      "createPostgresA2aTaskStore()",
+      "createPostgresMcpSessionStore()",
+      "createPostgresMcpTaskStore()",
+      "createWebMcpHttpActionTools()",
+      "createWebMcpRegistry()",
       "defineAgentStack()",
       "deriveAgentValue()",
+      "discoverA2aAgent()",
+      "discoverMcpAuthorization()",
       "enforceAgentTrustPolicy()",
       "fetchAgentDocument()",
       "inspectAgentConformance()",
       "mcpServer()",
+      "parseA2aAgentCard()",
       "runA2aConformance()",
       "runActionConformance()",
       "runArazzoConformance()",
@@ -147,7 +167,11 @@
       "runWebMcpConformance()",
       "sanitizeAgentValue()",
       "submitAgentDocument()",
-      "trustAgentValue()"
+      "trustAgentValue()",
+      "tryCreateWebMcpRegistry()",
+      "validateA2aPushUrl()",
+      "validateWebMcpOrigins()",
+      "verifyBearer()"
     ]
   },
   {
@@ -783,7 +807,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentsMcpServer()",
+      "serveAgentsMcpStdio()"
+    ]
   },
   {
     "name": "@absolutejs/ai",
@@ -2222,8 +2249,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.32.0",
-    "integrity": "sha512-/c3JIMLBebMpX6O+LYKnVBvJBTa4hTABKSRO0PqsUAqVvmyPAOHJCv+qbZDdhz0dtZTzNLPyx1TVpP1v+X5YUQ==",
+    "version": "0.33.0",
+    "integrity": "sha512-q/YmEHOjAXI0jbB0qFAfAFb5iqI1q6X9/n1uPDLOhkOAALt14PQ3SHAOlkzVDMxLlJZjzmK28SYkvz1XSTwNJg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2832,8 +2859,17 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createLocalMcpAuthorization()",
+      "createMcpAuthorizationRequest()",
+      "createMcpClient()",
       "createMcpHandler()",
-      "mcpServer()"
+      "createMcpOAuthProvider()",
+      "createPostgresMcpSessionStore()",
+      "createPostgresMcpTaskStore()",
+      "discoverMcpAuthorization()",
+      "mcpServer()",
+      "serveMcpStdio()",
+      "verifyBearer()"
     ]
   },
   {
@@ -4827,6 +4863,13 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "bootstrapWebMcpHttpActions()",
+      "createWebMcpActionServer()",
+      "createWebMcpHttpActionTools()",
+      "createWebMcpRegistry()",
+      "tryCreateWebMcpRegistry()",
+      "validateWebMcpOrigins()"
+    ]
   }
 ]
