@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.541 | Bun, peers 38 | — | — |
+| absolute | 0.20.0-beta.542 | Bun, peers 38 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.24.0 | manifest | — | — |
+| doctor | 0.25.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -237,24 +237,24 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | telemetry | 0.4.1 | peers 1 | — | — |
 | theme | 0.1.2 | peers 1 | — | — |
 | tour | 0.3.0-beta.11 | peers 2 | — | — |
-| voice | 0.0.22-beta.690 | peers 6, env 1, services 1, slots 4, factories 4 | createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), voice.realtime, voice.session, voice.stt, voice.tts | — |
-| voice-assemblyai | 0.0.19-beta.128 | peers 1, env 1, factories 1 | assemblyai() | — |
-| voice-azure | 0.0.1-beta.8 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
-| voice-cartesia | 0.0.1-beta.7 | peers 1, env 1, factories 1 | cartesia() | — |
-| voice-deepgram | 0.0.20-beta.108 | peers 1, env 1, factories 1 | deepgram() | — |
-| voice-elevenlabs | 0.0.27 | peers 1, env 1, factories 1 | elevenlabs() | — |
-| voice-gemini | 0.0.1-beta.45 | peers 1, env 1, factories 1 | gemini() | — |
-| voice-gladia | 0.0.1-beta.6 | peers 1, env 1, factories 1 | gladia() | — |
-| voice-google-speech | 0.0.1-beta.7 | peers 1, env 1, factories 1 | googleSpeech() | — |
-| voice-lmnt | 0.0.1-beta.7 | peers 1, env 1, factories 1 | lmnt() | — |
-| voice-neets | 0.0.1-beta.7 | peers 1, env 1, factories 1 | neets() | — |
-| voice-openai | 0.0.7-beta.47 | peers 1, env 1, factories 1 | openai() | — |
-| voice-openai-whisper | 0.0.1-beta.7 | peers 1, env 1, factories 1 | openaiWhisper() | — |
-| voice-playht | 0.0.1-beta.8 | peers 1, env 2, factories 1 | playht() | — |
-| voice-rime | 0.0.1-beta.8 | peers 1, env 1, factories 1 | rime() | — |
-| voice-smallest | 0.0.1-beta.8 | peers 1, env 1, factories 1 | smallest() | — |
-| voice-soniox | 0.0.1-beta.7 | peers 1, env 1, factories 1 | soniox() | — |
-| voice-speechmatics | 0.0.1-beta.7 | peers 1, env 1, factories 1 | speechmatics() | — |
+| voice | 0.0.22-beta.691 | peers 6, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), deepgram.stt, elevenlabs.tts, gemini.realtime, gladia.stt, googleSpeech.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
+| voice-assemblyai | 0.0.19-beta.129 | peers 1, env 1, factories 1 | assemblyai() | — |
+| voice-azure | 0.0.1-beta.9 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
+| voice-cartesia | 0.0.1-beta.8 | peers 1, env 1, factories 1 | cartesia() | — |
+| voice-deepgram | 0.0.20-beta.109 | peers 1, env 1, factories 1 | deepgram() | — |
+| voice-elevenlabs | 0.0.28 | peers 1, env 1, factories 1 | elevenlabs() | — |
+| voice-gemini | 0.0.1-beta.46 | peers 1, env 1, factories 1 | gemini() | — |
+| voice-gladia | 0.0.1-beta.7 | peers 1, env 1, factories 1 | gladia() | — |
+| voice-google-speech | 0.0.1-beta.8 | peers 1, env 1, factories 1 | googleSpeech() | — |
+| voice-lmnt | 0.0.1-beta.8 | peers 1, env 1, factories 1 | lmnt() | — |
+| voice-neets | 0.0.1-beta.8 | peers 1, env 1, factories 1 | neets() | — |
+| voice-openai | 0.0.7-beta.48 | peers 1, env 1, factories 1 | openai() | — |
+| voice-openai-whisper | 0.0.1-beta.8 | peers 1, env 1, factories 1 | openaiWhisper() | — |
+| voice-playht | 0.0.1-beta.9 | peers 1, env 2, factories 1 | playht() | — |
+| voice-rime | 0.0.1-beta.9 | peers 1, env 1, factories 1 | rime() | — |
+| voice-smallest | 0.0.1-beta.9 | peers 1, env 1, factories 1 | smallest() | — |
+| voice-soniox | 0.0.1-beta.8 | peers 1, env 1, factories 1 | soniox() | — |
+| voice-speechmatics | 0.0.1-beta.8 | peers 1, env 1, factories 1 | speechmatics() | — |
 | voice-tester | 0.0.4-beta.8 | Bun, peers 5 | — | — |
 | vue-check | 0.4.1 | Bun, peers 1 | — | — |
 | vue-composables | 0.4.2 | peers 1 | — | — |
