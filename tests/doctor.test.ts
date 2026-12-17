@@ -1940,3 +1940,50 @@ test("committed delivery requires every ready client, independent readback and c
     expect(await read(change)).toBe("fail");
   }
 });
+
+test("managed observability checks compare aliases across files without running code or printing credentials", () => {
+  const name = "@absolutejs/observability";
+  install(name);
+  project({ dependencies: { [name]: "*" } });
+  write(
+    join(root, "client.ts"),
+    "import {createManagedObservability as start} from '@absolutejs/observability'; start({project:'6756f6d7-8e09-4ef9-b445-ed07092748ac', maskAllInputs:false});throw Error('not executed')",
+  );
+  write(
+    join(root, "server.ts"),
+    "import {createManagedObservabilityRelay as server} from '@absolutejs/observability/elysia';server({project:'874e7e96-fd31-4182-af85-534661c9ba6d',token:'PRIVATE_VALUE',endpoint:'https://example.invalid'});",
+  );
+  const scan = cli("--observability", "--production", "--json");
+  expect(scan.code).toBe(1);
+  expect(scan.out).toContain("No declared relay matches");
+  expect(scan.out).toContain("Enable input masking");
+  expect(scan.out).not.toContain("PRIVATE_VALUE");
+  expect(scan.out).not.toContain("6756f6d7");
+  expect(cli("--observability", "--metadata-only", "--json").code).toBe(0);
+  expect(cli("--json").code).toBe(0);
+  write(
+    join(root, "server.ts"),
+    "import {createManagedObservabilityRelay} from '@absolutejs/observability/elysia';createManagedObservabilityRelay(settings)",
+  );
+  expect(cli("--observability", "--json").out).toContain(
+    "Dynamic relay configuration",
+  );
+});
+test("metrics registration and protected dashboards use resolved imports", () => {
+  const name = "@absolutejs/metrics";
+  install(name);
+  project({ dependencies: { [name]: "*" } });
+  write(
+    join(root, "server.ts"),
+    "import {metricsPlugin,createMetricsRegistry} from '@absolutejs/metrics';const registry=createMetricsRegistry();registry.register('worker',false);metricsPlugin({registry,computeDashboard:true});",
+  );
+  const result = cli("--metrics", "--production", "--json");
+  expect(result.code).toBe(1);
+  expect(result.out).toContain("callable metrics collector");
+  expect(result.out).toContain("authorize");
+  write(
+    join(root, "server.ts"),
+    "import {metricsPlugin,createMetricsRegistry} from '@absolutejs/metrics';const registry=createMetricsRegistry();registry.register('worker',()=>[]);metricsPlugin({registry,computeDashboard:true,authorize:()=>false});",
+  );
+  expect(cli("--metrics", "--production", "--json").code).toBe(0);
+});

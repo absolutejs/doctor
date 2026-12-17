@@ -547,3 +547,7 @@ Run `absolute-doctor --voice --production` for [Voice and adapter checks](docs/v
 Run `absolute-doctor --ai --production` for [AI provider checks](docs/ai-review.md). Use `--ai --evidence ai.json` to review model capacity, fallback readiness or a recorded stream.
 
 Run `absolute-doctor --wallet --production` for store and Stripe adapter wiring. Doctor 0.23 includes [payment checks](docs/payments-review.md) for atomic funding support, signed webhook receipts, available Stripe balance, automatic payout membership, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.
+
+## Observability
+
+Run `absolute-doctor --observability --production` to compare managed browser and server configuration. Use `--beacon --replay --errors --diagnostics --telemetry --metrics` for those direct packages, or `--all --production` for the full project. These checks do not transmit events. See the [observability review](https://github.com/absolutejs/doctor/blob/main/docs/observability-review.md).

@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review browser and relay configuration, masking, support reports, error capture, metrics registration and trace exporters through shared source checks.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.29.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Allow a read-only production review scoped to the AbsoluteJS framework.",
 					"symbols": [
 						"parseDoctorArgs"

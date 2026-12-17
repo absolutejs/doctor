@@ -260,6 +260,7 @@ export type Factory = Reference | typeof absent | typeof unknown;
 export type ImportedCall = Reference & {
   method?: string;
 
+  argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
   sameBinding?(a: string, b: string): boolean;
   argumentAdapters?(index: number, fields: boolean): Factory[];
   offset: number;
@@ -478,6 +479,20 @@ function calls(
             (literal(options) !== unknown && literal(options) !== absent)),
         literal(key) {
           return literal(value(key));
+        },
+        argumentCallback(index) {
+          if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))
+            return unknown;
+          const arg = args[index];
+          if (!arg) return absent;
+          const value = unwrap(arg, graph);
+          if (!value) return unknown;
+          if (value.isFunction()) return true;
+          return literal(value) !== unknown ||
+            value.isObjectExpression() ||
+            value.isArrayExpression()
+            ? false
+            : unknown;
         },
         sameBinding(a, b) {
           const left = clientBinding(rawField(options, a));

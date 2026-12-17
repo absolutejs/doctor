@@ -1,3 +1,4 @@
+import { observationApis, observations } from "./observability.js";
 import { realtimeFormat } from "./voice.js";
 import {
   standaloneSlots,
@@ -168,6 +169,16 @@ export function wiring(
     );
 
   const participants = new Set<string>();
+  const reviews = observations(production, environment);
+  const reviewed = new Set<string>();
+  for (const entry of selected) {
+    const pkg = entry.info.name;
+    if (!entry.manifest || entry.providerPath || !observationApis(pkg).length)
+      continue;
+    reviewed.add(pkg);
+    participants.add(pkg);
+    if (pkg === "@absolutejs/metrics") methods.add("register");
+  }
   for (const entry of all) {
     const pkg = entry.info.name;
     if (!entry.manifest) continue;
@@ -316,6 +327,18 @@ export function wiring(
         ? JSON.stringify([keyOf(call), call.method])
         : keyOf(call);
       const source = { file: loc.path, line: loc.line };
+      const owner = call.from.split("/").slice(0, 2).join("/");
+      if (
+        reviewed.has(owner) &&
+        sameInstallation(call.importFile ?? loc.file, owner)
+      ) {
+        const finding = reviews.inspect(call, loc, owner, versions.get(owner));
+        if (finding) {
+          observed.add(owner);
+          checks.push(finding);
+          if (checks.length >= 96) return false;
+        }
+      }
       for (const { pkg, rule } of helpers.get(id) ?? []) {
         if (sameInstallation(call.importFile ?? loc.file, pkg))
           for (const peer of rule.implementation?.requires?.peers ?? [])
@@ -575,6 +598,7 @@ export function wiring(
       ),
     },
   );
+  if (!result.truncated && !result.skipped) checks.push(...reviews.finish());
   for (const pkg of participants) {
     if (!focus.has(pkg)) continue;
     if (result.presetWarning && observed.has(pkg))

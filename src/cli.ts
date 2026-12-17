@@ -10,7 +10,7 @@ import {
 const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--evidence <file>] [--build] [--fix [--dry-run] [--track-aliases]]
 
 Inspect installed direct dependencies. Repeat --package for several names.
-Official @absolutejs packages also support short selectors.
+Official @absolutejs packages also support short selectors. Use --observability --production for managed browser and relay checks.
 --evidence reads a recent local report with --deploy, --dispatch, --voice, --ai, --wallet, --wallet-stripe, --billing, --queue, --compute or --sync.
 --production reviews ephemeral stores and development flags with a package or --all.
 NODE_ENV=production enables the same review. Production requires live mode for Stripe settlement reports.
