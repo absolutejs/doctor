@@ -1,3 +1,4 @@
+import { controlArguments, inspectControl } from "./control.js";
 import { reviewApis } from "./reviewApis.js";
 import { exchangeValues, inspectExchange } from "./exchange.js";
 import { agentApis, inspectAgent } from "./agent.js";
@@ -347,6 +348,7 @@ export function wiring(
         const finding =
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectAgent(call, loc, owner, production) ??
+          inspectControl(call, loc, owner, production, versions.get(owner)) ??
           inspectExchange(call, loc, owner, production, environment);
         if (finding) {
           observed.add(owner);
@@ -609,9 +611,10 @@ export function wiring(
       methods,
       values: valuesToScan,
       argumentValues,
-      optionsArguments: new Map(
-        [...configured].map(([key, b]) => [key, b.optionsArgument]),
-      ),
+      optionsArguments: new Map([
+        ...controlArguments,
+        ...[...configured].map(([key, b]) => [key, b.optionsArgument] as const),
+      ]),
     },
   );
   if (!result.truncated && !result.skipped) checks.push(...reviews.finish());

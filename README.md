@@ -544,6 +544,8 @@ Doctor 0.21 and AbsoluteJS beta.538 also accept fleet and job recovery reports t
 
 Run `absolute-doctor --voice --production` for [Voice and adapter checks](docs/voice-review.md). Review a redacted production snapshot using `--voice --evidence voice.json`.
 
+Use `absolute-doctor --agency --execution --production` to [review action gates and adapter certification](docs/control-review.md). Add `--agent-trust`, `--agent-discovery` and `--agent-conformance` for direct dependencies, or use `--agent` for Agent subpaths.
+
 Run `absolute-doctor --agent-exchange --production` for [Agent Exchange diagnostics](docs/exchange-review.md). Select individual adapters or use `--all --production`. Review an offline provider snapshot or explicit sandbox result with `--agent-exchange-provider-conformance --evidence exchange.json`.
 
 Run `absolute-doctor --agent --production` for [agent stacks, runtime budgets, authorization and tools](docs/agent-review.md). Use `--agent --evidence agent.json` with Agent 0.39 readiness reports.

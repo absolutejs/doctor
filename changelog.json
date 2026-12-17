@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review Agency, Execution, Agent Trust, Discovery and Conformance wiring and validate redacted suite reports."
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.32.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Inspect Agent Exchange wiring, nested lists and provider values and review OAuth or sandbox A2A conformance evidence.",
 					"symbols": [
 						"SourceMember",

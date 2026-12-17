@@ -1,0 +1,30 @@
+# Action authorization and adapter certification
+
+Doctor 0.32 and AbsoluteJS beta.551 review direct dependencies offline. Run `absolute doctor --agency --execution --production` in an AbsoluteJS project or `absolute-doctor --agency --execution --production` in a Bun project. Use `--agent` when importing Agent subpaths. Select only installed dependencies. Use `--metadata-only` to omit the source scan.
+
+| Selector | What to investigate |
+| --- | --- |
+| `--agency` | Unrestricted policies, delegation audiences, control hooks, ephemeral stores and AuthZEN endpoint credentials |
+| `--execution` | Evidence and mandate verification, credential resolution, reconciliation, recovery authorization, handlers and heartbeat intervals |
+| `--agent-trust` | Missing provenance, sanitizer callbacks and proof requirements at context sinks |
+| `--agent-discovery` | Missing verifier when verification defaults on, publish authorization, endpoint credentials and fetch limits |
+| `--agent-conformance` | Runner factories, report inputs and optional redacted evidence |
+
+Dynamic configuration may be skipped. Check the actual production policy and storage, exercise tenant isolation and verify that credential resolution follows authorization. A static check cannot establish these runtime properties.
+
+## Upgrade before enabling workers
+
+Execution 0.16 and Agent 0.40 require complete evidence even when an adapter is already active. In staging, review registry inventory and rerun all scenarios in the durable execution boundary, registry, installations, adapter execution and reconciliation runtime suites. Use isolated fixtures with no live credentials. Use the runner output directly. Never fill missing results with assumed passes.
+
+With Agent Conformance 0.16 installed directly, save a short-lived summary from the harness.
+
+```ts
+import { inspectAgentConformance } from "@absolutejs/agent-conformance";
+const summary = inspectAgentConformance(reports, "execution-adapter");
+await Bun.write("report.json", JSON.stringify(summary));
+```
+
+Run `absolute doctor --agent-conformance --evidence report.json` within one minute in the same private workspace. The default `selected` profile checks just the suites supplied. The adapter profile requires all five. Missing suites and failed cases are reported by catalog name. Doctor does not execute runners, trust the signer or certify an adapter.
+
+Reissue signed evidence for each descriptor. Deactivate the adapter first if manual reactivation is required. Call `certify`, check inventory eligibility, then activate and verify tenant installations. A retained active record may become eligible immediately after certification. Drain older workers before resuming traffic. If inventory reports `required_suite_missing_or_failed`, keep the adapter disabled and rerun its suites.
+

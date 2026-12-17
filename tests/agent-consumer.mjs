@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--agent",
   {
-    "@absolutejs/agent": process.env.AGENT_SPEC ?? "0.39.0",
+    "@absolutejs/agent": process.env.AGENT_SPEC ?? "0.40.0",
     "@absolutejs/agent-runtime": "0.3.0",
     "@absolutejs/agent-control": "0.7.0",
     "@absolutejs/agent-inbox": "0.4.0",
@@ -15,7 +15,7 @@ withConsumer(
     "@absolutejs/a2a": "0.4.0",
     "@absolutejs/agency": "0.8.0",
     "@absolutejs/auth": "0.113.0",
-    "@absolutejs/execution": "0.15.0",
+    "@absolutejs/execution": "0.16.0",
     "drizzle-orm": "1.0.0-rc.6",
     elysia: "2.0.0-rc.1",
   },
