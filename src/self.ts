@@ -17,6 +17,15 @@ export type SelfRule = {
   optionalCallbacks: string[];
   alternativeCallbacks: Map<string, string>;
   httpUrls: string[];
+  socketUrls: string[];
+  alternativeStrings: Map<string, string>;
+  alternativeClients: Map<string, string>;
+  choices: Map<string, string[]>;
+  positiveIntegers: string[];
+  exclusions: { field: string; values: string[]; fields: string[] }[];
+  pcmRates: number[];
+  streamFormat?: "azure" | "elevenlabs";
+  voiceSelector?: string;
   checkEnvironment: boolean;
   alternativeLists: Map<string, string>;
   contract: string;
@@ -58,6 +67,8 @@ export function selfRules(entry: Entry) {
       clients = [],
       peerHelpers = [],
       httpUrls = [],
+      socketUrls = [],
+      positiveIntegers = [],
       optionalStrings = [],
       optionalCallbacks = [],
     } = spec;
@@ -74,6 +85,8 @@ export function selfRules(entry: Entry) {
       !fields(optionalStrings) ||
       !fields(optionalCallbacks) ||
       !fields(httpUrls) ||
+      !fields(socketUrls) ||
+      !fields(positiveIntegers) ||
       !fields(strings) ||
       !fields(clients) ||
       !fields(peerHelpers)
@@ -109,20 +122,52 @@ export function selfRules(entry: Entry) {
           fallback.set(env.key, list);
       }
     }
-    const alternativeCallbacks = new Map<string, string>();
-    if (record(spec.alternativeCallbacks))
-      for (const field of strings) {
-        const key = spec.alternativeCallbacks[field];
-        if (typeof key === "string" && identifier.test(key))
-          alternativeCallbacks.set(field, key);
+    function alternatives(map: unknown, keys: string[]) {
+      const result = new Map<string, string>();
+      if (record(map))
+        for (const field of keys) {
+          const key = map[field];
+          if (typeof key === "string" && identifier.test(key))
+            result.set(field, key);
+        }
+      return result;
+    }
+    const choices = new Map<string, string[]>();
+    const allowed = (list: unknown): list is string[] =>
+      Array.isArray(list) &&
+      list.length > 0 &&
+      list.length <= 32 &&
+      list.every((v) => typeof v === "string" && v.length <= 96);
+    if (record(spec.choices))
+      for (const [key, list] of Object.entries(spec.choices).slice(0, 16)) {
+        const parts = key.split(".");
+        if (parts.length <= 2 && fields(parts) && allowed(list))
+          choices.set(key, list);
       }
-    const alternativeLists = new Map<string, string>();
-    if (record(spec.alternativeLists))
-      for (const field of strings) {
-        const key = spec.alternativeLists[field];
-        if (typeof key === "string" && identifier.test(key))
-          alternativeLists.set(field, key);
+    const exclusions: SelfRule["exclusions"] = [];
+    if (Array.isArray(spec.exclusions))
+      for (const item of spec.exclusions.slice(0, 8)) {
+        if (
+          record(item) &&
+          typeof item.field === "string" &&
+          identifier.test(item.field) &&
+          allowed(item.values) &&
+          fields(item.fields)
+        )
+          exclusions.push({
+            field: item.field,
+            fields: item.fields,
+            values: item.values,
+          });
       }
+    const pcmRates =
+      Array.isArray(spec.pcmRates) &&
+      spec.pcmRates.length <= 8 &&
+      spec.pcmRates.every(
+        (n) => Number.isSafeInteger(n) && n > 0 && n <= 384000,
+      )
+        ? spec.pcmRates
+        : [];
     rules.set(key, {
       from,
       factory: name,
@@ -137,8 +182,21 @@ export function selfRules(entry: Entry) {
       noWhitespace,
       optionalStrings,
       optionalCallbacks,
-      alternativeLists,
-      alternativeCallbacks,
+      alternativeLists: alternatives(spec.alternativeLists, strings),
+      alternativeCallbacks: alternatives(spec.alternativeCallbacks, strings),
+      alternativeStrings: alternatives(spec.alternativeStrings, strings),
+      alternativeClients: alternatives(spec.alternativeClients, strings),
+      choices,
+      positiveIntegers,
+      exclusions,
+      pcmRates,
+      socketUrls,
+      ...(spec.streamFormat === "azure" || spec.streamFormat === "elevenlabs"
+        ? { streamFormat: spec.streamFormat }
+        : {}),
+      ...(spec.voiceSelector === "voice" && strings.includes("voice")
+        ? { voiceSelector: "voice" }
+        : {}),
       httpUrls,
       checkEnvironment: wiring.checkEnvironment === true,
       slot,

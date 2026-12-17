@@ -273,6 +273,8 @@ export type ImportedCall = Reference & {
   invalidOptions?: boolean;
   invalidList?(key: string): boolean;
   isArray?(key: string): boolean;
+  objectLiteral?(key: string): boolean;
+  numericArray?(key: string): boolean | typeof unknown | typeof absent;
   callback?(key: string): boolean | typeof unknown | typeof absent;
   factory(key: string): Factory;
   factories(key: string): Factory[];
@@ -532,6 +534,31 @@ function calls(
               item.isFunction() ||
               (literal(item) !== unknown && literal(item) !== absent))
           );
+        },
+        objectLiteral(key) {
+          const p = value(key);
+          return typeof p !== "symbol" && p.isObjectExpression();
+        },
+        numericArray(key) {
+          let p: Field = options ?? unknown;
+          for (const part of key.split(".")) {
+            if (typeof p === "symbol") return p;
+            p = field(p, part, graph);
+          }
+          if (typeof p === "symbol") return p;
+          if (!p.isArrayExpression())
+            return literal(p) === unknown ? unknown : false;
+          const values = p.get("elements");
+          if (!values.length) return false;
+          if (values.length > 4096) return unknown;
+          let dynamic = false;
+          for (const element of values) {
+            if (!element.node) return false;
+            const v = literal(element as NodePath);
+            if (v === unknown) dynamic = true;
+            else if (typeof v !== "number" || !Number.isFinite(v)) return false;
+          }
+          return dynamic ? unknown : true;
         },
         isArray(key) {
           const p = value(key);

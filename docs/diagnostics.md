@@ -61,7 +61,8 @@ separately because those packages handle their own host checks.
 - **Queue and Compute** have a [worker health review](worker-review.md).
 - **Wallet, Wallet Stripe and Billing** have a [payment review](payments-review.md).
 - **AI** has a [provider and request review](ai-review.md).
-- Voice, messaging, deployment,
+- **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
+- Messaging, deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61

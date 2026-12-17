@@ -1,3 +1,4 @@
+import { realtimeFormat } from "./voice.js";
 import {
   standaloneSlots,
   selfRules,
@@ -147,6 +148,7 @@ export function wiring(
   const production =
     options.production ?? process.env.NODE_ENV === "production";
   const helpers = new Map<string, { pkg: string; rule: SelfRule }[]>();
+  const pcmRates = new Map<string, number[]>();
   const directSlots = new Map<string, SelfRule>();
   const configured: ReturnType<typeof bindings> = new Map();
   const hosts = new Map<string, Map<string, Rule>>();
@@ -170,6 +172,9 @@ export function wiring(
     const pkg = entry.info.name;
     if (!entry.manifest) continue;
     const self = selfRules(entry);
+    for (const [id, rule] of self)
+      if (rule.contract === "voice/realtime" && rule.pcmRates.length)
+        pcmRates.set(id, rule.pcmRates);
     const exportsByValue = new Set(
       entry.manifest.implements
         ?.filter(isValue)
@@ -484,6 +489,14 @@ export function wiring(
               (i) =>
                 i.contract === rule.contract && i.value === !!known.asValue,
             );
+          const format =
+            known &&
+            match &&
+            !wrong &&
+            rule.host === "@absolutejs/voice" &&
+            rule.slot === "realtime"
+              ? realtimeFormat(call, pcmRates.get(keyOf(known)) ?? [])
+              : undefined;
           const status =
             conflict || wrong
               ? "fail"
@@ -498,34 +511,36 @@ export function wiring(
             id: rule.host + "/source/" + loc.id + "/" + rule.slot + "/" + index,
             package: rule.host,
             label: loc.label + " " + api + "." + rule.slot,
-            status,
-            detail: conflict
-              ? "Omit " +
-                rule.key +
-                " when " +
-                conflict.path +
-                " is " +
-                conflict.equals +
-                "."
-              : wrong
-                ? known?.asValue
-                  ? "Call the adapter factory before passing its result."
-                  : "Pass this exported adapter directly without calling it."
-                : !known
-                  ? "Dynamic, custom or undocumented adapter. Verify " +
-                    rule.contract +
-                    " at runtime."
-                  : match
-                    ? name +
-                      " declares " +
+            status: format?.status ?? status,
+            detail:
+              format?.detail ??
+              (conflict
+                ? "Omit " +
+                  rule.key +
+                  " when " +
+                  conflict.path +
+                  " is " +
+                  conflict.equals +
+                  "."
+                : wrong
+                  ? known?.asValue
+                    ? "Call the adapter factory before passing its result."
+                    : "Pass this exported adapter directly without calling it."
+                  : !known
+                    ? "Dynamic, custom or undocumented adapter. Verify " +
                       rule.contract +
-                      ". Runtime use unverified."
-                    : name +
-                      " declares " +
-                      impls!.map((i) => i.contract).join(", ") +
-                      ". Expected " +
-                      rule.contract +
-                      ".",
+                      " at runtime."
+                    : match
+                      ? name +
+                        " declares " +
+                        rule.contract +
+                        ". Runtime use unverified."
+                      : name +
+                        " declares " +
+                        impls!.map((i) => i.contract).join(", ") +
+                        ". Expected " +
+                        rule.contract +
+                        "."),
             source: {
               ...source,
               kind: "slot",

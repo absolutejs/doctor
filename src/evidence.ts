@@ -1,3 +1,4 @@
+import { voiceReport } from "./voice.js";
 import { aiReport } from "./aiEvidence.js";
 import {
   openSync,
@@ -79,6 +80,7 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const voice = pkg === "@absolutejs/voice" && kind === "voice-readiness";
   const ai = pkg === "@absolutejs/ai" && kind === "ai-readiness";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
@@ -90,6 +92,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (voice) return ["voice-readiness", "Voice production readiness"];
     if (ai) return ["ai-readiness", "AI request and stream"];
     if (extra)
       return [
@@ -121,7 +124,7 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!ai && !worker && !payment && kind !== "replica-roundtrip")
+    (!voice && !ai && !worker && !payment && kind !== "replica-roundtrip")
   )
     return check("fail", "This package does not declare supported reports.");
   let data: unknown;
@@ -181,8 +184,8 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
-  if (ai) {
-    const result = aiReport(data);
+  if (voice || ai) {
+    const result = voice ? voiceReport(data) : aiReport(data);
     return result ? check(result.status, result.detail) : invalid();
   }
   if (extra) {

@@ -1,3 +1,4 @@
+import { voiceHost, streamOptions } from "./voice.js";
 import { record, type Entry } from "./discover.js";
 import {
   absent,
@@ -312,6 +313,8 @@ export function inspectBinding(
       active.add(name + "/env/" + env.key);
   }
   const checks = inspectSettings(name, manifest.settings, call, loc);
+  if (name === "@absolutejs/voice" && call.name === "voice")
+    checks.push(voiceHost(call, loc, production));
   if (binding.pipeline)
     checks.unshift(inspectPipeline(binding.pipeline, name, call, loc, version));
   if (production && binding.productionFlags.length && !call.outsideProduction)
@@ -337,6 +340,7 @@ function inspectSettings(
   call: ImportedCall,
   loc: SourceLocation,
   prefix = "",
+  overrides?: ReadonlyMap<string, string[]>,
 ) {
   const checks: Check[] = [];
 
@@ -347,6 +351,7 @@ function inspectSettings(
   )) {
     if (!identifier.test(field) || !record(spec)) continue;
     const key = prefix + field;
+    if (overrides?.has(key)) continue;
     if (
       !prefix &&
       Array.isArray(spec.anyOf) &&
@@ -490,13 +495,41 @@ export function inspectSelf(
   }
   const ignored = new Set<string>();
   const warnings: string[] = [];
-  for (const field of rule.httpUrls) {
+  if (!empty) {
+    streamOptions(rule, call, invalid, unresolved);
+    for (const [key, choices] of rule.choices) {
+      const v = value(key);
+      if (v === unknown) unresolved.push(key);
+      else if (v !== absent && (typeof v !== "string" || !choices.includes(v)))
+        invalid.push("Choose a supported " + key + " for streaming");
+    }
+    for (const key of rule.positiveIntegers) {
+      const v = value(key);
+      if (v === unknown) unresolved.push(key);
+      else if (
+        v !== absent &&
+        (typeof v !== "number" || !Number.isSafeInteger(v) || v <= 0)
+      )
+        invalid.push(key + " must be a positive integer");
+    }
+    for (const { field, values, fields } of rule.exclusions) {
+      const selected = value(field);
+      if (typeof selected !== "string" || !values.includes(selected)) continue;
+      for (const key of fields)
+        if (value(key) !== absent) {
+          if (value(key) === unknown) unresolved.push(key);
+          else invalid.push("Omit " + key + " for the selected " + field);
+        }
+    }
+  }
+  for (const field of [...rule.httpUrls, ...rule.socketUrls]) {
+    const socket = rule.socketUrls.includes(field);
     const raw = value(field);
     if (typeof raw !== "string" || !raw.trim()) continue;
     const url = URL.parse(raw);
     if (
       !url ||
-      !/^https?:\/\//i.test(raw) ||
+      !(socket ? /^wss?:\/\//i : /^https?:\/\//i).test(raw) ||
       url.username ||
       url.password ||
       raw.includes("#") ||
@@ -504,16 +537,21 @@ export function inspectSelf(
     )
       invalid.push(
         field +
-          " needs an absolute HTTP(S) URL without embedded credentials or fragment",
+          " needs an absolute " +
+          (socket ? "WS(S)" : "HTTP(S)") +
+          " URL without embedded credentials or fragment",
       );
     else if (
       production &&
-      url.protocol === "http:" &&
+      (url.protocol === "http:" || url.protocol === "ws:") &&
       !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
     )
       warnings.push("Review plaintext " + field + " for production");
   }
   for (const key of rule.strings) {
+    if (key === rule.voiceSelector && call.objectLiteral?.(key)) continue;
+    const alternative = rule.alternativeStrings.get(key);
+    const client = rule.alternativeClients.get(key);
     const callback = rule.alternativeCallbacks.get(key);
     if (callback) {
       const state = empty ? absent : call.callback?.(callback);
@@ -527,10 +565,37 @@ export function inspectSelf(
         continue;
       }
       if (state === false) invalid.push(callback + " needs a function");
-      if (value(key) === absent) {
+      if (!alternative && value(key) === absent) {
         invalid.push("Supply " + key + " or " + callback);
         continue;
       }
+    }
+    if (client && value(client) !== absent) {
+      if (value(client) === unknown && !call.isArray?.(client))
+        unresolved.push(client);
+      else invalid.push(client + " needs a client");
+      continue;
+    }
+    if (alternative && value(alternative) !== absent) {
+      const v = value(alternative);
+      if (v === unknown) unresolved.push(alternative);
+      else if (typeof v !== "string" || !v.trim())
+        invalid.push(alternative + " needs a nonblank string");
+      const env = call.envKey?.(alternative);
+      if (rule.checkEnvironment && env && environment && !environment.has(env))
+        warnings.push(
+          "Environment key for " +
+            alternative +
+            " is absent here. Check the deployment environment",
+        );
+      continue;
+    }
+    if ((alternative || client) && value(key) === absent) {
+      invalid.push(
+        "Supply " +
+          [key, alternative, client, callback].filter(Boolean).join(" or "),
+      );
+      continue;
     }
     if (rule.checkEnvironment) {
       const env = call.envKey?.(key);
@@ -581,7 +646,11 @@ export function inspectSelf(
     invalid.push("Use distinct clients for " + rule.clients.join(" and "));
   const review =
     production &&
-    (rule.ephemeral || rule.processLocal) &&
+    (rule.ephemeral ||
+      rule.processLocal ||
+      (pkg === "@absolutejs/voice" &&
+        rule.factory === "createVoiceSQLiteSessionStore" &&
+        value("path") === ":memory:")) &&
     !call.outsideProduction;
   const check: Check = {
     id: pkg + "/source/" + loc.id + (pkg !== owner ? "/" + rule.slot : ""),
@@ -633,6 +702,8 @@ export function inspectSelf(
   };
   return [
     check,
-    ...(empty ? [] : inspectSettings(pkg, impl?.settings, call, loc)),
+    ...(empty
+      ? []
+      : inspectSettings(pkg, impl?.settings, call, loc, "", rule.choices)),
   ];
 }

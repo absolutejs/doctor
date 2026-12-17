@@ -6,6 +6,26 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check Voice sessions, speech adapters, streaming formats and production readiness.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Expose optional object and numeric array checks for statically resolved adapter options.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.25.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review AI provider credentials, endpoints, request preflight and stream outcomes.",
 					"symbols": [
 						"runDiagnostics"

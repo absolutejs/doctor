@@ -1,0 +1,228 @@
+import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { withConsumer } from "./consumer.mjs";
+const versions = {
+  assemblyai: "0.0.19-beta.129",
+  azure: "0.0.1-beta.9",
+  cartesia: "0.0.1-beta.8",
+  deepgram: "0.0.20-beta.109",
+  elevenlabs: "0.0.28",
+  gemini: "0.0.1-beta.46",
+  gladia: "0.0.1-beta.7",
+  "google-speech": "0.0.1-beta.8",
+  lmnt: "0.0.1-beta.8",
+  neets: "0.0.1-beta.8",
+  openai: "0.0.7-beta.48",
+  "openai-whisper": "0.0.1-beta.8",
+  playht: "0.0.1-beta.9",
+  rime: "0.0.1-beta.9",
+  smallest: "0.0.1-beta.9",
+  soniox: "0.0.1-beta.8",
+  speechmatics: "0.0.1-beta.8",
+};
+const spec = (name, v) =>
+  process.env.VOICE_PACKS
+    ? "file:" + join(process.env.VOICE_PACKS, name + ".tgz")
+    : v;
+const adapters = Object.fromEntries(
+  Object.entries(versions).map(([name, v]) => [
+    "@absolutejs/voice-" + name,
+    spec("voice-" + name, v),
+  ]),
+);
+withConsumer(
+  "--voice",
+  {
+    ...adapters,
+    "@absolutejs/voice": spec("voice", "0.0.22-beta.691"),
+    elysia: "2.0.0-rc.1",
+    "@absolutejs/ai": "0.11.0",
+    "@absolutejs/sync": "4.0.0",
+  },
+  ({ root, run, check }) => {
+    const write = (file, text) => writeFileSync(join(root, file), text);
+    const names = [
+      "assemblyai",
+      "azureSTT",
+      "azureTTS",
+      "cartesia",
+      "deepgram",
+      "elevenlabs",
+      "gemini",
+      "gladia",
+      "googleSpeech",
+      "lmnt",
+      "neets",
+      "openai",
+      "openaiWhisper",
+      "playht",
+      "rime",
+      "smallest",
+      "soniox",
+      "speechmatics",
+    ];
+    const imports = names
+      .map(
+        (n) =>
+          "import {" +
+          n +
+          "} from '@absolutejs/voice-" +
+          (n.startsWith("azure")
+            ? "azure"
+            : n === "googleSpeech"
+              ? "google-speech"
+              : n === "openaiWhisper"
+                ? "openai-whisper"
+                : n) +
+          "';",
+      )
+      .join("\n");
+    const host =
+      "import {voice,createVoiceMemoryStore as memory,createVoiceSQLiteSessionStore as sqlite,createVoiceFileSessionStore as file,createVoicePostgresSessionStore as pg} from '@absolutejs/voice';";
+    const prefix = imports + "\n" + host + "\n";
+    const opts =
+      "apiKey:'PRIVATE_MARKER',subscriptionKey:'PRIVATE_MARKER',region:'eastus',voice:'v',userId:'PRIVATE_MARKER',speaker:'s',voiceId:'v',model:'flux'";
+    function scan(body, fail = false, flags = ["--voice"]) {
+      return check(prefix + body, flags, fail ? 1 : 0).filter((c) => c.source);
+    }
+    for (const bad of [false, true]) {
+      const checks = scan(
+        names.map((n) => n + "({" + (bad ? "" : opts) + "})").join(";"),
+        bad,
+      );
+      for (const name of names) {
+        const c = checks.find((c) => c.source.api === name);
+        assert.equal(
+          c?.status,
+          bad ? "fail" : "ok",
+          name + JSON.stringify(c ?? checks.slice(0, 2)),
+        );
+      }
+    }
+    const valid = scan(`
+ azureSTT({token:'PRIVATE_MARKER',baseUrl:'wss://example.invalid'});
+ azureTTS({token:'PRIVATE_MARKER',voice:'v',region:'eastus'});
+ googleSpeech({getAccessToken:async()=>'PRIVATE_MARKER'});
+ googleSpeech({accessToken:'PRIVATE_MARKER'});
+ cartesia({apiKey:'a',voice:{id:'v'}});
+ cartesia({apiKey:'a',voice:{mode:'embedding',embedding:[1,2]}});
+ speechmatics({jwt:'PRIVATE_MARKER'});
+ deepgram({apiKey:'a',model:'nova-3',diarize:true});
+ `);
+    assert.equal(valid.length, 8, JSON.stringify(valid));
+    assert(
+      valid.every((c) => c.status === "ok"),
+      JSON.stringify(valid.filter((c) => c.status !== "ok")),
+    );
+    const errors = scan(
+      `
+ azureSTT({subscriptionKey:'a'});
+ azureTTS({subscriptionKey:'a',region:'r',voice:'v',outputFormat:'audio-16khz-32kbitrate-mono-mp3'});
+ googleSpeech({getAccessToken:17});
+ cartesia({apiKey:'a',voice:{mode:'embedding',embedding:[]}});
+ cartesia({apiKey:'a',voice:'v',outputFormat:{encoding:'pcm_alaw'}});
+ deepgram({apiKey:'a',model:'nova-2',eotThreshold:0.5});
+ deepgram({apiKey:'a',model:'flux',diarize:true});
+ elevenlabs({apiKey:'a',voiceId:'v',outputFormat:'mp3_22050_32'});
+ lmnt({apiKey:'a',voice:'v',format:'mp3'});
+ neets({apiKey:'a',voiceId:'v',format:'wav'});
+ playht({apiKey:'a',voice:'v'});
+ rime({apiKey:'a',speaker:'v',audioFormat:'mp3'});
+ smallest({apiKey:'a',voiceId:'v',sampleRate:-1});
+ speechmatics({jwt:'x',baseUrl:'https://example.invalid'});
+ soniox({apiKey:'a',baseUrl:'wss://user:PRIVATE_MARKER@example.invalid'});
+ `,
+      true,
+    );
+    assert.equal(
+      errors.filter((c) => c.status === "fail").length,
+      15,
+      JSON.stringify(errors.filter((c) => c.status !== "fail")),
+    );
+    assert(
+      scan("deepgram({apiKey:'a',model:'other'})", true, [
+        "--voice-deepgram",
+      ]).some((c) => c.status === "fail"),
+    );
+    const config =
+      "path:'/voice',onComplete:async()=>{},onTurn:async()=>{},session:file({directory:'sessions'}),";
+    const pcm =
+      "realtimeInputFormat:{encoding:'pcm_s16le',channels:1,container:'raw',sampleRateHz:16000}";
+    const good = scan(
+      "voice({" +
+        config +
+        "stt:assemblyai({apiKey:'a'}),tts:elevenlabs({apiKey:'a',voiceId:'v'})});voice({" +
+        config +
+        "realtime:gemini({apiKey:'a'})," +
+        pcm +
+        "});",
+    );
+    assert(
+      good.some((c) => c.source.slot === "stt" && c.status === "ok"),
+      JSON.stringify(good),
+    );
+    assert(good.some((c) => c.source.slot === "realtime" && c.status === "ok"));
+    const bad = scan(
+      "voice({" +
+        config +
+        "realtime:openai({apiKey:'a'})," +
+        pcm +
+        "});voice({" +
+        config +
+        "stt:openai({apiKey:'a'})});voice({" +
+        config +
+        "});voice({stt:custom})",
+      true,
+    );
+    for (const slot of ["realtime", "stt"])
+      assert(
+        bad.some((c) => c.source.slot === slot && c.status === "fail"),
+        JSON.stringify(bad),
+      );
+    assert.equal(
+      bad.filter((c) => c.id.endsWith("/host") && c.status === "fail").length,
+      2,
+    );
+    const stores = scan(
+      "memory();sqlite({path:':memory:'});file({});pg({});pg({sql:client})",
+      true,
+      ["--voice", "--production"],
+    );
+    for (const [api, status] of [
+      ["createVoiceMemoryStore", "warn"],
+      ["createVoiceSQLiteSessionStore", "warn"],
+      ["createVoiceFileSessionStore", "fail"],
+      ["createVoicePostgresSessionStore", "fail"],
+      ["createVoicePostgresSessionStore", "skip"],
+    ])
+      assert(
+        stores.some((c) => c.source.api === api && c.status === status),
+        JSON.stringify(stores),
+      );
+    write(
+      "capture.mjs",
+      imports +
+        "\nif(![" +
+        names.join(",") +
+        "].every(f=>typeof f==='function'))throw Error('factory');\n" +
+        `
+ import {inspectVoiceReadiness,createVoiceMemoryTraceEventStore,buildVoiceProductionReadinessReport} from '@absolutejs/voice';
+ const store=createVoiceMemoryTraceEventStore();
+ const report=await buildVoiceProductionReadinessReport({store,additionalChecks:[{label:"PRIVATE_MARKER",detail:"PRIVATE_MARKER",status:"fail"}]});
+ console.log(JSON.stringify(inspectVoiceReadiness(report))); `,
+    );
+    const raw = run(root, ["run", "capture.mjs"]);
+    assert(!raw.includes("PRIVATE_MARKER"));
+    const data = JSON.parse(raw);
+    assert(data.failures.includes("other"));
+    write("report.json", raw);
+    const evidence = check(
+      "",
+      ["--voice", "--evidence", "report.json"],
+      1,
+    ).find((c) => c.id.endsWith("/evidence/voice-readiness"));
+    assert.match(evidence?.detail, /private Voice report/);
+  },
+);
+console.log("Voice host, readiness and 18 adapter factories passed");
