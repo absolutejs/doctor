@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.536 | Bun, peers 37 | — | — |
+| absolute | 0.20.0-beta.537 | Bun, peers 37 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -95,7 +95,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | commerce-stripe | 0.25.1-beta.16 | peers 2, env 2, factories 1 | createStripePayment() | — |
 | commerce-wishes | 0.2.0-beta.2 | peers 1 | — | — |
 | compliance | 0.7.2 | peers 1 | — | — |
-| compute | 0.12.1 | Bun, peers 1 | — | v1 |
+| compute | 0.12.2 | Bun, peers 1 | — | v1 |
 | consent | 0.2.5 | manifest | — | — |
 | crm | 0.0.10-alpha.14 | peers 8, env 3, services 4, slots 3, factories 6 | createCRMRuntime.localEntityStore, createCRMRuntime.syncQueue, createCRMRuntime.tokenStore, createInMemoryCRMLocalEntityStore(), createInMemoryCRMSyncQueue(), createInMemoryCRMTokenStore(), createPostgresCRMLocalEntityStore(), createPostgresCRMSyncQueue(), createPostgresCRMTokenStore() | — |
 | dataset-github | 0.0.3 | peers 1, factories 1 | githubSource() | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.19.0 | manifest | — | — |
+| doctor | 0.20.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -175,7 +175,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.6 | manifest | — | — |
 | pwa | 0.18.5 | env 2 | — | — |
-| queue | 0.10.9 | peers 1, slots 1, factories 1 | — | v1 |
+| queue | 0.10.10 | peers 1, slots 1, factories 1 | — | v1 |
 | queue-postgres | 0.2.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.0.6 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
