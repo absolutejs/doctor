@@ -19,8 +19,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.549",
-    "integrity": "sha512-XJv5MV6mXO8lhMuQzdhaXngGsxdYTDZ2YqpmZv9Tq3ID8Hp7IM5yWI68zlcXMmnRi+5EWT+S5EXyU6csS66KjA==",
+    "version": "0.20.0-beta.550",
+    "integrity": "sha512-wCl8QquqG1Z3UedY9eqb7Ofzzc6/xROKhdcnhaYYT10K7Z88XYhAg37Ve3hWGbWPYYRZWmfPS/JOTB6J5ihf7A==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -82,6 +82,9 @@
     "source": [
       "createA2aHandler()",
       "createAgentControlHandler()",
+      "createAgentExchangeReceiver()",
+      "createAgentExchangeSender()",
+      "createAgentExchangeStandingMandateAuthority()",
       "createAgentInbox()",
       "createAgentMemory()",
       "createAgentRuntime()",
@@ -156,7 +159,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentExchangeReceiver()",
+      "createAgentExchangeSender()",
+      "createAgentExchangeStandingMandateAuthority()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-a2a",
@@ -172,7 +179,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "connectAgentExchangeA2a()",
+      "createAgentExchangeA2aClient()",
+      "createAgentExchangeA2aHandler()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-broker",
@@ -188,7 +199,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createTokenConfinedBroker()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-browser",
@@ -204,7 +217,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBrowserVerificationDestination()",
+      "createExtensionVerificationPage()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-destinations",
@@ -220,7 +236,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentExchangeDestinationRegistry()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-discovery",
@@ -236,7 +254,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "discoverVerificationService()",
+      "verificationServiceOrigin()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-email",
@@ -252,7 +273,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEmailVerificationCodeSource()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-google",
@@ -268,7 +291,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "GOOGLE_GMAIL_OAUTH_PROVIDER"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-http-destination",
@@ -284,7 +309,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentExchangeHttpDestination()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-local",
@@ -300,7 +327,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createLocalCodeRecipient()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-mandate-stores",
@@ -316,7 +345,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createPostgresAgentExchangeMandateStore()",
+      "createRedisAgentExchangeMandateStore()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-mandate-webcrypto",
@@ -332,7 +364,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createWebCryptoMandateJwsSigner()",
+      "createWebCryptoMandateJwsVerifier()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-microsoft",
@@ -348,7 +383,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMicrosoftGraphOAuthProvider()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-oauth",
@@ -364,7 +401,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createHardenedOAuthAuthorizationClient()",
+      "redeemOAuthGrant()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-oauth-stores",
@@ -380,7 +420,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createPostgresOAuthAuthorizationSessionStore()",
+      "createRedisOAuthAuthorizationSessionStore()",
+      "createWebCryptoOAuthSessionSealer()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-oauth-webcrypto",
@@ -396,7 +440,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createWebCryptoDpopProofSigner()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-permissions",
@@ -412,7 +458,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentExchangePermissionManager()",
+      "createPostgresAgentExchangePermissionStore()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-postgres",
@@ -428,12 +477,14 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createPostgresAgentExchangeStores()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-provider-conformance",
-    "version": "0.3.3",
-    "integrity": "sha512-feFsX+FGo+p/cFvpHhT8U04GO25H6gHW6KIaAuV1InA7sGYaiuxOXmvH/pd3UB+oM1S8bRiGm9TGCFYvpQs8AQ==",
+    "version": "0.4.0",
+    "integrity": "sha512-V1wce0mDggBST+PB8BUI5s/lbhrBYwCpkdPo31W9gNWhMG506YuzmA/oWegNDKKCyMoYAVtNUIlxNyU0MO6VOg==",
     "category": "testing",
     "contract": 2,
     "bun": false,
@@ -444,7 +495,14 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "assertAgentExchangeA2aConformance()",
+      "assertPhishingResistantOAuthProvider()",
+      "evaluateAgentExchangeA2aConformance()",
+      "evaluateOAuthProviderConformance()",
+      "inspectOAuthConformance()",
+      "inspectSandboxA2aConformance()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-secure-messaging",
@@ -460,7 +518,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentExchangeSecureMessagingHandler()",
+      "createAgentExchangeSecureMessagingTransport()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-secure-messaging-stores",
@@ -476,12 +537,16 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMemoryAgentExchangeReceiptStore()",
+      "createPostgresAgentExchangeReceiptStore()",
+      "createRedisAgentExchangeReceiptStore()"
+    ]
   },
   {
     "name": "@absolutejs/agent-exchange-webauthn",
-    "version": "0.6.3",
-    "integrity": "sha512-tfE52i8ypccthaz+iuVOm0Ijwkz3eeIzgEcoK6Rpi8bsE6Z7LEqt1LKu4zXE1pkCPC+NyX7PdJ1MER3EjkcoyA==",
+    "version": "0.6.4",
+    "integrity": "sha512-NWFf7G/0NsVU1djX/6XN7b16oBK6sKqbPUeUeezODdVjmvPwN3ALq6PWfMwRL51Zyc9uM9A09riDmQe4MPtg8w==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -492,7 +557,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "approveAgentExchangeWithPasskey()",
+      "createWebAuthnAgentExchangeApprovalProvider()",
+      "createWebAuthnAgentExchangeMandateApprovalProvider()"
+    ]
   },
   {
     "name": "@absolutejs/agent-inbox",
@@ -2059,8 +2128,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.30.0",
-    "integrity": "sha512-3oXOhctxyIRLzVwQFfCU4woRlkX5goxe5gdgVLPjAbjcOrV71yq56uroQO/pSYwP2sB9u1K9e7zr9lj3fkqYAg==",
+    "version": "0.31.0",
+    "integrity": "sha512-+3cUw1HHa1I8NqRka1rn3wCcmw7uFGn+ISOGhluW/u07z9P1U0qhTWMHXtWE3gInkUpGCcPvGfcEAimkNUJ+Mg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
