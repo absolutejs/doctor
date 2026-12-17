@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.538",
-    "integrity": "sha512-kOgfC23MkcIFOg7sNtSh4G+qWp/ANfTb62DcHSCn9tdsgX5hh9prRK/u5u4O3r8gmXVoqQPAPICpEQ/02tr0Rg==",
+    "version": "0.20.0-beta.539",
+    "integrity": "sha512-ZXbm8vHgmTACGO2q5FaCU7j5EyTHxS5eviiryEBgMCQg9RTkEqHxJM6stlI+5CKe2W+Xwer54OFDj0mi77+ysA==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -935,8 +935,8 @@
   },
   {
     "name": "@absolutejs/billing",
-    "version": "0.20.2",
-    "integrity": "sha512-QDdU3OwqjRGcnlJrHqy7eRrSsuHBkj3WH5+BXI9E2rwTbhWkvjTRcTNV979r7SaCe/ZqTWh/IjjKcKxrFffl3g==",
+    "version": "0.20.3",
+    "integrity": "sha512-tD9GGuFqxT17gTRMz8QbYJHKe4898ss7rcKH1VBDxiIvvFj1iI/+oVNpcBAuruP5uWfY63tacEOlmUMagAM3Eg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1980,8 +1980,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.21.0",
-    "integrity": "sha512-CqdZ27iNOfJAnZLwuVcJGmogCUbRl/LZLYWTXgU9RJqqzioBrGaBzv/CrsbZC0e59ETtErvGm9kudIXh0y8O6w==",
+    "version": "0.22.0",
+    "integrity": "sha512-Bu+fqYqIyIFbL63FzsG81jm7Sdl04zF1rzrXLvBkiZonAu0rBd1j6cKWYezFBUSX4CCJN9AIJx9fOfNlTD2nmg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4482,8 +4482,8 @@
   },
   {
     "name": "@absolutejs/wallet",
-    "version": "0.11.0",
-    "integrity": "sha512-NcnD6x17DIm7xPEnAvW8Ti9catcOj6K8CNP/TJ+e2VlylkRqJf1mssZ4UfIZU+bV2or+Fs12exqQ0yeAemiO+A==",
+    "version": "0.11.1",
+    "integrity": "sha512-m7YjfugQpM/HL3+it1i4KJQ4ce3onKT4sp4i9yO8pr8kMcn1PK2Ldpy5MxWIKxJTw9bf7pkxM1xpv3Txf6VGMw==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -4491,15 +4491,23 @@
     "env": 0,
     "conditional": 0,
     "services": 0,
-    "slots": [],
+    "slots": [
+      "funding",
+      "store"
+    ],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDrizzleWalletStore.store",
+      "createMemoryWalletStore.store",
+      "createPostgresWalletStore.store",
+      "createStripeWalletAdapter.funding"
+    ]
   },
   {
     "name": "@absolutejs/wallet-stripe",
-    "version": "0.5.0",
-    "integrity": "sha512-oo9iUQxo6aboYnLQJfAOGHs6/ai0mgtLaWVrQWZb5JRCMghOciRdkdXBTWZpIta842w9w5v1upA3hJysRYl1Iw==",
+    "version": "0.5.1",
+    "integrity": "sha512-9gTP9LZU3n9b4yvXKsz2fOantExa6CDdsEPjU+cu9UBxizWFfmsmDmF2XeGg5bVP4YhXX7+FAqST2OibCBYMmA==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
