@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.535 | Bun, peers 37 | — | — |
+| absolute | 0.20.0-beta.536 | Bun, peers 37 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
@@ -123,7 +123,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.3 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.2 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.1 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.18.0 | manifest | — | — |
+| doctor | 0.19.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -215,7 +215,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | stock-images-unsplash | 0.1.2 | manifest | — | — |
 | support | 0.2.0-beta.6 | peers 1 | — | — |
 | svg-parts | 0.1.0-beta.4 | peers 1 | — | — |
-| sync | 4.1.0 | peers 10, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, registerCrdt.crdt, rgaText | — |
+| sync | 4.2.0 | peers 10, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, registerCrdt.crdt, rgaText | — |
 | sync-automerge | 0.0.7 | peers 1, values 1 | automergeText | — |
 | sync-bus-pg | 0.2.8 | peers 2, env 1, services 2, factories 2 | createPostgresChannelBus(), createPostgresClusterBus() | — |
 | sync-bus-redis | 0.1.6 | peers 1, env 1, services 2, factories 2 | createRedisChannelBus(), createRedisClusterBus() | — |
