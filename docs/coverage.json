@@ -17,8 +17,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.543",
-    "integrity": "sha512-lKk4aKJWBdA6U+GQBf5jhCgRDHYF3H6a8EO//rh+0dxgcolMD83YdYjQaIM03GR2GZjC7EKYfZvXIYfJQ6Q/Lg==",
+    "version": "0.20.0-beta.544",
+    "integrity": "sha512-dV+qjpTZ3Rr/ydsKzN5rV2/aPf2Kffr8JzuKnkHNGWjI6ZRTVqHN5TLxtXfEvmjMMM8TiFWgw2E9en6xbE0SFQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1641,8 +1641,8 @@
   },
   {
     "name": "@absolutejs/deploy",
-    "version": "0.34.3",
-    "integrity": "sha512-HNUPk2i2ZcXttLWdNZSmot+IzumQ2xv328cOwY1dpdU6/HGWp4UHqPDXAf//sJif+uUH/RBlgN5XLXO5R7bvhg==",
+    "version": "0.35.0",
+    "integrity": "sha512-TlsWAbXgsrtBUOMr/INHtpuyd2YOAAbA68Vk9roPvN9fnf5UzbhZXPIagqL6aDdlo8drF1JfajbWYktadF4KMQ==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -1653,7 +1653,15 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDeployer()",
+      "createReleaseArtifact()",
+      "extractReleaseArtifact()",
+      "localTarget()",
+      "receiveReleaseArtifact()",
+      "sshTarget()",
+      "syncEnvToTarget()"
+    ]
   },
   {
     "name": "@absolutejs/devices",
@@ -2020,8 +2028,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.26.0",
-    "integrity": "sha512-p2MmIOFhrnnBGt0HoUWW0NnHeS5xAT48TDgDiiP39TSbfdSKDbtVfLJola2CnhyrteCY8xO/LPdyR7lXovjrGg==",
+    "version": "0.27.0",
+    "integrity": "sha512-SvlGpe0j54Pe/gLo9KLk0Bq7QN7KBIVROdEvrKipDeeC+GBf+c6usu2BBukCFLr3RYZI0n0Mo/Hbu62NPGDUUg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
