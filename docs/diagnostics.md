@@ -62,7 +62,8 @@ separately because those packages handle their own host checks.
 - **Wallet, Wallet Stripe and Billing** have a [payment review](payments-review.md).
 - **AI** has a [provider and request review](ai-review.md).
 - **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
-- Messaging, deployment,
+- **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).
+- Deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61

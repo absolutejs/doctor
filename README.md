@@ -219,6 +219,8 @@ for the package-by-package survey and the boundaries of local checks.
 
 ## Application wiring in Doctor 0.6
 
+Run `absolute-doctor --dispatch --production` to [check messaging, retry settings and notification readiness](docs/dispatch-review.md).
+
 Run `absolute-doctor --voice --json` to inspect direct calls to Voice, or
 `absolute-doctor --all` to include all participating dependencies. The shared
 source scan runs on focused and all checks. Metadata-only runs never parse

@@ -272,6 +272,11 @@ export type ImportedCall = Reference & {
   outsideProduction?: boolean;
   invalidOptions?: boolean;
   invalidList?(key: string): boolean;
+  distinctMembers?(
+    key: string,
+    member: string,
+    primary: string,
+  ): boolean | typeof unknown;
   isArray?(key: string): boolean;
   objectLiteral?(key: string): boolean;
   numericArray?(key: string): boolean | typeof unknown | typeof absent;
@@ -447,14 +452,17 @@ function calls(
       const first =
         args.slice(0, at + 1).find((p) => p.isSpreadElement()) ?? args[at];
       const options = first && unwrap(first, graph);
-      const value = (key: string): Field =>
-        !first
-          ? absent
-          : !options
-            ? unknown
-            : key === "$self"
-              ? options
-              : field(options, key, graph);
+      const value = (key: string): Field => {
+        if (!first) return absent;
+        if (!options) return unknown;
+        if (key === "$self") return options;
+        let item: Field = options;
+        for (const part of key.split(".")) {
+          if (typeof item === "symbol") return item;
+          item = field(item, part, graph);
+        }
+        return item;
+      };
       const call: ImportedCall = {
         ...fn,
         method,
@@ -469,14 +477,8 @@ function calls(
             options.isFunction() ||
             (literal(options) !== unknown && literal(options) !== absent)),
         literal(key) {
-          let item: Field = options ?? unknown;
-          for (const part of key.split(".")) {
-            if (typeof item === "symbol") return item;
-            item = field(item, part, graph);
-          }
-          return literal(item);
+          return literal(value(key));
         },
-
         sameBinding(a, b) {
           const left = clientBinding(rawField(options, a));
           return !!left && left === clientBinding(rawField(options, b));
@@ -525,6 +527,42 @@ function calls(
         envKey(key) {
           const p = value(key);
           return typeof p === "symbol" ? undefined : environmentKey(p);
+        },
+        distinctMembers(key, member, primary) {
+          const list = value(key);
+          if (
+            typeof list === "symbol" ||
+            !list.isArrayExpression() ||
+            list.node.elements.length > 64
+          )
+            return unknown;
+          const seen = new Set([clientBinding(rawField(options, primary))]);
+          let dynamic = false;
+          for (const element of list.get("elements")) {
+            if (!element.node) return false;
+            if (!element.isExpression()) {
+              dynamic = true;
+              continue;
+            }
+            const route = unwrap(element, graph);
+            if (!route) {
+              dynamic = true;
+              continue;
+            }
+            if (!route.isObjectExpression()) {
+              if (literal(route) !== unknown || route.isArrayExpression())
+                return false;
+              dynamic = true;
+              continue;
+            }
+            const item = rawField(route, member);
+            if (adapter(item, graph) === absent) return false;
+            const binding = clientBinding(item);
+            if (binding && seen.has(binding)) return false;
+            if (binding) seen.add(binding);
+            if (adapter(item, graph) === unknown) dynamic = true;
+          }
+          return dynamic ? unknown : true;
         },
         invalidList(key) {
           const item = value(key);

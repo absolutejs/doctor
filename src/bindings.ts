@@ -1,3 +1,4 @@
+import { notificationHost, dispatchHost, dispatchOptions } from "./dispatch.js";
 import { voiceHost, streamOptions } from "./voice.js";
 import { record, type Entry } from "./discover.js";
 import {
@@ -313,6 +314,18 @@ export function inspectBinding(
       active.add(name + "/env/" + env.key);
   }
   const checks = inspectSettings(name, manifest.settings, call, loc);
+  if (
+    name === "@absolutejs/dispatch" &&
+    ["createDispatcher", "createPushLifecycle"].includes(call.name)
+  )
+    checks.push(dispatchHost(call, loc, production));
+  if (
+    name === "@absolutejs/sync-pack-notifications" &&
+    ["createNotificationsPack", "createPersistentNotificationsPack"].includes(
+      call.name,
+    )
+  )
+    checks.push(notificationHost(call, loc, production));
   if (name === "@absolutejs/voice" && call.name === "voice")
     checks.push(voiceHost(call, loc, production));
   if (binding.pipeline)
@@ -481,7 +494,17 @@ export function inspectSelf(
   }
   const invalid: string[] = [],
     unresolved: string[] = [];
-  if (call.invalidOptions) invalid.push("Expected an options object");
+  if (rule.argument === "callback") {
+    const state = call.callback?.("$self");
+    if (state === unknown) unresolved.push("callback");
+    else if (state !== true) invalid.push("Supply a client factory callback");
+  } else if (rule.argument === "client") {
+    if (value("$self") !== unknown || call.invalidOptions)
+      invalid.push("Supply the storage client");
+    else unresolved.push("storage client");
+  } else if (call.invalidOptions) invalid.push("Expected an options object");
+  if (owner.startsWith("@absolutejs/dispatch-"))
+    dispatchOptions(owner, call, invalid);
   for (const key of rule.optionalCallbacks) {
     const state = call.callback?.(key);
     if (state === false) invalid.push(key + " needs a function");
@@ -541,6 +564,17 @@ export function inspectSelf(
           (socket ? "WS(S)" : "HTTP(S)") +
           " URL without embedded credentials or fragment",
       );
+    else if (
+      url.protocol === "http:" &&
+      (([
+        "@absolutejs/dispatch-twilio",
+        "@absolutejs/dispatch-vonage",
+        "@absolutejs/dispatch-telnyx",
+      ].includes(owner) &&
+        !["localhost", "127.0.0.1"].includes(url.hostname)) ||
+        owner === "@absolutejs/dispatch-smsboosting")
+    )
+      invalid.push(field + " requires HTTPS");
     else if (
       production &&
       (url.protocol === "http:" || url.protocol === "ws:") &&

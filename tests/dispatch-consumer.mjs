@@ -1,0 +1,245 @@
+import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { withConsumer } from "./consumer.mjs";
+const versions = {
+  apns: "0.2.3",
+  "aws-end-user-messaging": "0.1.3",
+  fcm: "0.2.3",
+  infobip: "0.1.3",
+  postmark: "0.1.3",
+  "push-postgres": "0.2.2",
+  resend: "0.8.1",
+  sinch: "0.3.3",
+  smsboosting: "0.1.2",
+  telnyx: "0.3.3",
+  twilio: "0.7.4",
+  vonage: "0.2.3",
+  "whatsapp-cloud": "0.1.2",
+};
+const names = {
+  apns: ["createApnsAdapter"],
+  "aws-end-user-messaging": ["createAwsEndUserMessagingAdapter"],
+  fcm: ["createFcmAdapter"],
+  infobip: ["createInfobipAdapter"],
+  postmark: ["createPostmarkAdapter"],
+  "push-postgres": [
+    "createPostgresPushSubscriptionStore",
+    "createPostgresPushFanoutClaimStore",
+  ],
+  resend: [
+    "createResendAdapter",
+    "createResendEffectAdapterDriver",
+    "createResendEffectQueryDriver",
+  ],
+  sinch: ["createSinchAdapter"],
+  smsboosting: ["createSmsBoostingAdapter"],
+  telnyx: ["createTelnyxAdapter"],
+  twilio: ["createTwilioAdapter"],
+  vonage: ["createVonageAdapter"],
+  "whatsapp-cloud": ["createWhatsAppCloudAdapter"],
+};
+const spec = (name, v) =>
+  process.env.DISPATCH_PACKS
+    ? "file:" + join(process.env.DISPATCH_PACKS, name + ".tgz")
+    : v;
+const adapters = Object.fromEntries(
+  Object.entries(versions).map(([name, v]) => [
+    "@absolutejs/dispatch-" + name,
+    spec("dispatch-" + name, v),
+  ]),
+);
+withConsumer(
+  "--dispatch",
+  {
+    ...adapters,
+    "@absolutejs/sync": "4.0.0",
+    "@absolutejs/sync-pack-notifications": spec(
+      "sync-pack-notifications",
+      "0.5.4",
+    ),
+    "google-auth-library": "10.9.1",
+    postmark: "5.1.0",
+    "@absolutejs/execution": "0.15.0",
+    resend: "6.18.0",
+    "@sinch/sdk-core": "1.5.0",
+    telnyx: "7.12.0",
+    twilio: "6.0.2",
+    "@vonage/server-sdk": "3.29.0",
+    "@absolutejs/dispatch": spec("dispatch", "0.9.6"),
+  },
+  ({ root, check, run }) => {
+    const prefix =
+      "import {createDispatcher,createPushLifecycle,memoryPushSubscriptionStore} from '@absolutejs/dispatch';" +
+      Object.entries(names)
+        .map(
+          ([d, n]) =>
+            "import {" +
+            n.join(",") +
+            "} from '@absolutejs/dispatch-" +
+            d +
+            "';",
+        )
+        .join("\n");
+    const scan = (body, exit = 0, flags = ["--dispatch"]) =>
+      check(prefix + "\n" + body, flags, exit).filter((c) => c.source);
+    const opts =
+      "{bundleId:'x',keyId:'k',privateKey:'PRIVATE_MARKER',teamId:'a',projectId:'p',appId:'x',apiKey:'PRIVATE_MARKER',baseUrl:'https://example.invalid',client:custom,account:'x',password:'PRIVATE_MARKER',accountId:'x',messagingProfileId:'p',webhookUrl:'https://example.invalid',accountSid:'x',messagingServiceSid:'y',statusCallbackUrl:'https://example.invalid',accessToken:'PRIVATE_MARKER',phoneNumberId:'1234',graphVersion:'v22.0'}";
+    for (const [d, apis] of Object.entries(names)) {
+      const flags = ["--dispatch-" + d];
+      const good = scan(
+        apis
+          .map(
+            (n) =>
+              n +
+              "(" +
+              (n.includes("Effect")
+                ? "()=>client"
+                : d === "push-postgres"
+                  ? "runner"
+                  : opts) +
+              ")",
+          )
+          .join(";"),
+        0,
+        flags,
+      );
+      const bad = scan(apis.map((n) => n + "()").join(";"), 1, flags);
+      for (const api of apis) {
+        const c = good.find((c) => c.source.api === api);
+        assert(c && c.status !== "fail", api + JSON.stringify(good));
+        assert.equal(
+          bad.find((c) => c.source.api === api)?.status,
+          "fail",
+          api,
+        );
+      }
+    }
+    const invalid = scan(
+      "createDispatcher({messagingFailover:{backups:[],idempotency:{scope:' ',store:null}}});createPushLifecycle({store:null,adapterFor:false,maxAttempts:0});createTwilioAdapter({..." +
+        opts +
+        ",validityPeriod:36001,statusCallbackUrl:'http://example.invalid'});",
+      1,
+    );
+    for (const text of [
+      "primary",
+      "backup",
+      "scope",
+      "maxAttempts",
+      "adapterFor",
+      "HTTPS",
+      "36000",
+    ])
+      assert(
+        JSON.stringify(invalid).includes(text),
+        text + JSON.stringify(invalid),
+      );
+    assert(
+      scan("createDispatcher({email:createResendAdapter({client:custom})})")
+        .length,
+    );
+    assert(
+      scan(
+        "createPushLifecycle({adapterFor:()=>a,store:memoryPushSubscriptionStore()})",
+        0,
+        ["--dispatch", "--production"],
+      ).some((c) => c.status === "warn" && c.detail.includes("claimStore")),
+    );
+    assert(scan("createDispatcher(settings)").some((c) => c.status === "skip"));
+    assert.equal(
+      scan("createDispatcher({})", 0, ["--dispatch", "--metadata-only"]).length,
+      0,
+    );
+    const inbox = (body, exit = 0) =>
+      check(
+        "import {createNotificationsPack,createPersistentNotificationsPack as persistent} from '@absolutejs/sync-pack-notifications';" +
+          body,
+        ["--sync-pack-notifications", "--production"],
+        exit,
+      ).filter((c) => c.source);
+    assert(inbox("createNotificationsPack()").some((c) => c.status === "warn"));
+    assert(
+      inbox(
+        "persistent({table:'a',preferencesTable:'a',kinds:[],store:{}})",
+        1,
+      ).some(
+        (c) =>
+          c.detail.includes("savePreferences") &&
+          c.detail.includes("canRead") &&
+          c.detail.includes("distinct"),
+      ),
+    );
+    assert(
+      inbox(
+        "persistent({table:'a',preferencesTable:'b',kinds:['alert'],getActorId:()=>id,canRead:()=>true,store:{get:()=>row,list:()=>[],markRead:()=>{},preferences:()=>prefs,savePreferences:()=>prefs}})",
+      ).some((c) => c.status === "ok"),
+    );
+    for (const routes of [
+      "[{}]",
+      "[{adapter:main}]",
+      "[null]",
+      "[{adapter:a},{adapter:a}]",
+    ]) {
+      const bad = scan(
+        "const main=custom(),a=backup();createDispatcher({messaging:main,messagingFailover:{backups:" +
+          routes +
+          "}})",
+        1,
+      );
+      assert(bad.some((c) => c.detail.includes("distinct")));
+    }
+    const report = {
+      package: "@absolutejs/dispatch",
+      contract: 1,
+      kind: "dispatch-readiness",
+      checks: 3,
+      providers: 1,
+      pending: 0,
+      failures: 0,
+      webhookFailures: 0,
+      targeted: 2,
+      delivered: 2,
+      indeterminate: 0,
+      skipped: 0,
+      retired: 0,
+      failed: 0,
+      retries: 0,
+      secret: "PRIVATE_MARKER",
+    };
+    function evidence(changes, status, detail) {
+      writeFileSync(
+        join(root, "report.json"),
+        JSON.stringify({ ...report, observedAt: Date.now(), ...changes }),
+      );
+      const c = check(
+        "",
+        ["--dispatch", "--evidence", "report.json"],
+        status === "fail" ? 1 : 0,
+      ).find((c) => c.id.endsWith("/evidence/dispatch-readiness"));
+      assert.equal(c?.status, status);
+      assert(c.detail.includes(detail), c.detail);
+    }
+    const packed = JSON.parse(
+      run(root, [
+        "-e",
+        `
+     import {inspectDispatchReadiness} from "@absolutejs/dispatch";
+     console.log(JSON.stringify(inspectDispatchReadiness({
+       observedAt:Date.now(),
+       providers:[{ready:false,checks:[{id:"signed-webhooks",status:"fail",detail:"PRIVATE_MARKER"}]}]
+     })));
+    `,
+      ]),
+    );
+    assert(!JSON.stringify(packed).includes("PRIVATE_MARKER"));
+    evidence(packed, "fail", "signed callbacks");
+    evidence({}, "ok", "accepted");
+    evidence({ pending: 1 }, "warn", "pending");
+    evidence({ failures: 1, webhookFailures: 1 }, "fail", "signed callbacks");
+    evidence({ indeterminate: 1, delivered: 1 }, "fail", "Reconcile");
+    evidence({ delivered: 3 }, "fail", "valid local report");
+    evidence({ webhookFailures: 1 }, "fail", "valid local report");
+    evidence({ observedAt: 1 }, "fail", "expired");
+    console.log("Dispatch host, readiness and 13 adapter packages passed");
+  },
+);

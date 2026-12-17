@@ -25,6 +25,7 @@ export type SelfRule = {
   exclusions: { field: string; values: string[]; fields: string[] }[];
   pcmRates: number[];
   streamFormat?: "azure" | "elevenlabs";
+  argument?: "client" | "callback";
   voiceSelector?: string;
   checkEnvironment: boolean;
   alternativeLists: Map<string, string>;
@@ -172,6 +173,9 @@ export function selfRules(entry: Entry) {
       from,
       factory: name,
       contract: declared?.contract ?? implementation!.contract,
+      ...(spec.argument === "client" || spec.argument === "callback"
+        ? { argument: spec.argument as "client" | "callback" }
+        : {}),
       processLocal: spec.processLocal === true,
       distinctClients: spec.distinctClients === true,
       ephemeral: spec.ephemeral === true,

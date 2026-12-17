@@ -6,6 +6,26 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check messaging adapters, failover, fanout evidence and notification inbox persistence.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Inspect nested fields and repeated adapter references in failover routes.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.26.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check Voice sessions, speech adapters, streaming formats and production readiness.",
 					"symbols": [
 						"runDiagnostics"
