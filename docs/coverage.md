@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | — | — |
-| absolute | 0.20.0-beta.545 | Bun, peers 38 | — | — |
+| absolute | 0.20.0-beta.546 | Bun, peers 38 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | — | — |
 | agent | 0.38.2 | peers 3 | — | — |
