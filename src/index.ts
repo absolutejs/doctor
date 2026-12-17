@@ -1,5 +1,4 @@
-import { agentApis } from "./agent.js";
-import { observationApis } from "./observability.js";
+import { reviewApis } from "./reviewApis.js";
 import { selfRules, factoryKey } from "./self.js";
 import type { DriftPlan } from "./drift.js";
 import { satisfies, valid, validRange } from "semver";
@@ -478,9 +477,7 @@ async function inspectProject(
     entries.some(
       (e) =>
         !e.providerPath &&
-        ((e.manifest &&
-          (observationApis(e.info.name).length > 0 ||
-            agentApis(e.info.name).length > 0)) ||
+        ((e.manifest && reviewApis(e.info.name).length > 0) ||
           e.manifest?.slots ||
           e.manifest?.implements?.length ||
           (e.manifest &&

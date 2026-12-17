@@ -1,5 +1,7 @@
+import { reviewApis } from "./reviewApis.js";
+import { exchangeValues, inspectExchange } from "./exchange.js";
 import { agentApis, inspectAgent } from "./agent.js";
-import { observationApis, observations } from "./observability.js";
+import { observations } from "./observability.js";
 import { realtimeFormat } from "./voice.js";
 import {
   standaloneSlots,
@@ -171,16 +173,17 @@ export function wiring(
 
   const participants = new Set<string>();
   const reviews = observations(production, environment);
-  const reviewed = new Set<string>();
+  const reviewed = new Set<string>(),
+    argumentValues = new Set<string>();
   for (const entry of selected) {
     const pkg = entry.info.name;
-    if (
-      !entry.manifest ||
-      entry.providerPath ||
-      (!observationApis(pkg).length && !agentApis(pkg).length)
-    )
+    if (!entry.manifest || entry.providerPath || !reviewApis(pkg).length)
       continue;
     reviewed.add(pkg);
+    for (const id of exchangeValues(pkg)) {
+      valuesToScan.add(id);
+      argumentValues.add(id);
+    }
     if (
       agentApis(pkg).some(([, names]) => names.includes("createAgentRuntime"))
     )
@@ -343,7 +346,8 @@ export function wiring(
       ) {
         const finding =
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
-          inspectAgent(call, loc, owner, production);
+          inspectAgent(call, loc, owner, production) ??
+          inspectExchange(call, loc, owner, production, environment);
         if (finding) {
           observed.add(owner);
           checks.push(finding);
@@ -604,6 +608,7 @@ export function wiring(
       followImports: true,
       methods,
       values: valuesToScan,
+      argumentValues,
       optionsArguments: new Map(
         [...configured].map(([key, b]) => [key, b.optionsArgument]),
       ),

@@ -6,6 +6,21 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Inspect Agent Exchange wiring, nested lists and provider values and review OAuth or sandbox A2A conformance evidence.",
+					"symbols": [
+						"SourceMember",
+						"ImportedCall",
+						"scanCalls"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.31.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Expose bounded registry inspection and literal callback results for agent budgets, storage, permissions, MCP tools, A2A cards and readiness reviews.",
 					"symbols": [
 						"ImportedCall"

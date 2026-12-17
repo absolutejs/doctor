@@ -1,3 +1,4 @@
+import { exchangeReport, conformance } from "./exchange.js";
 import { agentReport } from "./agent.js";
 import { deploymentReport } from "./deploy.js";
 import { dispatchReport } from "./dispatch.js";
@@ -88,6 +89,7 @@ export function evidence(
   const dispatch =
     pkg === "@absolutejs/dispatch" && kind === "dispatch-readiness";
   const voice = pkg === "@absolutejs/voice" && kind === "voice-readiness";
+  const exchange = pkg === conformance && kind === "exchange-conformance";
   const agent = pkg === "@absolutejs/agent" && kind === "agent-readiness";
   const ai = pkg === "@absolutejs/ai" && kind === "ai-readiness";
   const payment = paymentSpec(pkg, kind);
@@ -104,6 +106,7 @@ export function evidence(
     if (dispatch)
       return ["dispatch-readiness", "Dispatch readiness and push delivery"];
     if (voice) return ["voice-readiness", "Voice production readiness"];
+    if (exchange) return ["exchange-conformance", "Agent Exchange conformance"];
     if (agent) return ["agent-readiness", "Production agent capabilities"];
     if (ai) return ["ai-readiness", "AI request and stream"];
     if (extra)
@@ -139,6 +142,7 @@ export function evidence(
     (!deployment &&
       !dispatch &&
       !voice &&
+      !exchange &&
       !agent &&
       !ai &&
       !worker &&
@@ -203,8 +207,8 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
-  if (agent) {
-    const result = agentReport(data);
+  if (agent || exchange) {
+    const result = exchange ? exchangeReport(data) : agentReport(data);
     return result ? check(result.status, result.detail) : invalid();
   }
   if (deployment) {

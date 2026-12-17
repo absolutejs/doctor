@@ -1,5 +1,5 @@
-import { agentApis } from "../src/agent.js";
-import { observationApis } from "../src/observability";
+import { reviewApis } from "../src/reviewApis.js";
+import { exchangeValues } from "../src/exchange.js";
 import { selfRules, standaloneSlots } from "../src/self";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,10 +28,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
     )
       imports.set(JSON.stringify([from, name]), [from, name]);
   };
-  for (const [from, apis] of [
-    ...observationApis(info.name),
-    ...agentApis(info.name),
-  ])
+  for (const [from, apis] of reviewApis(info.name))
     for (const api of apis) add(from, api);
   for (const recipe of manifest.wiring)
     for (const imp of recipe.server?.imports ?? [])
@@ -62,6 +59,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
       ?.filter(isValue)
       .map((i) => JSON.stringify([i.from, i.factory])),
   );
+  for (const id of exchangeValues(info.name)) values.add(id);
   const rules = bindings(entry);
   const body = [...imports.values()]
     .map(

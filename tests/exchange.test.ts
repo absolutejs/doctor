@@ -1,0 +1,247 @@
+import { expect, test } from "bun:test";
+import {
+  inspectExchange,
+  exchangeReport,
+  exchangeApis,
+} from "../src/exchange.js";
+import { visitCalls } from "../src/source.js";
+function scan(suffix: string, api: string, options: string, prod = true) {
+  const from = "@absolutejs/agent-exchange" + (suffix ? "-" + suffix : "");
+  const pkg = from.split("/").slice(0, 2).join("/");
+  const checks: ReturnType<typeof inspectExchange>[] = [];
+  const code =
+    "import {" + api + ' as use} from "' + from + '";use(' + options + ")";
+  visitCalls("index.ts", code, (call) => {
+    const item = inspectExchange(
+      call,
+      { file: "index.ts", path: "index.ts", id: "1", line: 1, label: "test" },
+      pkg,
+      prod,
+      new Set(),
+    );
+    if (item) checks.push(item);
+  });
+  expect(checks).toHaveLength(1);
+  expect(JSON.stringify(checks)).not.toContain("PRIVATE_MARKER");
+  return checks[0]!;
+}
+test("Exchange checks are scoped to owned imports and dynamic settings stay unresolved", () => {
+  expect(exchangeApis("@absolutejs/agent-exchange-extra")).toHaveLength(0);
+  expect(scan("", "createAgentExchangeReceiver", "settings").status).toBe(
+    "skip",
+  );
+  const receiver =
+    "{consent:{assertAllows(){}},e2ee:{open(){}},replay:{consume(){}},sink:{submit(){}}}";
+  expect(scan("", "createAgentExchangeReceiver", receiver).status).toBe("ok");
+  expect(
+    scan(
+      "",
+      "createAgentExchangeReceiver",
+      receiver.replace("consume", "PRIVATE_MARKER"),
+    ).status,
+  ).toBe("fail");
+  const sender =
+    '{allowHighRisk:()=>true,agency:agency,store:store,transport:transport,source:source,keyDirectory:keys,e2ee:e2ee,allowedProcessingModes:["model-visible"]}';
+  const result = scan("", "createAgentExchangeSender", sender);
+  expect(result.status).toBe("warn");
+  expect(result.detail).toContain("high-risk");
+  expect(result.detail).toContain("tool-confined");
+  expect(scan("", "createAgentExchangeSender", sender, false).status).toBe(
+    "skip",
+  );
+});
+test("permission catalogs reject unsafe saved grants and ambiguous profile IDs", () => {
+  const profile =
+    '{id:"PRIVATE_MARKER",revision:"1",label:"label",adapterRevision:"2",allowAlways:true,grant:{origin:"https://example.test",operation:"auth",provider:"email",purpose:"login",risk:"routine",secretKind:"code"}}';
+  const catalog = (profiles: string) =>
+    scan(
+      "permissions",
+      "createAgentExchangePermissionManager",
+      "{profiles:[" + profiles + "],store:db,authority:issuer}",
+    );
+  expect(catalog(profile).status).toBe("skip");
+  expect(catalog(profile + "," + profile).detail).toContain("distinct");
+  expect(catalog(profile.replace("routine", "recovery")).status).toBe("fail");
+  expect(
+    catalog(profile.replace("routine", "recovery").replace("true", "false"))
+      .status,
+  ).toBe("skip");
+  expect(
+    catalog(profile.replace("example.test", "example.test/path")).status,
+  ).toBe("fail");
+  expect(catalog("...external").status).toBe("skip");
+});
+test("destination routing binds the full tuple without exposing service or operation names", () => {
+  const row =
+    '{descriptor:{id:"first",origin:"https://example.test",operations:["PRIVATE_MARKER"],secretKinds:["email"]},submit(){}}';
+  const other = row.replace("first", "second");
+  const registry = (a: string) =>
+    scan(
+      "destinations",
+      "createAgentExchangeDestinationRegistry",
+      "[" + a + "]",
+    );
+  expect(registry(row).status).toBe("ok");
+  expect(registry(row + "," + other).status).toBe("fail");
+  expect(registry(row + "," + other.replace("email", "sms")).status).toBe("ok");
+  expect(registry(row.replace('["email"]', "[]")).status).toBe("fail");
+  expect(registry(row.replace("submit", "unknown")).status).toBe("fail");
+  expect(registry("...dynamic").status).toBe("skip");
+});
+test("OAuth uses exact endpoint and collection checks with no secret reflection", () => {
+  const profile =
+    '{issuer:"https://issuer.test",clientId:"PRIVATE_MARKER",authorizationEndpoint:"https://issuer.test/auth",pushedAuthorizationRequestEndpoint:"https://issuer.test/par",tokenEndpoint:"https://issuer.test/token",redirectUri:"https://client.test/callback",resource:"https://api.test",scopes:["read"],authorizationDetails:{type:"access",actions:["read"],locations:["https://api.test/data"]}}';
+  const check = (input: string) =>
+    scan(
+      "oauth",
+      "createHardenedOAuthAuthorizationClient",
+      "{profile:" + input + ",sessionStore:{save(){},consume(){}}}",
+    );
+  expect(check(profile).status).toBe("ok");
+  for (const bad of [
+    profile.replace(
+      "https://issuer.test",
+      "https://PRIVATE_MARKER@issuer.test",
+    ),
+    profile.replace("issuer.test", "issuer.test?debug"),
+    profile.replace("https://api.test/data", "http://example.test"),
+    profile.replace('["read"]', '["read","bad scope"]'),
+    profile.replace("clientId", "clientSecret"),
+  ])
+    expect(check(bad).status).toBe("fail");
+  expect(
+    scan(
+      "oauth-stores",
+      "createRedisOAuthAuthorizationSessionStore",
+      "{client:{take(){},putIfAbsent(){}},sealer:{seal(){},open(){}}}",
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "oauth-stores",
+      "createRedisOAuthAuthorizationSessionStore",
+      "{client:{get(){}},sealer:{}}",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "oauth-stores",
+      "createWebCryptoOAuthSessionSealer",
+      '"PRIVATE_MARKER"',
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan("oauth-webcrypto", "createWebCryptoDpopProofSigner", "").status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "oauth-webcrypto",
+      "createWebCryptoDpopProofSigner",
+      "{randomBytes:()=>new Uint8Array()}",
+    ).status,
+  ).toBe("warn");
+  expect(
+    scan(
+      "oauth",
+      "redeemOAuthGrant",
+      '{profile:config,request:req,grant:{code:"PRIVATE_MARKER"},execute(){},dpop:signer}',
+    ).detail,
+  ).toContain("literal credentials");
+});
+test("service, browser and credential constraints use their own contracts", () => {
+  const browser =
+    '{profile:{id:"a",operation:"b",origin:"https://example.test",formSelector:"form",codeSelector:"input",submitSelector:"button",pathnames:["/login"],formActionPathnames:["/submit"]},page:{evaluate(){}},request:req,tenantId:"a",verifySuccess:()=>true,assertAuthorized(){}}';
+  const inspect = (s: string) =>
+    scan("browser", "createBrowserVerificationDestination", s);
+  expect(inspect(browser).status).toBe("warn");
+  expect(inspect(browser.replace("/login", "/*")).status).toBe("fail");
+  expect(inspect(browser.replace("assertAuthorized", "foo")).status).toBe(
+    "fail",
+  );
+  const approval =
+    '{adapter:sdk,credentialStore:db,resolveUserId:()=>uid,origin:"https://login.example.test",rpId:"example.test"}';
+  const passkey = (s: string) =>
+    scan("webauthn", "createWebAuthnAgentExchangeApprovalProvider", s);
+  expect(passkey(approval).status).toBe("skip");
+  expect(
+    passkey(approval.replace("login.example", "loginexample")).status,
+  ).toBe("fail");
+  expect(
+    scan("microsoft", "createMicrosoftGraphOAuthProvider", '"common"').status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "microsoft",
+      "createMicrosoftGraphOAuthProvider",
+      '"6756f6d7-8e09-4ef9-b445-ed07092748ac"',
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "http-destination",
+      "createAgentExchangeHttpDestination",
+      '{endpoint:"https://example.test?token=PRIVATE_MARKER",operations:["login"],id:"a",authorization:()=>"PRIVATE_MARKER"}',
+    ).status,
+  ).toBe("fail");
+});
+test("email selection bounds, temporal opt-in and discovery caps", () => {
+  const input =
+    '{lookup:{find(){}},resolveAccountEmail(){},maxLookbackMs:120000,clockSkewMs:0,profiles:[{correlation:{mode:"challenge-text"},operations:["verify"]}]}';
+  const email = (x: string) =>
+    scan("email", "createEmailVerificationCodeSource", x);
+  expect(email(input).status).toBe("ok");
+  expect(email(input.replace("120000", "120001")).status).toBe("fail");
+  expect(
+    email(input.replace("120000", "86400000,selection:'newest'")).status,
+  ).toBe("ok");
+  expect(email(input.replace("challenge-text", "temporal-only")).status).toBe(
+    "fail",
+  );
+  expect(
+    scan(
+      "discovery",
+      "discoverVerificationService",
+      '{origin:"https://example.test",accountEmail:"PRIVATE_MARKER",messages:[' +
+        "{},".repeat(11) +
+        "]}",
+    ).status,
+  ).toBe("fail");
+});
+test("active A2A scenarios require the sandbox acknowledgment, reports require all eight outcomes", () => {
+  const target =
+    '{origin:"http://127.0.0.1:3020",acknowledgeExecution:"sandbox-only",a2aHeaders(){},preparationHeaders(){},createRequest(){}}';
+  const inspect = (s: string) =>
+    scan("provider-conformance", "inspectSandboxA2aConformance", s, false);
+  expect(inspect(target).status).toBe("ok");
+  expect(inspect(target.replace("sandbox-only", "production")).status).toBe(
+    "fail",
+  );
+  const data = {
+    kind: "exchange-conformance",
+    contract: 1,
+    package: "@absolutejs/agent-exchange-provider-conformance",
+    observedAt: Date.now(),
+    profile: "a2a",
+    checks: {
+      "authentication-before-parsing": true,
+      "credential-separation": true,
+      discovery: true,
+      negotiation: true,
+      "prepared-execution": true,
+      profile: true,
+      "replay-convergence": true,
+      "task-redaction": true,
+    },
+  };
+  expect(exchangeReport(data)?.status).toBe("ok");
+  expect(
+    exchangeReport({ ...data, checks: { ...data.checks, profile: false } })
+      ?.status,
+  ).toBe("fail");
+  expect(
+    exchangeReport({ ...data, checks: { ...data.checks, extra: true } }),
+  ).toBeUndefined();
+  expect(
+    exchangeReport({ ...data, checks: { ...data.checks, profile: 1 } }),
+  ).toBeUndefined();
+});

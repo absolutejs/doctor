@@ -259,6 +259,7 @@ export type Reference = {
 };
 export type Factory = Reference | typeof absent | typeof unknown;
 export type SourceMember = {
+  list?(key: string): ReturnType<typeof literal>[] | undefined;
   name?: string;
   literal: (key: string) => ReturnType<typeof literal>;
   callback: (key: string) => boolean | typeof unknown | typeof absent;
@@ -296,11 +297,20 @@ function members(
   const result: SourceMember[] = [];
   function add(path: NodePath, name?: string) {
     const item = unwrap(path, graph);
-    const at = (key: string): Field =>
-      key === "$self" ? (item ?? unknown) : field(item, key, graph);
+    const at = (key: string): Field => {
+      if (key === "$self") return item ?? unknown;
+      let nested: Field = item ?? unknown;
+      for (const part of key.split(".")) {
+        if (typeof nested === "symbol") return nested;
+        nested = field(nested, part, graph);
+      }
+      return nested;
+    };
     result.push({
       name,
       literal: (key) => literal(at(key)),
+      list: (key) =>
+        members(at(key), "list", graph)?.map((item) => item.literal("$self")),
       callback: (key) => callable(at(key)),
       object: (key) => {
         const v = at(key);
@@ -468,6 +478,7 @@ type ScanOptions = {
   optionsArguments?: ReadonlyMap<string, number>;
   methods?: ReadonlySet<string>;
   values?: ReadonlySet<string>;
+  argumentValues?: ReadonlySet<string>;
 };
 function calls(
   file: string,
@@ -478,25 +489,32 @@ function calls(
 ) {
   const ast = parseSource(file, code);
   graph?.origins.set(ast.program, file);
+  function observeValue(init: NodePath, values: ReadonlySet<string>) {
+    if (!init.isIdentifier() && !init.isMemberExpression()) return;
+    if (graph) graph.uses = new Set();
+    const ref = imported(init, graph);
+    if (ref && values.has(JSON.stringify([ref.from, ref.name])))
+      onCall({
+        ...ref,
+        asValue: true,
+        offset: init.node.start!,
+        line: init.node.loc!.start.line,
+        literal: () => unknown,
+        factory: () => unknown,
+        factories: () => [unknown],
+      });
+  }
   traverse(ast, {
     VariableDeclarator(path) {
       if (!scan?.values?.size) return;
       const init = path.get("init");
-      if (!init.isIdentifier() && !init.isMemberExpression()) return;
-      if (graph) graph.uses = new Set();
-      const ref = imported(init, graph);
-      if (ref && scan.values.has(JSON.stringify([ref.from, ref.name])))
-        onCall({
-          ...ref,
-          asValue: true,
-          offset: init.node.start!,
-          line: init.node.loc!.start.line,
-          literal: () => unknown,
-          factory: () => unknown,
-          factories: () => [unknown],
-        });
+      if (init.isExpression()) observeValue(init, scan.values);
     },
     CallExpression(path) {
+      if (scan?.argumentValues?.size) {
+        const first = path.get("arguments")[0];
+        if (first?.isExpression()) observeValue(first, scan.argumentValues);
+      }
       if (graph) graph.uses = new Set();
       const callee = path.get("callee");
       let fn = imported(callee, graph);
