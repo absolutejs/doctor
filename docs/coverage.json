@@ -13,12 +13,14 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createA2aHandler()"
+    ]
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.548",
-    "integrity": "sha512-gkjvtya2eHpfMyGkYRH5ubEBzvUubLP/i6VshPSw53laftH2Wrnbzt4PZBKg4PDsGSOdUrNdIfIUqb5bZV/0sQ==",
+    "version": "0.20.0-beta.549",
+    "integrity": "sha512-XJv5MV6mXO8lhMuQzdhaXngGsxdYTDZ2YqpmZv9Tq3ID8Hp7IM5yWI68zlcXMmnRi+5EWT+S5EXyU6csS66KjA==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -65,8 +67,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.38.2",
-    "integrity": "sha512-RM/nibNjBNfmmDph/scDmnyc6GwN+wzWjZkjE3NMF2iHp3B3SK+qAzsnMucSoMZXh9P9Za4LH81jo9JyJYTszA==",
+    "version": "0.39.0",
+    "integrity": "sha512-CXex53I9jX9JnAgiE6RJS8gooR92k2rdyOL3a/TiH/+o3cj9VHukmU4p0ufd4pSmsZ7WUbDxL1R0ZNXDnwPtHg==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -77,7 +79,18 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createA2aHandler()",
+      "createAgentControlHandler()",
+      "createAgentInbox()",
+      "createAgentMemory()",
+      "createAgentRuntime()",
+      "createAgentRuntimeWorker()",
+      "createAgentSandbox()",
+      "createMcpHandler()",
+      "defineAgentStack()",
+      "mcpServer()"
+    ]
   },
   {
     "name": "@absolutejs/agent-conformance",
@@ -109,7 +122,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentControlHandler()"
+    ]
   },
   {
     "name": "@absolutejs/agent-discovery",
@@ -493,7 +508,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentInbox()"
+    ]
   },
   {
     "name": "@absolutejs/agent-memory",
@@ -509,7 +526,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentMemory()"
+    ]
   },
   {
     "name": "@absolutejs/agent-reputation",
@@ -548,7 +567,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentRuntime()",
+      "createAgentRuntimeWorker()"
+    ]
   },
   {
     "name": "@absolutejs/agent-sandbox",
@@ -564,7 +586,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAgentSandbox()"
+    ]
   },
   {
     "name": "@absolutejs/agent-trust",
@@ -2035,8 +2059,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.29.0",
-    "integrity": "sha512-WVVSl1UZhlN1/ZhNt+i4pMGDRUIm2cQFGeGJpPXFkxnaNGvcZn2ir4L47SRY2Z8QmgtPevE4sN9+b3ojellx7w==",
+    "version": "0.30.0",
+    "integrity": "sha512-3oXOhctxyIRLzVwQFfCU4woRlkX5goxe5gdgVLPjAbjcOrV71yq56uroQO/pSYwP2sB9u1K9e7zr9lj3fkqYAg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2632,7 +2656,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMcpHandler()",
+      "mcpServer()"
+    ]
   },
   {
     "name": "@absolutejs/media",
