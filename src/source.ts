@@ -181,6 +181,7 @@ function rawField(options: NodePath | undefined, key: string): Field {
           : null) !== key
     )
       continue;
+    if (prop.isObjectMethod({ kind: "method" })) return prop;
     return prop.isObjectProperty() ? prop.get("value") : unknown;
   }
   return absent;
@@ -257,7 +258,79 @@ export type Reference = {
   importFile?: string;
 };
 export type Factory = Reference | typeof absent | typeof unknown;
+export type SourceMember = {
+  name?: string;
+  literal: (key: string) => ReturnType<typeof literal>;
+  callback: (key: string) => boolean | typeof unknown | typeof absent;
+  object: (key: string) => boolean;
+};
+function callable(p: Field): boolean | typeof unknown | typeof absent {
+  if (typeof p === "symbol") return p;
+  if (p.isFunction()) return true;
+  return p.isObjectExpression() ||
+    p.isArrayExpression() ||
+    literal(p) !== unknown
+    ? false
+    : unknown;
+}
+// Only follow a single unconditional return, never execute user code.
+function returned(p: Field, graph?: Graph) {
+  if (typeof p === "symbol" || !p.isFunction() || p.node.generator) return;
+  const body = p.get("body");
+  if (!body.isBlockStatement()) return unwrap(body, graph);
+  const statements = body.get("body"),
+    only = statements[0];
+  if (statements.length !== 1 || !only?.isReturnStatement()) return;
+  const arg = only.get("argument");
+  return arg.isExpression() ? unwrap(arg, graph) : undefined;
+}
+function members(
+  input: Field,
+  mode: "list" | "registry" | "returned",
+  graph?: Graph,
+): SourceMember[] | undefined {
+  if (typeof input === "symbol") return;
+  let p: NodePath | undefined = input;
+  if (mode === "returned") p = returned(p, graph);
+  if (!p) return;
+  const result: SourceMember[] = [];
+  function add(path: NodePath, name?: string) {
+    const item = unwrap(path, graph);
+    const at = (key: string): Field =>
+      key === "$self" ? (item ?? unknown) : field(item, key, graph);
+    result.push({
+      name,
+      literal: (key) => literal(at(key)),
+      callback: (key) => callable(at(key)),
+      object: (key) => {
+        const v = at(key);
+        return typeof v !== "symbol" && v.isObjectExpression();
+      },
+    });
+  }
+  if (mode === "list") {
+    if (!p.isArrayExpression() || p.node.elements.length > 64) return;
+    for (const element of p.get("elements")) {
+      if (!element.node || !element.isExpression()) return;
+      add(element);
+    }
+  } else {
+    if (!p.isObjectExpression() || p.node.properties.length > 64) return;
+    for (const prop of p.get("properties")) {
+      if (!prop.isObjectProperty() || prop.node.computed) return;
+      const k = prop.node.key;
+      if (k.type !== "Identifier" && k.type !== "StringLiteral") return;
+      add(prop.get("value"), k.type === "Identifier" ? k.name : k.value);
+    }
+  }
+  return result;
+}
 export type ImportedCall = Reference & {
+  returnLiteral?(key: string): ReturnType<typeof literal>;
+  members?(
+    key: string,
+    mode: "list" | "registry" | "returned",
+  ): SourceMember[] | undefined;
   method?: string;
 
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
@@ -536,7 +609,7 @@ function calls(
           return items.length ? items : [absent];
         },
         factory: (key) =>
-          key === "$self"
+          key === "$self" || key.includes(".")
             ? factory(value(key), graph)
             : adapter(first ? rawField(options, key) : absent, graph),
         envKey(key) {
@@ -617,15 +690,14 @@ function calls(
           const p = value(key);
           return typeof p !== "symbol" && p.isArrayExpression();
         },
+        returnLiteral(key) {
+          return literal(returned(value(key), graph) ?? unknown);
+        },
+        members(key, mode) {
+          return members(value(key), mode, graph);
+        },
         callback(key) {
-          const p = value(key);
-          if (typeof p === "symbol") return p;
-          if (p.isFunction()) return true;
-          return p.isObjectExpression() ||
-            p.isArrayExpression() ||
-            literal(p) !== unknown
-            ? false
-            : unknown;
+          return callable(value(key));
         },
         stringList(key) {
           const p = value(key);

@@ -1,3 +1,4 @@
+import { agentApis } from "../src/agent.js";
 import { observationApis } from "../src/observability";
 import { selfRules, standaloneSlots } from "../src/self";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -27,7 +28,10 @@ function probe(root: string, all: Entry[], entry: Entry) {
     )
       imports.set(JSON.stringify([from, name]), [from, name]);
   };
-  for (const [from, apis] of observationApis(info.name))
+  for (const [from, apis] of [
+    ...observationApis(info.name),
+    ...agentApis(info.name),
+  ])
     for (const api of apis) add(from, api);
   for (const recipe of manifest.wiring)
     for (const imp of recipe.server?.imports ?? [])

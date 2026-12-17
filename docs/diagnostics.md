@@ -60,6 +60,7 @@ separately because those packages handle their own host checks.
   Repeat the packed consumer checks when changing argument selection or source contracts.
 - **Queue and Compute** have a [worker health review](worker-review.md).
 - **Wallet, Wallet Stripe and Billing** have a [payment review](payments-review.md).
+- **Agent** has a [stack, execution and tool review](agent-review.md).
 - **AI** has a [provider and request review](ai-review.md).
 - **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
 - **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).

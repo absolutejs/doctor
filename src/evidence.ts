@@ -1,3 +1,4 @@
+import { agentReport } from "./agent.js";
 import { deploymentReport } from "./deploy.js";
 import { dispatchReport } from "./dispatch.js";
 import { voiceReport } from "./voice.js";
@@ -87,6 +88,7 @@ export function evidence(
   const dispatch =
     pkg === "@absolutejs/dispatch" && kind === "dispatch-readiness";
   const voice = pkg === "@absolutejs/voice" && kind === "voice-readiness";
+  const agent = pkg === "@absolutejs/agent" && kind === "agent-readiness";
   const ai = pkg === "@absolutejs/ai" && kind === "ai-readiness";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
@@ -102,6 +104,7 @@ export function evidence(
     if (dispatch)
       return ["dispatch-readiness", "Dispatch readiness and push delivery"];
     if (voice) return ["voice-readiness", "Voice production readiness"];
+    if (agent) return ["agent-readiness", "Production agent capabilities"];
     if (ai) return ["ai-readiness", "AI request and stream"];
     if (extra)
       return [
@@ -136,6 +139,7 @@ export function evidence(
     (!deployment &&
       !dispatch &&
       !voice &&
+      !agent &&
       !ai &&
       !worker &&
       !payment &&
@@ -199,6 +203,10 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (agent) {
+    const result = agentReport(data);
+    return result ? check(result.status, result.detail) : invalid();
+  }
   if (deployment) {
     const result = deploymentReport(data);
     return result ? check(result.status, result.detail) : invalid();

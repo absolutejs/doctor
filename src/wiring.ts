@@ -1,3 +1,4 @@
+import { agentApis, inspectAgent } from "./agent.js";
 import { observationApis, observations } from "./observability.js";
 import { realtimeFormat } from "./voice.js";
 import {
@@ -173,9 +174,17 @@ export function wiring(
   const reviewed = new Set<string>();
   for (const entry of selected) {
     const pkg = entry.info.name;
-    if (!entry.manifest || entry.providerPath || !observationApis(pkg).length)
+    if (
+      !entry.manifest ||
+      entry.providerPath ||
+      (!observationApis(pkg).length && !agentApis(pkg).length)
+    )
       continue;
     reviewed.add(pkg);
+    if (
+      agentApis(pkg).some(([, names]) => names.includes("createAgentRuntime"))
+    )
+      methods.add("start");
     participants.add(pkg);
     if (pkg === "@absolutejs/metrics") methods.add("register");
   }
@@ -332,7 +341,9 @@ export function wiring(
         reviewed.has(owner) &&
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
-        const finding = reviews.inspect(call, loc, owner, versions.get(owner));
+        const finding =
+          reviews.inspect(call, loc, owner, versions.get(owner)) ??
+          inspectAgent(call, loc, owner, production);
         if (finding) {
           observed.add(owner);
           checks.push(finding);

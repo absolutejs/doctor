@@ -1,0 +1,133 @@
+import { test, expect } from "bun:test";
+import { agentReport, inspectAgent } from "../src/agent.js";
+import { visitCalls } from "../src/source.js";
+function inspect(pkg: string, api: string, config: string, production = true) {
+  const file = "index.ts";
+  const from = "@absolutejs/" + pkg;
+  const checks: ReturnType<typeof inspectAgent>[] = [];
+  visitCalls(
+    file,
+    "import {" + api + ' as use} from "' + from + '";use(' + config + ")",
+    (call) => {
+      const check = inspectAgent(
+        call,
+        { file, path: file, line: 1, id: "1", label: "test" },
+        from.split("/").slice(0, 2).join("/"),
+        production,
+      );
+      if (check) checks.push(check);
+    },
+  );
+  expect(checks).toHaveLength(1);
+  expect(JSON.stringify(checks)).not.toContain("PRIVATE_MARKER");
+  return checks[0]!;
+}
+test("agent components distinguish incomplete stacks, invalid names and dynamic lists", () => {
+  const row = '{name:"PRIVATE_MARKER",instance:{},capability:"trust"}';
+  const check = (config: string) =>
+    inspect("agent", "defineAgentStack", config);
+  expect(check("[" + row + "]").status).toBe("warn");
+  expect(check("[" + row + "," + row + "]").status).toBe("fail");
+  expect(check("[...dynamic]").status).toBe("skip");
+  expect(check('[{name:"a",capability:"invalid"}]').status).toBe("fail");
+  expect(check("[]").detail).toContain("authorization");
+});
+test("storage checks follow factory ownership and respect production mode", () => {
+  const from = "agent-memory",
+    api = "createAgentMemory";
+  const input = "{authorize(){return false},store:db,maxTtlMs:25}";
+  expect(inspect(from, api, input).status).toBe("warn");
+  expect(inspect(from, api, input, false).status).toBe("skip");
+  expect(inspect(from, api, input.replace("25", "0")).status).toBe("fail");
+  expect(
+    inspect(from, api, input.replace("authorize", "PRIVATE_MARKER")).detail,
+  ).toContain("authorize");
+});
+test("MCP registry checks stay inert and bind each tool to its handler and schema", () => {
+  const check = (tools: string, extra = "") =>
+    inspect(
+      "agent/mcp",
+      "mcpServer",
+      '{authorize:async()=>null,issuer:"https://example.test",serverInfo:{name:"test",version:"1"},path:"/mcp",' +
+        tools +
+        extra +
+        "}",
+    );
+  const tool =
+    'PRIVATE_MARKER:{description:"PRIVATE_MARKER",handler(){throw Error()},inputSchema:{}}';
+  expect(check("async tools(){return {" + tool + "}}").status).toBe("ok");
+  expect(
+    check("tools:()=>({" + tool.replace("handler", "broken") + "})").status,
+  ).toBe("fail");
+  expect(check("tools:()=>({" + tool + "," + tool + "})").status).toBe("fail");
+  expect(
+    check(
+      "tools:()=>({" +
+        tool.replace("inputSchema", "authorization:{},inputSchema") +
+        "})",
+    ).detail,
+  ).toContain("agency");
+  expect(check("tools:()=>({...conditional})").status).toBe("skip");
+  expect(check("tools:buildTools").status).toBe("skip");
+  expect(check("tools:()=>({})", ",tasks:{store:db}").detail).toContain(
+    "authorizationKey",
+  );
+});
+test("A2A requires matching protocol fields on a single interface and advertised capabilities", () => {
+  const check = (rows: string) =>
+    inspect(
+      "a2a",
+      "createA2aHandler",
+      "{authorize:()=>null,taskStore:db,sendMessage:()=>null,agentCard:{capabilities:{pushNotifications:true,extendedAgentCard:true},supportedInterfaces:[" +
+        rows +
+        "]}}",
+    );
+  const result = check(
+    '{protocolVersion:"1.0",protocolBinding:"OTHER"},{protocolBinding:"JSONRPC",protocolVersion:"0.3"}',
+  );
+  for (const field of ["pushNotifications", "extendedAgentCard", "JSONRPC"])
+    expect(result.detail).toContain(field);
+  expect(
+    check('{protocolVersion:"1.0",protocolBinding:"JSONRPC"}').detail,
+  ).not.toContain("JSONRPC");
+});
+test("evidence rejects unknown, duplicate, conflicting and extraneous private fields", () => {
+  const data = {
+    package: "@absolutejs/agent",
+    kind: "agent-readiness",
+    contract: 1,
+    observedAt: Date.now(),
+    missing: [],
+    unchecked: [],
+  };
+  expect(agentReport(data)?.status).toBe("ok");
+  expect(agentReport({ ...data, unchecked: ["trust"] })?.status).toBe("warn");
+  expect(agentReport({ ...data, missing: ["sandbox"] })?.status).toBe("fail");
+  for (const patch of [
+    { missing: ["PRIVATE_MARKER"] },
+    { missing: ["trust", "trust"] },
+    { unchecked: ["trust"], missing: ["trust"] },
+    { notes: "PRIVATE_MARKER" },
+  ])
+    expect(agentReport({ ...data, ...patch })).toBeUndefined();
+});
+
+test("constant decisions and tenant keys are flagged only with literal evidence", () => {
+  const sandbox = (grant: string) =>
+    inspect(
+      "agent-sandbox",
+      "createAgentSandbox",
+      "{store:db,verifyGrant:" +
+        grant +
+        ',resolveCredential:async()=>"",adapters:{process:{execute(){}}}}',
+    );
+  expect(sandbox("async()=>true").detail).toContain("unconditional");
+  expect(sandbox("grant=>grant.valid").detail).not.toContain("unconditional");
+  const result = inspect(
+    "mcp",
+    "createMcpHandler",
+    '{path:"/mcp",issuer:"https://example.test",serverInfo:{name:"a",version:"1"},authorize:async()=>null,tools:()=>({}),tasks:{store:db,authorizationKey:async()=>"PRIVATE_MARKER",shouldCreate:()=>true}}',
+  );
+  expect(result.status).toBe("warn");
+  expect(result.detail).toContain("caller");
+});
