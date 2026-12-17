@@ -1,3 +1,4 @@
+import { aiReport } from "./aiEvidence.js";
 import {
   openSync,
   closeSync,
@@ -78,6 +79,7 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const ai = pkg === "@absolutejs/ai" && kind === "ai-readiness";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
   let delivery = false,
@@ -88,6 +90,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (ai) return ["ai-readiness", "AI request and stream"];
     if (extra)
       return [
         extra,
@@ -118,7 +121,7 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!worker && !payment && kind !== "replica-roundtrip")
+    (!ai && !worker && !payment && kind !== "replica-roundtrip")
   )
     return check("fail", "This package does not declare supported reports.");
   let data: unknown;
@@ -178,6 +181,10 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (ai) {
+    const result = aiReport(data);
+    return result ? check(result.status, result.detail) : invalid();
+  }
   if (extra) {
     const result = paymentReview(extra, data, production);
     return result ? check(result.status, result.detail) : invalid();

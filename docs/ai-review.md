@@ -1,0 +1,32 @@
+# AI diagnostics
+
+Use AI 0.11 with Doctor 0.24 or AbsoluteJS beta.541. Both CLIs share the same engine. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
+
+## Offline review
+
+Doctor reads the published AI manifest and factory declarations without loading the application. It checks 44 combinations of factories and public import paths including Anthropic, Gemini, OpenAI, Responses, OpenRouter, compatible providers, Ollama and OAuth credentials. A direct API key must be nonblank and free of whitespace. Factories supporting a token callback can use that instead. A dynamic value produces a skip. A missing referenced environment key produces a warning without revealing its name or value. Presence does not establish access.
+
+Compatible endpoints need an explicit base URL. Ollama can use its default without credentials. Doctor checks literal HTTP(S) URLs for embedded credentials and fragments. Production warns about plaintext connections beyond local loopback. Review the destination before sending data.
+
+## Request preflight
+
+Run this explicitly in trusted application code. The capacity hooks can send data to providers and consume quota. Use synthetic messages and only approved routes.
+
+```ts
+import { inspectAIReadiness } from "@absolutejs/ai";
+
+const report = await inspectAIReadiness(provider, params, { recovery });
+await Bun.write("ai.json", JSON.stringify(report));
+```
+
+Use the actual router, provider stream parameters and optional fallback policy. The helper reuses the runtime's fallback ordering, strict schema preparation and input capacity calculation. It verifies tool names, required fields and named or required tool choice. Each distinct route checks its own input and reserved output budget. A failure identifies the first affected route by position. A partial count means hosted content is outside the measured budget. An unavailable result can mean the route lacks capacity hooks. The helper never generates a response or invokes tools.
+
+## Observe generation
+
+Use the existing request path and replace `streamWithProviderFallback(options)` with `observeAIStream(options, record)` from AI. Forward each chunk normally. Save the report from the callback separately and wait for persistence before reading it. This wraps the existing fallback iterator, including its rule against replay after any output. It adds no generation request. A full stream with a terminal chunk passes. Fallback success warns and includes elapsed milliseconds and attempt count. Early consumption, cancellation and errors fail. This measures stream completion independently of response quality.
+
+Run `absolute doctor --ai --evidence ai.json` for either report. Keep the file private, under 4 KiB and less than one minute old. Treat local reports as operator-supplied snapshots. They contain no messages, tool inputs, model IDs, token values or raw errors.
+
+## Verification
+
+Run `bun tests/ai-consumer.mjs` in Doctor for packaged imports, source findings and evidence. Set `ABSOLUTE_SPEC` to exercise the framework CLI. The AI suite covers independent limits, unavailable routes, cancellation, partial counting and interrupted streams.

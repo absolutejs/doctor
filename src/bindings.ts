@@ -445,6 +445,7 @@ export function inspectSelf(
   active: Set<string>,
   production: boolean,
   owner = pkg,
+  environment?: ReadonlySet<string>,
 ) {
   const empty = call.factory("$self") === absent;
   const value = (key: string) => (empty ? absent : call.literal(key));
@@ -487,7 +488,59 @@ export function inspectSelf(
     else if (v !== absent && (typeof v !== "string" || !v.trim()))
       invalid.push(key + " needs a nonblank string");
   }
+  const ignored = new Set<string>();
+  const warnings: string[] = [];
+  for (const field of rule.httpUrls) {
+    const raw = value(field);
+    if (typeof raw !== "string" || !raw.trim()) continue;
+    const url = URL.parse(raw);
+    if (
+      !url ||
+      !/^https?:\/\//i.test(raw) ||
+      url.username ||
+      url.password ||
+      raw.includes("#") ||
+      /\s/u.test(raw)
+    )
+      invalid.push(
+        field +
+          " needs an absolute HTTP(S) URL without embedded credentials or fragment",
+      );
+    else if (
+      production &&
+      url.protocol === "http:" &&
+      !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
+    )
+      warnings.push("Review plaintext " + field + " for production");
+  }
   for (const key of rule.strings) {
+    const callback = rule.alternativeCallbacks.get(key);
+    if (callback) {
+      const state = empty ? absent : call.callback?.(callback);
+      if (state === true) {
+        ignored.add(key);
+        continue;
+      }
+      if (state === unknown) {
+        ignored.add(key);
+        unresolved.push(callback);
+        continue;
+      }
+      if (state === false) invalid.push(callback + " needs a function");
+      if (value(key) === absent) {
+        invalid.push("Supply " + key + " or " + callback);
+        continue;
+      }
+    }
+    if (rule.checkEnvironment) {
+      const env = call.envKey?.(key);
+      if (env && environment && !environment.has(env))
+        warnings.push(
+          "Environment key for " +
+            key +
+            " is absent here. Check the deployment environment",
+        );
+    }
     const alt = rule.alternativeLists.get(key);
     if (alt) {
       const state = call.stringList?.(alt);
@@ -509,6 +562,7 @@ export function inspectSelf(
       );
   }
   for (const key of rule.noWhitespace) {
+    if (ignored.has(key)) continue;
     const v = value(key);
     if (typeof v === "string" && v.trim() && /\s/u.test(v))
       invalid.push(key + " must not contain whitespace");
@@ -535,13 +589,14 @@ export function inspectSelf(
     label: loc.label + " " + call.name + (rule.slot ? "." + rule.slot : ""),
     status: invalid.length
       ? "fail"
-      : review
+      : review || warnings.length
         ? "warn"
         : unresolved.length
           ? "skip"
           : "ok",
     detail: [
       ...invalid,
+      ...warnings,
       ...(review
         ? [
             rule.processLocal

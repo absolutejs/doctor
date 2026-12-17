@@ -536,4 +536,6 @@ Doctor 0.21 and AbsoluteJS beta.538 also accept fleet and job recovery reports t
 
 ## Payments
 
+Run `absolute-doctor --ai --production` for [AI provider checks](docs/ai-review.md). Use `--ai --evidence ai.json` to review model capacity, fallback readiness or a recorded stream.
+
 Run `absolute-doctor --wallet --production` for store and Stripe adapter wiring. Doctor 0.23 includes [payment checks](docs/payments-review.md) for atomic funding support, signed webhook receipts, available Stripe balance, automatic payout membership, recorded funding and prepaid operation receipts. These checks accept private, redacted reports through the existing `--evidence` flag.

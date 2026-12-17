@@ -15,6 +15,9 @@ export type SelfRule = {
   migrationExport?: string;
   optionalStrings: string[];
   optionalCallbacks: string[];
+  alternativeCallbacks: Map<string, string>;
+  httpUrls: string[];
+  checkEnvironment: boolean;
   alternativeLists: Map<string, string>;
   contract: string;
   strings: string[];
@@ -54,6 +57,7 @@ export function selfRules(entry: Entry) {
       noWhitespace = [],
       clients = [],
       peerHelpers = [],
+      httpUrls = [],
       optionalStrings = [],
       optionalCallbacks = [],
     } = spec;
@@ -69,6 +73,7 @@ export function selfRules(entry: Entry) {
       !fields(noWhitespace) ||
       !fields(optionalStrings) ||
       !fields(optionalCallbacks) ||
+      !fields(httpUrls) ||
       !fields(strings) ||
       !fields(clients) ||
       !fields(peerHelpers)
@@ -104,6 +109,13 @@ export function selfRules(entry: Entry) {
           fallback.set(env.key, list);
       }
     }
+    const alternativeCallbacks = new Map<string, string>();
+    if (record(spec.alternativeCallbacks))
+      for (const field of strings) {
+        const key = spec.alternativeCallbacks[field];
+        if (typeof key === "string" && identifier.test(key))
+          alternativeCallbacks.set(field, key);
+      }
     const alternativeLists = new Map<string, string>();
     if (record(spec.alternativeLists))
       for (const field of strings) {
@@ -126,6 +138,9 @@ export function selfRules(entry: Entry) {
       optionalStrings,
       optionalCallbacks,
       alternativeLists,
+      alternativeCallbacks,
+      httpUrls,
+      checkEnvironment: wiring.checkEnvironment === true,
       slot,
       strings,
       clients,

@@ -60,7 +60,8 @@ separately because those packages handle their own host checks.
   Repeat the packed consumer checks when changing argument selection or source contracts.
 - **Queue and Compute** have a [worker health review](worker-review.md).
 - **Wallet, Wallet Stripe and Billing** have a [payment review](payments-review.md).
-- AI and Voice, messaging, deployment,
+- **AI** has a [provider and request review](ai-review.md).
+- Voice, messaging, deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61

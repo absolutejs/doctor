@@ -484,7 +484,7 @@ async function inspectProject(
     )
   ) {
     const { wiring } = await import("./wiring.js");
-    source = wiring(scope.all, entries, options, active);
+    source = wiring(scope.all, entries, options, active, keys);
   }
   for (const entry of entries) {
     checks.push(...baseline(entry, keys, true, scope, active));

@@ -142,6 +142,7 @@ export function wiring(
   selected: Entry[],
   options: RunOptions,
   active = new Set<string>(),
+  environment = new Set(options.envKeys ?? Object.keys(process.env)),
 ) {
   const production =
     options.production ?? process.env.NODE_ENV === "production";
@@ -353,6 +354,7 @@ export function wiring(
             active,
             production,
             direct.pkg,
+            environment,
           );
           checks.push(...results.slice(0, 96 - checks.length));
           if (checks.length >= 96) return false;
@@ -373,6 +375,8 @@ export function wiring(
               loc,
               active,
               production,
+              direct.pkg,
+              environment,
             ).slice(0, 96 - checks.length),
           );
         else

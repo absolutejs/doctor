@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review AI provider credentials, endpoints, request preflight and stream outcomes.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.24.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Verify Stripe delivery and settlement reports and custom Wallet funding policy support.",
 					"symbols": [
 						"runDiagnostics"

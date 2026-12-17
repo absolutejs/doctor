@@ -1,16 +1,7 @@
+import { counts } from "./reportCounts.js";
 import type { Check } from "./index.js";
 
 type Report = Record<string, unknown>;
-function counts<K extends string>(
-  data: Report,
-  ...keys: K[]
-): data is Report & Record<K, number> {
-  return keys.every((k) => {
-    const n = data[k];
-    return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
-  });
-}
-
 // Report all simultaneous conditions. Historical counts alone cannot show
 // that the current worker is down, or that a particular job was recovered.
 export function workerReport(
