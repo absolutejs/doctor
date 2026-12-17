@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review wallet stores, signed Stripe wallet events, funding records and billing receipts.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.22.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check expected Queue and Compute fleets and verify persisted Queue job recovery.",
 					"symbols": [
 						"runDiagnostics",

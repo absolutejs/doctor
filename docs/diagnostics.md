@@ -59,7 +59,8 @@ separately because those packages handle their own host checks.
 - **Discover and Engagement** have a [source and capability review](discovery-review.md).
   Repeat the packed consumer checks when changing argument selection or source contracts.
 - **Queue and Compute** have a [worker health review](worker-review.md).
-- Payments, AI and Voice, messaging, deployment,
+- **Wallet, Wallet Stripe and Billing** have a [payment review](payments-review.md).
+- AI and Voice, messaging, deployment,
   frontend and tooling follow. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61

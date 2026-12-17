@@ -11,7 +11,7 @@ const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--pa
 
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors.
---evidence reads a recent local report with --queue, --compute or --sync.
+--evidence reads a recent local report with --wallet, --wallet-stripe, --billing, --queue, --compute or --sync.
 --production reviews ephemeral stores and development flags with a package or --all.
 NODE_ENV=production enables the same review during source scans.
 --list and --metadata-only skip executable providers.

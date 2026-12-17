@@ -10,6 +10,7 @@ import { resolve } from "node:path";
 import { record, type Entry } from "./discover.js";
 import { fleetReport, jobReport } from "./fleet.js";
 import { workerReport } from "./workerEvidence.js";
+import { paymentSpec, paymentResult } from "./paymentEvidence.js";
 import type { Check } from "./index.js";
 
 // Only read a small, explicitly selected snapshot. No commands, endpoints,
@@ -68,40 +69,36 @@ export function evidence(entry: Entry, root: string, file: string): Check {
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
   let delivery = false,
     fleet = false,
     recovery = false;
-  const check = (status: Check["status"], detail: string): Check => ({
-    id:
-      pkg +
-      (worker
-        ? "/evidence/" +
-          (fleet ? "worker-fleet" : recovery ? "job-recovery" : kind)
-        : delivery
-          ? "/evidence/delivery"
-          : "/evidence/roundtrip"),
-    package: pkg,
-    label: fleet
-      ? "Worker fleet"
-      : recovery
-        ? "Queue job recovery"
-        : worker
-          ? kind === "queue-worker"
-            ? "Queue worker"
-            : "Compute pool"
-          : delivery
-            ? "Committed client delivery"
-            : "Replica round trip",
-    status,
-    detail,
-  });
+  const description = (): [string, string] => {
+    if (payment) return [payment.kind, payment.label];
+    if (fleet) return ["worker-fleet", "Worker fleet"];
+    if (recovery) return ["job-recovery", "Queue job recovery"];
+    if (worker)
+      return [kind, kind === "queue-worker" ? "Queue worker" : "Compute pool"];
+    if (delivery) return ["delivery", "Committed client delivery"];
+    return ["roundtrip", "Replica round trip"];
+  };
+  const check = (status: Check["status"], detail: string): Check => {
+    const [suffix, label] = description();
+    return {
+      id: pkg + "/evidence/" + suffix,
+      package: pkg,
+      label,
+      status,
+      detail,
+    };
+  };
   const invalid = () =>
     check("fail", "Supply a valid local report for the selected package.");
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!worker && kind !== "replica-roundtrip")
+    (!worker && !payment && kind !== "replica-roundtrip")
   )
     return check("fail", "This package does not declare supported reports.");
   let data: unknown;
@@ -117,7 +114,7 @@ export function evidence(entry: Entry, root: string, file: string): Check {
     record(data) &&
     data.kind === "job-recovery";
   delivery =
-    !worker &&
+    kind === "replica-roundtrip" &&
     record(data) &&
     data.kind === "committed-delivery" &&
     w.deliveryEvidence === "committed-delivery";
@@ -147,6 +144,10 @@ export function evidence(entry: Entry, root: string, file: string): Check {
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (payment) {
+    const result = paymentResult(payment, outcome);
+    return result ? check(result.status, result.detail) : invalid();
+  }
   if (worker) {
     const result = fleet
       ? fleetReport(pkg, kind, data)
