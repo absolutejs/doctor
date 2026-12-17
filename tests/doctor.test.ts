@@ -1578,6 +1578,27 @@ test("standalone host checks external constructors separately from required inpu
   ).toBe("fail");
 }, 20000);
 
+test("production framework review stays in the framework host and read-only", async () => {
+  const { parseDoctorArgs } = await import("../src/index.js");
+  const flags = ["--framework-only", "--production"];
+  expect(parseDoctorArgs(flags, "framework")).toMatchObject({
+    production: true,
+    includeFramework: true,
+    frameworkOnly: true,
+    packages: [],
+  });
+  expect(() => parseDoctorArgs(flags, "standalone")).toThrow();
+  for (const flag of [
+    "--fix",
+    "--types",
+    "--metadata-only",
+    "--all",
+    "--list",
+    "--deploy",
+  ])
+    expect(() => parseDoctorArgs([...flags, flag], "framework")).toThrow();
+});
+
 test("production review is opt-in, scoped, bounded and read-only", async () => {
   const { parseDoctorArgs, runDiagnostics } = await import("../src/index.js");
   for (const host of ["standalone", "framework"] as const) {

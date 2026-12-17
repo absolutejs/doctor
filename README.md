@@ -219,6 +219,8 @@ for the package-by-package survey and the boundaries of local checks.
 
 ## Application wiring in Doctor 0.6
 
+In AbsoluteJS beta.545 or later, run `absolute doctor --framework-only --production` after building to inspect frontend outputs without running package providers. The framework owns these checks. Standalone Doctor keeps its package scopes.
+
 Run `absolute-doctor --deploy --production` to [review deployment configuration and signed build evidence](docs/deploy-review.md).
 
 Run `absolute-doctor --dispatch --production` to [check messaging, retry settings and notification readiness](docs/dispatch-review.md).

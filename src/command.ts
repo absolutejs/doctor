@@ -135,15 +135,17 @@ export function parseDoctorArgs(
   const production = flags.has("--production");
   if (
     production &&
-    (!(focused || all) ||
+    (!(focused || all || frameworkOnly) ||
       list ||
       metadataOnly ||
       build ||
-      frameworkOnly ||
+      (frameworkOnly && fix) ||
       types)
   )
     throw new DoctorError(
-      "--production requires a source scan. Select a package or use --all.",
+      host === "framework"
+        ? "Use --production with a package, --all or a read-only --framework-only scan."
+        : "--production requires a source scan. Select a package or use --all.",
     );
   if (build && (new Set(packages).size !== 1 || list || metadataOnly || all))
     throw new DoctorError(

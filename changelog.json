@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Allow a read-only production review scoped to the AbsoluteJS framework.",
+					"symbols": [
+						"parseDoctorArgs"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.28.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review production deployment options and signed release, migration and rollback evidence.",
 					"symbols": [
 						"runDiagnostics"

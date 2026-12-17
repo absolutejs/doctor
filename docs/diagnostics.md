@@ -64,7 +64,8 @@ separately because those packages handle their own host checks.
 - **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
 - **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).
 - **Deploy** has a [release and rollback review](deploy-review.md).
-- Frontend and tooling follow. Prioritize high-impact configuration errors
+- **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
+- Tooling follows. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61
   with no additional checks in this probe. For pure libraries, document why
