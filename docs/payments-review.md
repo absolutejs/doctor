@@ -1,16 +1,33 @@
 # Payment diagnostics
 
-Doctor 0.34 and AbsoluteJS beta.553 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
+Doctor 0.35 and AbsoluteJS beta.554 use the installed package contracts. Run `absolute doctor` or use the standalone `absolute-doctor` entry point. Add the packages you use as direct dependencies.
 
 | Package                        | Command                 | Checks                                                                                                    |
 | ------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------- |
 | Wallet 0.12.0 and Agent 0.41.0 | `--wallet` or `--agent` | Funding store capability, distinct accounts, positive amounts and retry keys                              |
 | Wallet Stripe 0.6.0            | `--wallet-stripe`       | Raw signed bodies, endpoint identity, live mode and durable receipt configuration                         |
 | Billing 0.20.3                 | `--billing`             | Credit commands, quote values, handoff tokens and local return paths                                      |
-| Commerce 0.40.1-beta.67        | `--commerce`            | Checkout lines, redirect URLs, payment service switches and reconciliation                                |
-| Commerce Stripe 0.25.1-beta.17 | `--commerce-stripe`     | [Adapter wiring](commerce-review.md), signing key rotation, hosted or embedded returns and refund amounts |
+| Commerce 0.40.1-beta.68        | `--commerce`            | Checkout lines, redirect URLs, payment service switches and reconciliation                                |
+| Commerce Stripe 0.25.1-beta.18 | `--commerce-stripe`     | [Adapter wiring](commerce-review.md), signing key rotation, hosted or embedded returns and refund amounts |
+| Commerce NMI 0.1.0-beta.3      | `--commerce-nmi`        | Trusted gateway origin, query and sale capabilities, raw signatures, vault tokens and transaction IDs     |
 | Commerce Square 0.1.0-beta.3   | `--commerce-square`     | Signing key, notification URL and terminal checkout identity                                              |
 | MCP 0.34.1                     | `--mcp`                 | Checkout handoff, purchase status and billing tool callbacks                                              |
+
+## Reconcile existing checkouts
+
+Run `absolute doctor --commerce --commerce-nmi --production` or select `--commerce-stripe` for Stripe. A query-only NMI profile requires the query feature and a query key. Keep secrets and gateway selection on the server. Use `verifyNmiSignature` on the raw body and deduplicate events in the host.
+
+Use `createStorefrontPaymentReconciliation` from `@absolutejs/commerce/drizzle` in a trusted job. Its `readerFor` callback selects a server-configured live reader for the stored installation. Stripe checks the expanded charge. NMI checks the transaction, USD amount, successful sale or capture and matching settlement. NMI requires the exact stored transaction ID and matches the merchant order ID to the checkout intent ID by default. For legacy orders use a trusted `nmiOrderIdFor` lookup scoped to owner, installation, intent and transaction. The report cannot prove that your NMI credentials point to a live merchant.
+
+```ts
+const review = createStorefrontPaymentReconciliation({ db, readerFor });
+const page = await review.audit({ ownerKey, installationId, limit: 10 });
+await Bun.write("reconciliation.json", JSON.stringify(page.evidence));
+```
+
+Run `absolute doctor --commerce --evidence reconciliation.json` within one minute of starting that page. Keep `page.findings` private. Doctor accepts only fixed count names and report metadata. Empty pages, partial scans, pending and failed checkouts warn. Discrepancies fail. Follow `page.next` using `after` until null. These reports describe existing intents in one installation. They cannot discover unlinked provider charges.
+
+For a missing order, confirm fulfillment history and delivery details before enabling `allowRecovery` in a separate operator service. Authenticate the operator and call `recover` with ownerKey, installationId, checkoutIntentId, expectedReference and operatorId. The service reads settlement again and records an order, fulfillment job and operator event in one transaction. It never retries an existing job or moves funds. Doctor cannot initiate recovery.
 
 ## Review a checkout
 

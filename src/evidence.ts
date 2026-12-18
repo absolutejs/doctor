@@ -94,6 +94,8 @@ export function evidence(
   const exchange = pkg === conformance && kind === "exchange-conformance";
   const agent = pkg === "@absolutejs/agent" && kind === "agent-readiness";
   const ai = pkg === "@absolutejs/ai" && kind === "ai-readiness";
+  const checkout =
+    pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
   let delivery = false,
@@ -119,6 +121,7 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (checkout) return ["checkout-reconciliation", "Checkout reconciliation"];
     if (payment) return [payment.kind, payment.label];
     if (fleet) return ["worker-fleet", "Worker fleet"];
     if (recovery) return ["job-recovery", "Queue job recovery"];
@@ -150,6 +153,7 @@ export function evidence(
       !agent &&
       !ai &&
       !worker &&
+      !checkout &&
       !payment &&
       kind !== "replica-roundtrip")
   )
@@ -211,6 +215,58 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (checkout) {
+    const counts = data.counts;
+    if (
+      Object.keys(data).length !== 6 ||
+      typeof data.complete !== "boolean" ||
+      !record(counts) ||
+      Array.isArray(counts)
+    )
+      return invalid();
+    const allowed = [
+      "matched",
+      "pending",
+      "failed",
+      "stalled",
+      "missing_order",
+      "unpaid_order",
+      "missing_job",
+      "duplicate_risk",
+      "reversed",
+      "conflict",
+      "unavailable",
+    ];
+    let total = 0;
+    for (const [key, value] of Object.entries(counts)) {
+      if (!allowed.includes(key) || !count(value) || value === 0)
+        return invalid();
+      total += value;
+    }
+    if (total > 50) return invalid();
+    const issues = allowed.slice(3).filter((key) => Object.hasOwn(counts, key));
+    if (issues.length)
+      return check(
+        "fail",
+        "Review checkout findings before fulfillment (" +
+          issues.join(", ") +
+          "). Recovery is never run by Doctor.",
+      );
+    if (!total || !data.complete)
+      return check(
+        "warn",
+        "Empty or partial checkout audit. Review each page before relying on coverage.",
+      );
+    if (counts.pending || counts.failed)
+      return check(
+        "warn",
+        "Pending or failed checkouts require follow-up. Verify provider status before retrying.",
+      );
+    return check(
+      "ok",
+      "Reported orders matched payment and fulfillment records for the selected installation.",
+    );
+  }
   if (agent || exchange || control) {
     const result = control
       ? controlReport(data)

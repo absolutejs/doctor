@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Inspect merchant capabilities and checkout recovery calls and validate redacted settlement reports.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-18",
+			"version": "0.35.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review wallet funding, prepaid credits, checkout handoffs, payment adapters and reconciliation. Inspect receiver options, positional fields and reserialized webhook payloads.",
 					"symbols": [
 						"ImportedCall"

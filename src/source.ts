@@ -343,6 +343,7 @@ export type ImportedCall = Reference & {
   ): SourceMember[] | undefined;
   method?: string;
 
+  receiverMembers?(key: string): SourceMember[] | undefined;
   receiverLiteral?(key: string): ReturnType<typeof literal>;
   reserialized?(key: string): boolean;
   argumentLiteral?(index: number, key?: string): ReturnType<typeof literal>;
@@ -556,6 +557,14 @@ function calls(
       const first =
         args.slice(0, at + 1).find((p) => p.isSpreadElement()) ?? args[at];
       const options = first && unwrap(first, graph);
+      const receiverValue = (key: string): Field => {
+        let item: Field = receiverOptions;
+        for (const part of key.split(".")) {
+          if (typeof item === "symbol") return item;
+          item = field(item, part, graph);
+        }
+        return item;
+      };
       const value = (key: string): Field => {
         if (!first) return absent;
         if (!options) return unknown;
@@ -583,12 +592,11 @@ function calls(
         literal(key) {
           return literal(value(key));
         },
+        receiverMembers(key) {
+          return members(receiverValue(key), "list", graph);
+        },
         receiverLiteral(key) {
-          return literal(
-            typeof receiverOptions === "symbol"
-              ? receiverOptions
-              : field(receiverOptions, key, graph),
-          );
+          return literal(receiverValue(key));
         },
         reserialized(key) {
           const body = value(key);

@@ -1,0 +1,154 @@
+import assert from "node:assert/strict";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { withConsumer } from "./consumer.mjs";
+withConsumer(
+  "--commerce-nmi",
+  {
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.68",
+    "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
+    "drizzle-orm": "1.0.0-rc.6",
+    stripe: "22.3.2",
+  },
+  ({ root, check, run }) => {
+    const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
+import {createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {createStripePayment} from "@absolutejs/commerce-stripe"
+`;
+    const bad =
+      imports +
+      `
+const nmi=gateway({profile:{gatewayBase:"http://PRIVATE_MARKER",features:["sale"]},apiKey:"PRIVATE_MARKER"})
+nmi.readSettlement("id")
+nmi.chargeNewCard({amountCents:1.5,cardNumber:"PRIVATE_MARKER",customerVaultId:"id"})
+nmi.refundTransaction({transactionId:"..",amountCents:0})
+nmi.voidTransaction("id")
+verify(JSON.stringify(body),signature,"PRIVATE_MARKER")
+const audit=review({db,readerFor:load})
+audit.audit({ownerKey:"shop",installationId:"i",limit:51})
+audit.recover({ownerKey:"shop",installationId:"i",checkoutIntentId:"order"})
+const stripe=createStripePayment(config)
+stripe.readSettlement("")
+`;
+    const rows = check(
+      bad,
+      ["--commerce-nmi", "--commerce", "--commerce-stripe", "--production"],
+      1,
+    );
+    for (const [name, part] of [
+      ["createNmiPayment", "HTTPS"],
+      ["createNmiPayment.readSettlement", "queryKey"],
+      ["createNmiPayment.chargeNewCard", "amountCents"],
+      ["createNmiPayment.refundTransaction", "amountCents"],
+      ["createNmiPayment.voidTransaction", "void"],
+      ["verifyNmiSignature", "raw"],
+      ["createStorefrontPaymentReconciliation.audit", "50"],
+      ["createStorefrontPaymentReconciliation.recover", "allowRecovery"],
+      ["createStripePayment.readSettlement", "session"],
+    ]) {
+      assert(
+        rows.some(
+          (c) =>
+            c.source?.api === name &&
+            c.status === "fail" &&
+            c.detail.includes(part),
+        ),
+        name +
+          JSON.stringify(
+            rows
+              .filter((c) => c.source)
+              .map((c) => [c.source.api, c.status, c.detail]),
+          ),
+      );
+    }
+    assert(
+      !check(bad, ["--commerce-nmi", "--metadata-only"]).some((c) => c.source),
+    );
+    const good = check(
+      imports +
+        `
+const merchant={gatewayBase:"https://shop.example",features:["query"]}
+const nmi=gateway({profile:merchant,queryKey:"PRIVATE_MARKER"})
+nmi.readSettlement("42")
+verify(raw,signature,secret)
+`,
+    );
+    assert(
+      good.some(
+        (c) =>
+          c.source?.api === "createNmiPayment.readSettlement" &&
+          c.status === "ok",
+      ),
+    );
+    const evidence = (change, status) => {
+      writeFileSync(
+        join(root, "page.json"),
+        JSON.stringify({
+          contract: 1,
+          package: "@absolutejs/commerce",
+          kind: "checkout-reconciliation",
+          observedAt: Date.now(),
+          counts: { matched: 1 },
+          complete: true,
+          ...change,
+        }),
+      );
+      const result = check(
+        "",
+        ["--commerce", "--evidence", "page.json"],
+        status === "fail" ? 1 : 0,
+      );
+      assert.equal(
+        result.find((c) => c.id.endsWith("/evidence/checkout-reconciliation"))
+          ?.status,
+        status,
+        JSON.stringify(result),
+      );
+    };
+    evidence({}, "ok");
+    for (const key of [
+      "stalled",
+      "missing_order",
+      "unpaid_order",
+      "missing_job",
+      "duplicate_risk",
+      "reversed",
+      "unavailable",
+      "conflict",
+    ])
+      evidence({ counts: { [key]: 1 } }, "fail");
+    for (const counts of [{ pending: 1 }, { failed: 1 }, {}])
+      evidence({ counts }, "warn");
+    evidence({ complete: false }, "warn");
+    for (const change of [
+      { observedAt: 0 },
+      { transaction: "PRIVATE_MARKER" },
+      { counts: { PRIVATE_MARKER: 1 } },
+      { counts: { matched: 0 } },
+      { counts: { matched: 51 } },
+      { counts: { matched: 1.5 } },
+      { counts: [] },
+      { package: "@absolutejs/commerce-nmi" },
+    ])
+      evidence(change, "fail");
+    run(root, [
+      "-e",
+      `
+import assert from "node:assert/strict"
+import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
+import {createStorefrontPaymentReconciliation} from "@absolutejs/commerce/drizzle"
+import {createStripePayment} from "@absolutejs/commerce-stripe"
+assert.equal(typeof createStorefrontPaymentReconciliation,"function")
+assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readSettlement,"function")
+const read=createNmiPayment({profile:fortPointProfile,queryKey:"fixture",fetchImpl:async()=>new Response("<nm_response><transaction><transaction_id>42</transaction_id><order_id>order</order_id><transaction_type>cc</transaction_type><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><amount>10.00</amount><success>1</success></action><action><action_type>settle</action_type><amount>10.00</amount><success>1</success></action></transaction></nm_response>")})
+const result=await read.readSettlement("42")
+assert.equal(result.state,"paid")
+assert.equal(result.amountCents,1000)
+`,
+    ]);
+  },
+);
+console.log(
+  "Published checkout reconciliation, NMI and redacted evidence passed",
+);

@@ -118,3 +118,46 @@ test("production highlights old delayed-payment handling and unsafe webhook conf
     scan("agent/mcp", "createPurchaseStatusTool", "{read(){}}").status,
   ).toBe("ok");
 });
+
+test("NMI supports query-only profiles and rejects unsafe origins without disclosing inputs", () => {
+  const args =
+    '{profile:{gatewayBase:"https://shop.test",features:["query"]},queryKey:"PRIVATE_MARKER"}';
+  expect(scan("commerce-nmi", "createNmiPayment", args, false).status).toBe(
+    "ok",
+  );
+  expect(scan("commerce-nmi", "createNmiPayment", args).status).toBe("warn");
+  for (const bad of [
+    args.replace("shop.test", "shop.test/path"),
+    args.replace("shop.test", "user@shop.test"),
+    args.replace("query", "unknown"),
+    args.replace("PRIVATE_MARKER", ""),
+  ])
+    expect(scan("commerce-nmi", "createNmiPayment", bad).status).toBe("fail");
+  expect(
+    scan(
+      "commerce-nmi",
+      "verifyNmiSignature",
+      "JSON.stringify(body),signature,secret",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan("commerce-nmi", "verifyNmiSignature", "payload,signature,secret")
+      .status,
+  ).toBe("skip");
+});
+test("checkout reconciliation requires a reader and separate recovery authorization", () => {
+  const args = "{db,readerFor(){},allowRecovery:true}";
+  expect(
+    scan("commerce/drizzle", "createStorefrontPaymentReconciliation", args)
+      .status,
+  ).toBe("warn");
+  for (const bad of [
+    "{db}",
+    args.replace("true", "1"),
+    args.replace("db", "db,stalledAfterMs:0"),
+  ])
+    expect(
+      scan("commerce/drizzle", "createStorefrontPaymentReconciliation", bad)
+        .status,
+    ).toBe("fail");
+});

@@ -47,7 +47,11 @@ const sources: [string, string[]][] = [
   ["billing/provider-budget", ["createProviderBudget"]],
   ["billing/paid-work-policy", ["createPaidWorkPolicy"]],
   ["commerce", ["createStorefrontCheckout"]],
-  ["commerce/drizzle", ["createStorefrontPaymentService"]],
+  [
+    "commerce/drizzle",
+    ["createStorefrontPaymentService", "createStorefrontPaymentReconciliation"],
+  ],
+  ["commerce-nmi", ["createNmiPayment", "verifyNmiSignature"]],
   [
     "commerce-stripe",
     [
@@ -68,6 +72,24 @@ const rules = new Map<string, string[]>(
 );
 const methods = new Map<string, Record<string, number>>([
   ["createWallet", { fund: 0, applyFundingEvent: 0 }],
+  [
+    "createStorefrontPaymentReconciliation",
+    { inspect: 0, audit: 0, recover: 0 },
+  ],
+  [
+    "createNmiPayment",
+    {
+      readSettlement: 0,
+      queryTransaction: 0,
+      queryTransactionByOrderId: 0,
+      chargeNewCard: 0,
+      chargeSavedCard: 0,
+      chargeSavedCardCustomerInitiated: 0,
+      validateNewCard: 0,
+      voidTransaction: 0,
+      refundTransaction: 0,
+    },
+  ],
   ["createAgentWallet", { quoteSpend: 0, requestSpend: 0 }],
   [
     "createStripeWalletAdapter",
@@ -93,7 +115,13 @@ const methods = new Map<string, Record<string, number>>([
   ],
   [
     "createStripePayment",
-    { createCheckout: 0, refundBySession: 0, verifyWebhook: 0, verifyEvent: 0 },
+    {
+      readSettlement: 0,
+      createCheckout: 0,
+      refundBySession: 0,
+      verifyWebhook: 0,
+      verifyEvent: 0,
+    },
   ],
   ["createStripeWebhookEndpointManager", { create: 0, update: 1 }],
   ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
@@ -400,7 +428,175 @@ export function inspectPayments(
     for (const name of names)
       callback(key === "$self" ? name : key + "." + name);
   }
+  function nmiFeatures(...required: string[]) {
+    const features = call
+      .receiverMembers?.("profile.features")
+      ?.map((f) => f.literal("$self"));
+    if (!features || features.includes(unknown))
+      pending.add("merchant capabilities");
+    else
+      for (const feature of required)
+        if (!features.includes(feature))
+          errors.add(
+            "Enable the NMI " + feature + " capability for this operation",
+          );
+  }
+  function nmiKey(key: string) {
+    const value = receiver(key);
+    if (value === unknown) pending.add(key);
+    else if (typeof value !== "string" || !value.trim())
+      errors.add("Configure NMI " + key);
+  }
+  function transactionId(value: ReturnType<typeof get>) {
+    stringValue(value, "transaction ID");
+    if (value === "." || value === "..") errors.add("Invalid transaction ID");
+  }
   switch (api) {
+    case "createNmiPayment": {
+      if (object("profile")) {
+        endpoint("profile.gatewayBase");
+        const base = get("profile.gatewayBase");
+        if (typeof base === "string")
+          try {
+            const url = new URL(base);
+            if (url.protocol !== "https:" || url.pathname !== "/" || url.search)
+              errors.add(
+                "Use a trusted HTTPS gateway origin without paths or queries",
+              );
+          } catch {
+            errors.add("Invalid NMI gateway origin");
+          }
+        const features = call.members?.("profile.features", "list");
+        if (!features && get("profile.features") === unknown)
+          pending.add("profile.features");
+        else if (!features?.length)
+          errors.add("Configure the merchant feature list");
+        for (const row of features ?? []) {
+          const feature = row.literal("$self");
+          if (feature === unknown) pending.add("profile.features");
+          else if (
+            ![
+              "query",
+              "vault",
+              "sale",
+              "validation",
+              "refund",
+              "void",
+              "threeDS",
+              "invoices",
+              "classicInvoiceUpdate",
+              "products",
+            ].some((f) => f === feature)
+          )
+            errors.add("Check NMI feature names");
+        }
+      }
+      if (!has("apiKey") && !has("queryKey"))
+        errors.add("Configure apiKey or queryKey for enabled NMI operations");
+      for (const key of ["apiKey", "queryKey"]) if (has(key)) secret(key);
+      callback("fetchImpl", true);
+      callback("mutationsDisabled", true);
+      break;
+    }
+    case "verifyNmiSignature":
+      raw("$self");
+      stringValue(arg(1), "Webhook-Signature");
+      stringValue(arg(2), "NMI webhook secret");
+      if (prod && typeof arg(2) === "string")
+        warnings.add("Load NMI signing secrets outside source");
+      break;
+    case "createNmiPayment.queryTransaction":
+    case "createNmiPayment.queryTransactionByOrderId":
+    case "createNmiPayment.readSettlement":
+      nmiKey("queryKey");
+      nmiFeatures("query");
+      if (api.endsWith("ByOrderId")) stringValue(arg(0), "merchant order ID");
+      else transactionId(arg(0));
+      if (
+        api.endsWith("readSettlement") &&
+        version &&
+        Bun.semver.satisfies(version, "<0.1.0-beta.3")
+      )
+        errors.add("Upgrade Commerce NMI for settlement readback");
+      break;
+    case "createNmiPayment.chargeNewCard":
+    case "createNmiPayment.chargeSavedCard":
+    case "createNmiPayment.chargeSavedCardCustomerInitiated":
+    case "createNmiPayment.validateNewCard": {
+      const validate = api.endsWith("validateNewCard");
+      nmiKey("apiKey");
+      nmiFeatures(validate ? "validation" : "sale", "vault");
+      if (!validate) number("amountCents");
+      text("customerVaultId");
+      if (has("threeDS")) nmiFeatures("threeDS");
+      if (api.endsWith("NewCard")) {
+        secret("paymentToken");
+      } else text("initialTransactionId");
+      if (!has("externalId"))
+        warnings.add(
+          "Bind the NMI externalId to a trusted order for reconciliation",
+        );
+      else text("externalId");
+      for (const k of [
+        "cardNumber",
+        "cvv",
+        "ccnumber",
+        "cc_number",
+        "cvc",
+        "pan",
+      ])
+        if (has(k) && get(k) !== unknown)
+          errors.add("Use hosted payment tokens instead of card fields");
+      break;
+    }
+    case "createNmiPayment.refundTransaction":
+      nmiKey("apiKey");
+      nmiFeatures("refund");
+      transactionId(get("transactionId"));
+      if (has("amountCents")) number("amountCents");
+      break;
+    case "createNmiPayment.voidTransaction":
+      nmiKey("apiKey");
+      nmiFeatures("void");
+      transactionId(arg(0));
+      break;
+    case "createStripePayment.readSettlement":
+      stringValue(arg(0), "checkout session ID");
+      if (version && Bun.semver.satisfies(version, "<0.25.1-beta.18"))
+        errors.add("Upgrade Commerce Stripe for settlement readback");
+      break;
+    case "createStorefrontPaymentReconciliation":
+      required("db");
+      callback("readerFor");
+      callback("providerFor", true);
+      callback("nmiOrderIdFor", true);
+      if (flag("allowRecovery") === true && prod)
+        warnings.add(
+          "Restrict recovery to an authorized operator and verify fulfillment history",
+        );
+      limit("stalledAfterMs");
+      break;
+    case "createStorefrontPaymentReconciliation.audit":
+    case "createStorefrontPaymentReconciliation.inspect":
+    case "createStorefrontPaymentReconciliation.recover": {
+      text("ownerKey");
+      text("installationId");
+      if (api.endsWith(".audit")) {
+        limit("limit");
+        const size = get("limit");
+        if (typeof size === "number" && size > 50)
+          errors.add("Limit audit pages to 50 checkouts");
+      } else text("checkoutIntentId");
+      if (api.endsWith(".recover")) {
+        const enabled = receiver("allowRecovery");
+        if (enabled === unknown) pending.add("allowRecovery");
+        else if (enabled !== true)
+          errors.add("Enable allowRecovery on the operator service");
+        stringValue(get("operatorId"), "operatorId", 160);
+        text("expectedReference");
+      }
+      break;
+    }
     case "createWallet":
     case "inspectWalletFundingPolicy": {
       if (
