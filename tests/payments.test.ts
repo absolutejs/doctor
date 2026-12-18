@@ -161,3 +161,82 @@ test("checkout reconciliation requires a reader and separate recovery authorizat
         .status,
     ).toBe("fail");
 });
+
+test("fulfillment checks require the correct installation, worker and receipt configuration", () => {
+  const config =
+    "{db,credentialAvailable:check,providerFor:load,prepare:make,enabled:true}";
+  expect(
+    scan(
+      "commerce/drizzle",
+      "createStorefrontFulfillmentService",
+      config,
+      true,
+      "0.40.1-beta.68",
+    ).detail,
+  ).toContain("Upgrade");
+  expect(
+    scan(
+      "commerce/drizzle",
+      "createStorefrontFulfillmentService",
+      config.replace("db", "db,leaseMs:0"),
+    ).status,
+  ).toBe("fail");
+  const dubow =
+    '{userId:3,password:"PRIVATE_MARKER"},{customerId:1,contactId:2,shipMethod:"UPS",procurementType:"Contract"}';
+  expect(
+    scan(
+      "commerce-dubow",
+      "createDubowFulfillment",
+      dubow,
+      false,
+      "0.2.0-beta.3",
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "commerce-dubow",
+      "createDubowFulfillment",
+      dubow,
+      false,
+      "0.2.0-beta.2",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "commerce-dubow",
+      "createDubowFulfillment",
+      dubow.replace("Contract", "guess"),
+    ).status,
+  ).toBe("fail");
+  const procurement =
+    '{id:"partner",token:"PRIVATE_MARKER",url:"https://supplier.test/orders",statusUrl:"https://supplier.test/status"}';
+  expect(
+    scan(
+      "commerce-operations-procurement",
+      "createHttpProcurementAdapter",
+      procurement,
+      false,
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "commerce-operations-procurement",
+      "createHttpProcurementAdapter",
+      procurement.replace("supplier.test/status", "other.test/status"),
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "commerce-customcat",
+      "createCustomCatFulfillment",
+      '{apiKey:"PRIVATE_MARKER",sandbox:true}',
+    ).status,
+  ).toBe("warn");
+  expect(
+    scan(
+      "commerce-easypost",
+      "createEasyPostProvider",
+      '{apiKey:"PRIVATE_MARKER"}',
+    ).status,
+  ).toBe("warn");
+});

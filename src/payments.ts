@@ -49,7 +49,26 @@ const sources: [string, string[]][] = [
   ["commerce", ["createStorefrontCheckout"]],
   [
     "commerce/drizzle",
-    ["createStorefrontPaymentService", "createStorefrontPaymentReconciliation"],
+    [
+      "createStorefrontPaymentService",
+      "createStorefrontPaymentReconciliation",
+      "createStorefrontFulfillmentService",
+    ],
+  ],
+  [
+    "commerce-dubow",
+    [
+      "createDubowClient",
+      "createDubowFulfillment",
+      "serializeDubowOrder",
+      "validateDubowOrder",
+    ],
+  ],
+  ["commerce-customcat", ["createCustomCatFulfillment"]],
+  ["commerce-easypost", ["createEasyPostProvider"]],
+  [
+    "commerce-operations-procurement",
+    ["createHttpProcurementAdapter", "buildCxmlOrderRequest"],
   ],
   ["commerce-nmi", ["createNmiPayment", "verifyNmiSignature"]],
   [
@@ -71,6 +90,24 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
+  [
+    "createStorefrontFulfillmentService",
+    { runCycle: 0, retry: 0, quarantine: 0, audit: 0, inspect: 0, recover: 0 },
+  ],
+  ["createDubowClient", { readOrder: 1, submitOrders: 0 }],
+  [
+    "createDubowFulfillment",
+    { getOrder: 0, getOrderByExternalId: 0, submitOrder: 0 },
+  ],
+  [
+    "createCustomCatFulfillment",
+    { getOrder: 0, getOrderByExternalId: 0, submitOrder: 0 },
+  ],
+  [
+    "createEasyPostProvider",
+    { buyLabel: 0, inspectLabel: 0, buyCheapestLabel: 0 },
+  ],
+  ["createHttpProcurementAdapter", { transmit: 0, inspect: 0 }],
   ["createWallet", { fund: 0, applyFundingEvent: 0 }],
   [
     "createStorefrontPaymentReconciliation",
@@ -379,7 +416,7 @@ export function inspectPayments(
       else errors.add("Provide a list for " + key);
       return;
     }
-    if (!rows.length) errors.add("Include at least one checkout line");
+    if (!rows.length) errors.add("Include at least one line in " + key);
     for (const row of rows) {
       for (const field of key === "lineItems"
         ? ["quantity", "amountCents"]
@@ -391,7 +428,7 @@ export function inspectPayments(
           !Number.isSafeInteger(v) ||
           v < (field === "quantity" ? 1 : 0)
         )
-          errors.add("Check checkout line " + field);
+          errors.add("Check " + key + " line " + field);
       }
     }
   }
@@ -451,7 +488,260 @@ export function inspectPayments(
     stringValue(value, "transaction ID");
     if (value === "." || value === "..") errors.add("Invalid transaction ID");
   }
+  function dubowConfig() {
+    for (const key of ["customerId", "contactId"]) {
+      const value = arg(1, key);
+      if (value === unknown) pending.add(key);
+      else if (
+        typeof value !== "number" ||
+        !Number.isSafeInteger(value) ||
+        value < 1
+      )
+        errors.add("Use a positive Dubow " + key);
+    }
+    stringValue(arg(1, "shipMethod"), "shipMethod");
+    const type = arg(1, "procurementType");
+    if (type === unknown || type === absent)
+      pending.add("per-line procurementType");
+    else if (type !== "Custom" && type !== "Contract")
+      errors.add("Confirm the Dubow procurementType");
+  }
+  function supplierOrder() {
+    text("externalOrderId");
+    required("recipient");
+    lines("lines");
+    if (flag("sandbox") === true && prod)
+      warnings.add("Review sandbox orders in production");
+  }
+  function limitTo(value: ReturnType<typeof get>, max: number) {
+    if (value === unknown) pending.add("limit");
+    else if (
+      value !== absent &&
+      (typeof value !== "number" ||
+        !Number.isSafeInteger(value) ||
+        value < 1 ||
+        value > max)
+    )
+      errors.add("Use a limit from 1 to " + max);
+  }
+  if (version) {
+    const minimum =
+      api === "createStorefrontFulfillmentService.audit" ||
+      api === "createStorefrontFulfillmentService.inspect" ||
+      api === "createStorefrontFulfillmentService.recover"
+        ? "0.40.1-beta.69"
+        : call.name === "createDubowFulfillment" ||
+            api === "createDubowClient.readOrder"
+          ? "0.2.0-beta.3"
+          : api === "createCustomCatFulfillment.getOrderByExternalId"
+            ? "0.6.20-beta.9"
+            : api === "createEasyPostProvider.inspectLabel"
+              ? "0.19.19-beta.6"
+              : api === "createHttpProcurementAdapter.inspect"
+                ? "0.2.0"
+                : undefined;
+    if (minimum && Bun.semver.satisfies(version, "<" + minimum))
+      errors.add(
+        "Upgrade the adapter to " + minimum + " or later for this operation",
+      );
+  }
   switch (api) {
+    case "createStorefrontFulfillmentService":
+      required("db");
+      callback("providerFor");
+      callback("installationFor", true);
+      gate("credentialAvailable");
+      callback("prepare");
+      callback("now", true);
+      limit("leaseMs");
+      limit("reconcileMs");
+      flag("enabled");
+      if (flag("allowRecovery") === true && prod)
+        warnings.add("Restrict fulfillment recovery to authorized operators");
+      if (prod && version && Bun.semver.satisfies(version, "<0.40.1-beta.69"))
+        warnings.add(
+          "Upgrade Commerce before retrying uncertain fulfillment submissions",
+        );
+      break;
+    case "createStorefrontFulfillmentService.inspect":
+    case "createStorefrontFulfillmentService.audit":
+    case "createStorefrontFulfillmentService.recover":
+    case "createStorefrontFulfillmentService.runCycle": {
+      const enabled = receiver("enabled");
+      if (enabled === unknown) pending.add("enabled");
+      else if (enabled !== true)
+        errors.add("Enable fulfillment for provider readback and processing");
+      if (call.method === "runCycle") {
+        stringValue(arg(0), "workerId");
+        limitTo(arg(1), 100);
+      } else {
+        text("ownerKey");
+        if (call.method === "audit") limitTo(get("limit"), 50);
+        else text("jobId");
+        if (call.method === "recover") {
+          const allowed = receiver("allowRecovery");
+          if (allowed === unknown) pending.add("allowRecovery");
+          else if (allowed !== true)
+            errors.add(
+              "Use an authorized fulfillment service with allowRecovery enabled",
+            );
+          stringValue(get("operatorId"), "operatorId", 160);
+          text("expectedExternalOrderId");
+          text("expectedProviderOrderId");
+        }
+      }
+      break;
+    }
+    case "createStorefrontFulfillmentService.retry":
+    case "createStorefrontFulfillmentService.quarantine":
+      stringValue(arg(0), "ownerKey");
+      stringValue(arg(1), "jobId");
+      if (call.method === "quarantine") stringValue(arg(2), "reason");
+      else if (prod)
+        warnings.add(
+          "Retry only preflight failures. Reconcile uncertain submissions first",
+        );
+      break;
+    case "createDubowClient":
+    case "createDubowFulfillment":
+      number("userId");
+      secret("password");
+      if (has("baseUrl")) endpoint("baseUrl");
+      if (flag("sandbox") === true && prod)
+        warnings.add("Review Dubow sandbox usage");
+      callback("fetch", true);
+      if (call.name === "createDubowFulfillment") dubowConfig();
+      break;
+    case "createDubowClient.readOrder": {
+      const customer = arg(0);
+      if (customer === unknown) pending.add("customerId");
+      else if (
+        typeof customer !== "number" ||
+        !Number.isSafeInteger(customer) ||
+        customer < 1
+      )
+        errors.add("Check Dubow customerId");
+      if (has("CustomerPo") === has("OrderID")) {
+        if (get("CustomerPo") === unknown || get("OrderID") === unknown)
+          pending.add("lookup");
+        else errors.add("Supply exactly one Dubow CustomerPo or OrderID");
+      } else if (has("CustomerPo")) text("CustomerPo");
+      else number("OrderID");
+      break;
+    }
+    case "createDubowClient.submitOrders":
+      if (call.members?.("$self", "list")?.length === 0)
+        errors.add("Provide at least one order");
+      if (prod)
+        warnings.add(
+          "Keep each customer PO stable and inspect its status after a timeout",
+        );
+      break;
+    case "validateDubowOrder":
+    case "serializeDubowOrder":
+      dubowConfig();
+      supplierOrder();
+      break;
+    case "createCustomCatFulfillment":
+    case "createEasyPostProvider":
+      if (prod && typeof get("apiKey") === "string")
+        warnings.add("Load the provider API key outside source");
+      if (call.name === "createCustomCatFulfillment") {
+        limit("timeoutMs");
+        callback("fetch", true);
+        if (has("baseUrl")) endpoint("baseUrl");
+        if (flag("sandbox") === true && prod)
+          warnings.add("Review CustomCat sandbox usage");
+      }
+      if (!errors.size && !warnings.size && !pending.size) return;
+      break;
+    case "createCustomCatFulfillment.submitOrder":
+    case "createDubowFulfillment.submitOrder":
+      supplierOrder();
+      break;
+    case "createCustomCatFulfillment.getOrder":
+    case "createCustomCatFulfillment.getOrderByExternalId":
+    case "createDubowFulfillment.getOrder":
+    case "createDubowFulfillment.getOrderByExternalId":
+      stringValue(arg(0), "order ID");
+      if (
+        api === "createDubowFulfillment.getOrder" &&
+        typeof arg(0) === "string" &&
+        !/^[1-9][0-9]*$/.test(String(arg(0)))
+      )
+        errors.add("Use a numeric Dubow order ID or look up the customer PO");
+      break;
+    case "createEasyPostProvider.buyLabel":
+    case "createEasyPostProvider.inspectLabel":
+      text("shipmentId");
+      text("rateId");
+      if (version && Bun.semver.satisfies(version, "<0.19.19-beta.6"))
+        warnings.add(
+          "Upgrade EasyPost for exact-rate lookup and label recovery",
+        );
+      break;
+    case "createEasyPostProvider.buyCheapestLabel":
+      required("from");
+      required("to");
+      required("parcel");
+      if (prod)
+        warnings.add(
+          "Persist shipment and rate IDs before buying a label that might need recovery",
+        );
+      break;
+    case "createHttpProcurementAdapter": {
+      text("id");
+      endpoint("url", "procurement endpoint", true);
+      callback("fetchImpl", true);
+      if (has("token")) secret("token");
+      if (has("statusUrl")) {
+        endpoint("statusUrl", "receipt endpoint", true);
+        const url = get("url"),
+          status = get("statusUrl");
+        if (typeof url === "string" && typeof status === "string") {
+          try {
+            if (new URL(url).origin !== new URL(status).origin)
+              errors.add("Use same-origin procurement and receipt endpoints");
+          } catch {
+            errors.add("Invalid procurement URL");
+          }
+        }
+      } else if (prod)
+        warnings.add("Configure a trusted statusUrl for procurement readback");
+      break;
+    }
+    case "createHttpProcurementAdapter.inspect":
+    case "createHttpProcurementAdapter.transmit": {
+      text("reference");
+      text("payload");
+      stable(get("idempotencyKey"), "idempotencyKey");
+      const key = get("idempotencyKey");
+      if (typeof key === "string" && !/^[!-~]{1,200}$/.test(key))
+        errors.add("Use a printable ASCII idempotencyKey without spaces");
+      const kind = get("kind"),
+        type = get("contentType");
+      if (kind === unknown || type === unknown) pending.add("document kind");
+      else if (
+        typeof kind !== "string" ||
+        !/^(x12-(810|850|855|856)|cxml-(order-request|punchout-order-message|punchout-setup-response))$/.test(
+          kind,
+        ) ||
+        type !== (kind.startsWith("x12-") ? "application/edi-x12" : "text/xml")
+      )
+        errors.add("Match procurement kind and contentType");
+      if (call.method === "inspect" && receiver("statusUrl") === absent)
+        errors.add("Configure a procurement statusUrl");
+      break;
+    }
+    case "buildCxmlOrderRequest":
+      secret("sharedSecret");
+      text("orderId");
+      text("supplierDomain");
+      text("buyerCookie");
+      text("deliverTo");
+      currencies("currency");
+      lines("items");
+      break;
     case "createNmiPayment": {
       if (object("profile")) {
         endpoint("profile.gatewayBase");

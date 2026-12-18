@@ -98,7 +98,8 @@ export function evidence(
     pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let delivery = false,
+  let fulfillment = false,
+    delivery = false,
     fleet = false,
     recovery = false;
   let extra:
@@ -121,6 +122,8 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (fulfillment)
+      return ["fulfillment-reconciliation", "Fulfillment reconciliation"];
     if (checkout) return ["checkout-reconciliation", "Checkout reconciliation"];
     if (payment) return [payment.kind, payment.label];
     if (fleet) return ["worker-fleet", "Worker fleet"];
@@ -178,6 +181,11 @@ export function evidence(
     )
       extra = data.kind;
   }
+  fulfillment =
+    checkout &&
+    record(data) &&
+    data.kind === "fulfillment-reconciliation" &&
+    w.fulfillmentEvidence === data.kind;
   fleet = worker && record(data) && data.kind === "worker-fleet";
   recovery =
     pkg === "@absolutejs/queue" &&
@@ -192,7 +200,12 @@ export function evidence(
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!extra && !delivery && !fleet && !recovery && data.kind !== w.evidence) ||
+    (!fulfillment &&
+      !extra &&
+      !delivery &&
+      !fleet &&
+      !recovery &&
+      data.kind !== w.evidence) ||
     data.contract !== 1
   )
     return invalid();
@@ -224,19 +237,30 @@ export function evidence(
       Array.isArray(counts)
     )
       return invalid();
-    const allowed = [
-      "matched",
-      "pending",
-      "failed",
-      "stalled",
-      "missing_order",
-      "unpaid_order",
-      "missing_job",
-      "duplicate_risk",
-      "reversed",
-      "conflict",
-      "unavailable",
-    ];
+    const allowed = fulfillment
+      ? [
+          "matched",
+          "pending",
+          "failed",
+          "stalled",
+          "retryable",
+          "recoverable",
+          "conflict",
+          "unavailable",
+        ]
+      : [
+          "matched",
+          "pending",
+          "failed",
+          "stalled",
+          "missing_order",
+          "unpaid_order",
+          "missing_job",
+          "duplicate_risk",
+          "reversed",
+          "conflict",
+          "unavailable",
+        ];
     let total = 0;
     for (const [key, value] of Object.entries(counts)) {
       if (!allowed.includes(key) || !count(value) || value === 0)
@@ -244,27 +268,37 @@ export function evidence(
       total += value;
     }
     if (total > 50) return invalid();
-    const issues = allowed.slice(3).filter((key) => Object.hasOwn(counts, key));
+    const issues = allowed
+      .slice(fulfillment ? 2 : 3)
+      .filter((key) => Object.hasOwn(counts, key));
     if (issues.length)
       return check(
         "fail",
-        "Review checkout findings before fulfillment (" +
+        (fulfillment
+          ? "Review supplier status and retained references ("
+          : "Review checkout findings before fulfillment (") +
           issues.join(", ") +
           "). Recovery is never run by Doctor.",
       );
     if (!total || !data.complete)
       return check(
         "warn",
-        "Empty or partial checkout audit. Review each page before relying on coverage.",
+        fulfillment
+          ? "Empty or partial fulfillment audit. Review every page."
+          : "Empty or partial checkout audit. Review each page before relying on coverage.",
       );
     if (counts.pending || counts.failed)
       return check(
         "warn",
-        "Pending or failed checkouts require follow-up. Verify provider status before retrying.",
+        fulfillment
+          ? "Pending fulfillment jobs require follow-up."
+          : "Pending or failed checkouts require follow-up. Verify provider status before retrying.",
       );
     return check(
       "ok",
-      "Reported orders matched payment and fulfillment records for the selected installation.",
+      fulfillment
+        ? "Reported supplier order identities and fulfillment states matched."
+        : "Reported orders matched payment and fulfillment records for the selected installation.",
     );
   }
   if (agent || exchange || control) {

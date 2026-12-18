@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check supplier order identity, shipping label recovery, procurement receipt wiring and fulfillment evidence."
+				}
+			],
+			"date": "2026-12-18",
+			"version": "0.36.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Inspect merchant capabilities and checkout recovery calls and validate redacted settlement reports.",
 					"symbols": [
 						"ImportedCall"

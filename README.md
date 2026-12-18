@@ -561,3 +561,5 @@ Run `absolute-doctor --wallet --production` for store wiring. Select `--billing`
 Run `absolute-doctor --observability --production` to compare managed browser and server configuration. Use `--beacon --replay --errors --diagnostics --telemetry --metrics` for those direct packages, or `--all --production` for the full project. These checks do not transmit events. See the [observability review](https://github.com/absolutejs/doctor/blob/main/docs/observability-review.md).
 
 Run `absolute-doctor --commerce --evidence reconciliation.json` to review a recent [checkout audit](docs/payments-review.md#reconcile-existing-checkouts). Doctor 0.35 supports NMI and Stripe settlement readers. Recovery requires a separate authorized application operation.
+
+Run `absolute-doctor --commerce --evidence fulfillment.json` to review a recent [fulfillment audit](docs/fulfillment-review.md). Doctor 0.36 also checks CustomCat, Dubow, EasyPost and procurement recovery.

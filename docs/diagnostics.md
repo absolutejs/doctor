@@ -53,6 +53,7 @@ separately because those packages handle their own host checks.
   Repeat the consumer checks after changing the scanner or Auth manifests.
 - **Blob** has a [storage adapter review](blob-review.md). Run the packed
   consumer after changing direct factory detection or storage manifests.
+- **Storefront fulfillment, CustomCat, Dubow, EasyPost and procurement** have a [fulfillment review](fulfillment-review.md).
 - **Commerce and Commerce Barcodes** have a [provider review](commerce-review.md).
 - **Policy, Outcomes and Agent Reputation** have a [persistence review](persistence-review.md).
 - **Sync** has a [cluster bus and CRDT review](sync-review.md).
