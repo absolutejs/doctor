@@ -24,3 +24,9 @@ const outcome = await reconciliation.recover({
 `inventory_review` means stock still prevents release. `recovered` means the transaction allocated stock, queued fulfillment and recorded the operator. Rerun the audit. Doctor itself never reserves, refunds or releases orders.
 
 The [database regression](https://github.com/absolutejs/commerce/blob/2f73e70/src/drizzle/settlement.test.ts) covers the last unit across eight PostgreSQL connections, lost responses, expiry, failure, late success, duplicate delivery, concurrent operator retries, refund and a multi-item recount.
+
+## Release verification
+
+The published Commerce beta.70 package passed all nine settlement and fulfillment database scenarios, including a disposable PostgreSQL 18 test with eight distinct sessions. One checkout acquired the last unit and seven were rejected before contacting the simulated payment service. Two concurrent operator retries after restocking produced one release event. The tests used simulated provider responses and no live purchases.
+
+The [AbsoluteJS beta.557 publisher](https://github.com/absolutejs/absolutejs/actions/runs/50233663610) built the package separately from the signed local build at `c198ce2`. The registry tarball matched the CI artifact byte for byte (SHA-256 `98ec18e8162eba2956a4e70b1138ce1ca75f065ab4a46a014fd4338cde1daebd`). A fresh app compiled from that artifact ran from its copied executable alone. The published CLI with Doctor 0.37 passed the installed checkout, NMI and fulfillment diagnostics. The local signature covers only the local artifact.

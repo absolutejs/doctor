@@ -25,8 +25,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.555",
-    "integrity": "sha512-29V9TEpdw3odumiMBhtT1yzT0R0VXUoweVwfl+wETQQrI2GpwqzbNaJ7vsEwbgYxKfbNiv/7iZXcKKW6xNyeoQ==",
+    "version": "0.20.0-beta.557",
+    "integrity": "sha512-I3GXlDyxfp25loa61rdgrXK+3ZNcVfQ35M+27C/Lqm4/H1F/+Czm0FpWE42fNNZDWO0Zr7Bd2RqyR7Tzs2fmrw==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1394,8 +1394,8 @@
   },
   {
     "name": "@absolutejs/commerce",
-    "version": "0.40.1-beta.69",
-    "integrity": "sha512-99f/7ASNuzCrP1+FEWc9pf2CRtp+5QRmPpbB9alfYH102r29obh33PTHwv12ASnNiCfc5dr4IUin6AwN0nzKPw==",
+    "version": "0.40.1-beta.70",
+    "integrity": "sha512-YNp2VQGeMtUmgTXeOKaFEyq8hYU2xTwzgFDwfj994rhRafDoq932EduJ941Uxa7zJUFm34gV16fFUZ9Ohh7hOw==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -2304,8 +2304,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.36.0",
-    "integrity": "sha512-PXgXUBAN92pdx38mk0Oa98lFlP6+AuapyUkPV/EtXBZ+xOSLb+rCGIHBIy5/1e1kjnvf5N9yvOIK2MKRxR1HEQ==",
+    "version": "0.37.0",
+    "integrity": "sha512-F4DzZ3n/WnDpTflovrmU1wsAZNeqfmkIpGL7UaPKjd9YwESw9F/NvHu7s9/W3iRu5m3zmc/pWmgBXSP8Sy3XCA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
