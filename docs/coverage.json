@@ -25,8 +25,8 @@
   },
   {
     "name": "@absolutejs/absolute",
-    "version": "0.20.0-beta.554",
-    "integrity": "sha512-9DQxr6n/yPx43sTR0bzeF6dZSYEbFp2Bgs6Opak5T1TxkOMkcNSL9HzMK3ppPL2YOvV3B/XqB5pezQQ6knhKtQ==",
+    "version": "0.20.0-beta.555",
+    "integrity": "sha512-29V9TEpdw3odumiMBhtT1yzT0R0VXUoweVwfl+wETQQrI2GpwqzbNaJ7vsEwbgYxKfbNiv/7iZXcKKW6xNyeoQ==",
     "category": "framework",
     "contract": 2,
     "bun": true,
@@ -1394,8 +1394,8 @@
   },
   {
     "name": "@absolutejs/commerce",
-    "version": "0.40.1-beta.68",
-    "integrity": "sha512-/qk7PH7XbSz7yjOjf5ENOFWiTGa9yXKieoufGJAEoOK3eUe1hm+vYRYb98Vma3OHUoMK2EYmhpLdmjZ7DJtT7w==",
+    "version": "0.40.1-beta.69",
+    "integrity": "sha512-99f/7ASNuzCrP1+FEWc9pf2CRtp+5QRmPpbB9alfYH102r29obh33PTHwv12ASnNiCfc5dr4IUin6AwN0nzKPw==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1415,6 +1415,7 @@
       "createResendEmailProvider.email",
       "createStorefrontCheckout()",
       "createStorefrontCheckout.payment",
+      "createStorefrontFulfillmentService()",
       "createStorefrontPaymentReconciliation()",
       "createStorefrontPaymentService()",
       "createStripePayment.payment"
@@ -1495,8 +1496,8 @@
   },
   {
     "name": "@absolutejs/commerce-customcat",
-    "version": "0.6.20-beta.8",
-    "integrity": "sha512-bOjKmA2C1vEKwk4wpiiCRCVklU9j/y4UozOkagz8PV143lCiO4z4auuwZUKEncwXH0ubQh5s4YWGL0S9hTSySA==",
+    "version": "0.6.20-beta.9",
+    "integrity": "sha512-ZVMCds9mJnMUiv/6qvXvUIHnsXKbx1dO2mdUiBlN23eMwBXKnAYMP7nh2zk8NMJoQ4gjqqS9I3B+W6Cg2qzV/w==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1515,8 +1516,8 @@
   },
   {
     "name": "@absolutejs/commerce-dubow",
-    "version": "0.2.0-beta.2",
-    "integrity": "sha512-UdguTA4q93ANuQcctec3zxzpUg2gk5jBmOIrnfp8vaUx7DzAigTDnDaVEDhS8QGy/W1+//ZBo43ixXiLGy5WVw==",
+    "version": "0.2.0-beta.3",
+    "integrity": "sha512-aYw+/PkOOKuCTpZyBXs19NWIu43UA1+xNXfVtHeoNLLOZfgm34VXR3zvfW18DiSsUyYOKVxId39qXRpaJHeaqg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1527,12 +1528,17 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDubowClient()",
+      "createDubowFulfillment()",
+      "serializeDubowOrder()",
+      "validateDubowOrder()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-easypost",
-    "version": "0.19.19-beta.5",
-    "integrity": "sha512-VJdB3Hg3ZDqCUI/D/yuuEvmukm9zBVDtVfEW/0syHgitfcewicJfPzbeqjbsowhn/nHcDuumFuE8X/2+VhWFHg==",
+    "version": "0.19.19-beta.6",
+    "integrity": "sha512-Osoz+c9dY0E5WRtJNsMACc5PXcPmPdm3GS/7+iLGyQUcVVgb+spwDggmcBdexgUNcCJzK59KEE78vga9dRvWqQ==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1602,8 +1608,8 @@
   },
   {
     "name": "@absolutejs/commerce-operations-procurement",
-    "version": "0.1.0",
-    "integrity": "sha512-WoADv+hLMMfRRqHtLBWhpf9MPqGSTeBf7NkH+pTOoNyHVd9D0SGKPNyEe0K0fnIaen1xrWaaJHQcGMsacB/l4Q==",
+    "version": "0.2.0",
+    "integrity": "sha512-bGJX9ryJO9+r20xEhuDkokW6n5tfCPl+3dcjF/PBP5s+DHdisYz6yzDQo8F2gOdCcPoAPDram7W6yfKvcGiqEw==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1614,7 +1620,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "buildCxmlOrderRequest()",
+      "createHttpProcurementAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-operations-promostandards",
@@ -2295,8 +2304,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.35.0",
-    "integrity": "sha512-qbxfDjtjGvw7T6Is9TidiTc4zBJlW6t1H623S4ETwqPb47txsV9yp6w1v8O02hKEQHfh+ckWqwHeXvaMY1b5gw==",
+    "version": "0.36.0",
+    "integrity": "sha512-PXgXUBAN92pdx38mk0Oa98lFlP6+AuapyUkPV/EtXBZ+xOSLb+rCGIHBIy5/1e1kjnvf5N9yvOIK2MKRxR1HEQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

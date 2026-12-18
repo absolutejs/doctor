@@ -31,4 +31,10 @@ Persist the shipment ID and chosen rate ID before buying. EasyPost rejects a mis
 
 Configure the procurement partner to deduplicate the idempotency header and implement the [receipt contract](https://github.com/absolutejs/commerce-operations/tree/main/procurement). Version 0.2 requires HTTPS and a printable ASCII key without spaces. Use `inspect(originalDocument)` on the exact saved document, including timestamps. A matched receipt with accepted status confirms acceptance. A missing receipt does not authorize retransmission.
 
-The installed-package test is `bun tests/fulfillment-consumer.mjs`. The [Commerce database tests](https://github.com/absolutejs/commerce/blob/main/src/drizzle/settlement.test.ts) exercise lease expiry, quarantine, refunds and duplicate PO handling with local fixtures.
+The installed-package test is `bun tests/fulfillment-consumer.mjs`. The [Commerce database tests](https://github.com/absolutejs/commerce/blob/e938269/src/drizzle/settlement.test.ts) exercise lease expiry, quarantine, refunds and duplicate PO handling with local fixtures.
+
+## Release verification
+
+For the versions above, an isolated PGlite consumer used the published CustomCat and Dubow adapters with simulated supplier responses. Both started with a quarantined order. Doctor flagged the recoverable order, then accepted fresh evidence after operator recovery. Repeating recovery returned a match. Partial shipment left the order open until the next poll confirmed shipment. Across both runs, the worker made zero submissions. These checks did not use live credentials or purchase anything.
+
+The [AbsoluteJS beta.555 publisher](https://github.com/absolutejs/absolutejs/actions/runs/50222618342) built the package separately from the signed local build at commit `078ce69`. The npm download matched the CI artifact byte for byte (SHA-256 `020e14df75fb7c3b5938ac4fb1fd6d163fe5df7e88f3fdd1c366f9b3a11155b0`). That artifact passed the fulfillment consumer and a compiled app ran from its copied executable alone. The local signature covers only the local build.
