@@ -432,6 +432,61 @@ export function inspectPayments(
       }
     }
   }
+  function countedStock(key: string) {
+    const listings = call.members?.("storefront.listings", "list");
+    const requested = call.members?.(key, "list");
+    if (!listings || !requested) return;
+    const demand = new Map<string, number>();
+    for (const row of requested) {
+      const id = row.literal("variantId"),
+        listing = row.literal("listingId"),
+        quantity = row.literal("quantity");
+      if (
+        typeof id !== "string" ||
+        typeof listing !== "string" ||
+        typeof quantity !== "number" ||
+        !Number.isSafeInteger(quantity) ||
+        quantity <= 0
+      )
+        continue;
+      const variant = listings
+        .find((entry) => entry.literal("listing.id") === listing)
+        ?.items?.("variants")
+        ?.find((entry) => entry.literal("id") === id);
+      if (variant?.literal("inventoryPolicy") !== "deny") continue;
+      if (api === "createStorefrontCheckout")
+        errors.add(
+          "Use createStorefrontPaymentService.checkout for deny inventory reservations",
+        );
+      if (version && Bun.semver.satisfies(version, "<0.40.1-beta.70"))
+        errors.add(
+          "Migrate the reservation table and upgrade Commerce to 0.40.1-beta.70 or newer",
+        );
+      const units = (demand.get(id) ?? 0) + quantity;
+      demand.set(id, units);
+      const stock = variant.literal("inventoryQuantity");
+      if (stock === unknown) pending.add("inventoryQuantity");
+      else if (
+        typeof stock !== "number" ||
+        !Number.isSafeInteger(stock) ||
+        stock < units
+      )
+        errors.add("Combined cart quantity exceeds available deny inventory");
+      if (api !== "createStorefrontCheckout") {
+        const owner = get("storefront.catalog.ownerKey"),
+          caller = get("ownerKey");
+        if (
+          owner !== unknown &&
+          (typeof owner !== "string" ||
+            !owner.trim() ||
+            (typeof caller === "string" && owner !== caller))
+        )
+          errors.add(
+            "Match the counted catalog owner to the checkout ownerKey",
+          );
+      }
+    }
+  }
   function raw(key: string) {
     if (
       call.reserialized?.(key) ||
@@ -884,6 +939,11 @@ export function inspectPayments(
           errors.add("Enable allowRecovery on the operator service");
         stringValue(get("operatorId"), "operatorId", 160);
         text("expectedReference");
+        if (has("expectedInventoryOrderId")) {
+          text("expectedInventoryOrderId");
+          if (version && Bun.semver.satisfies(version, "<0.40.1-beta.70"))
+            errors.add("Upgrade Commerce for inventory review recovery");
+        }
       }
       break;
     }
@@ -1167,6 +1227,7 @@ export function inspectPayments(
           errors.add("Enable storefront payments before checkout");
       }
       required("storefront");
+      countedStock(api === "createStorefrontCheckout" ? "input" : "lines");
       stable(get("idempotencyKey"), "idempotencyKey");
       endpoint("successUrl");
       endpoint("cancelUrl");
@@ -1201,6 +1262,18 @@ export function inspectPayments(
       if (management === true && !has("storeWebhookSigningSecret"))
         warnings.add(
           "Provide storeWebhookSigningSecret before registering endpoints",
+        );
+      limit("inventoryHoldMs");
+      const hold = get("inventoryHoldMs");
+      if (typeof hold === "number" && hold > 86_400_000)
+        errors.add("Limit inventoryHoldMs to 86400000 milliseconds");
+      if (
+        has("inventoryHoldMs") &&
+        version &&
+        Bun.semver.satisfies(version, "<0.40.1-beta.70")
+      )
+        errors.add(
+          "Migrate the reservation table and upgrade Commerce for inventoryHoldMs",
         );
       limit("webhookReconciliationIntervalMs");
       limit("webhookReconciliationLeaseMs");

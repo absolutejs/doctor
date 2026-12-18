@@ -113,7 +113,17 @@ function resolve(input: NodePath, graph?: Graph, options = false): Target {
     if (
       !binding ||
       binding.constantViolations.length ||
-      (options && binding.references !== 1)
+      // Repetition inside a single array does not expose a mutable setup
+      // object elsewhere. Each position still contributes to cart demand.
+      (options &&
+        binding.references !== 1 &&
+        !(
+          path.parentPath?.isArrayExpression() &&
+          binding.referencePaths.length === binding.references &&
+          binding.referencePaths.every(
+            (ref) => ref.parentPath?.node === path.parentPath?.node,
+          )
+        ))
     )
       return;
     const spec = binding.path;
@@ -259,6 +269,7 @@ export type Reference = {
 };
 export type Factory = Reference | typeof absent | typeof unknown;
 export type SourceMember = {
+  items?(key: string): SourceMember[] | undefined;
   list?(key: string): ReturnType<typeof literal>[] | undefined;
   name?: string;
   literal: (key: string) => ReturnType<typeof literal>;
@@ -309,6 +320,7 @@ function members(
     result.push({
       name,
       literal: (key) => literal(at(key)),
+      items: (key) => members(at(key), "list", graph),
       list: (key) =>
         members(at(key), "list", graph)?.map((item) => item.literal("$self")),
       callback: (key) => callable(at(key)),

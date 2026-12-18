@@ -240,3 +240,30 @@ test("fulfillment checks require the correct installation, worker and receipt co
     ).status,
   ).toBe("warn");
 });
+
+test("inventory checks apply to selected deny variants and bounded holds", () => {
+  for (const hold of ["0", "86400001", "0.5"]) {
+    expect(
+      scan(
+        "commerce/drizzle",
+        "createStorefrontPaymentService",
+        "{db,paymentFor:load,credentialAvailable:auth,inventoryHoldMs:" +
+          hold +
+          "}",
+      ).detail,
+    ).toContain("inventoryHoldMs");
+  }
+  const input =
+    '{input:[{listingId:"l",variantId:"PRIVATE_MARKER",quantity:1}],storefront:{listings:[{listing:{id:"l"},variants:[{id:"PRIVATE_MARKER",inventoryPolicy:"deny",inventoryQuantity:0}]}]},successUrl:success,cancelUrl:cancel,idempotencyKey:key}';
+  const direct = scan("commerce", "createStorefrontCheckout", input);
+  expect(direct.status).toBe("fail");
+  expect(direct.detail).toContain("reservations");
+  for (const policy of ["external", "continue"])
+    expect(
+      scan(
+        "commerce",
+        "createStorefrontCheckout",
+        input.replace("deny", policy),
+      ).detail,
+    ).not.toContain("inventory");
+});

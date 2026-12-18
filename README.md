@@ -562,4 +562,6 @@ Run `absolute-doctor --observability --production` to compare managed browser an
 
 Run `absolute-doctor --commerce --evidence reconciliation.json` to review a recent [checkout audit](docs/payments-review.md#reconcile-existing-checkouts). Doctor 0.35 supports NMI and Stripe settlement readers. Recovery requires a separate authorized application operation.
 
+Doctor 0.37 checks [inventory reservations](docs/inventory-review.md) for counted variants. Checkout evidence reports paid orders waiting for stock.
+
 Run `absolute-doctor --commerce --evidence fulfillment.json` to review a recent [fulfillment audit](docs/fulfillment-review.md). Doctor 0.36 also checks CustomCat, Dubow, EasyPost and procurement recovery.

@@ -256,6 +256,7 @@ export function evidence(
           "missing_order",
           "unpaid_order",
           "missing_job",
+          "inventory_review",
           "duplicate_risk",
           "reversed",
           "conflict",
@@ -271,6 +272,13 @@ export function evidence(
     const issues = allowed
       .slice(fulfillment ? 2 : 3)
       .filter((key) => Object.hasOwn(counts, key));
+    if (issues.includes("inventory_review"))
+      return check(
+        "fail",
+        "Paid orders await inventory review. Verify payment and restock before explicit recovery with expectedInventoryOrderId, or refund. Review all findings (" +
+          issues.join(", ") +
+          ").",
+      );
     if (issues.length)
       return check(
         "fail",

@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.68",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.70",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
     "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
     "drizzle-orm": "1.0.0-rc.6",
@@ -13,7 +13,7 @@ withConsumer(
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -25,6 +25,9 @@ nmi.chargeNewCard({amountCents:1.5,cardNumber:"PRIVATE_MARKER",customerVaultId:"
 nmi.refundTransaction({transactionId:"..",amountCents:0})
 nmi.voidTransaction("id")
 verify(JSON.stringify(body),signature,"PRIVATE_MARKER")
+const worker=payments({db,enabled:true,paymentFor:load,credentialAvailable:auth,inventoryHoldMs:86400001})
+const line={listingId:"listing",variantId:"PRIVATE_MARKER",quantity:2}
+worker.checkout({ownerKey:"a",installationId:"a",orderAccessToken:token,lines:[line,line],storefront:{catalog:{ownerKey:"a"},listings:[{listing:{id:"listing"},variants:[{id:"PRIVATE_MARKER",inventoryPolicy:"deny",inventoryQuantity:3}]}]},successUrl:ok,cancelUrl:cancel,idempotencyKey:key})
 const audit=review({db,readerFor:load})
 audit.audit({ownerKey:"shop",installationId:"i",limit:51})
 audit.recover({ownerKey:"shop",installationId:"i",checkoutIntentId:"order"})
@@ -37,6 +40,8 @@ stripe.readSettlement("")
       1,
     );
     for (const [name, part] of [
+      ["createStorefrontPaymentService", "inventoryHoldMs"],
+      ["createStorefrontPaymentService.checkout", "Combined cart quantity"],
       ["createNmiPayment", "HTTPS"],
       ["createNmiPayment.readSettlement", "queryKey"],
       ["createNmiPayment.chargeNewCard", "amountCents"],
@@ -112,6 +117,7 @@ verify(raw,signature,secret)
       "missing_order",
       "unpaid_order",
       "missing_job",
+      "inventory_review",
       "duplicate_risk",
       "reversed",
       "unavailable",
