@@ -7,3 +7,17 @@ Before upgrading, stop email writers, install the two membership tables and thei
 Use the installation-specific reader to run `auditMemberships(db, { ownerKey }, services)` privately. Save only the returned evidence object, then run `absolute doctor --commerce --evidence memberships.json` within one minute. No customer, subscription, order or invoice identifiers belong in the file. A conflict requires private review. Empty or paged results cannot demonstrate complete coverage. Follow each cursor in the host application. Check unassigned legacy rows separately.
 
 Reconcile missing events from fresh provider data. Retry pending allowances with syncMembershipCredit against the original Billing ledger. Check operation receipts separately if ledger data was restored or edited. A successful report only confirms agreement with the provider and recorded delivery state.
+
+## Published verification
+
+The membership scenario passed six consecutive times with installed packages and eight concurrent PostgreSQL connections. The test used a separate PGlite Billing ledger, signed synthetic Stripe events and simulated subscription reads. No live payment was made. Checks covered explicit assignment, trial access, discounted periods, failed renewal grace, invoice reuse, concurrent duplicates, delivery failure and retry, and a signed stale update after cancellation. Doctor rejected the pending delivery report and accepted the reconciled aggregate.
+
+The framework build passed the unit, browser and stylesheet checks. The two scaffold checks skipped in the isolated archive passed with the scaffold checkout supplied. A separate fresh application ran from its copied executable. Local framework and docs builds were signed with a temporary local key. The npm publisher built independently. The following registry tarballs matched their CI artifacts byte for byte.
+
+| Release                        | npm SHA-256                                                        |
+| ------------------------------ | ------------------------------------------------------------------ |
+| billing 0.21.0                 | `6226db77222dbf9824a711289b76a3b385cd53f20706f7f29af9263d62ade981` |
+| commerce 0.40.1-beta.77        | `d5e9f66da921fe7c2a2a17c394032b50133e83efd4274dc1f73b348c3c08cc08` |
+| commerce-stripe 0.25.1-beta.20 | `dfaf4415101dd8cea95c064669a71ae21a0e0ea464e250bb1d26541fc0a97527` |
+| doctor 0.43.0                  | `e7757a42dc1a056341e0daf59a7bd76c6bf4a107d78f46284d570a6de8d16e59` |
+| absolute 0.20.0-beta.563       | `496b6e4d4948b83d05e6c3f93997f86cde023d18ed1caadd408e6932c73ac7f5` |
