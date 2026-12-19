@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.72",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.73",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
     "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
     "drizzle-orm": "1.0.0-rc.6",
@@ -13,7 +13,7 @@ withConsumer(
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -25,6 +25,11 @@ nmi.chargeNewCard({amountCents:1.5,cardNumber:"PRIVATE_MARKER",customerVaultId:"
 nmi.refundTransaction({transactionId:"..",amountCents:0})
 nmi.voidTransaction("id")
 verify(JSON.stringify(body),signature,"PRIVATE_MARKER")
+ensureLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",referralCode:"ABC",referredBy:"abc"})
+redeemLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",points:-1,creditCents:5})
+resolveLoyaltyReview(db,{resolution:"auto"})
+spendLoyaltyPoints(db,"PRIVATE_MARKER",5)
+auditLoyalty(db,{ownerKey:"a",limit:51})
 redeemGiftCard(db,"PRIVATE_MARKER",200)
 assignGiftCard(db,{code:"PRIVATE_MARKER",ownerKey:"shop",currency:"usd",expectedBalanceCents:5})
 auditGiftCards(db,{ownerKey:"shop",limit:51})
@@ -45,6 +50,11 @@ stripe.readSettlement("")
       1,
     );
     for (const [name, part] of [
+      ["ensureLoyalty", "self-referral"],
+      ["redeemLoyalty", "points"],
+      ["spendLoyaltyPoints", "legacy"],
+      ["resolveLoyaltyReview", "waive"],
+      ["auditLoyalty", "50"],
       ["redeemGiftCard", "scoped options"],
       ["assignGiftCard", "uppercase"],
       ["auditGiftCards", "50"],
@@ -124,43 +134,44 @@ verify(raw,signature,secret)
         JSON.stringify(result),
       );
     };
-    const cardEvidence = (change, status) => {
-      writeFileSync(
-        join(root, "page.json"),
-        JSON.stringify({
-          contract: 1,
-          package: "@absolutejs/commerce",
-          kind: "gift-card-reconciliation",
-          observedAt: Date.now(),
-          matched: 1,
-          conflicts: 0,
-          complete: true,
-          ...change,
-        }),
-      );
-      const rows = check(
-        "",
-        ["--commerce", "--evidence", "page.json"],
-        status === "fail" ? 1 : 0,
-      );
-      assert.equal(
-        rows.find((c) => c.id.endsWith("/evidence/gift-card-reconciliation"))
-          ?.status,
-        status,
-        JSON.stringify(rows),
-      );
-      assert(!JSON.stringify(rows).includes("PRIVATE_MARKER"));
-    };
-    cardEvidence({}, "ok");
-    cardEvidence({ matched: 0 }, "warn");
-    cardEvidence({ complete: false }, "warn");
-    for (const data of [
-      { conflicts: 1 },
-      { matched: 51 },
-      { observedAt: 0 },
-      { code: "PRIVATE_MARKER" },
-    ])
-      cardEvidence(data, "fail");
+    for (const kind of ["loyalty-reconciliation", "gift-card-reconciliation"]) {
+      const cardEvidence = (change, status) => {
+        writeFileSync(
+          join(root, "page.json"),
+          JSON.stringify({
+            contract: 1,
+            package: "@absolutejs/commerce",
+            kind,
+            observedAt: Date.now(),
+            matched: 1,
+            conflicts: 0,
+            complete: true,
+            ...change,
+          }),
+        );
+        const rows = check(
+          "",
+          ["--commerce", "--evidence", "page.json"],
+          status === "fail" ? 1 : 0,
+        );
+        assert.equal(
+          rows.find((c) => c.id.endsWith("/evidence/" + kind))?.status,
+          status,
+          JSON.stringify(rows),
+        );
+        assert(!JSON.stringify(rows).includes("PRIVATE_MARKER"));
+      };
+      cardEvidence({}, "ok");
+      cardEvidence({ matched: 0 }, "warn");
+      cardEvidence({ complete: false }, "warn");
+      for (const data of [
+        { conflicts: 1 },
+        { matched: 51 },
+        { observedAt: 0 },
+        { code: "PRIVATE_MARKER" },
+      ])
+        cardEvidence(data, "fail");
+    }
     evidence({}, "ok");
     for (const key of [
       "stalled",

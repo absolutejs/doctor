@@ -53,6 +53,18 @@ const sources: [string, string[]][] = [
   [
     "commerce/drizzle",
     [
+      "ensureLoyalty",
+      "assignLoyalty",
+      "getLoyalty",
+      "listLoyalty",
+      "redeemLoyalty",
+      "auditLoyalty",
+      "reviewLoyalty",
+      "resolveLoyaltyReview",
+      "addLoyaltyPoints",
+      "spendLoyaltyPoints",
+      "setReferredBy",
+      "getLoyaltyByReferralCode",
       "issueGiftCard",
       "assignGiftCard",
       "getGiftCard",
@@ -174,6 +186,18 @@ const methods = new Map<string, Record<string, number>>([
   ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
 ]);
 const positional = new Map([
+  ["ensureLoyalty", 1],
+  ["assignLoyalty", 1],
+  ["getLoyalty", 1],
+  ["listLoyalty", 1],
+  ["redeemLoyalty", 1],
+  ["auditLoyalty", 1],
+  ["reviewLoyalty", 1],
+  ["resolveLoyaltyReview", 1],
+  ["addLoyaltyPoints", 1],
+  ["spendLoyaltyPoints", 1],
+  ["setReferredBy", 1],
+  ["getLoyaltyByReferralCode", 1],
   ["issueGiftCard", 1],
   ["assignGiftCard", 1],
   ["getGiftCard", 1],
@@ -1313,6 +1337,77 @@ export function inspectPayments(
       stringValue(arg(2), "expectedId");
       quote();
       break;
+    case "setReferredBy":
+    case "getLoyaltyByReferralCode":
+    case "addLoyaltyPoints":
+    case "spendLoyaltyPoints":
+      errors.add(
+        "Replace legacy loyalty helpers with scoped enrollment, checkout rewards and atomic redeemLoyalty in Commerce beta.73",
+      );
+      break;
+    case "ensureLoyalty":
+    case "assignLoyalty":
+    case "getLoyalty":
+    case "listLoyalty":
+    case "redeemLoyalty":
+    case "auditLoyalty":
+    case "reviewLoyalty":
+    case "resolveLoyaltyReview": {
+      if (version && Bun.semver.satisfies(version, "<0.40.1-beta.73"))
+        errors.add(
+          "Upgrade to Commerce beta.73 and migrate legacy loyalty balances",
+        );
+      if (get("$self") !== unknown || call.isArray?.("$self"))
+        errors.add("Use scoped options after db");
+      stringValue(get("ownerKey"), "ownerKey", 160);
+      if (api === "auditLoyalty" || api === "reviewLoyalty") {
+        limitTo(get("limit"), 50);
+        break;
+      }
+      text("currency");
+      const currency = get("currency");
+      if (typeof currency === "string" && !/^[A-Z]{3}$/.test(currency))
+        errors.add("Use an uppercase three-letter currency");
+      if (api === "listLoyalty") {
+        limitTo(get("limit"), 100);
+        break;
+      }
+      stringValue(get("customerId"), "customerId", 200);
+      if (api === "ensureLoyalty" || api === "assignLoyalty") {
+        stringValue(get("referralCode"), "referralCode", 20);
+        if (api === "assignLoyalty") {
+          stringValue(get("legacyEmail"), "legacyEmail", 320);
+          giftCents("expectedPoints", 0);
+          if (supplied("referredBy"))
+            errors.add("Retire legacy referrals on migration");
+        } else if (supplied("referredBy")) {
+          const own = get("referralCode"),
+            ref = get("referredBy");
+          stringValue(ref, "referredBy", 20);
+          if (
+            typeof own === "string" &&
+            typeof ref === "string" &&
+            own.trim().toUpperCase() === ref.trim().toUpperCase()
+          )
+            errors.add("Reject self-referral");
+        }
+      }
+      if (api === "redeemLoyalty") {
+        giftCents("points");
+        giftCents("creditCents");
+        stable(get("idempotencyKey"), "idempotencyKey");
+      }
+      if (api === "resolveLoyaltyReview") {
+        text("reviewId");
+        stringValue(get("operatorId"), "operatorId", 160);
+        number("expectedShortfall");
+        const value = get("resolution");
+        if (value === unknown) pending.add("resolution");
+        else if (value !== "recover" && value !== "waive")
+          errors.add("Choose recover or waive after operator review");
+      }
+      break;
+    }
     case "issueGiftCard":
     case "assignGiftCard":
     case "getGiftCard":
@@ -1433,6 +1528,10 @@ export function inspectPayments(
           errors.add("Enable storefront payments before checkout");
       }
       required("storefront");
+      if (supplied("loyalty") || supplied("reward"))
+        errors.add(
+          "Keep loyalty outside the cart and pass verified rewards separately to the payment service",
+        );
       if (supplied("giftCards")) errors.add("Use one giftCard per checkout");
       if (supplied("giftCard")) {
         giftVersion();

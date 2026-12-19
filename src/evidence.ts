@@ -98,7 +98,8 @@ export function evidence(
     pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let giftCards = false,
+  let loyalty = false,
+    giftCards = false,
     fulfillment = false,
     delivery = false,
     fleet = false,
@@ -123,6 +124,7 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (loyalty) return ["loyalty-reconciliation", "Loyalty reconciliation"];
     if (giftCards)
       return ["gift-card-reconciliation", "Gift card reconciliation"];
     if (fulfillment)
@@ -184,6 +186,11 @@ export function evidence(
     )
       extra = data.kind;
   }
+  loyalty =
+    checkout &&
+    record(data) &&
+    data.kind === "loyalty-reconciliation" &&
+    w.loyaltyEvidence === data.kind;
   giftCards =
     checkout &&
     record(data) &&
@@ -208,7 +215,8 @@ export function evidence(
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!giftCards &&
+    (!loyalty &&
+      !giftCards &&
       !fulfillment &&
       !extra &&
       !delivery &&
@@ -237,7 +245,7 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
-  if (giftCards) {
+  if (giftCards || loyalty) {
     const { matched, conflicts, complete } = data;
     if (
       Object.keys(data).length !== 7 ||
@@ -250,16 +258,22 @@ export function evidence(
     if (conflicts)
       return check(
         "fail",
-        "Gift card balances or holds disagree with the ledger. Pause spending and review private findings.",
+        loyalty
+          ? "Review loyalty journal differences and outstanding refund shortfalls privately."
+          : "Gift card balances or holds disagree with the ledger. Pause spending and review private findings.",
       );
     if (!complete || !matched)
       return check(
         "warn",
-        "Empty or partial gift card audit. Review all pages.",
+        loyalty
+          ? "Empty or partial loyalty audit. Review all pages."
+          : "Empty or partial gift card audit. Review all pages.",
       );
     return check(
       "ok",
-      "Reported gift card balances agree with the ledger and holds.",
+      loyalty
+        ? "Reported loyalty balances agree with the journal and have no pending shortfalls."
+        : "Reported gift card balances agree with the ledger and holds.",
     );
   }
   if (checkout) {
