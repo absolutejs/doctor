@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check merchant discount rules, stacked codes, recovery authorization and orders blocked by discount capacity."
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.38.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check counted inventory holds, combined cart demand and payment reconciliation evidence for orders awaiting stock."
 				},
 				{

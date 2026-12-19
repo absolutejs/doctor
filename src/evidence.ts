@@ -257,6 +257,7 @@ export function evidence(
           "unpaid_order",
           "missing_job",
           "inventory_review",
+          "discount_review",
           "duplicate_risk",
           "reversed",
           "conflict",
@@ -272,6 +273,13 @@ export function evidence(
     const issues = allowed
       .slice(fulfillment ? 2 : 3)
       .filter((key) => Object.hasOwn(counts, key));
+    if (issues.includes("discount_review"))
+      return check(
+        "fail",
+        "Paid orders await discount review. Verify the original campaign, payment and available uses before recovery with expectedDiscountOrderId, or refund. Review all findings (" +
+          issues.join(", ") +
+          ").",
+      );
     if (issues.includes("inventory_review"))
       return check(
         "fail",

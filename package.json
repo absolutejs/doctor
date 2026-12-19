@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/doctor",
-  "version": "0.37.0",
+  "version": "0.38.0",
   "type": "module",
   "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
   "license": "BUSL-1.1",

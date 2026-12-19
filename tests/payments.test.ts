@@ -267,3 +267,31 @@ test("inventory checks apply to selected deny variants and bounded holds", () =>
       ).detail,
     ).not.toContain("inventory");
 });
+
+test("discount diagnostics keep codes private and reject ambiguous benefits", () => {
+  expect(
+    scan("commerce", "discountAmountCents", "{percentOff:25,amountOff:10},300")
+      .status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "commerce",
+      "discountAmountCents",
+      "{percentOff:25,amountOff:null},300",
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "commerce",
+      "isDiscountValid",
+      "{code:'PRIVATE_MARKER',percentOff:null,amountOff:10,usedCount:1,maxUses:1,expiresAt:10},10",
+    ).detail,
+  ).toContain("expired");
+  expect(
+    scan(
+      "commerce",
+      "createStorefrontCheckout",
+      "{discountCode:'PRIVATE_MARKER'}",
+    ).detail,
+  ).toContain("reserve discounts");
+});

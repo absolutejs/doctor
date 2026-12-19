@@ -46,7 +46,10 @@ const sources: [string, string[]][] = [
   ["billing/ledger", ["createUsageLedger"]],
   ["billing/provider-budget", ["createProviderBudget"]],
   ["billing/paid-work-policy", ["createPaidWorkPolicy"]],
-  ["commerce", ["createStorefrontCheckout"]],
+  [
+    "commerce",
+    ["createStorefrontCheckout", "discountAmountCents", "isDiscountValid"],
+  ],
   [
     "commerce/drizzle",
     [
@@ -431,6 +434,56 @@ export function inspectPayments(
           errors.add("Check " + key + " line " + field);
       }
     }
+  }
+  function supplied(key: string) {
+    const value = get(key);
+    return (
+      value !== absent &&
+      (value !== unknown ||
+        call
+          .members?.("$self", "registry")
+          ?.some((field) => field.name === key) ||
+        call.isArray?.(key) ||
+        call.objectLiteral?.(key))
+    );
+  }
+  function discountCheckout() {
+    if (
+      supplied("couponId") ||
+      supplied("discountCodes") ||
+      call.isArray?.("discountCode")
+    )
+      errors.add(
+        "Use one discountCode without provider coupons or stacked codes",
+      );
+    if (!supplied("discountCode")) return;
+    const code = get("discountCode");
+    stringValue(code, "discountCode", 60);
+    if (
+      typeof code === "string" &&
+      (code !== code.trim() || code.includes("\0"))
+    )
+      errors.add(
+        "Use an exact discountCode without padding or null characters",
+      );
+    if (api === "createStorefrontCheckout")
+      errors.add(
+        "Use createStorefrontPaymentService.checkout to reserve discounts",
+      );
+    if (version && Bun.semver.satisfies(version, "<0.40.1-beta.71"))
+      errors.add(
+        "Upgrade Commerce and migrate discount redemptions before using discountCode",
+      );
+    const owner = get("ownerKey"),
+      catalog = get("storefront.catalog.ownerKey");
+    if (
+      api !== "createStorefrontCheckout" &&
+      catalog !== unknown &&
+      (typeof catalog !== "string" ||
+        !catalog.trim() ||
+        (typeof owner === "string" && catalog !== owner))
+    )
+      errors.add("Match the discount catalog owner to ownerKey");
   }
   function countedStock(key: string) {
     const listings = call.members?.("storefront.listings", "list");
@@ -939,7 +992,14 @@ export function inspectPayments(
           errors.add("Enable allowRecovery on the operator service");
         stringValue(get("operatorId"), "operatorId", 160);
         text("expectedReference");
-        if (has("expectedInventoryOrderId")) {
+        if (supplied("expectedDiscountOrderId")) {
+          text("expectedDiscountOrderId");
+          if (supplied("expectedInventoryOrderId"))
+            errors.add("Review one hold at a time");
+          if (version && Bun.semver.satisfies(version, "<0.40.1-beta.71"))
+            errors.add("Upgrade Commerce for discount review recovery");
+        }
+        if (supplied("expectedInventoryOrderId")) {
           text("expectedInventoryOrderId");
           if (version && Bun.semver.satisfies(version, "<0.40.1-beta.70"))
             errors.add("Upgrade Commerce for inventory review recovery");
@@ -1214,6 +1274,54 @@ export function inspectPayments(
       stringValue(arg(2), "expectedId");
       quote();
       break;
+    case "discountAmountCents":
+    case "isDiscountValid": {
+      const amount = get("amountOff"),
+        percent = get("percentOff");
+      const percentage =
+        amount === null &&
+        typeof percent === "number" &&
+        Number.isSafeInteger(percent) &&
+        percent > 0 &&
+        percent <= 100;
+      const fixed =
+        percent === null &&
+        typeof amount === "number" &&
+        Number.isSafeInteger(amount) &&
+        amount > 0;
+      if (amount === unknown || percent === unknown)
+        pending.add("discount benefit");
+      else if (!percentage && !fixed)
+        errors.add(
+          "Set one positive integer benefit, percentOff up to 100 or amountOff in minor units, and set the other to null",
+        );
+      if (api === "discountAmountCents") {
+        const cents = arg(1);
+        if (cents === unknown) pending.add("subtotalCents");
+        else if (
+          typeof cents !== "number" ||
+          !Number.isSafeInteger(cents) ||
+          cents < 0
+        )
+          errors.add("Use a nonnegative integer subtotalCents");
+      } else {
+        const max = get("maxUses"),
+          used = get("usedCount");
+        if (max !== null && max !== unknown) number("maxUses");
+        number("usedCount", 0);
+        if (typeof max === "number" && typeof used === "number" && used >= max)
+          warnings.add("Discount capacity is exhausted");
+        const expiry = get("expiresAt"),
+          time = arg(1);
+        if (
+          typeof expiry === "number" &&
+          typeof time === "number" &&
+          time >= expiry
+        )
+          warnings.add("Discount expired at the supplied time");
+      }
+      break;
+    }
     case "createStorefrontCheckout":
     case "createStorefrontPaymentService.checkout":
       if (api === "createStorefrontCheckout") {
@@ -1227,6 +1335,7 @@ export function inspectPayments(
           errors.add("Enable storefront payments before checkout");
       }
       required("storefront");
+      discountCheckout();
       countedStock(api === "createStorefrontCheckout" ? "input" : "lines");
       stable(get("idempotencyKey"), "idempotencyKey");
       endpoint("successUrl");
