@@ -73,6 +73,7 @@ separately because those packages handle their own host checks.
 - **Agent** has a [stack, execution and tool review](agent-review.md).
 - **AI** has a [provider and request review](ai-review.md).
 - **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
+- **SLO** has a [release and incident decision review](slo-review.md).
 - **Reliability** has a [transaction and webhook recovery review](reliability-review.md).
 - **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).
 - **Deploy** has a [release and rollback review](deploy-review.md).

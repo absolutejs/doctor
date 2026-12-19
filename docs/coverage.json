@@ -3860,8 +3860,8 @@
   },
   {
     "name": "@absolutejs/slo",
-    "version": "0.1.2",
-    "integrity": "sha512-HUg+evi5gTDeVyUASR14uigmdaozpaIymMnlLGARaboTe6dfhCT3HuHOcHxDNjTnN77eg8Wk8dei3NZHselTsA==",
+    "version": "0.2.0",
+    "integrity": "sha512-6HfF8LkiD+eZcxOS/B67+XiHc7SS4kR6T0iQPf9+zKB7nSO0dK5NInFie+/2cyLTtUxZ9bQholEx8ikBze6aCA==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -3871,7 +3871,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
