@@ -3,19 +3,19 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  apns: "0.2.3",
-  "aws-end-user-messaging": "0.1.3",
-  fcm: "0.2.3",
-  infobip: "0.1.3",
-  postmark: "0.1.3",
-  "push-postgres": "0.2.2",
-  resend: "0.8.1",
-  sinch: "0.3.3",
-  smsboosting: "0.1.2",
-  telnyx: "0.3.3",
-  twilio: "0.7.4",
-  vonage: "0.2.3",
-  "whatsapp-cloud": "0.1.2",
+  apns: "0.2.4",
+  "aws-end-user-messaging": "0.2.0",
+  fcm: "0.2.4",
+  infobip: "0.2.0",
+  postmark: "0.1.4",
+  "push-postgres": "0.3.0",
+  resend: "0.8.2",
+  sinch: "0.4.0",
+  smsboosting: "0.2.0",
+  telnyx: "0.4.0",
+  twilio: "0.7.5",
+  vonage: "0.3.0",
+  "whatsapp-cloud": "0.1.3",
 };
 const names = {
   apns: ["createApnsAdapter"],
@@ -66,7 +66,7 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.9.6"),
+    "@absolutejs/dispatch": spec("dispatch", "0.10.0"),
   },
   ({ root, check, run }) => {
     const prefix =

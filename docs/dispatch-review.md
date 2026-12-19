@@ -1,7 +1,7 @@
 # Messaging and notifications
 
 Use `absolute-doctor --dispatch --production` or `absolute doctor --dispatch --production`.
-Dispatch 0.9.6 advertises both host factories. Doctor 0.26 reads source without
+Dispatch 0.10.0 advertises both host factories. Doctor 0.26 reads source without
 loading your app or calling a provider. Use a focused selector such as
 `--dispatch-twilio` for a single dependency. The consumer test exercises 16
 factories across 13 adapter packages, including both PostgreSQL stores and the
@@ -24,7 +24,7 @@ createDispatcher({ messaging });
 A missing primary, an empty backup list or a blank idempotency scope fails.
 For keyed failover, share one durable operation store across workers. Only
 fail over on an explicit provider decline. Never automatically replay an
-uncertain send. Use Reliability 0.1.3 or later for atomic first claims.
+uncertain send. Use Reliability 0.2 for atomic first claims. See the [recovery review](reliability-review.md) for scoped inbox migration, execution fencing and reviewed replay.
 Give push fanout a durable claim store and stable keys. A failed receipt write
 after acceptance now returns an indeterminate outcome without sending again.
 
