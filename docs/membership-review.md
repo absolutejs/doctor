@@ -4,7 +4,18 @@
 
 Apply the [self-service migration](https://github.com/absolutejs/commerce#membership-self-service-in-beta82). Keep session verification, plan selection and operator authorization on the server. Never include SetupIntent secrets or customer action records in Doctor evidence. Inspect pendingAction privately when a worker repeatedly flags a membership. Recheck the provider and resume the original operation through retryPending. A payment conflict can block cancellation while still allowing the customer to replace a failed card.
 
-The [Stripe sandbox tests](https://github.com/absolutejs/commerce-adapters/blob/578882d/stripe/scripts/renewal-clock.ts) verified SetupIntent ownership and subscription-specific card replacement, period-end cancellation, undo and immediate cancellation. After a decline the subscription-specific replacement succeeded on Stripe retry two with the customer default unchanged. The embedded helper was checked with Stripe.js 10.5.1 types. A Chromium test using a simulated component verified retry after a lost server response, DOM cleanup and removal of redirect secrets. A separate test in Chromium mounted Stripe’s hosted sandbox Payment Element and entered test card details. Confirmation timed out and the SetupIntent remained in requires_payment_method. All test clocks and catalog fixtures were cleaned up. Before enabling customer traffic, complete an interactive test on the application’s HTTPS return route, including authentication, redirect recovery, the final subscription default and an unchanged customer default. Never treat a browser callback alone as proof of setup.
+The [Stripe sandbox tests](https://github.com/absolutejs/commerce-adapters/blob/578882d/stripe/scripts/renewal-clock.ts) verified SetupIntent ownership and subscription-specific card replacement, period-end cancellation, undo and immediate cancellation. After a decline the subscription-specific replacement succeeded on Stripe retry two with the customer default unchanged. The embedded helper was checked with Stripe.js 10.5.1 types.
+
+### Hosted Payment Element
+
+The [Chromium regression suite](https://github.com/absolutejs/commerce-adapters/tree/8e12ada5ba27425f958f93940a989795bc77e8fb/stripe/scripts/browser) passed twice with the published packages below. The earlier timeout occurred before the test page dispatched its Save handler. The fixture keeps Save clear of the resizing payment form and checks that submission starts.
+
+- A Stripe test decline left the subscription unchanged. Retrying the same setup succeeded.
+- The fixture dropped the response after Commerce applied the change. Reloading the page recovered the same card through the original action.
+- The browser completed Stripe’s test 3D Secure challenge. The test explicitly requested a full redirect and verified the action ID, successful return and removal of setup parameters before calling Commerce.
+- Server checks confirmed the successful SetupIntent, the selected subscription’s default card, an unchanged customer default and an unchanged second subscription. Cleanup removed test clocks and archived catalog fixtures.
+
+Run this opt-in suite with a dedicated Stripe sandbox. It uses a loopback page, Playwright bindings to the real Commerce service and a disposable PGlite database. Verify your application’s own HTTPS origin, login session and return route separately. Never grant access from a browser callback alone.
 
 The published npm packages matched their GitHub Actions tarballs byte for byte. The installed self-service database scenario passed six times using eight PostgreSQL connections.
 
