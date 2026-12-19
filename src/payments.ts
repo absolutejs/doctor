@@ -55,6 +55,15 @@ const sources: [string, string[]][] = [
     [
       "createStorefrontAftercareEvidenceService",
       "createStorefrontAftercareService",
+      "bindMembership",
+      "getMembership",
+      "auditMemberships",
+      "reconcileMembership",
+      "syncMembershipCredit",
+      "reconcileMembershipEvent",
+      "upsertMembership",
+      "listMemberships",
+      "setMembershipStatus",
       "ensureLoyalty",
       "assignLoyalty",
       "getLoyalty",
@@ -193,6 +202,7 @@ const methods = new Map<string, Record<string, number>>([
   [
     "createStripePayment",
     {
+      readSubscription: 0,
       readDispute: 0,
       readSettlement: 0,
       createCheckout: 0,
@@ -205,6 +215,15 @@ const methods = new Map<string, Record<string, number>>([
   ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
 ]);
 const positional = new Map([
+  ["bindMembership", 1],
+  ["getMembership", 1],
+  ["auditMemberships", 1],
+  ["reconcileMembership", 1],
+  ["syncMembershipCredit", 1],
+  ["reconcileMembershipEvent", 1],
+  ["upsertMembership", 1],
+  ["listMemberships", 1],
+  ["setMembershipStatus", 1],
   ["ensureLoyalty", 1],
   ["assignLoyalty", 1],
   ["getLoyalty", 1],
@@ -1031,6 +1050,15 @@ export function inspectPayments(
       nmiFeatures("void");
       transactionId(arg(0));
       break;
+    case "createStripePayment.readSubscription": {
+      const id = arg(0);
+      stringValue(id, "Stripe subscription ID");
+      if (typeof id === "string" && !/^sub_[a-zA-Z0-9]+$/.test(id))
+        errors.add("Check the Stripe subscription ID");
+      if (version && Bun.semver.satisfies(version, "<0.25.1-beta.20"))
+        errors.add("Upgrade Commerce Stripe for live subscription reads");
+      break;
+    }
     case "createStripePayment.readDispute": {
       const id = arg(0);
       stringValue(id, "Stripe dispute ID");
@@ -1373,6 +1401,55 @@ export function inspectPayments(
         "Replace legacy loyalty helpers with scoped enrollment, checkout rewards and atomic redeemLoyalty in Commerce beta.73",
       );
       break;
+    case "upsertMembership":
+    case "listMemberships":
+    case "setMembershipStatus":
+      errors.add(
+        "Migrate email memberships explicitly with bindMembership and reconcileMembership",
+      );
+      break;
+    case "bindMembership":
+    case "auditMemberships":
+    case "getMembership":
+    case "syncMembershipCredit":
+    case "reconcileMembershipEvent":
+    case "reconcileMembership": {
+      if (version && Bun.semver.satisfies(version, "<0.40.1-beta.77"))
+        errors.add(
+          "Upgrade to Commerce beta.77 and migrate legacy memberships",
+        );
+      if (get("$self") !== unknown || call.isArray?.("$self"))
+        errors.add("Use scoped membership options after db");
+      stringValue(get("ownerKey"), "ownerKey", 160);
+      if (api === "auditMemberships") {
+        limitTo(get("limit"), 50);
+        break;
+      }
+      text("installationId");
+      if (api === "reconcileMembershipEvent") {
+        text("provider");
+        break;
+      }
+      text("customerId");
+      text("planId");
+      if (api === "bindMembership") {
+        for (const field of [
+          "subscriptionId",
+          "priceId",
+          "provider",
+          "providerCustomerId",
+        ])
+          text(field);
+        if (has("allowance")) number("allowance", 0);
+        if (has("graceMs")) {
+          number("graceMs", 0);
+          const grace = get("graceMs");
+          if (typeof grace === "number" && grace > 31536000000)
+            errors.add("Limit graceMs to 365 days");
+        }
+      }
+      break;
+    }
     case "ensureLoyalty":
     case "assignLoyalty":
     case "getLoyalty":

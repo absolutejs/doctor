@@ -5,15 +5,15 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.76",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.77",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.19",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.20",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {createStorefrontAftercareEvidenceService,createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {bindMembership,auditMemberships,createStorefrontAftercareEvidenceService,createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -30,6 +30,8 @@ care.openCustomerCase({ownerKey:"a",checkoutIntentId:"b",accessToken:"PRIVATE_MA
 care.inspectReturn({ownerKey:"a",caseId:"b",operatorId:"ops",lines:[{lineIndex:0,restock:"no"}]})
 care.completeExchange({ownerKey:"a",caseId:"b",operatorId:"ops",replacementReference:"ref",paymentId:"PRIVATE_MARKER"})
 care.reviewDispute({ownerKey:"a",caseId:"PRIVATE_MARKER",operatorId:"ops",expectedAmountCents:200,expectedStatus:"won",netLossCents:1})
+bindMembership(db,{ownerKey:"a",customerId:"PRIVATE_MARKER",graceMs:-1})
+auditMemberships(db,{ownerKey:"a",limit:55})
 care.auditDisputes({ownerKey:"shop",limit:51})
 const proof=createStorefrontAftercareEvidenceService({db,inspectAttachment,removeAttachment,submitEvidence,deadlineWindowMs:0})
 proof.queueEvidence({ownerKey:"a",caseId:"PRIVATE_MARKER",evidence:{},attachmentIds:[],submit:true,idempotencyKey:key})
@@ -67,6 +69,8 @@ stripe.readSettlement("")
         "readExchangePayment",
       ],
       ["createStorefrontAftercareService.auditReturns", "50"],
+      ["bindMembership", "planId"],
+      ["auditMemberships", "50"],
       ["createStorefrontAftercareService.reviewDispute", "readDispute"],
       ["createStorefrontAftercareService.reviewDispute", "netLossCents"],
       ["createStorefrontAftercareService.auditDisputes", "50"],
@@ -161,6 +165,7 @@ verify(raw,signature,secret)
       );
     };
     for (const kind of [
+      "membership-reconciliation",
       "dispute-reconciliation",
       "return-reconciliation",
       "loyalty-reconciliation",

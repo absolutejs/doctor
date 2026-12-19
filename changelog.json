@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Inspect Commerce subscription wiring and entitlement reports."
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.43.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Inspect Commerce dispute review, evidence deadlines and redacted audit findings."
 				}
 			],

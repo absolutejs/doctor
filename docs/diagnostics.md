@@ -118,3 +118,5 @@ missing prerequisite, a working case, an unrelated app and metadata-only mode.
 Check the actual packed export in a new project. A valid manifest establishes
 discovery only. Runtime wiring, provider availability and service reachability
 are separate results.
+
+See [membership reconciliation](membership-review.md) for subscription scope checks and private provider audits.
