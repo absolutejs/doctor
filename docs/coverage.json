@@ -2861,8 +2861,8 @@
   },
   {
     "name": "@absolutejs/logs",
-    "version": "0.2.3",
-    "integrity": "sha512-OZECyyg3FYFhj4zBII1TxmyJqj2LlzWG3ujxiBXkUDTOrWYn+qerUmNUdZPBOnLHw4nYq3fcZ8xo5u2OdyBnhQ==",
+    "version": "0.3.0",
+    "integrity": "sha512-eaaDJwnZ8dJbbFezEu/+A/je0aiuzVwogl6D/wBmezha55fS2ughV9Rg40Ab+F2jqnfl3BAIx62xIfmWxgwW8w==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -2873,14 +2873,9 @@
     "slots": [
       "sink"
     ],
-    "implementations": 3,
-    "provider": null,
-    "source": [
-      "consoleJsonSink()",
-      "consolePrettySink()",
-      "createLogger.sink",
-      "rotatingFileSink()"
-    ]
+    "implementations": 4,
+    "provider": 1,
+    "source": []
   },
   {
     "name": "@absolutejs/machines-bridge",
