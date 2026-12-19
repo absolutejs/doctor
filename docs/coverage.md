@@ -64,7 +64,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | auth-twilio | 0.4.2 | peers 2, env 3, factories 1 | createTwilioVerificationProvider() | — |
 | autoscaler | 0.2.4 | manifest | — | — |
 | beacon | 0.7.0-beta.46 | peers 1 | createBeacon(), initBeacon() | — |
-| billing | 0.21.0 | peers 1, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), createCreditAccountLedger(), createPaidWorkPolicy(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt() | — |
+| billing | 0.22.0 | peers 1, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), createCreditAccountLedger(), createPaidWorkPolicy(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt() | — |
 | blob | 0.8.0 | peers 4, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
 | browser-session | 0.2.3 | manifest | — | — |
@@ -76,7 +76,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | chat-slack | 0.1.3 | peers 1 | — | — |
 | cli | 0.3.0-beta.4 | peers 7 | — | — |
 | collectibles | 0.1.4 | manifest | — | — |
-| commerce | 0.40.1-beta.77 | peers 5, services 1, slots 3 | addLoyaltyPoints(), assignGiftCard(), assignLoyalty(), auditGiftCards(), auditLoyalty(), auditMemberships(), bindMembership(), createEasyPostProvider.shipping, createResendEmailProvider.email, createStorefrontAftercareEvidenceService(), createStorefrontAftercareService(), createStorefrontCheckout(), createStorefrontCheckout.payment, createStorefrontFulfillmentService(), createStorefrontOrderService(), createStorefrontPaymentReconciliation(), createStorefrontPaymentService(), createStripePayment.payment, discountAmountCents(), ensureLoyalty(), getGiftCard(), getLoyalty(), getLoyaltyByReferralCode(), getMembership(), isDiscountValid(), issueGiftCard(), listLoyalty(), listMemberships(), reconcileMembership(), reconcileMembershipEvent(), redeemGiftCard(), redeemLoyalty(), resolveLoyaltyReview(), reviewLoyalty(), setMembershipStatus(), setReferredBy(), spendLoyaltyPoints(), syncMembershipCredit(), upsertMembership() | — |
+| commerce | 0.40.1-beta.78 | peers 5, services 1, slots 3 | addLoyaltyPoints(), assignGiftCard(), assignLoyalty(), auditGiftCards(), auditLoyalty(), auditMemberships(), bindMembership(), createEasyPostProvider.shipping, createResendEmailProvider.email, createStorefrontAftercareEvidenceService(), createStorefrontAftercareService(), createStorefrontCheckout(), createStorefrontCheckout.payment, createStorefrontFulfillmentService(), createStorefrontOrderService(), createStorefrontPaymentReconciliation(), createStorefrontPaymentService(), createStripePayment.payment, discountAmountCents(), ensureLoyalty(), getGiftCard(), getLoyalty(), getLoyaltyByReferralCode(), getMembership(), isDiscountValid(), issueGiftCard(), listLoyalty(), listMemberships(), reconcileMembership(), reconcileMembershipEvent(), redeemGiftCard(), redeemLoyalty(), resolveLoyaltyReview(), reviewLoyalty(), setMembershipStatus(), setReferredBy(), spendLoyaltyPoints(), syncMembershipCredit(), upsertMembership() | — |
 | commerce-barcode-adapter-browser | 0.1.1 | peers 2, factories 1 | createBrowserPrintAdapter() | — |
 | commerce-barcode-adapter-zpl | 0.1.1 | peers 1, factories 1 | createZplPrintAdapter() | — |
 | commerce-barcodes | 0.1.1 | slots 1 | createBrowserPrintAdapter.printer, createZplPrintAdapter.printer | — |
@@ -93,7 +93,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | commerce-resend | 0.19.19-beta.6 | peers 1, env 1, factories 1 | createResendEmailProvider() | — |
 | commerce-square | 0.1.0-beta.3 | peers 1, env 2, factories 1 | createSquareOAuth(), createSquareTerminal(), refreshingAccessToken() | — |
 | commerce-stores | 0.4.0-beta.5 | peers 1 | — | — |
-| commerce-stripe | 0.25.1-beta.20 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
+| commerce-stripe | 0.25.1-beta.21 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
 | commerce-wishes | 0.2.0-beta.2 | peers 1 | — | — |
 | compliance | 0.7.2 | peers 1 | — | — |
 | compute | 0.12.2 | Bun, peers 1 | — | v1 |

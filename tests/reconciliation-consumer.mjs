@@ -5,9 +5,9 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.77",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.78",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.20",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.21",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
@@ -242,8 +242,11 @@ verify(raw,signature,secret)
       `
 import assert from "node:assert/strict"
 import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentReconciliation} from "@absolutejs/commerce/drizzle"
+import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange} from "@absolutejs/commerce/drizzle"
+for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange]) assert.equal(typeof fn,"function")
 import {createStripePayment} from "@absolutejs/commerce-stripe"
+const planAdapter=createStripePayment({secretKey:"local",webhookSecret:"local"})
+for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange]) assert.equal(typeof fn,"function")
 assert.equal(typeof createStorefrontPaymentReconciliation,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readDispute,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readSettlement,"function")

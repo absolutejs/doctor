@@ -21,3 +21,17 @@ The framework build passed the unit, browser and stylesheet checks. The two scaf
 | commerce-stripe 0.25.1-beta.20 | `dfaf4415101dd8cea95c064669a71ae21a0e0ea464e250bb1d26541fc0a97527` |
 | doctor 0.43.0                  | `e7757a42dc1a056341e0daf59a7bd76c6bf4a107d78f46284d570a6de8d16e59` |
 | absolute 0.20.0-beta.563       | `496b6e4d4948b83d05e6c3f93997f86cde023d18ed1caadd408e6932c73ac7f5` |
+
+## Changing plans with Commerce beta.78
+
+Apply the commerce_membership_changes migration before starting workers. Use Stripe beta.21 and Billing 0.22. The [plan change guide](https://github.com/absolutejs/commerce#migrating-plan-changes-in-beta78) covers server-side price selection and customer confirmation. The existing membership evidence format also reports uncertain submissions, missing scheduled changes when the provider supplies a schedule ID, and overdue transitions. Static source checks cannot verify what the customer approved.
+
+Keep quote and invoice IDs private. Investigate an ambiguous confirmation with reviewMembershipChange and the original installation. An approved quote, a schedule and a submitted invoice each need live payment reconciliation before the plan changes. Retry pending credits on the original ledger account using the verified plan scope. A paid upgrade from 100 to 151 halfway through a period adds 25 credits. If the account had spent 20 and reserved 30, the available period balance becomes 75.
+
+The installed plan change scenario passed six runs across eight PostgreSQL connections with a separate PGlite ledger. It checked concurrent confirmations, quote mismatch, timeout recovery, expiry, failed renewal grace, scheduled renewal and the balance example above. The CLI rejected the uncertain submission aggregate and accepted the reconciled aggregate. An installed Stripe adapter with a simulated transport recovered a lost upgrade response with one provider write. No customer was charged. These npm tarballs matched their respective publisher artifacts byte for byte.
+
+| Release                        | npm SHA-256                                                        |
+| ------------------------------ | ------------------------------------------------------------------ |
+| billing 0.22.0                 | `bc29c3f0a434a0b40cdb68da4479cc1cec6813de78aa16fcabdfcb555d1d288a` |
+| commerce 0.40.1-beta.78        | `cfe4449dcada7d759def21315d2c830c88ac657a4d5f00716369a8a1736333cf` |
+| commerce-stripe 0.25.1-beta.21 | `5fe87b3d4b5bf9938b31f2ae2637744da58ca193ffad48ab33313a51bfc180f9` |
