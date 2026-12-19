@@ -1394,8 +1394,8 @@
   },
   {
     "name": "@absolutejs/commerce",
-    "version": "0.40.1-beta.78",
-    "integrity": "sha512-LC9NHSMWJAq4BiDx3AGVMVJMu8J5UBkKy+Y1SKKR7atdMtsYHV7huNWHQBtLXJQtSsv26tY74qONO/ad3HfxWg==",
+    "version": "0.40.1-beta.79",
+    "integrity": "sha512-Evn90OXARBvtx5DTf8o6e0ELo1WNde5Z1gb4eEqKb6Tv5B6i0KesML/p1B9CKiIM82VHq1QIiuRUXODg3+8Wtg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1744,8 +1744,8 @@
   },
   {
     "name": "@absolutejs/commerce-stripe",
-    "version": "0.25.1-beta.21",
-    "integrity": "sha512-E6CH+sr4pPLEKwPk+aiy0VLSfVWi62bSHJcbGOKgn/82PGP7/gHn2tiqY6HjadGF7PA0Ys3tEU9O3ica4FH5Dw==",
+    "version": "0.25.1-beta.22",
+    "integrity": "sha512-xM+ick+opwCVTo3vaMKLefMjSghDbzbAm5vGrdJOw0JICy7EONsr0B9jqH3hNBdaHQApZvJoelccCUGtb4VgFA==",
     "category": "commerce",
     "contract": 2,
     "bun": false,

@@ -35,3 +35,16 @@ The installed plan change scenario passed six runs across eight PostgreSQL conne
 | billing 0.22.0                 | `bc29c3f0a434a0b40cdb68da4479cc1cec6813de78aa16fcabdfcb555d1d288a` |
 | commerce 0.40.1-beta.78        | `cfe4449dcada7d759def21315d2c830c88ac657a4d5f00716369a8a1736333cf` |
 | commerce-stripe 0.25.1-beta.21 | `5fe87b3d4b5bf9938b31f2ae2637744da58ca193ffad48ab33313a51bfc180f9` |
+
+## Tax and discount review with Commerce beta.79
+
+Use Stripe beta.22 with explicit membershipItems mappings for subscriptions with add-ons. See the [migration guide](https://github.com/absolutejs/commerce#discounted-plan-changes-and-add-ons-in-beta79). Review older pending approvals before starting workers. The redacted membership report flags a plan transition that has yet to be reconciled. In the private review, verify the approved item mapping, price and currency. Check the whole renewal invoice against the ceiling. Review higher totals before switching access. This check happens after Stripe collection. It does not authorize automatic refunds.
+
+A fully discounted membership grants access even when an add-on is paid. In the installed consumer test, the plan cost 500 before a discount of 500. Storage cost 200. The adapter reported 200 for the whole invoice and zero for membership, and rejected a changed storage quantity. Tests used simulated Stripe transport.
+
+The two installed plan scenarios passed six runs each across eight PostgreSQL connections. A 201 renewal against a 200 approval was rejected, while the verified 200 renewal activated the discounted plan without a second grant. The published adapter type checked as a Commerce plan provider and membership reader. Registry tarballs matched CI artifacts byte for byte.
+
+| Release                        | npm SHA-256                                                        |
+| ------------------------------ | ------------------------------------------------------------------ |
+| commerce 0.40.1-beta.79        | `b5d77593740fe981b872bf91881170df24e970fa7e4f44de0ad248a83005e52b` |
+| commerce-stripe 0.25.1-beta.22 | `c8fd7c79aead045811463f56f62c2fe333846314a4be4249ec0d9c9222a85982` |

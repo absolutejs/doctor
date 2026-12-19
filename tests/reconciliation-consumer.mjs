@@ -5,9 +5,9 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.78",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.79",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.21",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.22",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
@@ -245,7 +245,30 @@ import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
 import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange} from "@absolutejs/commerce/drizzle"
 for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange]) assert.equal(typeof fn,"function")
 import {createStripePayment} from "@absolutejs/commerce-stripe"
-const planAdapter=createStripePayment({secretKey:"local",webhookSecret:"local"})
+import Stripe from "stripe"
+const product=(id,amount)=>({
+ id,quantity:1,current_period_start:100,current_period_end:200,
+ price:{id:"price_"+id,unit_amount:amount,currency:"usd",billing_scheme:"per_unit",recurring:{usage_type:"licensed",interval:"month",interval_count:1}}
+})
+const storage=product("si_storage",200), membership=product("si_member",500)
+const entry=(i,discount)=>({
+ amount:i.price.unit_amount,quantity:1,currency:"usd",period:{start:100,end:200},
+ discount_amounts:discount?[{amount:discount}]:[],
+ parent:{subscription_item_details:{subscription:"sub_example",subscription_item:i.id,proration:false}},
+ pricing:{price_details:{price:i.price.id}}
+})
+const sub={id:"sub_example",customer:"cus_private",status:"active",items:{has_more:false,data:[storage,membership]},
+ latest_invoice:{id:"in_private",customer:"cus_private",currency:"usd",status:"paid",total:200,amount_due:200,amount_paid:200,amount_remaining:0,
+ parent:{subscription_details:{subscription:"sub_example"}},lines:{has_more:false,data:[entry(membership,500),entry(storage,0)]}}}
+const planAdapter=createStripePayment({secretKey:"local",webhookSecret:"local",
+ membershipItems:()=>({membershipItemId:membership.id,addOns:[{name:"storage",itemId:storage.id,priceId:storage.price.id,quantity:1}]}),
+ httpClient:Stripe.createFetchHttpClient(async()=>Response.json(sub))})
+const proof=await planAdapter.readSubscription(sub.id)
+assert.equal(proof.status,"discounted")
+assert.equal(proof.renewal.membershipAmount,0)
+assert.equal(proof.renewal.amount,200)
+storage.quantity=2
+await assert.rejects(()=>planAdapter.readSubscription(sub.id))
 for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange]) assert.equal(typeof fn,"function")
 assert.equal(typeof createStorefrontPaymentReconciliation,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readDispute,"function")
