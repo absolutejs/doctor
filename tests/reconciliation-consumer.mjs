@@ -5,18 +5,23 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.81",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.82",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.25",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.26",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
+    "@stripe/stripe-js": "10.5.1",
   },
   ({ root, check, run }) => {
     writeFileSync(
       join(root, "renewal.ts"),
       `import {createStripePayment} from "@absolutejs/commerce-stripe"
-import type {MembershipPlanProvider,MembershipServices,RenewalProvider} from "@absolutejs/commerce/drizzle"
-const stripe: MembershipPlanProvider & MembershipServices & RenewalProvider = createStripePayment({secretKey:"local",webhookSecret:"local"})
+import type {Stripe} from "@stripe/stripe-js"
+import {mountMembershipCard} from "@absolutejs/commerce-stripe/element"
+import type {MembershipSelfServiceProvider,MembershipPlanProvider,MembershipServices,RenewalProvider} from "@absolutejs/commerce/drizzle"
+declare const browser:Stripe
+mountMembershipCard({stripe:browser,container:document.body,setup:{actionId:"example",clientSecret:"local"},returnUrl:"/billing",finish:async()=>{}})
+const stripe: MembershipSelfServiceProvider & MembershipPlanProvider & MembershipServices & RenewalProvider = createStripePayment({secretKey:"local",webhookSecret:"local"})
 `,
     );
     const contract = Bun.spawnSync(
@@ -297,8 +302,8 @@ verify(raw,signature,secret)
       `
 import assert from "node:assert/strict"
 import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker} from "@absolutejs/commerce/drizzle"
-for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker]) assert.equal(typeof fn,"function")
+import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker,createMembershipSelfService,getMembershipUpgradeApproval,authorizeMembershipUpgrade} from "@absolutejs/commerce/drizzle"
+for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker,createMembershipSelfService,getMembershipUpgradeApproval,authorizeMembershipUpgrade]) assert.equal(typeof fn,"function")
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 import Stripe from "stripe"
 const product=(id,amount)=>({
@@ -324,7 +329,7 @@ assert.equal(proof.renewal.membershipAmount,0)
 assert.equal(proof.renewal.amount,200)
 storage.quantity=2
 await assert.rejects(()=>planAdapter.readSubscription(sub.id))
-for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange,planAdapter.armRenewals,planAdapter.restoreRenewals,planAdapter.inspectRenewal,planAdapter.advanceRenewal]) assert.equal(typeof fn,"function")
+for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange,planAdapter.armRenewals,planAdapter.restoreRenewals,planAdapter.inspectRenewal,planAdapter.advanceRenewal,planAdapter.startMembershipCard,planAdapter.verifyMembershipCard,planAdapter.applyMembershipCard,planAdapter.changeMembershipCancellation,planAdapter.inspectMembershipCancellation]) assert.equal(typeof fn,"function")
 assert.equal(typeof createStorefrontPaymentReconciliation,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readDispute,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readSettlement,"function")

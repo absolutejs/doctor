@@ -1,5 +1,18 @@
 # Membership reconciliation
 
+## Customer operations in Commerce beta.82 and Stripe beta.26
+
+Apply the [self-service migration](https://github.com/absolutejs/commerce#membership-self-service-in-beta82). Keep session verification, plan selection and operator authorization on the server. Never include SetupIntent secrets or customer action records in Doctor evidence. Inspect pendingAction privately when a worker repeatedly flags a membership. Recheck the provider and resume the original operation through retryPending. A payment conflict can block cancellation while still allowing the customer to replace a failed card.
+
+The [Stripe sandbox tests](https://github.com/absolutejs/commerce-adapters/blob/578882d/stripe/scripts/renewal-clock.ts) verified SetupIntent ownership and subscription-specific card replacement, period-end cancellation, undo and immediate cancellation. After a decline the subscription-specific replacement succeeded on Stripe retry two with the customer default unchanged. The embedded helper was checked with Stripe.js 10.5.1 types. A Chromium test using a simulated component verified retry after a lost server response, DOM cleanup and removal of redirect secrets. A separate test in Chromium mounted Stripe’s hosted sandbox Payment Element and entered test card details. Confirmation timed out and the SetupIntent remained in requires_payment_method. All test clocks and catalog fixtures were cleaned up. Before enabling customer traffic, complete an interactive test on the application’s HTTPS return route, including authentication, redirect recovery, the final subscription default and an unchanged customer default. Never treat a browser callback alone as proof of setup.
+
+The published npm packages matched their GitHub Actions tarballs byte for byte. The installed self-service database scenario passed six times using eight PostgreSQL connections.
+
+| Package                        | SHA-256                                                            |
+| ------------------------------ | ------------------------------------------------------------------ |
+| commerce 0.40.1-beta.82        | `c8cb6fdd6b075a6bb3721b8619fc76b572b889b1ff083c7bfb6481d1c227d403` |
+| commerce-stripe 0.25.1-beta.26 | `12f9eab4b48720d163ae590052fb31e6a1b7e465d0a7abe6d08ce93cf2299f88` |
+
 ## Renewal worker operations
 
 Use Commerce beta.81, Stripe beta.25 and Doctor 0.44. Add commerce_renewal_workers before enabling the [managed scheduler](https://github.com/absolutejs/commerce#managed-renewals-in-beta81). Poll auditRenewalWorker from independent monitoring. Save its aggregate report privately and check within a minute using `absolute doctor --commerce --evidence worker.json`. The report includes no identifiers. An active upgrade window warns. Expired windows, missing or stalled workers, incomplete sweeps, overdue accounts and reviews fail. Inspect each merchant privately. A passing worker report cannot prove payment or entitlement.
