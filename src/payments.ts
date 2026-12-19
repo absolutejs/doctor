@@ -53,6 +53,7 @@ const sources: [string, string[]][] = [
   [
     "commerce/drizzle",
     [
+      "createStorefrontAftercareService",
       "ensureLoyalty",
       "assignLoyalty",
       "getLoyalty",
@@ -111,6 +112,19 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
+  [
+    "createStorefrontAftercareService",
+    {
+      openCustomerCase: 0,
+      assignReturn: 0,
+      inspectReturn: 0,
+      cancelReturn: 0,
+      approveExchange: 0,
+      cancelExchange: 0,
+      completeExchange: 0,
+      auditReturns: 0,
+    },
+  ],
   ["createStorefrontOrderService", { requestRefund: 0 }],
   [
     "createStorefrontFulfillmentService",
@@ -1434,6 +1448,115 @@ export function inspectPayments(
       if (api === "redeemGiftCard") {
         giftCents("amountCents");
         stable(get("idempotencyKey"), "idempotencyKey");
+      }
+      break;
+    }
+    case "createStorefrontAftercareService":
+      required("db");
+      flag("enabled");
+      callback("notify");
+      callback("readExchangePayment", true);
+      break;
+    case "createStorefrontAftercareService.openCustomerCase":
+    case "createStorefrontAftercareService.assignReturn":
+    case "createStorefrontAftercareService.cancelReturn":
+    case "createStorefrontAftercareService.approveExchange":
+    case "createStorefrontAftercareService.cancelExchange":
+    case "createStorefrontAftercareService.completeExchange":
+    case "createStorefrontAftercareService.inspectReturn":
+    case "createStorefrontAftercareService.auditReturns": {
+      if (version && Bun.semver.satisfies(version, "<0.40.1-beta.75"))
+        errors.add(
+          "Upgrade Commerce to beta.75 and assign legacy return units",
+        );
+      if (receiver("enabled") === false || receiver("enabled") === absent)
+        errors.add("Enable aftercare before using cases");
+      text("ownerKey");
+      if (call.method === "auditReturns") {
+        limitTo(get("limit"), 50);
+        limit("staleAfterMs");
+        break;
+      }
+      if (call.method === "openCustomerCase") {
+        text("checkoutIntentId");
+        text("subject");
+        text("reason");
+        secret("accessToken");
+        stable(get("idempotencyKey"), "idempotencyKey");
+        const kind = get("kind");
+        if (kind === unknown) {
+          pending.add("kind");
+          break;
+        }
+        if (kind === "support") {
+          if (supplied("lines"))
+            errors.add("Remove merchandise lines from support cases");
+          break;
+        }
+        if (kind !== "return" && kind !== "exchange")
+          errors.add("Choose a valid customer case kind");
+      } else {
+        text("caseId");
+        stringValue(get("operatorId"), "operatorId", 160);
+      }
+      if (call.method === "completeExchange") {
+        stringValue(get("replacementReference"), "replacementReference", 160);
+        if (supplied("paymentId")) {
+          stringValue(get("paymentId"), "paymentId", 160);
+          if (receiver("readExchangePayment") === absent)
+            errors.add(
+              "Configure readExchangePayment to verify the upgrade against the case and original installation",
+            );
+        }
+        break;
+      }
+      if (call.method === "approveExchange") {
+        required("storefront");
+        lines("lines");
+        break;
+      }
+      if (call.method === "cancelExchange" || call.method === "cancelReturn")
+        break;
+      const items = call.members?.("lines", "list");
+      if (!items) {
+        if (get("lines") === unknown && !call.objectLiteral?.("lines"))
+          pending.add("lines");
+        else errors.add("Supply claimed lines");
+        break;
+      }
+      if (!items.length || items.length > 100)
+        errors.add("Supply 1 to 100 claimed lines");
+      const indexes = new Set<number>();
+      for (const item of items) {
+        const index = item.literal("lineIndex");
+        if (index === unknown) pending.add("lineIndex");
+        else if (
+          typeof index !== "number" ||
+          !Number.isSafeInteger(index) ||
+          index < 0 ||
+          index >= 100 ||
+          indexes.has(index)
+        )
+          errors.add("Use a distinct zero-based lineIndex per line");
+        else indexes.add(index);
+        if (call.method === "inspectReturn") {
+          const decision = item.literal("restock");
+          if (decision === unknown) pending.add("restock");
+          else if (typeof decision !== "boolean")
+            errors.add(
+              "Record an explicit restock decision for each inspected line",
+            );
+        } else {
+          const quantity = item.literal("quantity");
+          if (quantity === unknown) pending.add("quantity");
+          else if (
+            typeof quantity !== "number" ||
+            !Number.isSafeInteger(quantity) ||
+            quantity < 1 ||
+            quantity > 1000
+          )
+            errors.add("Claim a positive integer quantity up to 1000");
+        }
       }
       break;
     }

@@ -562,6 +562,8 @@ Run `absolute-doctor --observability --production` to compare managed browser an
 
 Run `absolute-doctor --commerce --evidence reconciliation.json` to review a recent [checkout audit](docs/payments-review.md#reconcile-existing-checkouts). Doctor 0.35 supports NMI and Stripe settlement readers. Recovery requires a separate authorized application operation.
 
+Doctor 0.41 checks [returns and exchanges](docs/returns-review.md), claimed quantities, inspection decisions, upgrade verification and private audit evidence.
+
 Doctor 0.40 checks [loyalty and referral rewards](docs/loyalty-review.md), scoped points redemption and unresolved refund shortfalls.
 
 Doctor 0.39 checks [gift cards and store credit](docs/gift-card-review.md), redemption keys, held payments and redacted ledger evidence.

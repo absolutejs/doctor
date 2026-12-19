@@ -53,6 +53,7 @@ separately because those packages handle their own host checks.
   Repeat the consumer checks after changing the scanner or Auth manifests.
 - **Blob** has a [storage adapter review](blob-review.md). Run the packed
   consumer after changing direct factory detection or storage manifests.
+- **Returns and exchanges** have an [inspection and settlement guide](returns-review.md).
 - **Loyalty and referrals** have a [migration and refund guide](loyalty-review.md).
 - **Gift cards and store credit** have a [balance and refund review](gift-card-review.md).
 - **Discount reservations and paid exceptions** have a [discount review](discount-review.md).

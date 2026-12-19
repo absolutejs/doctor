@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Inspect Commerce return claims, restock decisions, exchange verification and case audit evidence."
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.41.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check Commerce loyalty migration, referral wiring, redemption inputs and aggregate balance evidence."
 				}
 			],

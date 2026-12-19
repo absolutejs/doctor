@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.74",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.75",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
     "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
     "drizzle-orm": "1.0.0-rc.6",
@@ -13,7 +13,7 @@ withConsumer(
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -25,6 +25,11 @@ nmi.chargeNewCard({amountCents:1.5,cardNumber:"PRIVATE_MARKER",customerVaultId:"
 nmi.refundTransaction({transactionId:"..",amountCents:0})
 nmi.voidTransaction("id")
 verify(JSON.stringify(body),signature,"PRIVATE_MARKER")
+const care=createStorefrontAftercareService({db,enabled:true,notify})
+care.openCustomerCase({ownerKey:"a",checkoutIntentId:"b",accessToken:"PRIVATE_MARKER",subject:"a",reason:"b",idempotencyKey:key,kind:"return",lines:[{lineIndex:0,quantity:0}]})
+care.inspectReturn({ownerKey:"a",caseId:"b",operatorId:"ops",lines:[{lineIndex:0,restock:"no"}]})
+care.completeExchange({ownerKey:"a",caseId:"b",operatorId:"ops",replacementReference:"ref",paymentId:"PRIVATE_MARKER"})
+care.auditReturns({ownerKey:"a",limit:51})
 ensureLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",referralCode:"ABC",referredBy:"abc"})
 redeemLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",points:-1,creditCents:5})
 resolveLoyaltyReview(db,{resolution:"auto"})
@@ -50,6 +55,13 @@ stripe.readSettlement("")
       1,
     );
     for (const [name, part] of [
+      ["createStorefrontAftercareService.openCustomerCase", "quantity"],
+      ["createStorefrontAftercareService.inspectReturn", "restock"],
+      [
+        "createStorefrontAftercareService.completeExchange",
+        "readExchangePayment",
+      ],
+      ["createStorefrontAftercareService.auditReturns", "50"],
       ["ensureLoyalty", "self-referral"],
       ["redeemLoyalty", "points"],
       ["spendLoyaltyPoints", "legacy"],
@@ -134,7 +146,11 @@ verify(raw,signature,secret)
         JSON.stringify(result),
       );
     };
-    for (const kind of ["loyalty-reconciliation", "gift-card-reconciliation"]) {
+    for (const kind of [
+      "return-reconciliation",
+      "loyalty-reconciliation",
+      "gift-card-reconciliation",
+    ]) {
       const cardEvidence = (change, status) => {
         writeFileSync(
           join(root, "page.json"),
