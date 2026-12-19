@@ -53,6 +53,12 @@ const sources: [string, string[]][] = [
   [
     "commerce/drizzle",
     [
+      "issueGiftCard",
+      "assignGiftCard",
+      "getGiftCard",
+      "redeemGiftCard",
+      "auditGiftCards",
+      "createStorefrontOrderService",
       "createStorefrontPaymentService",
       "createStorefrontPaymentReconciliation",
       "createStorefrontFulfillmentService",
@@ -93,6 +99,7 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
+  ["createStorefrontOrderService", { requestRefund: 0 }],
   [
     "createStorefrontFulfillmentService",
     { runCycle: 0, retry: 0, quarantine: 0, audit: 0, inspect: 0, recover: 0 },
@@ -167,6 +174,11 @@ const methods = new Map<string, Record<string, number>>([
   ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
 ]);
 const positional = new Map([
+  ["issueGiftCard", 1],
+  ["assignGiftCard", 1],
+  ["getGiftCard", 1],
+  ["redeemGiftCard", 1],
+  ["auditGiftCards", 1],
   ["inspectWalletFunding", 1],
   ["inspectCreditReceipt", 3],
   ["toWalletFundingEvent", 1],
@@ -446,6 +458,24 @@ export function inspectPayments(
         call.isArray?.(key) ||
         call.objectLiteral?.(key))
     );
+  }
+  function giftVersion() {
+    if (version && Bun.semver.satisfies(version, "<0.40.1-beta.72"))
+      errors.add(
+        "Upgrade Commerce to beta.72 and migrate card ownership, balances and refund actions",
+      );
+  }
+  function giftCents(key: string, min = 1) {
+    number(key, min);
+    const cents = get(key);
+    if (typeof cents === "number" && cents > 2147483647)
+      errors.add("Use a supported amount for " + key);
+  }
+  function giftCode(key: string) {
+    secret(key);
+    const code = get(key);
+    if (typeof code === "string" && code.trim().toUpperCase().length > 40)
+      errors.add("Use a gift card code of at most 40 characters");
   }
   function discountCheckout() {
     if (
@@ -992,6 +1022,15 @@ export function inspectPayments(
           errors.add("Enable allowRecovery on the operator service");
         stringValue(get("operatorId"), "operatorId", 160);
         text("expectedReference");
+        if (supplied("expectedGiftCardOrderId")) {
+          giftVersion();
+          text("expectedGiftCardOrderId");
+          if (
+            supplied("expectedDiscountOrderId") ||
+            supplied("expectedInventoryOrderId")
+          )
+            errors.add("Review one hold at a time");
+        }
         if (supplied("expectedDiscountOrderId")) {
           text("expectedDiscountOrderId");
           if (supplied("expectedInventoryOrderId"))
@@ -1274,6 +1313,65 @@ export function inspectPayments(
       stringValue(arg(2), "expectedId");
       quote();
       break;
+    case "issueGiftCard":
+    case "assignGiftCard":
+    case "getGiftCard":
+    case "redeemGiftCard":
+    case "auditGiftCards": {
+      giftVersion();
+      if (get("$self") !== unknown || call.isArray?.("$self"))
+        errors.add("Use a scoped options object after db");
+      text("ownerKey");
+      if (api === "auditGiftCards") {
+        limit("limit");
+        const n = get("limit");
+        if (typeof n === "number" && n > 50)
+          errors.add("Limit gift card pages to 50");
+        break;
+      }
+      giftCode("code");
+      text("currency");
+      const currency = get("currency");
+      if (typeof currency === "string" && !/^[A-Z]{3}$/.test(currency))
+        errors.add("Use an uppercase three-letter currency");
+      if (api === "issueGiftCard") giftCents("cents");
+      if (api === "assignGiftCard") giftCents("expectedBalanceCents", 0);
+      if (api === "redeemGiftCard") {
+        giftCents("amountCents");
+        stable(get("idempotencyKey"), "idempotencyKey");
+      }
+      break;
+    }
+    case "createStorefrontOrderService":
+      required("db");
+      callback("refundPayment");
+      callback("refundPaymentAmount", true);
+      flag("actionsEnabled");
+      break;
+    case "createStorefrontOrderService.requestRefund":
+      for (const field of [
+        "ownerKey",
+        "caseId",
+        "orderId",
+        "requestedBy",
+        "reason",
+      ])
+        text(field);
+      stable(get("idempotencyKey"), "idempotencyKey");
+      if (
+        receiver("actionsEnabled") === false ||
+        receiver("actionsEnabled") === absent
+      )
+        errors.add("Enable order actions before requesting refunds");
+      if (supplied("amountCents")) {
+        giftVersion();
+        giftCents("amountCents");
+        if (receiver("refundPaymentAmount") === absent)
+          warnings.add(
+            "Provide refundPaymentAmount for partial provider refunds",
+          );
+      }
+      break;
     case "discountAmountCents":
     case "isDiscountValid": {
       const amount = get("amountOff"),
@@ -1335,6 +1433,26 @@ export function inspectPayments(
           errors.add("Enable storefront payments before checkout");
       }
       required("storefront");
+      if (supplied("giftCards")) errors.add("Use one giftCard per checkout");
+      if (supplied("giftCard")) {
+        giftVersion();
+        if (api === "createStorefrontCheckout")
+          errors.add(
+            "Reserve gift cards with createStorefrontPaymentService.checkout",
+          );
+        if (object("giftCard")) {
+          giftCode("giftCard.code");
+          if (has("giftCard.limitCents")) giftCents("giftCard.limitCents");
+        }
+        const owner = get("ownerKey"),
+          catalog = get("storefront.catalog.ownerKey");
+        if (
+          typeof owner === "string" &&
+          catalog !== unknown &&
+          catalog !== owner
+        )
+          errors.add("Use the gift card merchant as catalog owner");
+      }
       discountCheckout();
       countedStock(api === "createStorefrontCheckout" ? "input" : "lines");
       stable(get("idempotencyKey"), "idempotencyKey");

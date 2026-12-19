@@ -295,3 +295,14 @@ test("discount diagnostics keep codes private and reject ambiguous benefits", ()
     ).detail,
   ).toContain("reserve discounts");
 });
+
+test("gift card data stays private and requires a durable checkout", () => {
+  const row = scan(
+    "commerce",
+    "createStorefrontCheckout",
+    '{giftCard:{code:"PRIVATE_MARKER",limitCents:0}}',
+  );
+  expect(row.status).toBe("fail");
+  expect(row.detail).toContain("giftCard.limitCents");
+  expect(row.detail).toContain("Reserve gift cards");
+});

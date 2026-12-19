@@ -98,7 +98,8 @@ export function evidence(
     pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let fulfillment = false,
+  let giftCards = false,
+    fulfillment = false,
     delivery = false,
     fleet = false,
     recovery = false;
@@ -122,6 +123,8 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (giftCards)
+      return ["gift-card-reconciliation", "Gift card reconciliation"];
     if (fulfillment)
       return ["fulfillment-reconciliation", "Fulfillment reconciliation"];
     if (checkout) return ["checkout-reconciliation", "Checkout reconciliation"];
@@ -181,6 +184,11 @@ export function evidence(
     )
       extra = data.kind;
   }
+  giftCards =
+    checkout &&
+    record(data) &&
+    data.kind === "gift-card-reconciliation" &&
+    w.giftCardEvidence === data.kind;
   fulfillment =
     checkout &&
     record(data) &&
@@ -200,7 +208,8 @@ export function evidence(
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!fulfillment &&
+    (!giftCards &&
+      !fulfillment &&
       !extra &&
       !delivery &&
       !fleet &&
@@ -228,6 +237,31 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (giftCards) {
+    const { matched, conflicts, complete } = data;
+    if (
+      Object.keys(data).length !== 7 ||
+      typeof complete !== "boolean" ||
+      !count(matched) ||
+      !count(conflicts) ||
+      matched + conflicts > 50
+    )
+      return invalid();
+    if (conflicts)
+      return check(
+        "fail",
+        "Gift card balances or holds disagree with the ledger. Pause spending and review private findings.",
+      );
+    if (!complete || !matched)
+      return check(
+        "warn",
+        "Empty or partial gift card audit. Review all pages.",
+      );
+    return check(
+      "ok",
+      "Reported gift card balances agree with the ledger and holds.",
+    );
+  }
   if (checkout) {
     const counts = data.counts;
     if (
@@ -256,6 +290,7 @@ export function evidence(
           "missing_order",
           "unpaid_order",
           "missing_job",
+          "gift_card_review",
           "inventory_review",
           "discount_review",
           "duplicate_risk",
@@ -273,6 +308,13 @@ export function evidence(
     const issues = allowed
       .slice(fulfillment ? 2 : 3)
       .filter((key) => Object.hasOwn(counts, key));
+    if (issues.includes("gift_card_review"))
+      return check(
+        "fail",
+        "Verify the original card balance and payment before recovery with expectedGiftCardOrderId, or refund. Review all findings (" +
+          issues.join(", ") +
+          ").",
+      );
     if (issues.includes("discount_review"))
       return check(
         "fail",

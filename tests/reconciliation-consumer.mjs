@@ -5,7 +5,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.71",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.72",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
     "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
     "drizzle-orm": "1.0.0-rc.6",
@@ -13,7 +13,7 @@ withConsumer(
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -25,9 +25,14 @@ nmi.chargeNewCard({amountCents:1.5,cardNumber:"PRIVATE_MARKER",customerVaultId:"
 nmi.refundTransaction({transactionId:"..",amountCents:0})
 nmi.voidTransaction("id")
 verify(JSON.stringify(body),signature,"PRIVATE_MARKER")
+redeemGiftCard(db,"PRIVATE_MARKER",200)
+assignGiftCard(db,{code:"PRIVATE_MARKER",ownerKey:"shop",currency:"usd",expectedBalanceCents:5})
+auditGiftCards(db,{ownerKey:"shop",limit:51})
+const orders=createStorefrontOrderService({db,actionsEnabled:true,refundPayment:refund})
+orders.requestRefund({amountCents:0})
 const worker=payments({db,enabled:true,paymentFor:load,credentialAvailable:auth,inventoryHoldMs:86400001})
 const line={listingId:"listing",variantId:"PRIVATE_MARKER",quantity:2}
-worker.checkout({discountCode:"PRIVATE_MARKER",couponId:"PRIVATE_MARKER",ownerKey:"a",installationId:"a",orderAccessToken:token,lines:[line,line],storefront:{catalog:{ownerKey:"a"},listings:[{listing:{id:"listing"},variants:[{id:"PRIVATE_MARKER",inventoryPolicy:"deny",inventoryQuantity:3}]}]},successUrl:ok,cancelUrl:cancel,idempotencyKey:key})
+worker.checkout({giftCard:{code:"PRIVATE_MARKER",limitCents:0},discountCode:"PRIVATE_MARKER",couponId:"PRIVATE_MARKER",ownerKey:"a",installationId:"a",orderAccessToken:token,lines:[line,line],storefront:{catalog:{ownerKey:"a"},listings:[{listing:{id:"listing"},variants:[{id:"PRIVATE_MARKER",inventoryPolicy:"deny",inventoryQuantity:3}]}]},successUrl:ok,cancelUrl:cancel,idempotencyKey:key})
 const audit=review({db,readerFor:load})
 audit.audit({ownerKey:"shop",installationId:"i",limit:51})
 audit.recover({ownerKey:"shop",installationId:"i",checkoutIntentId:"order"})
@@ -40,6 +45,11 @@ stripe.readSettlement("")
       1,
     );
     for (const [name, part] of [
+      ["redeemGiftCard", "scoped options"],
+      ["assignGiftCard", "uppercase"],
+      ["auditGiftCards", "50"],
+      ["createStorefrontOrderService.requestRefund", "amountCents"],
+      ["createStorefrontPaymentService.checkout", "giftCard.limitCents"],
       ["createStorefrontPaymentService", "inventoryHoldMs"],
       ["createStorefrontPaymentService.checkout", "Combined cart quantity"],
       ["createStorefrontPaymentService.checkout", "one discountCode"],
@@ -114,12 +124,50 @@ verify(raw,signature,secret)
         JSON.stringify(result),
       );
     };
+    const cardEvidence = (change, status) => {
+      writeFileSync(
+        join(root, "page.json"),
+        JSON.stringify({
+          contract: 1,
+          package: "@absolutejs/commerce",
+          kind: "gift-card-reconciliation",
+          observedAt: Date.now(),
+          matched: 1,
+          conflicts: 0,
+          complete: true,
+          ...change,
+        }),
+      );
+      const rows = check(
+        "",
+        ["--commerce", "--evidence", "page.json"],
+        status === "fail" ? 1 : 0,
+      );
+      assert.equal(
+        rows.find((c) => c.id.endsWith("/evidence/gift-card-reconciliation"))
+          ?.status,
+        status,
+        JSON.stringify(rows),
+      );
+      assert(!JSON.stringify(rows).includes("PRIVATE_MARKER"));
+    };
+    cardEvidence({}, "ok");
+    cardEvidence({ matched: 0 }, "warn");
+    cardEvidence({ complete: false }, "warn");
+    for (const data of [
+      { conflicts: 1 },
+      { matched: 51 },
+      { observedAt: 0 },
+      { code: "PRIVATE_MARKER" },
+    ])
+      cardEvidence(data, "fail");
     evidence({}, "ok");
     for (const key of [
       "stalled",
       "missing_order",
       "unpaid_order",
       "missing_job",
+      "gift_card_review",
       "inventory_review",
       "discount_review",
       "duplicate_risk",
