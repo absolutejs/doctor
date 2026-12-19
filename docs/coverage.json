@@ -1012,8 +1012,8 @@
   },
   {
     "name": "@absolutejs/audit",
-    "version": "0.2.5",
-    "integrity": "sha512-wA/dHK/9YgmlhByHhnLy4nwoaCP3a0gEH0UD7z7ES7xidHa2qbOX4mkzz9eF29RtbLfWxq/S7TmrAUY3XpqWNg==",
+    "version": "0.3.0",
+    "integrity": "sha512-rNaeToMvDDfNqr63xvuDGLDFIoY5cvH0dUveHQDXEhpvmdFGuXvoPXViVlnmNXKaALixPwedwnV5K6UNit/7gA==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -1025,17 +1025,13 @@
       "sink"
     ],
     "implementations": 2,
-    "provider": null,
-    "source": [
-      "consoleSink()",
-      "createAudit.sink",
-      "memorySink()"
-    ]
+    "provider": 1,
+    "source": []
   },
   {
     "name": "@absolutejs/audit-elysia",
-    "version": "0.3.3",
-    "integrity": "sha512-x0Xlnkkc9EHsIUsAFdag+iUjdwUBcevIdtb9mLkxZuNPz64/RdsvhVfbo7uEPSiZNoLF+HWsiRpWeSojNGt4Nw==",
+    "version": "0.3.4",
+    "integrity": "sha512-R4rwFIzrVQ9o7DYEpi0b9yo1iyuhvYRIFjutQQ+HYLX1eIv/+h1kYOSO7VsD3tM7WTGSgiBni459R0Rqdgs8xw==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -1050,8 +1046,8 @@
   },
   {
     "name": "@absolutejs/audit-postgres",
-    "version": "0.3.0",
-    "integrity": "sha512-yLqjUvN34DNNdXYQz2xpOpch51ssfj5txTtH6SN9lsaxuPwjvLVvFnrtt7st1luEu+wNyTWBGcpMeD1MWLMpRw==",
+    "version": "0.4.0",
+    "integrity": "sha512-YveIS1NW6K3YW3W+AbZXzi+gz6p03g8b4r4NcB30Ui6M9w3XoYFBwsENW2IYbShBub/UIOQXSwSrlYOh/FL6Aw==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -1069,8 +1065,8 @@
   },
   {
     "name": "@absolutejs/audit-s3",
-    "version": "0.1.3",
-    "integrity": "sha512-/Hv8ddNyJN0uMdnjGe4sDsaTy2ypiATq7Oce8hnV3zoIGnrV75FKb0IvTKM3j+e2SXqrM2v+MYsNB/OQn72Slg==",
+    "version": "0.2.0",
+    "integrity": "sha512-cpMbObfnHAEiBlyqgPARqIL89uFI9d7CV2ln53gSccwk58COUeVD9023AvGtel3vPppEasugSE3fBwvmBarDMA==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -2057,12 +2053,12 @@
   },
   {
     "name": "@absolutejs/dispatch",
-    "version": "0.10.0",
-    "integrity": "sha512-vUXPq7C3sT32AlJ0AxbpoWUb4UnMN4JL3YRl1K5xfDI1GAvIHzOvV8QUvTZjUEERC1pxfqCy7d+zuKuMxkdrmg==",
+    "version": "0.10.2",
+    "integrity": "sha512-iVgnQnl796JzRvT76HV0+mEpMBypo2jBRwuhbz1uLSJ+4/5f94dt4YXGqwbB64Qehg8aJfcVfuKIXbLkofezhQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
-    "peers": 1,
+    "peers": 2,
     "env": 0,
     "conditional": 0,
     "services": 0,
@@ -3456,8 +3452,8 @@
   },
   {
     "name": "@absolutejs/reliability",
-    "version": "0.2.0",
-    "integrity": "sha512-xDERJ9rIMFe5B1DP3JS8FhhcAFRVes2h0+SMDiQEuoiqBh/4Npt4W4eN9YBCxpbsnkPYpXQvgw+MlccDhAHwGw==",
+    "version": "0.2.1",
+    "integrity": "sha512-dIbYHuj/oHV2HPqfFIMViUcH2DY8tr0F+CzrcqbRqD07nQhjFeGMy0v55v9q7b5pP50YpJMGFjOhc4lvstyRwA==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
