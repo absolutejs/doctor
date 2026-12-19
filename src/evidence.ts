@@ -98,7 +98,8 @@ export function evidence(
     pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let memberships = false,
+  let renewal = false,
+    memberships = false,
     disputes = false,
     returns = false,
     loyalty = false,
@@ -127,6 +128,7 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (renewal) return ["renewal-worker", "Membership renewal worker"];
     if (memberships)
       return ["membership-reconciliation", "Membership reconciliation"];
     if (disputes) return ["dispute-reconciliation", "Dispute reconciliation"];
@@ -193,6 +195,11 @@ export function evidence(
     )
       extra = data.kind;
   }
+  renewal =
+    checkout &&
+    record(data) &&
+    data.kind === "renewal-worker" &&
+    w.renewalEvidence === data.kind;
   memberships =
     checkout &&
     record(data) &&
@@ -237,7 +244,8 @@ export function evidence(
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!memberships &&
+    (!renewal &&
+      !memberships &&
       !disputes &&
       !returns &&
       !loyalty &&
@@ -270,6 +278,37 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (renewal) {
+    const { stalled, incomplete, reviews, windows, expired, overdue } = data;
+    const valid = (v: unknown): v is number =>
+      typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+    if (
+      Object.keys(data).length !== 10 ||
+      typeof stalled !== "boolean" ||
+      typeof incomplete !== "boolean" ||
+      !valid(reviews) ||
+      !valid(windows) ||
+      !valid(expired) ||
+      !valid(overdue) ||
+      expired > windows
+    )
+      return invalid();
+    const issues = [
+      expired && "Restore expired Stripe holds immediately.",
+      stalled &&
+        "Worker stalled or missing. Check scheduler and lease recovery.",
+      incomplete && "No complete sweep in ten minutes.",
+      overdue && "Review overdue renewal invoices privately.",
+      reviews && "Inspect blocked renewals and pending changes.",
+    ].filter(Boolean);
+    if (issues.length) return check("fail", issues.join(" "));
+    if (windows)
+      return check("warn", "An upgrade window is active. Verify restoration.");
+    return check(
+      "ok",
+      "Recent renewal sweep with no overdue invoices or open windows.",
+    );
+  }
   if (memberships || disputes || giftCards || loyalty || returns) {
     const { matched, conflicts, complete } = data;
     if (

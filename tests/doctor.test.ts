@@ -1987,3 +1987,60 @@ test("metrics registration and protected dashboards use resolved imports", () =>
   );
   expect(cli("--metrics", "--production", "--json").code).toBe(0);
 });
+
+test("renewal worker reports reject leaked fields and alert on stalled collection", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  const name = "@absolutejs/commerce";
+  project({ dependencies: { [name]: "*" } });
+  install(
+    name,
+    {},
+    {
+      absolutejs: {
+        manifestContract: 2,
+        doctorWiring: {
+          contract: 1,
+          evidence: "checkout-reconciliation",
+          renewalEvidence: "renewal-worker",
+        },
+      },
+    },
+  );
+  const read = async (change: object) => {
+    write(join(root, "worker.json"), {
+      contract: 1,
+      package: name,
+      kind: "renewal-worker",
+      observedAt: Date.now(),
+      stalled: false,
+      incomplete: false,
+      reviews: 0,
+      overdue: 0,
+      windows: 0,
+      expired: 0,
+      ...change,
+    });
+    const result = await runDiagnostics({
+      root,
+      packages: [name],
+      evidence: "worker.json",
+    });
+    expect(JSON.stringify(result)).not.toContain("PRIVATE_MARKER");
+    return result.checks.find((c) => c.id.endsWith("/evidence/renewal-worker"));
+  };
+  expect((await read({}))?.status).toBe("ok");
+  expect((await read({ windows: 1 }))?.status).toBe("warn");
+  for (const change of [
+    { stalled: true },
+    { overdue: 3 },
+    { expired: 1 },
+    { incomplete: true },
+    { reviews: 1 },
+    { ownerKey: "PRIVATE_MARKER" },
+    { observedAt: 0 },
+    { windows: -1 },
+  ]) {
+    expect((await read(change))?.status).toBe("fail");
+  }
+  expect((await read({ expired: 1, windows: 1 }))?.detail).toContain("Restore");
+});

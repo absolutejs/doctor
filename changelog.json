@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Report stalled membership workers, overdue periods and exposed upgrade windows"
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.44.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Inspect Commerce subscription wiring and entitlement reports."
 				}

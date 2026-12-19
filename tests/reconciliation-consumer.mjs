@@ -5,9 +5,9 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.80",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.81",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.24",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.25",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
@@ -193,6 +193,32 @@ verify(raw,signature,secret)
         JSON.stringify(result),
       );
     };
+    for (const stalled of [true, false]) {
+      writeFileSync(
+        join(root, "worker.json"),
+        JSON.stringify({
+          package: "@absolutejs/commerce",
+          contract: 1,
+          kind: "renewal-worker",
+          observedAt: Date.now(),
+          stalled,
+          incomplete: false,
+          overdue: 0,
+          reviews: 0,
+          windows: 0,
+          expired: 0,
+        }),
+      );
+      const result = check(
+        "",
+        ["--commerce", "--evidence", "worker.json"],
+        stalled ? 1 : 0,
+      );
+      assert.equal(
+        result.find((c) => c.id.endsWith("/evidence/renewal-worker"))?.status,
+        stalled ? "fail" : "ok",
+      );
+    }
     for (const kind of [
       "membership-reconciliation",
       "dispute-reconciliation",
@@ -271,8 +297,8 @@ verify(raw,signature,secret)
       `
 import assert from "node:assert/strict"
 import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals} from "@absolutejs/commerce/drizzle"
-for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals]) assert.equal(typeof fn,"function")
+import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker} from "@absolutejs/commerce/drizzle"
+for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals,runRenewalSweep,auditRenewalWorker,createMembershipRenewalWorker]) assert.equal(typeof fn,"function")
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 import Stripe from "stripe"
 const product=(id,amount)=>({

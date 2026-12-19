@@ -69,3 +69,9 @@ In the installed-package simulation, finalization raised an invoice from 500 to 
 | ------------------------------ | ------------------------------------------------------------------ |
 | commerce 0.40.1-beta.80        | `b98f14ea57332e29ed059360113023591a28ab0d25c093cc3b759c286a2f3876` |
 | commerce-stripe 0.25.1-beta.24 | `20b809158ae8aeeb816ec297b82a0fa9df90fcdcbce18218f189098a64b1ee7d` |
+
+## Renewal worker operations
+
+Use Commerce beta.81, Stripe beta.25 and Doctor 0.44. Add commerce_renewal_workers before enabling the [managed scheduler](https://github.com/absolutejs/commerce#managed-renewals-in-beta81). Poll auditRenewalWorker from independent monitoring. Save its aggregate report privately and check within a minute using `absolute doctor --commerce --evidence worker.json`. The report includes no identifiers. An active upgrade window warns. Expired windows, missing or stalled workers, incomplete sweeps, overdue accounts and reviews fail. Inspect each merchant privately. A passing worker report cannot prove payment or entitlement.
+
+A Stripe test clock left an open invoice unattempted after auto_advance alone. The updated adapter initiates the first payment on the verified invoice and delegates retries to Stripe. Check previous releases for open, unattempted invoices. Review the payment history before any operator action.
