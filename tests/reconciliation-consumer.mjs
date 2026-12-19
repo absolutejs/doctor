@@ -5,13 +5,42 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.79",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.80",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.22",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.24",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
   ({ root, check, run }) => {
+    writeFileSync(
+      join(root, "renewal.ts"),
+      `import {createStripePayment} from "@absolutejs/commerce-stripe"
+import type {MembershipPlanProvider,MembershipServices,RenewalProvider} from "@absolutejs/commerce/drizzle"
+const stripe: MembershipPlanProvider & MembershipServices & RenewalProvider = createStripePayment({secretKey:"local",webhookSecret:"local"})
+`,
+    );
+    const contract = Bun.spawnSync(
+      [
+        process.execPath,
+        import.meta.resolveSync("typescript/bin/tsc"),
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--target",
+        "esnext",
+        "--module",
+        "esnext",
+        "--moduleResolution",
+        "bundler",
+        "renewal.ts",
+      ],
+      { cwd: root },
+    );
+    assert.equal(
+      contract.exitCode,
+      0,
+      contract.stdout.toString() + contract.stderr.toString(),
+    );
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
 import {bindMembership,auditMemberships,createStorefrontAftercareEvidenceService,createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
@@ -242,8 +271,8 @@ verify(raw,signature,secret)
       `
 import assert from "node:assert/strict"
 import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
-import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange} from "@absolutejs/commerce/drizzle"
-for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange]) assert.equal(typeof fn,"function")
+import {createStorefrontPaymentReconciliation,previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals} from "@absolutejs/commerce/drizzle"
+for (const fn of [previewMembershipChange,confirmMembershipChange,reviewMembershipChange,enrollMembershipRenewals,processMembershipRenewal,runMembershipRenewals]) assert.equal(typeof fn,"function")
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 import Stripe from "stripe"
 const product=(id,amount)=>({
@@ -269,7 +298,7 @@ assert.equal(proof.renewal.membershipAmount,0)
 assert.equal(proof.renewal.amount,200)
 storage.quantity=2
 await assert.rejects(()=>planAdapter.readSubscription(sub.id))
-for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange]) assert.equal(typeof fn,"function")
+for (const fn of [planAdapter.previewPlanChange,planAdapter.submitPlanChange,planAdapter.inspectPlanChange,planAdapter.armRenewals,planAdapter.restoreRenewals,planAdapter.inspectRenewal,planAdapter.advanceRenewal]) assert.equal(typeof fn,"function")
 assert.equal(typeof createStorefrontPaymentReconciliation,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readDispute,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readSettlement,"function")

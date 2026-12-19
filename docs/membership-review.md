@@ -1,5 +1,15 @@
 # Membership reconciliation
 
+## Guarded renewals in Commerce beta.80 and Stripe beta.24
+
+Follow the [schema and enrollment migration](https://github.com/absolutejs/commerce#guarding-renewals-in-beta80). Resolve pending changes and earlier unpaid invoices, discard old quotes and record the approved recurring maximum and currency separately from any proration. Verify each enrollment against Stripe. A missing or pending guard does not establish a collection hold.
+
+Run `runMembershipRenewals` every minute per merchant through every page, even with webhooks enabled. Alert on worker outages. Investigate blocked drafts and finalized invoices privately. An authorized operator may approve the exact snapshot with a reason through `processMembershipRenewal`. Check the final total again if it changes. Only a verified payment or qualifying zero invoice permits renewal access.
+
+Schedule immediate upgrades at least 24 hours before renewal. An operator must authorize one accepted quote with a reason. Verify restoration of the draft hold after submission. A crash may leave collection enabled until the worker restores an expired window. Restore the hold manually if recovery is unavailable, then review the original change and invoices before retrying.
+
+## Baseline checks
+
 Doctor 0.43 checks Commerce beta.77 membership scopes, removed email setters, grant settings, audit page limits and Stripe subscription identifiers. Run `absolute doctor --commerce --commerce-stripe --production` or use the standalone CLI. Static checks cannot establish ownership or inspect provider credentials.
 
 Before upgrading, stop email writers, install the two membership tables and their unique indexes, and explicitly bind each legacy record to its verified customer, merchant, installation, subscription, price and plan. Never infer access from a historical status. Follow the [Commerce migration guide](https://github.com/absolutejs/commerce#migrating-memberships-in-beta77).
@@ -48,3 +58,14 @@ The two installed plan scenarios passed six runs each across eight PostgreSQL co
 | ------------------------------ | ------------------------------------------------------------------ |
 | commerce 0.40.1-beta.79        | `b5d77593740fe981b872bf91881170df24e970fa7e4f44de0ad248a83005e52b` |
 | commerce-stripe 0.25.1-beta.22 | `c8fd7c79aead045811463f56f62c2fe333846314a4be4249ec0d9c9222a85982` |
+
+## Guarded renewal verification
+
+The public npm tarballs matched the GitHub Actions artifacts byte for byte. The strict consumer type check assigns the installed Stripe adapter to all three Commerce membership interfaces. The three plan, discount and guarded renewal scenarios each passed six runs across eight PostgreSQL connections.
+
+In the installed-package simulation, finalization raised an invoice from 500 to 520 against a 500 ceiling. The worker held collection, accepted the exact reviewed snapshot and enabled automatic collection once. Credits advanced only after paid verification. Doctor flagged the blocked evidence and accepted the reconciled evidence. Stripe tests used simulated SDK transport. Before live rollout verify invoice collection, retries and hold restoration with a Stripe test clock in the target account.
+
+| Package                        | SHA-256                                                            |
+| ------------------------------ | ------------------------------------------------------------------ |
+| commerce 0.40.1-beta.80        | `b98f14ea57332e29ed059360113023591a28ab0d25c093cc3b759c286a2f3876` |
+| commerce-stripe 0.25.1-beta.24 | `20b809158ae8aeeb816ec297b82a0fa9df90fcdcbce18218f189098a64b1ee7d` |
