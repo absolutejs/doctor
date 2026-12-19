@@ -75,6 +75,7 @@ separately because those packages handle their own host checks.
 - **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
 - **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).
 - **Deploy** has a [release and rollback review](deploy-review.md).
+- **Health** has a [probe settings and runtime review](health-review.md).
 - **Observability** has a [browser, relay, tracing and metrics review](observability-review.md).
 - **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
 - Tooling follows. Prioritize high-impact configuration errors

@@ -2701,8 +2701,8 @@
   },
   {
     "name": "@absolutejs/health",
-    "version": "0.5.2",
-    "integrity": "sha512-3BHh4duezyYt2+33KVYQdBBO9EbkC29Y6MsyBBlZ6Yv718Ipt17cG6AuV5d0Lu5NKikPLXj4wfN1DVI4xWRZvw==",
+    "version": "0.7.0",
+    "integrity": "sha512-YwVdvUzld3Yy/pSi0T82/iroqI4n+JIQMqy6LqGJSSyoXIvpJYO0WFZ+MJtJLRzfpLXwDmwi3Bcoh5gQLk7YnQ==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -2712,7 +2712,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
