@@ -9,7 +9,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
 | a2a | 0.4.0 | peers 2 | createA2aClient(), createA2aHandler(), createDrizzleA2aTaskStore(), createPostgresA2aTaskStore(), discoverA2aAgent(), parseA2aAgentCard(), validateA2aPushUrl() | — |
-| absolute | 0.20.0-beta.563 | Bun, peers 38 | — | — |
+| absolute | 0.20.0-beta.564 | Bun, peers 38 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.0 | peers 1 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
 | agent | 0.41.0 | peers 3 | assertConformance(), bootstrapWebMcpHttpActions(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createHmacSpendMandateSigner(), createManagedEffectReconciliationScheduler(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresA2aTaskStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
@@ -76,7 +76,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | chat-slack | 0.1.3 | peers 1 | — | — |
 | cli | 0.3.0-beta.4 | peers 7 | — | — |
 | collectibles | 0.1.4 | manifest | — | — |
-| commerce | 0.40.1-beta.80 | peers 5, services 1, slots 3 | addLoyaltyPoints(), assignGiftCard(), assignLoyalty(), auditGiftCards(), auditLoyalty(), auditMemberships(), bindMembership(), createEasyPostProvider.shipping, createResendEmailProvider.email, createStorefrontAftercareEvidenceService(), createStorefrontAftercareService(), createStorefrontCheckout(), createStorefrontCheckout.payment, createStorefrontFulfillmentService(), createStorefrontOrderService(), createStorefrontPaymentReconciliation(), createStorefrontPaymentService(), createStripePayment.payment, discountAmountCents(), ensureLoyalty(), getGiftCard(), getLoyalty(), getLoyaltyByReferralCode(), getMembership(), isDiscountValid(), issueGiftCard(), listLoyalty(), listMemberships(), reconcileMembership(), reconcileMembershipEvent(), redeemGiftCard(), redeemLoyalty(), resolveLoyaltyReview(), reviewLoyalty(), setMembershipStatus(), setReferredBy(), spendLoyaltyPoints(), syncMembershipCredit(), upsertMembership() | — |
+| commerce | 0.40.1-beta.81 | peers 5, services 1, slots 3 | addLoyaltyPoints(), assignGiftCard(), assignLoyalty(), auditGiftCards(), auditLoyalty(), auditMemberships(), bindMembership(), createEasyPostProvider.shipping, createResendEmailProvider.email, createStorefrontAftercareEvidenceService(), createStorefrontAftercareService(), createStorefrontCheckout(), createStorefrontCheckout.payment, createStorefrontFulfillmentService(), createStorefrontOrderService(), createStorefrontPaymentReconciliation(), createStorefrontPaymentService(), createStripePayment.payment, discountAmountCents(), ensureLoyalty(), getGiftCard(), getLoyalty(), getLoyaltyByReferralCode(), getMembership(), isDiscountValid(), issueGiftCard(), listLoyalty(), listMemberships(), reconcileMembership(), reconcileMembershipEvent(), redeemGiftCard(), redeemLoyalty(), resolveLoyaltyReview(), reviewLoyalty(), setMembershipStatus(), setReferredBy(), spendLoyaltyPoints(), syncMembershipCredit(), upsertMembership() | — |
 | commerce-barcode-adapter-browser | 0.1.1 | peers 2, factories 1 | createBrowserPrintAdapter() | — |
 | commerce-barcode-adapter-zpl | 0.1.1 | peers 1, factories 1 | createZplPrintAdapter() | — |
 | commerce-barcodes | 0.1.1 | slots 1 | createBrowserPrintAdapter.printer, createZplPrintAdapter.printer | — |
@@ -93,7 +93,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | commerce-resend | 0.19.19-beta.6 | peers 1, env 1, factories 1 | createResendEmailProvider() | — |
 | commerce-square | 0.1.0-beta.3 | peers 1, env 2, factories 1 | createSquareOAuth(), createSquareTerminal(), refreshingAccessToken() | — |
 | commerce-stores | 0.4.0-beta.5 | peers 1 | — | — |
-| commerce-stripe | 0.25.1-beta.24 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
+| commerce-stripe | 0.25.1-beta.25 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
 | commerce-wishes | 0.2.0-beta.2 | peers 1 | — | — |
 | compliance | 0.7.2 | peers 1 | — | — |
 | compute | 0.12.2 | Bun, peers 1 | — | v1 |
@@ -124,7 +124,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.4 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.2.3 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.2 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.43.0 | manifest | — | — |
+| doctor | 0.44.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |

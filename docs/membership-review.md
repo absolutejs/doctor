@@ -1,10 +1,22 @@
 # Membership reconciliation
 
+## Renewal worker operations
+
+Use Commerce beta.81, Stripe beta.25 and Doctor 0.44. Add commerce_renewal_workers before enabling the [managed scheduler](https://github.com/absolutejs/commerce#managed-renewals-in-beta81). Poll auditRenewalWorker from independent monitoring. Save its aggregate report privately and check within a minute using `absolute doctor --commerce --evidence worker.json`. The report includes no identifiers. An active upgrade window warns. Expired windows, missing or stalled workers, incomplete sweeps, overdue accounts and reviews fail. Inspect each merchant privately. A passing worker report cannot prove payment or entitlement.
+
+A Stripe test clock left an open invoice unattempted after auto_advance alone. The updated adapter initiates the first payment on the verified invoice and delegates retries to Stripe. Check previous releases for open, unattempted invoices. Review the payment history before any operator action.
+
+### Sandbox verification
+
+The [Stripe test clock suite](https://github.com/absolutejs/commerce-adapters/blob/4f9cf74/stripe/scripts/renewal-clock.ts) ran in a test account with no live payments. A paid renewal and a trial conversion collected under the draft hold. A decline produced a scheduled retry. After changing the test payment method and advancing the clock, the invoice was paid on attempt two. The scheduled downgrade preserved the draft hold, a 10% tax raised the draft from 1,000 to 1,100, and a failed upgrade restored the hold. Period-end cancellation took effect. Replaying an interrupted release left the invoice with a single payment attempt. All three runs deleted their clocks and archived catalog fixtures.
+
+Duplicate paid events and late failure and cancellation notifications were tested locally with a controlled event verifier. These tests exercise reconciliation against current state. They do not establish delivery to a production webhook endpoint. The installed Queue 0.10.10 scheduler produced a worker report accepted by Doctor. The installed lease and renewal scenarios passed six runs each against PostgreSQL with eight connections. See the [Commerce release](https://github.com/absolutejs/commerce/commit/85780ea) for the database tests.
+
 ## Guarded renewals in Commerce beta.80 and Stripe beta.24
 
 Follow the [schema and enrollment migration](https://github.com/absolutejs/commerce#guarding-renewals-in-beta80). Resolve pending changes and earlier unpaid invoices, discard old quotes and record the approved recurring maximum and currency separately from any proration. Verify each enrollment against Stripe. A missing or pending guard does not establish a collection hold.
 
-Run `runMembershipRenewals` every minute per merchant through every page, even with webhooks enabled. Alert on worker outages. Investigate blocked drafts and finalized invoices privately. An authorized operator may approve the exact snapshot with a reason through `processMembershipRenewal`. Check the final total again if it changes. Only a verified payment or qualifying zero invoice permits renewal access.
+When using the earlier manual API, run `runMembershipRenewals` every minute per merchant through every page, even with webhooks enabled. Stop manual scheduling before starting the managed worker. Alert on worker outages. Investigate blocked drafts and finalized invoices privately. An authorized operator may approve the exact snapshot with a reason through `processMembershipRenewal`. Check the final total again if it changes. Only a verified payment or qualifying zero invoice permits renewal access.
 
 Schedule immediate upgrades at least 24 hours before renewal. An operator must authorize one accepted quote with a reason. Verify restoration of the draft hold after submission. A crash may leave collection enabled until the worker restores an expired window. Restore the hold manually if recovery is unavailable, then review the original change and invoices before retrying.
 
@@ -69,9 +81,3 @@ In the installed-package simulation, finalization raised an invoice from 500 to 
 | ------------------------------ | ------------------------------------------------------------------ |
 | commerce 0.40.1-beta.80        | `b98f14ea57332e29ed059360113023591a28ab0d25c093cc3b759c286a2f3876` |
 | commerce-stripe 0.25.1-beta.24 | `20b809158ae8aeeb816ec297b82a0fa9df90fcdcbce18218f189098a64b1ee7d` |
-
-## Renewal worker operations
-
-Use Commerce beta.81, Stripe beta.25 and Doctor 0.44. Add commerce_renewal_workers before enabling the [managed scheduler](https://github.com/absolutejs/commerce#managed-renewals-in-beta81). Poll auditRenewalWorker from independent monitoring. Save its aggregate report privately and check within a minute using `absolute doctor --commerce --evidence worker.json`. The report includes no identifiers. An active upgrade window warns. Expired windows, missing or stalled workers, incomplete sweeps, overdue accounts and reviews fail. Inspect each merchant privately. A passing worker report cannot prove payment or entitlement.
-
-A Stripe test clock left an open invoice unattempted after auto_advance alone. The updated adapter initiates the first payment on the verified invoice and delegates retries to Stripe. Check previous releases for open, unattempted invoices. Review the payment history before any operator action.
