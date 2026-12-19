@@ -53,6 +53,7 @@ const sources: [string, string[]][] = [
   [
     "commerce/drizzle",
     [
+      "createStorefrontAftercareEvidenceService",
       "createStorefrontAftercareService",
       "ensureLoyalty",
       "assignLoyalty",
@@ -122,9 +123,12 @@ const methods = new Map<string, Record<string, number>>([
       approveExchange: 0,
       cancelExchange: 0,
       completeExchange: 0,
+      auditDisputes: 0,
+      reviewDispute: 0,
       auditReturns: 0,
     },
   ],
+  ["createStorefrontAftercareEvidenceService", { queueEvidence: 0 }],
   ["createStorefrontOrderService", { requestRefund: 0 }],
   [
     "createStorefrontFulfillmentService",
@@ -189,6 +193,7 @@ const methods = new Map<string, Record<string, number>>([
   [
     "createStripePayment",
     {
+      readDispute: 0,
       readSettlement: 0,
       createCheckout: 0,
       refundBySession: 0,
@@ -1026,6 +1031,15 @@ export function inspectPayments(
       nmiFeatures("void");
       transactionId(arg(0));
       break;
+    case "createStripePayment.readDispute": {
+      const id = arg(0);
+      stringValue(id, "Stripe dispute ID");
+      if (typeof id === "string" && !/^dp_[a-zA-Z0-9_]+$/.test(id))
+        errors.add("Check the Stripe dispute ID");
+      if (version && Bun.semver.satisfies(version, "<0.25.1-beta.19"))
+        errors.add("Upgrade Commerce Stripe for live dispute reads");
+      break;
+    }
     case "createStripePayment.readSettlement":
       stringValue(arg(0), "checkout session ID");
       if (version && Bun.semver.satisfies(version, "<0.25.1-beta.18"))
@@ -1451,7 +1465,88 @@ export function inspectPayments(
       }
       break;
     }
+    case "createStorefrontAftercareEvidenceService":
+      required("db");
+      callback("inspectAttachment");
+      callback("removeAttachment");
+      callback("submitEvidence");
+      callback("reconcileEvidence", true);
+      limit("deadlineWindowMs");
+      if (
+        flag("evidenceEnabled") === true &&
+        flag("deadlinesEnabled") !== true &&
+        prod
+      )
+        warnings.add(
+          "Enable evidence deadline monitoring or run an independent alert service",
+        );
+      break;
+    case "createStorefrontAftercareEvidenceService.queueEvidence":
+      text("ownerKey");
+      text("caseId");
+      stable(get("idempotencyKey"), "idempotencyKey");
+      if (
+        receiver("evidenceEnabled") === false ||
+        receiver("evidenceEnabled") === absent
+      )
+        errors.add("Enable evidence processing before queueing evidence");
+      required("submit");
+      flag("submit");
+      required("attachmentIds");
+      required("evidence");
+      break;
+    case "createStorefrontAftercareService.auditDisputes":
+    case "createStorefrontAftercareService.reviewDispute": {
+      if (version && Bun.semver.satisfies(version, "<0.40.1-beta.76"))
+        errors.add(
+          "Upgrade Commerce to beta.76 and migrate the dispute snapshot",
+        );
+      if (receiver("enabled") === false || receiver("enabled") === absent)
+        errors.add("Enable aftercare before reviewing disputes");
+      text("ownerKey");
+      if (call.method === "auditDisputes") {
+        limitTo(get("limit"), 50);
+        break;
+      }
+      text("caseId");
+      stringValue(get("operatorId"), "operatorId", 200);
+      if (receiver("readDispute") === absent)
+        errors.add(
+          "Configure readDispute on the original installation for fresh settlement decisions",
+        );
+      number("expectedAmountCents");
+      number("netLossCents", 0);
+      const expected = get("expectedAmountCents"),
+        loss = get("netLossCents"),
+        status = get("expectedStatus");
+      if (status === unknown) pending.add("expectedStatus");
+      else if (
+        typeof status !== "string" ||
+        ![
+          "won",
+          "lost",
+          "prevented",
+          "warning_closed",
+          "needs_response",
+          "under_review",
+          "warning_needs_response",
+          "warning_under_review",
+        ].includes(status)
+      )
+        errors.add("Set expectedStatus to the verified dispute outcome");
+      if (
+        typeof loss === "number" &&
+        ((typeof expected === "number" && loss > expected) ||
+          (status !== unknown && status !== "lost" && loss !== 0))
+      )
+        errors.add(
+          "Use zero netLossCents except for a loss up to the disputed amount",
+        );
+      if (supplied("withdrawPendingRefundId")) text("withdrawPendingRefundId");
+      break;
+    }
     case "createStorefrontAftercareService":
+      callback("readDispute", true);
       required("db");
       flag("enabled");
       callback("notify");

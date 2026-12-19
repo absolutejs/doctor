@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Inspect Commerce dispute review, evidence deadlines and redacted audit findings."
+				}
+			],
+			"date": "2026-12-19",
+			"version": "0.42.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Inspect Commerce return claims, restock decisions, exchange verification and case audit evidence."
 				}
 			],

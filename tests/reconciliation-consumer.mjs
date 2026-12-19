@@ -5,15 +5,15 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--commerce-nmi",
   {
-    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.75",
+    "@absolutejs/commerce": process.env.COMMERCE_SPEC ?? "0.40.1-beta.76",
     "@absolutejs/commerce-nmi": process.env.NMI_SPEC ?? "0.1.0-beta.3",
-    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.18",
+    "@absolutejs/commerce-stripe": process.env.STRIPE_SPEC ?? "0.25.1-beta.19",
     "drizzle-orm": "1.0.0-rc.6",
     stripe: "22.3.2",
   },
   ({ root, check, run }) => {
     const imports = `import {createNmiPayment as gateway,verifyNmiSignature as verify} from "@absolutejs/commerce-nmi"
-import {createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
+import {createStorefrontAftercareEvidenceService,createStorefrontAftercareService,ensureLoyalty,redeemLoyalty,resolveLoyaltyReview,spendLoyaltyPoints,auditLoyalty,redeemGiftCard,assignGiftCard,auditGiftCards,createStorefrontOrderService,createStorefrontPaymentService as payments,createStorefrontPaymentReconciliation as review} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 `;
     const bad =
@@ -29,6 +29,10 @@ const care=createStorefrontAftercareService({db,enabled:true,notify})
 care.openCustomerCase({ownerKey:"a",checkoutIntentId:"b",accessToken:"PRIVATE_MARKER",subject:"a",reason:"b",idempotencyKey:key,kind:"return",lines:[{lineIndex:0,quantity:0}]})
 care.inspectReturn({ownerKey:"a",caseId:"b",operatorId:"ops",lines:[{lineIndex:0,restock:"no"}]})
 care.completeExchange({ownerKey:"a",caseId:"b",operatorId:"ops",replacementReference:"ref",paymentId:"PRIVATE_MARKER"})
+care.reviewDispute({ownerKey:"a",caseId:"PRIVATE_MARKER",operatorId:"ops",expectedAmountCents:200,expectedStatus:"won",netLossCents:1})
+care.auditDisputes({ownerKey:"shop",limit:51})
+const proof=createStorefrontAftercareEvidenceService({db,inspectAttachment,removeAttachment,submitEvidence,deadlineWindowMs:0})
+proof.queueEvidence({ownerKey:"a",caseId:"PRIVATE_MARKER",evidence:{},attachmentIds:[],submit:true,idempotencyKey:key})
 care.auditReturns({ownerKey:"a",limit:51})
 ensureLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",referralCode:"ABC",referredBy:"abc"})
 redeemLoyalty(db,{ownerKey:"a",currency:"USD",customerId:"PRIVATE_MARKER",points:-1,creditCents:5})
@@ -47,6 +51,7 @@ const audit=review({db,readerFor:load})
 audit.audit({ownerKey:"shop",installationId:"i",limit:51})
 audit.recover({ownerKey:"shop",installationId:"i",checkoutIntentId:"order"})
 const stripe=createStripePayment(config)
+stripe.readDispute("PRIVATE_MARKER")
 stripe.readSettlement("")
 `;
     const rows = check(
@@ -62,6 +67,15 @@ stripe.readSettlement("")
         "readExchangePayment",
       ],
       ["createStorefrontAftercareService.auditReturns", "50"],
+      ["createStorefrontAftercareService.reviewDispute", "readDispute"],
+      ["createStorefrontAftercareService.reviewDispute", "netLossCents"],
+      ["createStorefrontAftercareService.auditDisputes", "50"],
+      ["createStripePayment.readDispute", "dispute ID"],
+      ["createStorefrontAftercareEvidenceService", "deadlineWindowMs"],
+      [
+        "createStorefrontAftercareEvidenceService.queueEvidence",
+        "Enable evidence",
+      ],
       ["ensureLoyalty", "self-referral"],
       ["redeemLoyalty", "points"],
       ["spendLoyaltyPoints", "legacy"],
@@ -147,6 +161,7 @@ verify(raw,signature,secret)
       );
     };
     for (const kind of [
+      "dispute-reconciliation",
       "return-reconciliation",
       "loyalty-reconciliation",
       "gift-card-reconciliation",
@@ -225,6 +240,7 @@ import {createNmiPayment,fortPointProfile} from "@absolutejs/commerce-nmi"
 import {createStorefrontPaymentReconciliation} from "@absolutejs/commerce/drizzle"
 import {createStripePayment} from "@absolutejs/commerce-stripe"
 assert.equal(typeof createStorefrontPaymentReconciliation,"function")
+assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readDispute,"function")
 assert.equal(typeof createStripePayment({secretKey:"local",webhookSecret:"local"}).readSettlement,"function")
 const read=createNmiPayment({profile:fortPointProfile,queryKey:"fixture",fetchImpl:async()=>new Response("<nm_response><transaction><transaction_id>42</transaction_id><order_id>order</order_id><transaction_type>cc</transaction_type><condition>complete</condition><currency>USD</currency><action><action_type>sale</action_type><amount>10.00</amount><success>1</success></action><action><action_type>settle</action_type><amount>10.00</amount><success>1</success></action></transaction></nm_response>")})
 const result=await read.readSettlement("42")

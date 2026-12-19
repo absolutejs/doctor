@@ -98,7 +98,8 @@ export function evidence(
     pkg === "@absolutejs/commerce" && kind === "checkout-reconciliation";
   const payment = paymentSpec(pkg, kind);
   const worker = kind === "queue-worker" || kind === "compute-pool";
-  let returns = false,
+  let disputes = false,
+    returns = false,
     loyalty = false,
     giftCards = false,
     fulfillment = false,
@@ -125,6 +126,7 @@ export function evidence(
           ? "Wallet funding policy"
           : "Stripe wallet reconciliation",
       ];
+    if (disputes) return ["dispute-reconciliation", "Dispute reconciliation"];
     if (returns) return ["return-reconciliation", "Return and exchange review"];
     if (loyalty) return ["loyalty-reconciliation", "Loyalty reconciliation"];
     if (giftCards)
@@ -188,6 +190,11 @@ export function evidence(
     )
       extra = data.kind;
   }
+  disputes =
+    checkout &&
+    record(data) &&
+    data.kind === "dispute-reconciliation" &&
+    w.disputeEvidence === data.kind;
   returns =
     checkout &&
     record(data) &&
@@ -222,7 +229,8 @@ export function evidence(
   if (
     !record(data) ||
     data.package !== pkg ||
-    (!returns &&
+    (!disputes &&
+      !returns &&
       !loyalty &&
       !giftCards &&
       !fulfillment &&
@@ -253,7 +261,7 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
-  if (giftCards || loyalty || returns) {
+  if (disputes || giftCards || loyalty || returns) {
     const { matched, conflicts, complete } = data;
     if (
       Object.keys(data).length !== 7 ||
@@ -266,28 +274,34 @@ export function evidence(
     if (conflicts)
       return check(
         "fail",
-        returns
-          ? "Review unassigned claims, stale approvals or incomplete exchanges privately."
-          : loyalty
-            ? "Review loyalty journal differences and outstanding refund shortfalls privately."
-            : "Gift card balances or holds disagree with the ledger. Pause spending and review private findings.",
+        disputes
+          ? "Review open disputes, evidence deadlines and unconfirmed losses privately."
+          : returns
+            ? "Review unassigned claims, stale approvals or incomplete exchanges privately."
+            : loyalty
+              ? "Review loyalty journal differences and outstanding refund shortfalls privately."
+              : "Gift card balances or holds disagree with the ledger. Pause spending and review private findings.",
       );
     if (!complete || !matched)
       return check(
         "warn",
-        returns
-          ? "Empty or partial return audit. Review all pages."
-          : loyalty
-            ? "Empty or partial loyalty audit. Review all pages."
-            : "Empty or partial gift card audit. Review all pages.",
+        disputes
+          ? "Empty or partial dispute audit. Review all pages."
+          : returns
+            ? "Empty or partial return audit. Review all pages."
+            : loyalty
+              ? "Empty or partial loyalty audit. Review all pages."
+              : "Empty or partial gift card audit. Review all pages.",
       );
     return check(
       "ok",
-      returns
-        ? "Reported merchandise cases passed the return and exchange review."
-        : loyalty
-          ? "Reported loyalty balances agree with the journal and have no pending shortfalls."
-          : "Reported gift card balances agree with the ledger and holds.",
+      disputes
+        ? "Reported disputes have no outstanding review findings."
+        : returns
+          ? "Reported merchandise cases passed the return and exchange review."
+          : loyalty
+            ? "Reported loyalty balances agree with the journal and have no pending shortfalls."
+            : "Reported gift card balances agree with the ledger and holds.",
     );
   }
   if (checkout) {
