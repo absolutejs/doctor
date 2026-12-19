@@ -2749,18 +2749,18 @@
   },
   {
     "name": "@absolutejs/incidents",
-    "version": "0.1.7",
-    "integrity": "sha512-CXOr8bu4diPl89wT/uvX6rJ/SIeU6092Zl26kUmBYtYDXNBU68rsw6+rCCjpmKX/eAfWc1ymZ2TKa8obCn5/qQ==",
+    "version": "0.2.0",
+    "integrity": "sha512-LqKpbTNpL8C59zR8oEZWBifrpTBS9KWjWLCsxFcra7m14Ud7nGqryeDi7+TH+0iLAW4iaDOjdvgCyzGgLBUhIA==",
     "category": "operations",
     "contract": 2,
     "bun": false,
-    "peers": 0,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
