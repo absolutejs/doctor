@@ -5,6 +5,7 @@ import {
 } from "./payments.js";
 import { protocolArguments, webRegistries } from "./protocol.js";
 import { controlArguments, inspectControl } from "./control.js";
+import { inspectSecrets } from "./secrets.js";
 import { reviewApis } from "./reviewApis.js";
 import { exchangeValues, inspectExchange } from "./exchange.js";
 import { agentApis, inspectAgent } from "./agent.js";
@@ -187,6 +188,8 @@ export function wiring(
     if (!entry.manifest || entry.providerPath || !reviewApis(pkg).length)
       continue;
     reviewed.add(pkg);
+    if (pkg === "@absolutejs/secrets")
+      for (const method of ["request", "put", "review"]) methods.add(method);
     for (const method of paymentMethods(pkg)) methods.add(method);
     for (const id of exchangeValues(pkg)) {
       valuesToScan.add(id);
@@ -361,6 +364,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
           inspectAgent(call, loc, owner, production) ??

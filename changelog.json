@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Secrets adapters, tenant grants, delivery keys, provider projections and rotation deadlines.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-20",
+			"version": "0.46.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check verified Deploy settings and SSH host pins alongside source pipelines and rollback reports.",
 					"symbols": [
 						"runDiagnostics"

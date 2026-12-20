@@ -82,6 +82,7 @@ separately because those packages handle their own host checks.
 - **SLO** has a [release and incident decision review](slo-review.md).
 - **Reliability** has a [transaction and webhook recovery review](reliability-review.md).
 - **Dispatch and 13 adapters** have a [messaging and notification review](dispatch-review.md).
+- **Secrets** has a [credential delivery and rotation review](secrets-review.md).
 - **Deploy** has a [release and rollback review](deploy-review.md).
 - **Health** has a [probe settings and runtime review](health-review.md).
 - **Observability** has a [browser, relay, tracing and metrics review](observability-review.md).
