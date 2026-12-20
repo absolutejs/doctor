@@ -1,0 +1,42 @@
+{
+  "algorithm": "Ed25519",
+  "trust": "Temporary local signing key. No CI trust granted.",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA8dszKX/rfuDoiStmFdr00UjYujJZHALlqZYaaASiy5k=\n-----END PUBLIC KEY-----\n",
+  "signed": {
+    "commit": "798a49f4c06b5220fde33f72b29961d18d50ce66",
+    "tree": "86980784d39fe01e1efac7069dba77be89479aa2",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "platform": "linux",
+    "architecture": "x64",
+    "bun": "1.4.2",
+    "scope": "Local package checks and signed tarball. GitHub builds independently.",
+    "environment": {
+      "ABSOLUTE_BUILD_WORKERS": null,
+      "TELEMETRY_OFF": "1",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH": null,
+      "ABSOLUTE_TEST_PUBLISHED_BROWSER": null,
+      "LINT_CONCURRENCY": null,
+      "NODE_OPTIONS": "--max-old-space-size=1380"
+    },
+    "artifact": "doctor.tgz",
+    "artifactSha256": "0bc1af212d39fefaf079c608ef5c10a4f1b421165b84fc4a110fb7cb16986648",
+    "logSha256": "35693d18432168d4b5cfbed129bd8ccf78158c142f83fad5fedfa060ebb2b985",
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-c",
+        "set -eo pipefail\nbun install --frozen-lockfile\nbun run check:package\nexport DEPLOY_SPEC=file:$W/deploy.tgz\nbun pm pack --ignore-scripts --quiet --filename \"$W/doctor.tgz\"\nsha256sum \"$W/doctor.tgz\"\nbun tests/deploy-consumer.mjs\nDOCTOR_OVERRIDE=1 ABSOLUTE_SPEC=0.20.0-beta.567 bun tests/deploy-consumer.mjs"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-20T02:02:48.576Z",
+      "sourceTree": "86980784d39fe01e1efac7069dba77be89479aa2",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "0daf1da3e1b0b327904cc28b2071c9c0935a8aecc42ae38c7a9632843d2638b4",
+        "signature": "U+ZinJ/cgvCL+5oxGgiHUWwQ3X3knQGqrS1eBxSWJWpaSsPNLSyscQw2djXeH+zG7rgkqSiSur2GO4ZxADVUBQ=="
+      }
+    }
+  },
+  "signatureOfCompactJson": "bJIJDKiYkn0TQxAeIIIiqWTqCKy93Omaz2OR9+TQoiGpTEcAGJNt1rx18dWpU9/081VXErRwlntNTcg4XURQBw=="
+}
