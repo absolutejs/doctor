@@ -43,7 +43,17 @@ export function withConsumer(flag, packages, test) {
     function install() {
       writeFileSync(
         join(root, "package.json"),
-        JSON.stringify({ private: true, dependencies }),
+        JSON.stringify({
+          private: true,
+          dependencies,
+          ...(process.env.ABSOLUTE_SPEC && process.env.DOCTOR_OVERRIDE === "1"
+            ? {
+                overrides: {
+                  "@absolutejs/doctor": dependencies["@absolutejs/doctor"],
+                },
+              }
+            : {}),
+        }),
       );
       run(root, [
         "install",

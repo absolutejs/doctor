@@ -5,7 +5,11 @@ import { withConsumer } from "./consumer.mjs";
 
 withConsumer(
   "--deploy",
-  { "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.35.0" },
+  {
+    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.37.0",
+    "@absolutejs/attest": "0.3.0",
+    "@absolutejs/compliance": "0.13.0",
+  },
   ({ root, check, run }) => {
     const prefix = `
  import {createDeployer as deploy,sshTarget,localTarget} from "@absolutejs/deploy";
@@ -79,6 +83,44 @@ withConsumer(
         (c) => c.status === "warn",
       ),
     );
+    const verified =
+      'import {createVerifiedDeployer as secure} from "@absolutejs/deploy/verified";\n';
+    const cfg =
+      "appName:'web',target,organization:'org',repository:'org/web',targetId:'box',environment:'test',rootPath:'/srv/web',processManager,resolve,healthyRelease";
+    const checks = check(verified + "secure({" + cfg + "})", ["--deploy"]);
+    assert(
+      checks.some((c) => c.detail.includes("both receipts")),
+      JSON.stringify(checks),
+    );
+    const badPolicy =
+      verified +
+      "secure({appName:'bad',rootPath:'../PRIVATE_MARKER',processManager:{stop:false}})";
+    const denied = check(badPolicy, ["--deploy"], 1);
+    assert(
+      denied.some(
+        (c) =>
+          c.status === "fail" &&
+          c.detail.includes("rootPath") &&
+          c.detail.includes("healthyRelease") &&
+          c.detail.includes("processManager.stop"),
+      ),
+      JSON.stringify(denied),
+    );
+    assert(
+      !check(badPolicy, ["--deploy", "--metadata-only"]).some((c) =>
+        c.detail.includes("healthyRelease"),
+      ),
+    );
+    assert(
+      check(prefix + "sshTarget({host:'example.invalid'})", [
+        "--deploy",
+        "--production",
+      ]).some((c) => c.detail.includes("Pin the SSH")),
+    );
+    run(root, [
+      "-e",
+      'import {createVerifiedDeployer} from "@absolutejs/deploy/verified";if(typeof createVerifiedDeployer!=="function")throw Error()',
+    ]);
     const report = JSON.parse(
       run(root, [
         "-e",

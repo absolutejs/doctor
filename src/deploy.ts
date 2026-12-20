@@ -100,6 +100,32 @@ export function deploymentHost(
     errors.push("Supply an options object");
   else
     switch (call.name) {
+      case "createVerifiedDeployer": {
+        const check = (key: string, pattern: RegExp) => {
+          const value = text(key);
+          if (value && !pattern.test(value)) errors.push("Check " + key);
+        };
+        for (const key of ["appName", "environment", "organization"])
+          check(key, /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/u);
+        text("targetId");
+        check("repository", /^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*$/u);
+        check("rootPath", /^(\/[a-zA-Z0-9_][a-zA-Z0-9_.-]*)+$/u);
+        for (const key of [
+          "target",
+          "processManager.reload",
+          "processManager.stop",
+          "healthyRelease",
+          "resolve",
+        ])
+          client(key);
+        for (const key of ["steps", "source", "resumeReleaseId"])
+          if (get(key) !== absent && get(key) !== unknown)
+            errors.push("Remove " + key + " from verified mode");
+        pending.add(
+          "both receipts, target runtime, diagnostics, migrations and live release ID at activation",
+        );
+        break;
+      }
       case "createDeployer": {
         const name = text("appName"),
           root = text("rootPath", false);
@@ -187,6 +213,10 @@ export function deploymentHost(
       }
       case "sshTarget": {
         text("host");
+        const pins = text("knownHosts", false);
+        if (pins && /[\s'"]/.test(pins)) errors.push("Check knownHosts");
+        if (prod && get("knownHosts") === absent)
+          warnings.push("Pin the SSH server key using knownHosts");
         text("identity", false);
         text("user", false);
         integer("port", 1, 65535);

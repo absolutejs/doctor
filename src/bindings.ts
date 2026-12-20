@@ -319,6 +319,7 @@ export function inspectBinding(
     name === "@absolutejs/deploy" &&
     [
       "createDeployer",
+      "createVerifiedDeployer",
       "localTarget",
       "sshTarget",
       "syncEnvToTarget",

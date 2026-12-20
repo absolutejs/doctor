@@ -1,7 +1,7 @@
 # Deployment and rollback review
 
-Install `@absolutejs/deploy` 0.35.0 as a direct dependency. With Doctor 0.27
-or AbsoluteJS beta.544, use `absolute-doctor --deploy --production` or
+Install `@absolutejs/deploy` 0.37.0 as a direct dependency. With Doctor 0.45
+or an AbsoluteJS CLI using that engine, use `absolute-doctor --deploy --production` or
 `absolute doctor --deploy --production`. The source review contacts no
 servers, loads no project modules and changes no deployment state.
 
@@ -100,3 +100,19 @@ The packed consumer test in `tests/deploy-consumer.mjs` covers both entry
 points, invalid and dynamic options, a signed fixture, malformed evidence
 and expired observations. Deploy's tests cover corruption, local rollback,
 pruning, key substitution, migration incompatibility and diagnostic drift.
+
+## Verified deployments
+
+Use the [verified prebuilt API](https://github.com/absolutejs/deploy#verified-prebuilt-deployments)
+for archive activation. Doctor checks the dedicated root, repository, target,
+manager operations, trusted evidence resolver and health callback. Pin the SSH
+host using knownHosts. A dynamic value needs review at runtime. Keep the
+signed readiness and Attest checks in the controller.
+
+Test recovery with a failing restart, an old process answering a health probe
+and a modified standby directory. Require reviewed migration for legacy roots.
+Check failure evidence and retry only after reconciling an interrupted attempt.
+
+Run `bun tests/deploy-consumer.mjs` with the standalone engine. Run with
+`ABSOLUTE_SPEC=0.20.0-beta.567 DOCTOR_OVERRIDE=1` to simulate updating the engine
+pin in an isolated CLI fixture. Omit the override when testing the real update.
