@@ -1,0 +1,42 @@
+{
+  "algorithm": "Ed25519",
+  "trust": "Temporary local signing key. No CI trust granted.",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA74enVpKASUYSk/LkXYE806rPRVSLI3DQqrOweUCXWxE=\n-----END PUBLIC KEY-----\n",
+  "signed": {
+    "commit": "c868a8dc5ca9d854875a2dabac31ec8f4b2a85ba",
+    "tree": "a86961626c03e94cf4e6d1f6e773147020708243",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "platform": "linux",
+    "architecture": "x64",
+    "bun": "1.4.2",
+    "scope": "Local package checks and signed tarball. GitHub builds independently.",
+    "environment": {
+      "ABSOLUTE_BUILD_WORKERS": null,
+      "TELEMETRY_OFF": "1",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH": null,
+      "ABSOLUTE_TEST_PUBLISHED_BROWSER": null,
+      "LINT_CONCURRENCY": null,
+      "NODE_OPTIONS": "--max-old-space-size=1380"
+    },
+    "artifact": "doctor.tgz",
+    "artifactSha256": "22091ce1475062bb9742a12466a6324879cb40748adcd1a71280f390ad8dc0ea",
+    "logSha256": "c10808c0d40570869ef39a134609d07ddab150a0b9ee0c5b4a27df81d4ba120a",
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-c",
+        "set -eo pipefail\nbun install --frozen-lockfile\nbun run check:package\nbun pm pack --ignore-scripts --quiet --filename \"$W/doctor.tgz\"\nsha256sum \"$W/doctor.tgz\"\nbun tests/consent-consumer.mjs\nABSOLUTE_SPEC=0.20.0-beta.564 bun tests/consent-consumer.mjs"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-20T01:04:12.335Z",
+      "sourceTree": "a86961626c03e94cf4e6d1f6e773147020708243",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "a206ff9c147e1fd240c9ab6a628b138f0ce779988c33fef7c488d0abe6d30aaa",
+        "signature": "oabhfdr+YkpIVqMOmhm+3wFLjPgJf89vrkIFHyAoUUJUTB+y3o1lGBrZnzpR0SH9ftJOyunhoqG2CSA7/s98CA=="
+      }
+    }
+  },
+  "signatureOfCompactJson": "xt1iOMFHh+UGZ2oHlyUYYFYtZA8e5hCu4mv8rPsjN334JKjH+B78tm2qM9K3Bw8QneLPH6qJONarFC2xU306CA=="
+}
