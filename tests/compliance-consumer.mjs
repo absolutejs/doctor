@@ -13,7 +13,7 @@ createCompliancePolicy({classifications:{pii:{id:"wrong",retentionMs:-1}}})
 sweep({policy,scanners:[],deleters:{},batchSize:0})
 runErasure({policy,subject:{subjectId:""},erasers:[],dryRun:"PRIVATE_MARKER"})
 collectEvidence({policy,period:{start:2,end:1},sources:[]})
-createMessagingConsentLedger({store:{}})
+const ledger=createMessagingConsentLedger({store:{}});ledger.revoke({recipient:"",transport:"invalid"},{source:"",at:-1});const db=createPostgresMessagingConsentStore(client);db.purge({before:-1})
 createPostgresMessagingConsentStore({query:1})
 createMessagingConsentDispatchPolicy({ledger:{decision:false}})
 auditEvidenceSource({append(){}})
@@ -23,7 +23,7 @@ reviewSoc2Evidence({assessment,trust:{head:null},snapshot,recordId:"sample",now:
     const rows = check(bad, ["--compliance"], 1);
     assert.equal(
       rows.filter((r) => r.status === "fail").length,
-      10,
+      12,
       JSON.stringify(rows),
     );
     assert(
