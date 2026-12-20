@@ -1,0 +1,42 @@
+{
+  "algorithm": "Ed25519",
+  "trust": "Temporary local signing key. No CI trust granted.",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA8dszKX/rfuDoiStmFdr00UjYujJZHALlqZYaaASiy5k=\n-----END PUBLIC KEY-----\n",
+  "signed": {
+    "commit": "1a278c1b71ff256dee405522fba147395179eeb0",
+    "tree": "11f8b92578eaae37d72a1c1d01eb114815931190",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "platform": "linux",
+    "architecture": "x64",
+    "bun": "1.4.2",
+    "scope": "Local package checks and signed tarball. GitHub builds independently.",
+    "environment": {
+      "ABSOLUTE_BUILD_WORKERS": null,
+      "TELEMETRY_OFF": "1",
+      "BUN_RUNTIME_TRANSPILER_CACHE_PATH": null,
+      "ABSOLUTE_TEST_PUBLISHED_BROWSER": null,
+      "LINT_CONCURRENCY": null,
+      "NODE_OPTIONS": "--max-old-space-size=1380"
+    },
+    "artifact": "doctor.tgz",
+    "artifactSha256": "0bc1af212d39fefaf079c608ef5c10a4f1b421165b84fc4a110fb7cb16986648",
+    "logSha256": "e56da53df2556ac9ff7aa25aa1d049c7a048231719489b18fba25af404c6eb7b",
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-c",
+        "set -eo pipefail\nbun install --frozen-lockfile\nbun run check:package\nexport DEPLOY_SPEC=0.37.0\nbun pm pack --ignore-scripts --quiet --filename \"$W/doctor.tgz\"\nsha256sum \"$W/doctor.tgz\"\nbun tests/deploy-consumer.mjs\nDOCTOR_OVERRIDE=1 ABSOLUTE_SPEC=0.20.0-beta.567 bun tests/deploy-consumer.mjs"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-20T02:12:43.595Z",
+      "sourceTree": "11f8b92578eaae37d72a1c1d01eb114815931190",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "0daf1da3e1b0b327904cc28b2071c9c0935a8aecc42ae38c7a9632843d2638b4",
+        "signature": "Bfk2vXGBh7+33oodsyMiSYR4AE1iDMkC96qJxhsP+8lJMSf5fTMODJgm37YnCTj0Zlv4LiUnr+xxKjZQSnodCA=="
+      }
+    }
+  },
+  "signatureOfCompactJson": "kBjadwgiETdKoCjKT0J89WN3v77aZGk8XmlC1dxqWi+mDjKSJviS0FMTmkegm2Crk+oGkX7QeUUVzi64Yn6vBg=="
+}
