@@ -1808,8 +1808,8 @@
   },
   {
     "name": "@absolutejs/consent",
-    "version": "0.2.5",
-    "integrity": "sha512-IGtIxDlDn/zo69T08W5hKLq8Cc2caNjG1X+D44OewDxhTAgksZV3TTYWwFZjtCkh3bpmwW3ZWV+ifeq5VBzgGQ==",
+    "version": "0.3.0",
+    "integrity": "sha512-vB8h+RcgEnMvJhVXZFEN5+YyCQqdFB03TT/WaOq7C4PwX1iSIgziLFKnEbi09xaQzweeNHYaAG2nySX82aLOlw==",
     "category": "privacy",
     "contract": 2,
     "bun": false,
@@ -1819,7 +1819,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
