@@ -1776,8 +1776,8 @@
   },
   {
     "name": "@absolutejs/compliance",
-    "version": "0.7.2",
-    "integrity": "sha512-Ev1HQk1/Lq7H8rxdt174VcXO948HNf66BnLcfvev+QNu4rWUTGzBp09WNEZ8/N4yVD4tNIEyDePrvtGzdNwPTg==",
+    "version": "0.13.0",
+    "integrity": "sha512-k5fGo2lQIihfHqVwdG+ZXdcm+Ki6efUKVpvXjszicS2k5k73gGPFtWEUow2bqOZMh+XWyhqZNbT+xDPeP0LYig==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -1787,7 +1787,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
