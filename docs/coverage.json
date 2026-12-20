@@ -2332,8 +2332,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.45.0",
-    "integrity": "sha512-N4OGM8r0TnzzQLHd7EF6oYXxzlB+oRS6U+RQSBU6Eg2zk8I2TDmDhleLYJyZV8HxlDyJCl+v7PT/9QdfP92JGw==",
+    "version": "0.46.0",
+    "integrity": "sha512-Ybzij/+k6v2m8b1HKUoW2cmhbXzFzmSXpFWx/7qd1WUJKQGRG3ju2Ab2D4dOuZzqt3a/UqH6Z+U/1R9WiHEf4g==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3621,8 +3621,8 @@
   },
   {
     "name": "@absolutejs/secrets",
-    "version": "0.10.0",
-    "integrity": "sha512-B2xLBVkXFcus6lrx1KnxUeNpXvK1MTOryFeGyHqleq0kghuc68O6owKeFuUun+NtzkS5eP5LuZ7u7VDO9dlBiQ==",
+    "version": "0.11.0",
+    "integrity": "sha512-GE9H9Cxj4RT/IJKRMZPqs9PJgo6V8KjYHz2skuQbQko42Qbn2j3P98RskP4j0IzXRXOtVEsrzLFovjXtGfajVQ==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3636,10 +3636,18 @@
     "implementations": 3,
     "provider": null,
     "source": [
+      "compositeAdapter()",
+      "createCredentialOperationBroker()",
+      "createMemoryCredentialGrantStore()",
+      "createPostgresCredentialGrantStore()",
+      "createSecretBroker()",
       "createSecretBroker.adapter",
+      "credentialSecretPath()",
+      "defineSecretOverlapRotation()",
       "encryptedFileAdapter()",
       "envAdapter()",
-      "inMemoryAdapter()"
+      "inMemoryAdapter()",
+      "rotateMasterKey()"
     ]
   },
   {
@@ -4857,8 +4865,8 @@
   },
   {
     "name": "@absolutejs/vulnerabilities-witness",
-    "version": "0.7.15",
-    "integrity": "sha512-hDtnviCuhW+C6NLrBrhZr10QJ/ZBbl+/8bD1tE1pwOHjEZEQkAUonOnNGykq/Jfc+K7T2jmnVEmC4RzCQ9rWrQ==",
+    "version": "0.7.16",
+    "integrity": "sha512-eU06HgEafr9vbuzZ2pmav7VhyqLDqKdxRBU66klwr/t+oJjlWvQ73gPX6981ovl4+W4r2yFYXOcXsVKddHy9WQ==",
     "category": "operations",
     "contract": 2,
     "bun": false,

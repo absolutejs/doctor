@@ -124,7 +124,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.5 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.0 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.3 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.45.0 | manifest | — | — |
+| doctor | 0.46.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -196,7 +196,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | runtime | 0.7.6 | Bun | — | — |
 | scoped-state | 0.3.2 | peers 1 | — | — |
 | search | 0.5.3 | peers 1, env 1 | — | — |
-| secrets | 0.10.0 | peers 1, env 1, slots 1, factories 3 | createSecretBroker.adapter, encryptedFileAdapter(), envAdapter(), inMemoryAdapter() | — |
+| secrets | 0.11.0 | peers 1, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
 | secure-messaging | 0.6.2 | manifest | — | — |
 | secure-messaging-federation | 0.1.1 | manifest | — | — |
 | secure-messaging-federation-delivery | 0.0.2 | peers 2 | — | — |
@@ -266,7 +266,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | vulnerabilities-postgres | 0.10.0 | peers 3, env 1, services 2, factories 2 | createDrizzleVulnerabilityStore(), createPostgresVulnerabilityStore() | — |
 | vulnerabilities-report | 0.1.7 | peers 1 | — | — |
 | vulnerabilities-ubuntu | 0.1.10 | peers 2 | — | — |
-| vulnerabilities-witness | 0.7.15 | manifest | — | — |
+| vulnerabilities-witness | 0.7.16 | manifest | — | — |
 | vulnerabilities-worker | 0.3.0 | peers 2, services 1, factories 1 | createVulnerabilityIntelligenceWorker() | — |
 | wallet | 0.12.0 | peers 2, slots 2 | createAgentWallet(), createDrizzleWalletStore.store, createHmacSpendMandateSigner(), createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding, createWallet(), inspectWalletFunding(), inspectWalletFundingPolicy() | — |
 | wallet-stripe | 0.6.0 | peers 2, env 2, factories 1 | createPostgresStripeWalletReceipts(), createStripeWalletAdapter(), createStripeWalletReconciler(), probeStripeWalletWebhook(), toWalletFundingEvent() | — |
