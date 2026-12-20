@@ -948,18 +948,18 @@
   },
   {
     "name": "@absolutejs/attest",
-    "version": "0.2.5",
-    "integrity": "sha512-G3xmpu80cB2BqzOLFReEAxw0e801Y3POrzEcZIxrOqWDtK0OIzJ6Ta1QFZmkk3h+2h19ozSG0xu4+trlh+oHeA==",
+    "version": "0.3.0",
+    "integrity": "sha512-ph4zCV7/mpQqNAvEg3XuT8yoCDefo31KzibHsPuPAUemjyN/8id44az9Wr+tka8L2ftXipPmUTXgkX0ZCQPx5w==",
     "category": "security",
     "contract": 2,
     "bun": false,
-    "peers": 0,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": []
   },
   {
