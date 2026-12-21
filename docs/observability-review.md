@@ -33,3 +33,10 @@ Run `absolute-doctor --telemetry --metrics --production` in a project with both 
   spans. Check that sensitive fields remain absent at the receiver. Verify
   parent IDs and sampled flags for an explicit trusted parent. Host SDK
   propagation and header validation remain independent checks.
+
+Run `ISOLATED_JSC_BACKEND=worker bun tests/telemetry-rollout.mjs` to install
+the pinned rollout in a temporary project. The fixture starts a loopback
+tenant, exercises all eight consumers, checks the exported span names and
+renders the exported count through Metrics. Its in-process OTLP receiver
+checks redirect policy and rejects the synthetic secret marker. Production
+collector connectivity and access controls need separate checks.

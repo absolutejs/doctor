@@ -110,7 +110,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | devices-expo | 0.0.14 | peers 14 | — | — |
 | diagnostics | 0.6.2 | peers 2 | createBrowserDiagnostics(), createSupportModeController(), diagnosticsPlugin() | — |
 | discover | 0.3.4 | slots 1 | discoverContacts.sources, discoverContactsWithEvidence.sources | — |
-| dispatch | 0.10.2 | peers 2, slots 3 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging | — |
+| dispatch | 0.10.3 | peers 2, slots 3 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging | — |
 | dispatch-apns | 0.2.4 | peers 1, env 4, factories 1 | createApnsAdapter() | — |
 | dispatch-aws-end-user-messaging | 0.2.0 | peers 1, env 2, factories 1 | createAwsEndUserMessagingAdapter() | — |
 | dispatch-fcm | 0.2.4 | peers 2, env 1, factories 1 | createFcmAdapter() | — |
@@ -124,7 +124,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.5 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.0 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.3 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.48.1 | manifest | — | — |
+| doctor | 0.49.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -150,7 +150,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | http | 0.1.0 | manifest | assertAbsoluteHttpConformance(), createAbsoluteHttpClient(), createAbsoluteHttpTransport(), createSsrHttpTransport(), createWebHttpTransport(), inspectAbsoluteHttpConformance(), installAbsoluteHttpTransport(), withAbsoluteHttpTransport() | — |
 | incidents | 0.2.0 | peers 1 | — | v1 |
 | insights | 0.1.0-beta.5 | peers 1 | — | — |
-| isolated-jsc | 0.15.4 | manifest | — | v1 |
+| isolated-jsc | 0.16.1 | peers 1 | — | v1 |
 | job-sources | 0.2.2 | manifest | — | — |
 | key-transparency | 0.2.1 | manifest | — | — |
 | key-transparency-memory | 0.2.1 | peers 1 | — | — |
@@ -165,7 +165,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
 | meeting-recall | 0.0.1-beta.17 | peers 2, env 1, factories 1 | createRecallMeetingSourceFactory() | — |
 | metering | 0.8.2 | peers 2, slots 1, values 1 | consoleSink, createMeter.sink | — |
-| metrics | 0.6.2 | peers 1 | metricsPlugin() | — |
+| metrics | 0.8.0 | peers 2 | createMetricsRegistry(), metricsPlugin() | — |
 | observability | 0.8.4 | peers 2, env 3 | createManagedObservability(), createManagedObservabilityRelay(), createManagedObservabilityRelayFromEnv() | — |
 | onchain | 0.1.4 | slots 1, factories 1 | createOnchain.adapters, localAdapter() | — |
 | onchain-base | 0.0.4 | env 4, factories 1 | baseAdapter() | — |
@@ -176,7 +176,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.6 | manifest | — | — |
 | pwa | 0.18.5 | env 2 | — | — |
-| queue | 0.10.10 | peers 1, slots 1, factories 1 | — | v1 |
+| queue | 0.13.1 | peers 2, slots 1, factories 1 | — | v1 |
 | queue-postgres | 0.2.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.0.6 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
@@ -185,18 +185,18 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | rag-postgres | 0.1.1 | peers 1, env 1, services 1, factories 1 | createPostgresRAGStore() | — |
 | rag-sqlite | 0.0.15 | peers 1, factories 1 | createSQLiteRAGStore() | — |
 | rapier3d | 0.22.1 | manifest | — | — |
-| rate-limit | 0.10.1 | peers 2, slots 2, factories 5 | combined(), extractIp(), fixedWindow(), gcra(), memoryStore(), postgresStore(), rateLimit(), rateLimit.algorithm, rateLimit.store, slidingWindow(), sqlStore(), tokenBucket() | — |
+| rate-limit | 0.10.2 | peers 2, slots 2, factories 5 | combined(), extractIp(), fixedWindow(), gcra(), memoryStore(), postgresStore(), rateLimit(), rateLimit.algorithm, rateLimit.store, slidingWindow(), sqlStore(), tokenBucket() | — |
 | reliability | 0.2.1 | manifest | — | v1 |
 | rendering | 0.15.1 | peers 7 | — | — |
 | renown | 0.3.13 | manifest | — | — |
 | replay | 0.5.0 | peers 1 | createRecorder(), createReplayController() | — |
 | reports | 0.1.3 | peers 1 | — | — |
-| router | 0.11.3 | manifest | — | — |
+| router | 0.11.4 | manifest | — | — |
 | rules | 0.1.2 | slots 1, factories 1 | createMemoryRuleStore(), createRuleEngine.store | — |
-| runtime | 0.7.6 | Bun | — | — |
+| runtime | 0.8.1 | Bun, peers 1 | — | — |
 | scoped-state | 0.3.2 | peers 1 | — | — |
 | search | 0.6.0 | peers 1, env 1 | — | — |
-| secrets | 0.11.0 | peers 1, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
+| secrets | 0.12.1 | peers 2, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
 | secure-messaging | 0.6.2 | manifest | — | — |
 | secure-messaging-federation | 0.1.1 | manifest | — | — |
 | secure-messaging-federation-delivery | 0.0.2 | peers 2 | — | — |
@@ -216,7 +216,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | stock-images-unsplash | 0.1.2 | manifest | — | — |
 | support | 0.2.0-beta.6 | peers 1 | — | — |
 | svg-parts | 0.1.0-beta.4 | peers 1 | — | — |
-| sync | 4.2.0 | peers 10, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, registerCrdt.crdt, rgaText | — |
+| sync | 4.3.1 | peers 11, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, registerCrdt.crdt, rgaText | — |
 | sync-automerge | 0.0.7 | peers 1, values 1 | automergeText | — |
 | sync-bus-pg | 0.2.8 | peers 2, env 1, services 2, factories 2 | createPostgresChannelBus(), createPostgresClusterBus() | — |
 | sync-bus-redis | 0.1.6 | peers 1, env 1, services 2, factories 2 | createRedisChannelBus(), createRedisClusterBus() | — |
@@ -235,7 +235,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | sync-pack-utils | 0.1.7 | peers 1 | — | — |
 | sync-pubsub | 0.1.2 | peers 2, factories 1 | createPubSubReaction() | — |
 | sync-yjs | 0.1.3 | peers 1, values 1 | yjsText | — |
-| telemetry | 0.4.1 | peers 1 | createOtlpTracerProvider() | — |
+| telemetry | 0.5.0 | peers 2 | createOtlpTracerProvider() | — |
 | theme | 0.1.2 | peers 1 | — | — |
 | tour | 0.3.0-beta.11 | peers 2 | — | — |
 | voice | 0.0.22-beta.691 | peers 6, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), deepgram.stt, elevenlabs.tts, gemini.realtime, gladia.stt, googleSpeech.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
