@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Billing spend authority, production zero-cost policies and missing AI, RAG and Voice spending scopes.",
+					"symbols": [
+						"diagnose"
+					]
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.57.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check stored provider budgets, prepaid migration, work charges and evidence for reviewed outcomes"
 				}
 			],

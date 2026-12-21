@@ -401,3 +401,29 @@ test("credit storage and provider policies require migrated Billing", () => {
     );
   }
 });
+
+test("spend admission rejects incomplete authority, invalid caps and production test policies", () => {
+  const from = "billing/spend";
+  const args =
+    '{client:{query(){},transaction(){}},runId:"PRIVATE_MARKER",authorizationId:"grant",scope:"a",period:"p",maxRequests:1,maxMicros:20,approve(){},lookup(){}}, async()=>{}';
+  expect(scan(from, "withSpendRun", args, true, "0.27.0").status).toBe("warn");
+  for (const bad of [
+    args.replace("lookup(){}", ""),
+    args.replace("transaction(){}", ""),
+    args.replace(":20", ":0"),
+    args.replace("async()=>{}", "false"),
+  ])
+    expect(scan(from, "withSpendRun", bad).status).toBe("fail");
+  expect(scan(from, "withSpendRun", args, true, "0.26.0").status).toBe("fail");
+  const free = '{kind:"synthetic",allow(){},maxMicros:0}';
+  expect(scan(from, "installSyntheticSpendForTests", free).status).toBe("fail");
+  expect(scan(from, "withZeroCostSpend", free + ",()=>{}").status).toBe("fail");
+  expect(
+    scan(from, "withZeroCostSpend", free + ",()=>{}", false).status,
+  ).not.toBe("fail");
+  expect(scan(from, "paidTool", '"lookup", false').status).toBe("fail");
+  expect(
+    scan(from, "reviewSpendRun", '{query(){},transaction(){}},"id",{},[]')
+      .status,
+  ).toBe("fail");
+});

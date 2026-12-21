@@ -53,6 +53,16 @@ const sources: [string, string[]][] = [
     ],
   ],
   ["billing/ledger", ["createUsageLedger"]],
+  [
+    "billing/spend",
+    [
+      "withSpendRun",
+      "withZeroCostSpend",
+      "installSyntheticSpendForTests",
+      "paidTool",
+      "reviewSpendRun",
+    ],
+  ],
   ["billing/provider-budget", ["createProviderBudget"]],
   ["billing/paid-work-policy", ["createPaidWorkPolicy"]],
   [
@@ -930,6 +940,60 @@ export function inspectPayments(
       errors.add(
         "Upgrade the adapter to " + minimum + " or later for this operation",
       );
+  }
+  if (call.from === "@absolutejs/billing/spend") {
+    if (version && Bun.semver.satisfies(version, "<0.27.0"))
+      errors.add("Install Billing 0.27 or newer for spend admission");
+    if (api === "withSpendRun") {
+      storeMethods("client", ["query", "transaction"]);
+      for (const key of ["scope", "period", "runId", "authorizationId"])
+        text(key);
+      number("maxMicros");
+      number("maxRequests");
+      callback("approve");
+      callback("lookup");
+      if (prod)
+        warnings.add(
+          "Verify that the gateway binds and caps each exact request before dispatch and independently confirms actual cost",
+        );
+    } else if (api === "reviewSpendRun") {
+      storeMethods("$self", ["query", "transaction"]);
+      stringValue(arg(1), "runId");
+      for (const key of ["actor", "reason", "evidence"])
+        stringValue(arg(2, key), key);
+      warnings.add(
+        "Fence the original worker before reviewing every outstanding permit",
+      );
+    } else if (api === "paidTool") {
+      text("$self");
+    } else {
+      const kind = get("kind");
+      if (kind === unknown) pending.add("kind");
+      else if (kind !== "local" && kind !== "synthetic")
+        errors.add("Use a local or synthetic zero-cost route");
+      if (get("maxMicros") === unknown) pending.add("maxMicros");
+      else if (get("maxMicros") !== 0) errors.add("Require a zero allowance");
+      callback("allow");
+      if (
+        prod &&
+        (kind === "synthetic" || api === "installSyntheticSpendForTests")
+      )
+        errors.add("Remove synthetic spending from production");
+      else if (prod)
+        warnings.add(
+          "Allow only verified local routes with no paid network access",
+        );
+    }
+    if (
+      api === "withSpendRun" ||
+      api === "withZeroCostSpend" ||
+      api === "paidTool"
+    ) {
+      const fn = call.argumentCallback?.(1);
+      if (fn === unknown) pending.add("operation");
+      else if (fn !== true) errors.add("Provide an operation callback");
+    }
+    return finish();
   }
   switch (api) {
     case "createStorefrontFulfillmentService":

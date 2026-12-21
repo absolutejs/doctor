@@ -3,23 +3,23 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  assemblyai: "0.0.19-beta.129",
-  azure: "0.0.1-beta.9",
-  cartesia: "0.0.1-beta.8",
-  deepgram: "0.0.20-beta.109",
-  elevenlabs: "0.0.28",
-  gemini: "0.0.1-beta.46",
-  gladia: "0.0.1-beta.7",
-  "google-speech": "0.0.1-beta.8",
-  lmnt: "0.0.1-beta.8",
-  neets: "0.0.1-beta.8",
-  openai: "0.0.7-beta.48",
-  "openai-whisper": "0.0.1-beta.8",
-  playht: "0.0.1-beta.9",
-  rime: "0.0.1-beta.9",
-  smallest: "0.0.1-beta.9",
-  soniox: "0.0.1-beta.8",
-  speechmatics: "0.0.1-beta.8",
+  assemblyai: "0.1.0",
+  azure: "0.1.0",
+  cartesia: "0.1.0",
+  deepgram: "0.1.0",
+  elevenlabs: "0.1.0",
+  gemini: "0.1.0",
+  gladia: "0.1.0",
+  "google-speech": "0.1.0",
+  lmnt: "0.1.0",
+  neets: "0.1.0",
+  openai: "0.1.0",
+  "openai-whisper": "0.1.0",
+  playht: "0.1.0",
+  rime: "0.1.0",
+  smallest: "0.1.0",
+  soniox: "0.1.0",
+  speechmatics: "0.1.0",
 };
 const spec = (name, v) =>
   process.env.VOICE_PACKS
@@ -35,9 +35,9 @@ withConsumer(
   "--voice",
   {
     ...adapters,
-    "@absolutejs/voice": spec("voice", "0.0.22-beta.691"),
+    "@absolutejs/voice": spec("voice", "0.1.0"),
     elysia: "2.0.0-rc.1",
-    "@absolutejs/ai": "0.11.0",
+    "@absolutejs/ai": "0.13.0",
     "@absolutejs/sync": "4.0.0",
   },
   ({ root, run, check }) => {
@@ -52,6 +52,7 @@ withConsumer(
       "gemini",
       "gladia",
       "googleSpeech",
+      "googleSpeechStream",
       "lmnt",
       "neets",
       "openai",
@@ -70,7 +71,7 @@ withConsumer(
           "} from '@absolutejs/voice-" +
           (n.startsWith("azure")
             ? "azure"
-            : n === "googleSpeech"
+            : n.startsWith("googleSpeech")
               ? "google-speech"
               : n === "openaiWhisper"
                 ? "openai-whisper"
@@ -82,7 +83,7 @@ withConsumer(
       "import {voice,createVoiceMemoryStore as memory,createVoiceSQLiteSessionStore as sqlite,createVoiceFileSessionStore as file,createVoicePostgresSessionStore as pg} from '@absolutejs/voice';";
     const prefix = imports + "\n" + host + "\n";
     const opts =
-      "apiKey:'PRIVATE_MARKER',subscriptionKey:'PRIVATE_MARKER',region:'eastus',voice:'v',userId:'PRIVATE_MARKER',speaker:'s',voiceId:'v',model:'flux'";
+      "project:'fixture',accessToken:'PRIVATE_MARKER',apiKey:'PRIVATE_MARKER',subscriptionKey:'PRIVATE_MARKER',region:'eastus',voice:'v',userId:'PRIVATE_MARKER',speaker:'s',voiceId:'v',model:'flux'";
     function scan(body, fail = false, flags = ["--voice"]) {
       return check(prefix + body, flags, fail ? 1 : 0).filter((c) => c.source);
     }
@@ -105,12 +106,13 @@ withConsumer(
  azureTTS({token:'PRIVATE_MARKER',voice:'v',region:'eastus'});
  googleSpeech({getAccessToken:async()=>'PRIVATE_MARKER'});
  googleSpeech({accessToken:'PRIVATE_MARKER'});
+ googleSpeechStream({project:'test',getAccessToken:async()=>'PRIVATE_MARKER'});
  cartesia({apiKey:'a',voice:{id:'v'}});
  cartesia({apiKey:'a',voice:{mode:'embedding',embedding:[1,2]}});
  speechmatics({jwt:'PRIVATE_MARKER'});
  deepgram({apiKey:'a',model:'nova-3',diarize:true});
  `);
-    assert.equal(valid.length, 8, JSON.stringify(valid));
+    assert.equal(valid.length, 9, JSON.stringify(valid));
     assert(
       valid.every((c) => c.status === "ok"),
       JSON.stringify(valid.filter((c) => c.status !== "ok")),
@@ -120,6 +122,7 @@ withConsumer(
  azureSTT({subscriptionKey:'a'});
  azureTTS({subscriptionKey:'a',region:'r',voice:'v',outputFormat:'audio-16khz-32kbitrate-mono-mp3'});
  googleSpeech({getAccessToken:17});
+ googleSpeechStream({apiKey:'test',project:'test'});
  cartesia({apiKey:'a',voice:{mode:'embedding',embedding:[]}});
  cartesia({apiKey:'a',voice:'v',outputFormat:{encoding:'pcm_alaw'}});
  deepgram({apiKey:'a',model:'nova-2',eotThreshold:0.5});
@@ -137,7 +140,7 @@ withConsumer(
     );
     assert.equal(
       errors.filter((c) => c.status === "fail").length,
-      15,
+      16,
       JSON.stringify(errors.filter((c) => c.status !== "fail")),
     );
     assert(
@@ -225,4 +228,4 @@ withConsumer(
     assert.match(evidence?.detail, /private Voice report/);
   },
 );
-console.log("Voice host, readiness and 18 adapter factories passed");
+console.log("Voice host, readiness and 19 adapter factories passed");

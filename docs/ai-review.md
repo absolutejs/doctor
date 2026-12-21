@@ -1,6 +1,6 @@
 # AI diagnostics
 
-Use AI 0.11 with Doctor 0.24 or AbsoluteJS beta.541. Both CLIs share the same engine. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
+Use AI 0.13 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
 
 ## Offline review
 
@@ -15,7 +15,11 @@ Run this explicitly in trusted application code. The capacity hooks can send dat
 ```ts
 import { inspectAIReadiness } from "@absolutejs/ai";
 
-const report = await inspectAIReadiness(provider, params, { recovery });
+import { withSpendRun } from "@absolutejs/billing/spend";
+
+const report = await withSpendRun(policy, () =>
+  inspectAIReadiness(provider, params, { recovery }),
+);
 await Bun.write("ai.json", JSON.stringify(report));
 ```
 
@@ -30,3 +34,5 @@ Run `absolute doctor --ai --evidence ai.json` for either report. Keep the file p
 ## Verification
 
 Run `bun tests/ai-consumer.mjs` in Doctor for packaged imports, source findings and evidence. Set `ABSOLUTE_SPEC` to exercise the framework CLI. The AI suite covers independent limits, unavailable routes, cancellation, partial counting and interrupted streams.
+
+Review [mandatory provider spend admission](payments-review.md#provider-spend-admission-in-billing-027) with the host Billing policy before enabling paid routes.

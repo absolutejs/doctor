@@ -45,7 +45,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-sandbox | 0.2.4 | manifest | createAgentSandbox() | — |
 | agent-trust | 0.2.4 | manifest | compileAgentContext(), compileGuardedAgentContext(), deriveAgentValue(), enforceAgentTrustPolicy(), sanitizeAgentValue(), trustAgentValue() | — |
 | agents-mcp | 0.2.4 | manifest | createAgentsMcpServer(), serveAgentsMcpStdio() | — |
-| ai | 0.11.0 | peers 7, slots 2 | alibaba.provider, anthropic.provider, createOAuth2ClientCredentialsTokenSource.credentials, createOpenRouterClient.credentials, createOpenRouterSDK.credentials, deepseek.provider, gemini.provider, google.provider, meta.provider, mistralai.provider, moonshot.provider, ollama.provider, openai.provider, openaiCompatible.provider, openaiResponses.provider, openrouter.provider, openrouterMessages.provider, openrouterResponses.provider, xai.provider | — |
+| ai | 0.13.0 | peers 8, slots 2 | alibaba.provider, anthropic.provider, createOAuth2ClientCredentialsTokenSource.credentials, createOpenRouterClient.credentials, createOpenRouterSDK.credentials, deepseek.provider, gemini.provider, google.provider, meta.provider, mistralai.provider, moonshot.provider, ollama.provider, openai.provider, openaiCompatible.provider, openaiResponses.provider, openrouter.provider, openrouterMessages.provider, openrouterResponses.provider, xai.provider | — |
 | analytics | 0.1.3 | manifest | — | — |
 | angular-check | 0.1.3 | Bun, peers 2 | — | — |
 | arazzo | 0.1.5 | manifest | — | — |
@@ -64,7 +64,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | auth-twilio | 0.4.2 | peers 2, env 3, factories 1 | createTwilioVerificationProvider() | — |
 | autoscaler | 0.4.0 | peers 1 | createAutoscaler(), createMemoryFleetStore(), createPolicy(), createSqliteFleetStore(), ratioSignal() | — |
 | beacon | 0.7.0-beta.46 | peers 1 | createBeacon(), initBeacon() | — |
-| billing | 0.26.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createCreditReconciliation(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt() | — |
+| billing | 0.27.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createCreditReconciliation(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt(), installSyntheticSpendForTests(), paidTool(), reviewSpendRun(), withSpendRun(), withZeroCostSpend() | — |
 | blob | 0.8.0 | peers 4, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
 | browser-session | 0.2.3 | manifest | — | — |
@@ -180,7 +180,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | queue-postgres | 0.3.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.1.1 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
-| rag | 0.30.0 | peers 9, env 5, slots 3, factories 8 | createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createVoyageRAGReranker(), geminiEmbeddings(), ollamaEmbeddings(), openaiEmbeddings() | — |
+| rag | 0.33.0 | peers 9, env 5, slots 3, factories 8 | createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createVoyageRAGReranker(), geminiEmbeddings(), ollamaEmbeddings(), openaiEmbeddings() | — |
 | rag-pinecone | 0.1.1 | peers 3, env 1, services 1, factories 1 | createPineconeStore() | — |
 | rag-postgres | 0.1.1 | peers 1, env 1, services 1, factories 1 | createPostgresRAGStore() | — |
 | rag-sqlite | 0.0.15 | peers 1, factories 1 | createSQLiteRAGStore() | — |
@@ -238,24 +238,24 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | telemetry | 0.5.0 | peers 2 | createOtlpTracerProvider() | — |
 | theme | 0.1.2 | peers 1 | — | — |
 | tour | 0.3.0-beta.11 | peers 2 | — | — |
-| voice | 0.0.22-beta.691 | peers 6, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), deepgram.stt, elevenlabs.tts, gemini.realtime, gladia.stt, googleSpeech.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
-| voice-assemblyai | 0.0.19-beta.129 | peers 1, env 1, factories 1 | assemblyai() | — |
-| voice-azure | 0.0.1-beta.9 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
-| voice-cartesia | 0.0.1-beta.8 | peers 1, env 1, factories 1 | cartesia() | — |
-| voice-deepgram | 0.0.20-beta.109 | peers 1, env 1, factories 1 | deepgram() | — |
-| voice-elevenlabs | 0.0.28 | peers 1, env 1, factories 1 | elevenlabs() | — |
-| voice-gemini | 0.0.1-beta.46 | peers 1, env 1, factories 1 | gemini() | — |
-| voice-gladia | 0.0.1-beta.7 | peers 1, env 1, factories 1 | gladia() | — |
-| voice-google-speech | 0.0.1-beta.8 | peers 1, env 1, factories 1 | googleSpeech() | — |
-| voice-lmnt | 0.0.1-beta.8 | peers 1, env 1, factories 1 | lmnt() | — |
-| voice-neets | 0.0.1-beta.8 | peers 1, env 1, factories 1 | neets() | — |
-| voice-openai | 0.0.7-beta.48 | peers 1, env 1, factories 1 | openai() | — |
-| voice-openai-whisper | 0.0.1-beta.8 | peers 1, env 1, factories 1 | openaiWhisper() | — |
-| voice-playht | 0.0.1-beta.9 | peers 1, env 2, factories 1 | playht() | — |
-| voice-rime | 0.0.1-beta.9 | peers 1, env 1, factories 1 | rime() | — |
-| voice-smallest | 0.0.1-beta.9 | peers 1, env 1, factories 1 | smallest() | — |
-| voice-soniox | 0.0.1-beta.8 | peers 1, env 1, factories 1 | soniox() | — |
-| voice-speechmatics | 0.0.1-beta.8 | peers 1, env 1, factories 1 | speechmatics() | — |
+| voice | 0.1.0 | peers 7, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), deepgram.stt, elevenlabs.tts, gemini.realtime, gladia.stt, googleSpeech.stt, googleSpeechStream.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
+| voice-assemblyai | 0.1.0 | peers 1, env 1, factories 1 | assemblyai() | — |
+| voice-azure | 0.1.0 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
+| voice-cartesia | 0.1.0 | peers 1, env 1, factories 1 | cartesia() | — |
+| voice-deepgram | 0.1.0 | peers 1, env 1, factories 1 | deepgram() | — |
+| voice-elevenlabs | 0.1.0 | peers 1, env 1, factories 1 | elevenlabs() | — |
+| voice-gemini | 0.1.0 | peers 1, env 1, factories 1 | gemini() | — |
+| voice-gladia | 0.1.0 | peers 1, env 1, factories 1 | gladia() | — |
+| voice-google-speech | 0.1.0 | peers 1, env 2, factories 2 | googleSpeech(), googleSpeechStream() | — |
+| voice-lmnt | 0.1.0 | peers 1, env 1, factories 1 | lmnt() | — |
+| voice-neets | 0.1.0 | peers 1, env 1, factories 1 | neets() | — |
+| voice-openai | 0.1.0 | peers 1, env 1, factories 1 | openai() | — |
+| voice-openai-whisper | 0.1.0 | peers 1, env 1, factories 1 | openaiWhisper() | — |
+| voice-playht | 0.1.0 | peers 1, env 2, factories 1 | playht() | — |
+| voice-rime | 0.1.0 | peers 1, env 1, factories 1 | rime() | — |
+| voice-smallest | 0.1.0 | peers 1, env 1, factories 1 | smallest() | — |
+| voice-soniox | 0.1.0 | peers 1, env 1, factories 1 | soniox() | — |
+| voice-speechmatics | 0.1.0 | peers 1, env 1, factories 1 | speechmatics() | — |
 | voice-tester | 0.0.4-beta.8 | Bun, peers 5 | — | — |
 | vue-check | 0.4.1 | Bun, peers 1 | — | — |
 | vue-composables | 0.4.2 | peers 1 | — | — |

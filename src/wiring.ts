@@ -328,6 +328,20 @@ export function wiring(
       hosts.set(id, rules);
     }
   }
+  const guarded = selected.filter(({ info: { name, version } }) => {
+    const min =
+      name === "@absolutejs/ai"
+        ? "0.13.0"
+        : name === "@absolutejs/rag"
+          ? "0.33.0"
+          : /^@absolutejs\/voice(?:-|$)/.test(name)
+            ? "0.1.0"
+            : undefined;
+    return min && version && Bun.semver.satisfies(version, ">=" + min);
+  });
+  const spend = "@absolutejs/billing/spend";
+  if (guarded.length) participants.add(spend);
+  let policy = false;
   if (!participants.size) return [];
   const versions = new Map(all.map((e) => [e.info.name, e.info.version]));
   const directories = new Map(all.map((e) => [e.info.name, e.directory]));
@@ -355,6 +369,13 @@ export function wiring(
       return false;
     },
     (call, loc) => {
+      if (
+        call.from === spend &&
+        ["withZeroCostSpend", "withSpendRun"].includes(call.name) &&
+        !call.outsideProduction &&
+        sameInstallation(call.importFile ?? loc.file, "@absolutejs/billing")
+      )
+        policy = true;
       const api = call.method ?? call.name;
       const id = call.method
         ? JSON.stringify([keyOf(call), call.method])
@@ -671,6 +692,22 @@ export function wiring(
         label: "Source coverage",
         status: "skip",
         detail: "No supported direct calls found. Usage remains unknown.",
+      });
+  }
+  for (const {
+    info: { name },
+  } of guarded) {
+    const billing = versions.get("@absolutejs/billing");
+    if (!billing || !Bun.semver.satisfies(billing, ">=0.27.0") || !policy)
+      checks.push({
+        id: name + "/spend",
+        package: name,
+        label: "Provider spend admission",
+        status: "warn",
+        detail:
+          !billing || !Bun.semver.satisfies(billing, ">=0.27.0")
+            ? "Install Billing 0.27 or newer directly and ensure providers resolve the same spend runtime."
+            : "No server spend scope was identified. Wrap provider work through stream consumption or session close in withSpendRun. Allow zero cost only for trusted local or synthetic routes.",
       });
   }
   return checks;

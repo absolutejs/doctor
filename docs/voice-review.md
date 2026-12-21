@@ -1,6 +1,6 @@
 # Voice diagnostics
 
-Use Voice 0.0.22-beta.691 with Doctor 0.25 or AbsoluteJS beta.542. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
+Use Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
 
 ## Offline review
 
@@ -34,4 +34,6 @@ The existing Voice gate determines failures. Doctor also flags degraded provider
 
 ## Regression checks
 
-Run `bun tests/voice-consumer.mjs` in Doctor against installed tarballs. The consumer verifies all 18 public factories and checks redacted output. Run `bun run verify:manifests` in voice-adapters. Voice's local test suite exercises actual router events, coverage, provider counters and cross-session recovery without vendor calls.
+Run `bun tests/voice-consumer.mjs` in Doctor against installed tarballs. The consumer verifies all 19 public factories and checks redacted output. Run `bun run verify:manifests` in voice-adapters. Voice's local test suite exercises actual router events, coverage, provider counters and cross-session recovery without vendor calls.
+
+Review [mandatory provider spend admission](payments-review.md#provider-spend-admission-in-billing-027) with the host Billing policy before enabling paid routes.

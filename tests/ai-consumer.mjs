@@ -5,7 +5,8 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--ai",
   {
-    "@absolutejs/ai": process.env.AI_SPEC ?? "0.11.0",
+    "@absolutejs/ai": process.env.AI_SPEC ?? "0.13.0",
+    "@absolutejs/billing": "0.27.0",
     "@absolutejs/sync": "4.0.0",
     elysia: "2.0.0-rc.1",
   },
@@ -81,6 +82,8 @@ withConsumer(
         "].every(x=>typeof x==='function'))throw Error('missing factory');\n" +
         `
  import {createAIProviderRouter,inspectAIReadiness,observeAIStream,AIInputError} from "@absolutejs/ai";
+ import {withZeroCostSpend} from "@absolutejs/billing/spend";
+ await withZeroCostSpend({kind:"synthetic",maxMicros:0,allow:()=>true},async()=>{
  const local={inputCapacity:{countTokens:async()=>10,getLimits:async()=>({maxInputTokens:10,maxOutputTokens:5})},stream(){throw Error("unexpected")}};
  const provider=createAIProviderRouter({PRIVATE_MARKER:local,backup:local});
  const params={model:"PRIVATE_MARKER",messages:[]};
@@ -91,6 +94,7 @@ withConsumer(
  await Array.fromAsync(observeAIStream({models,async *stream(m){if(m!=="backup")throw new AIInputError("capacity_unavailable","PRIVATE_MARKER",429);yield {type:"done"}}},report=>{reports.push(report)}));
  }
  console.log(JSON.stringify([ready,missing,...reports]));
+ });
  `,
     );
     const raw = run(root, ["run", "probe.mjs"]);

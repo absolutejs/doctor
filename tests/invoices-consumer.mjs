@@ -5,7 +5,7 @@ withConsumer(
   {
     "@absolutejs/metering": "0.10.0",
     "bun-types": "1.3.14",
-    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.26.0",
+    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.27.0",
   },
   ({ check, run, root }) => {
     const flags = ["--billing", "--production"];

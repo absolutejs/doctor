@@ -116,3 +116,9 @@ Both published readers also ran against disposable PGlite databases with simulat
 Run `bunx @absolutejs/doctor@0.56.0 --billing --production` against Billing 0.26 or later. Doctor inspects literal policy and request fields, charge ceilings, provider outcomes and operator evidence. It also checks credit-work event identity, funding mismatches and the SQL client contract. Dynamic values require host review. A passing scan cannot verify database migrations, operator authority, effectiveness of a provider cap or absence of duplicate events.
 
 Follow the [credit migration](https://github.com/absolutejs/billing/blob/1c9f2497575037d442a741aa738e1be22950468c/docs/prepaid-credits.md#026-migration). Reconcile each account from its reviewed opening. Confirm real provider spend is bounded before enabling admission. Keep unknown effects reserved until evidence and totals match. Use `bun tests/invoices-consumer.mjs` for a packed CLI and ledger exercise.
+
+## Provider spend admission in Billing 0.27
+
+Use `--billing --production` to review server-side spend scopes. Doctor checks the transaction client, run and authorization IDs, period, scope, positive request and monetary limits, approval and lookup callbacks, reviewed recovery evidence and zero-cost policies. Synthetic test setup is rejected in production.
+
+AI 0.13, RAG 0.33, Voice 0.1 and the 0.1 Voice adapters also warn when Doctor cannot identify the host Billing installation or spend scope. An observed call does not prove that every path runs inside it. Verify single-use caps, independent provider receipts, crash recovery, session close and local-only routing with integration tests. See the [Billing migration](https://github.com/absolutejs/billing/blob/main/docs/spend.md).
