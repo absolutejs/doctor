@@ -13,6 +13,7 @@ const http = "@absolutejs/http",
 const algorithms = [
   "gcra",
   "tokenBucket",
+  "fixedWindow",
   "slidingWindow",
   "combined",
   "memoryStore",
@@ -263,7 +264,11 @@ export function inspectNetwork(
   } else if (api === "tokenBucket") {
     number("capacity", 1, Number.MAX_SAFE_INTEGER, true);
     number("refillPerSecond", 0, Number.MAX_VALUE, true, true);
-  } else if (api === "slidingWindow" || api === "gcra") {
+  } else if (
+    api === "fixedWindow" ||
+    api === "slidingWindow" ||
+    api === "gcra"
+  ) {
     number("periodMs", 1, Number.MAX_SAFE_INTEGER, true);
     number("requestsPerPeriod", 1, Number.MAX_SAFE_INTEGER, true);
     if (api === "gcra") {

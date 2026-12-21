@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { withConsumer } from "./consumer.mjs";
 const deps = {
   "@absolutejs/http": process.env.HTTP_SPEC ?? "0.1.0",
-  "@absolutejs/rate-limit": process.env.RATE_SPEC ?? "0.10.0",
+  "@absolutejs/rate-limit": process.env.RATE_SPEC ?? "0.10.1",
 };
 withConsumer("--http", deps, ({ check }) => {
   const http =
     'import {createAbsoluteHttpClient as client,createAbsoluteHttpTransport as transport,installAbsoluteHttpTransport as install} from "@absolutejs/http";import {createSsrHttpTransport as ssr} from "@absolutejs/http/ssr";import {withAbsoluteHttpTransport as scope} from "@absolutejs/http/bun";';
   const rate =
-    'import {gcra as quota,combined,tokenBucket,memoryStore} from "@absolutejs/rate-limit/core";import {rateLimit as guard} from "@absolutejs/rate-limit/elysia";';
+    'import {fixedWindow,gcra as quota,combined,tokenBucket,memoryStore} from "@absolutejs/rate-limit/core";import {rateLimit as guard} from "@absolutejs/rate-limit/elysia";';
   const broken =
     http +
     'client({timeoutMs:0,maxResponseBytes:-1});transport({origin:"https://PRIVATE_MARKER.invalid/path",runtime:"broken"});const request=ssr({origin:"https://app.example"});install(request);install(transport({runtime:"ssr",origin:"https://app.example"}));';
@@ -73,8 +73,11 @@ withConsumer("--http", deps, ({ check }) => {
     );
   const valid = check(
     rate +
-      'const a=quota({requestsPerPeriod:2,periodMs:1000});guard({algorithm:a,key:"ip",trustedProxies:2,trustedProxyCidrs:["10.0.0.0/8","fd00::/8"]});',
+      'fixedWindow({requestsPerPeriod:2,periodMs:10});const a=quota({requestsPerPeriod:2,periodMs:1000});guard({algorithm:a,key:"ip",trustedProxies:2,trustedProxyCidrs:["10.0.0.0/8","fd00::/8"]});',
     flags,
+  );
+  assert(
+    valid.some((r) => r.source?.api === "fixedWindow" && r.status === "ok"),
   );
   assert(valid.some((r) => r.source?.api === "gcra" && r.status === "ok"));
   assert(

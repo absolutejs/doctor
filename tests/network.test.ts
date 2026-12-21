@@ -68,6 +68,10 @@ test("rate settings cover key isolation, capacity and migration-sensitive config
       .status,
   ).toBe("ok");
   expect(
+    scan("rate-limit/core", "fixedWindow", "{periodMs:0,requestsPerPeriod:1}")
+      .status,
+  ).toBe("fail");
+  expect(
     scan("rate-limit", "gcra", "{periodMs:1,requestsPerPeriod:2000000}").status,
   ).toBe("fail");
 });

@@ -26,3 +26,5 @@ and an unavailable store separately. Before moving existing combined
 counters, stop legacy writers and follow the
 [PostgreSQL migration](https://github.com/absolutejs/rate-limit#migration-to-010).
 Prove one remaining allowance admits only one concurrent caller.
+
+Doctor checks literal fixedWindow settings for a positive integer period and quota. Verify the boundary burst is appropriate for your routes.
