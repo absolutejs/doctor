@@ -21,6 +21,7 @@ const checkoutTools = [
   "createBillingManagementTool",
 ];
 const sources: [string, string[]][] = [
+  ["ai-gateway", ["createAIGateway"]],
   ["billing", ["createPlan", "computeInvoice"]],
   [
     "billing/invoices",
@@ -141,6 +142,7 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
+  ["createAIGateway", { run: 0 }],
   [
     "createInvoiceLedger",
     {
@@ -940,6 +942,81 @@ export function inspectPayments(
       errors.add(
         "Upgrade the adapter to " + minimum + " or later for this operation",
       );
+  }
+  if (call.from === "@absolutejs/ai-gateway") {
+    const exact = (key: string, expected: string | boolean) => {
+      const v = get(key);
+      if (v === unknown) pending.add(key);
+      else if (v !== expected) errors.add("Unsupported or missing " + key);
+    };
+    if (call.method === "run") {
+      for (const k of ["scope", "period", "authorizationId", "runId"]) text(k);
+      for (const k of ["maxMicros", "maxRequests", "expiresAt"]) number(k);
+      number("maxOutputTokens", 16);
+      const max = get("maxOutputTokens");
+      if (typeof max === "number" && max > 128000)
+        errors.add("Output cap exceeds the pinned model limit");
+      const work = call.argumentCallback?.(1);
+      if (work === unknown) pending.add("work");
+      else if (work !== true) errors.add("Provide a run callback");
+    } else {
+      storeMethods("client", ["query", "transaction"]);
+      for (const k of ["project", "organization", "apiKey"]) text(k);
+      if (prod && typeof get("apiKey") === "string")
+        errors.add("Keep the provider credential outside source");
+      exact("storage", "accept-openai-retention");
+      exact("zeroDataRetention", false);
+      exact("budgetRounding", "ceil-per-attempt");
+      if (object("price")) {
+        for (const k of [
+          "version",
+          "termsId",
+          "approvedBy",
+          "project",
+          "organization",
+        ])
+          text("price." + k);
+        for (const k of ["project", "organization"]) {
+          const a = get(k),
+            b = get("price." + k);
+          if (typeof a === "string" && typeof b === "string" && a !== b)
+            errors.add("Price account mismatch");
+        }
+        exact("price.model", "gpt-5.4-mini-2026-03-17");
+        exact("price.currency", "USD");
+        exact("price.tier", "default");
+        exact("price.billing", "flat-text-only");
+        for (const k of [
+          "expiresAt",
+          "inputMicrosPerMillion",
+          "outputMicrosPerMillion",
+        ])
+          number("price." + k);
+        number("price.validFrom", 0);
+        number("price.cachedMicrosPerMillion", 0);
+        const from = get("price.validFrom"),
+          to = get("price.expiresAt"),
+          cached = get("price.cachedMicrosPerMillion"),
+          regular = get("price.inputMicrosPerMillion");
+        if (
+          typeof from === "number" &&
+          typeof to === "number" &&
+          (from > Date.now() || to <= Math.max(from, Date.now() + 60000))
+        )
+          errors.add("Price is outside its dispatch window");
+        if (
+          typeof cached === "number" &&
+          typeof regular === "number" &&
+          cached > regular
+        )
+          errors.add("Cached input exceeds the approved maximum");
+      }
+      if (prod)
+        warnings.add(
+          "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
+        );
+    }
+    return finish();
   }
   if (call.from === "@absolutejs/billing/spend") {
     if (version && Bun.semver.satisfies(version, "<0.27.0"))

@@ -122,3 +122,9 @@ Follow the [credit migration](https://github.com/absolutejs/billing/blob/1c9f249
 Use `--billing --production` to review server-side spend scopes. Doctor checks the transaction client, run and authorization IDs, period, scope, positive request and monetary limits, approval and lookup callbacks, reviewed recovery evidence and zero-cost policies. Synthetic test setup is rejected in production.
 
 AI 0.13, RAG 0.33, Voice 0.1 and the 0.1 Voice adapters also warn when Doctor cannot identify the host Billing installation or spend scope. An observed call does not prove that every path runs inside it. Verify single-use caps, independent provider receipts, crash recovery, session close and local-only routing with integration tests. See the [Billing migration](https://github.com/absolutejs/billing/blob/main/docs/spend.md).
+
+## AI Gateway 0.1
+
+Use `absolute-doctor --ai-gateway --production` with the [gateway](https://github.com/absolutejs/ai-gateway). Doctor checks the transaction client, credential placement, storage acceptance, pinned model, default-tier pricing, account match, validity window, budget rounding and run limits. Dynamic settings still require host review. The gateway covers stored text only. A gateway run does not establish authority for RAG, Voice or tools. The LMNT selector warns about the [hosted service shutdown](https://docs.lmnt.com/).
+
+No provider request runs during diagnosis. Verify that production credentials have no alternate route, PostgreSQL records survive a restart, the account accepts storage, and the operator's terms cover every billed unit.

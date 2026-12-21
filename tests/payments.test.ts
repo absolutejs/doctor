@@ -427,3 +427,19 @@ test("spend admission rejects incomplete authority, invalid caps and production 
       .status,
   ).toBe("fail");
 });
+test("gateway checks account binding, hard limits, retention and price validity without logging secrets", () => {
+  const config = `{project:"proj",organization:"org",apiKey:process.env.KEY,storage:"accept-openai-retention",zeroDataRetention:false,budgetRounding:"ceil-per-attempt",client:{transaction(){},query(){}},price:{version:"1",project:"proj",organization:"org",termsId:"terms",approvedBy:"ops",model:"gpt-5.4-mini-2026-03-17",tier:"default",billing:"flat-text-only",currency:"USD",validFrom:0,expiresAt:4102444800000,cachedMicrosPerMillion:1,inputMicrosPerMillion:2,outputMicrosPerMillion:3}}`;
+  const review = (s: string) => scan("ai-gateway", "createAIGateway", s).status;
+  expect(review(config)).toBe("warn");
+  for (const [k, v] of [
+    ['proj"', 'another"'],
+    ["false", "true"],
+    ["4102444800000", "1"],
+    ["process.env.KEY", '"PRIVATE_MARKER"'],
+    ["Million:1", "Million:4"],
+    ["default", "auto"],
+    ["ceil-per-attempt", "round"],
+    ["flat-text-only", "variable"],
+  ] as const)
+    expect(review(config.replace(k, v))).toBe("fail");
+});

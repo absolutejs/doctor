@@ -341,6 +341,14 @@ export function wiring(
   });
   const spend = "@absolutejs/billing/spend";
   if (guarded.length) participants.add(spend);
+  let gatewayRun = false;
+  if (
+    focus.has("@absolutejs/ai") &&
+    all.some((e) => e.info.name === "@absolutejs/ai-gateway")
+  ) {
+    participants.add("@absolutejs/ai-gateway");
+    methods.add("run");
+  }
   let policy = false;
   if (!participants.size) return [];
   const versions = new Map(all.map((e) => [e.info.name, e.info.version]));
@@ -376,6 +384,14 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, "@absolutejs/billing")
       )
         policy = true;
+      if (
+        call.from === "@absolutejs/ai-gateway" &&
+        call.name === "createAIGateway" &&
+        call.method === "run" &&
+        !call.outsideProduction &&
+        sameInstallation(call.importFile ?? loc.file, call.from)
+      )
+        gatewayRun = true;
       const api = call.method ?? call.name;
       const id = call.method
         ? JSON.stringify([keyOf(call), call.method])
@@ -694,11 +710,24 @@ export function wiring(
         detail: "No supported direct calls found. Usage remains unknown.",
       });
   }
+  if (focus.has("@absolutejs/voice-lmnt"))
+    checks.push({
+      id: "@absolutejs/voice-lmnt/retired",
+      package: "@absolutejs/voice-lmnt",
+      status: "warn",
+      label: "Retired voice provider",
+      detail:
+        "LMNT reports its hosted service has shut down. Migrate to a supported provider. The AI gateway denies voice sessions.",
+    });
   for (const {
     info: { name },
   } of guarded) {
     const billing = versions.get("@absolutejs/billing");
-    if (!billing || !Bun.semver.satisfies(billing, ">=0.27.0") || !policy)
+    if (
+      !billing ||
+      !Bun.semver.satisfies(billing, ">=0.27.0") ||
+      (!policy && !(gatewayRun && name === "@absolutejs/ai"))
+    )
       checks.push({
         id: name + "/spend",
         package: name,

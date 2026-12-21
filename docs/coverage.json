@@ -861,6 +861,24 @@
     ]
   },
   {
+    "name": "@absolutejs/ai-gateway",
+    "version": "0.1.0",
+    "integrity": "sha512-uOABTeBeMz94YrjVq8cxIYR4SkQER+C4NSONNPbWJZY5QrLueFBonU00rm9D8USdMNvu6UIm56E2XZPU8iVZLw==",
+    "category": "ai",
+    "contract": 2,
+    "bun": false,
+    "peers": 0,
+    "env": 0,
+    "conditional": 0,
+    "services": 0,
+    "slots": [],
+    "implementations": 0,
+    "provider": null,
+    "source": [
+      "createAIGateway()"
+    ]
+  },
+  {
     "name": "@absolutejs/analytics",
     "version": "0.1.3",
     "integrity": "sha512-jAvi2fgOFv++BC5EFHHYAWxdB64EyBRPscF0EwIyHRgV5IeV90hancv0iZ88hf0n8tD0cNn4qK12TrAN4yBhHQ==",
