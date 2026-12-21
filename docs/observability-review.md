@@ -40,3 +40,14 @@ tenant, exercises all eight consumers, checks the exported span names and
 renders the exported count through Metrics. Its in-process OTLP receiver
 checks redirect policy and rejects the synthetic secret marker. Production
 collector connectivity and access controls need separate checks.
+
+## Isolated Metrics sources
+
+Metrics 0.8.1 adds `createIsolatedCollector` from `@absolutejs/metrics/isolated`.
+Run `absolute-doctor --metrics --production` and review dynamic values.
+Doctor checks literal module URLs, delegated parent paths, mode and budgets.
+It warns when trusted modes omit hard limits. It never imports the task or
+checks host delegation. At deployment, test source timeouts, replacement,
+oversized replies and shutdown in a disposable delegated service. Verify
+the host stays outside the worker group and no children survive close.
+Run `bun tests/isolated-consumer.mjs` after building for an installed CLI test.

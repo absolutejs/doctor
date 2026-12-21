@@ -9,6 +9,7 @@ import {
 
 const managed = "@absolutejs/observability";
 const rules = new Map<string, string[]>([
+  ["@absolutejs/metrics/isolated", ["createIsolatedCollector"]],
   [managed, ["createManagedObservability"]],
   [
     managed + "/elysia",
@@ -353,6 +354,49 @@ export function observations(production: boolean, environment: Set<string>) {
             warnings.push(
               "Neither server nor browser error capture is enabled",
             );
+          break;
+        }
+        case "createIsolatedCollector": {
+          if (!atLeast("0.8.1"))
+            errors.push("Upgrade Metrics to 0.8.1 for isolated collectors");
+          const module = text("module");
+          if (module) {
+            try {
+              if (new URL(module).protocol !== "file:") throw Error();
+            } catch {
+              errors.push("Use a trusted local file URL for the task");
+            }
+          }
+          limits(
+            "timeoutMs",
+            "maxReplyBytes",
+            "memoryMiB",
+            "cpuPercent",
+            "maxTasks",
+          );
+          const bytes = get("maxReplyBytes");
+          if (typeof bytes === "number" && bytes > 64 * 1024 ** 2)
+            errors.push("Limit structured replies to 64 MiB or less");
+          const mode = get("isolation");
+          if (mode === unknown) pending.add("isolation");
+          else if (mode === absent || mode === "capped") {
+            const parent = text("parent");
+            if (parent && !parent.startsWith("/"))
+              errors.push("Use an absolute delegated Linux cgroup path");
+            check.detail =
+              "Verify delegated memory, swap, CPU and task controllers and worker cleanup on the host.";
+          } else if (mode === "trusted-thread" || mode === "trusted-process") {
+            if (
+              ["parent", "memoryMiB", "cpuPercent", "maxTasks"].some(
+                (k) => get(k) !== absent,
+              )
+            )
+              errors.push("Resource limits require capped mode");
+            warnings.push(
+              "This trusted collector has no hard memory limit. Verify host capacity and avoid untrusted tasks",
+            );
+          } else
+            errors.push("Choose capped, trusted-process or trusted-thread");
           break;
         }
         case "metricsPlugin": {

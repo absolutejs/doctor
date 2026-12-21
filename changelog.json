@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check isolated Metrics task URLs, resource caps, trusted modes and reply sizes."
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.50.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Metrics 0.8 access and resource budgets and Telemetry 0.5 delivery settings against installed versions."
 				}
 			],
