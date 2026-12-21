@@ -22,7 +22,10 @@ const checkoutTools = [
 ];
 const sources: [string, string[]][] = [
   ["billing", ["createPlan", "computeInvoice"]],
-  ["billing/invoices", ["createInvoiceLedger"]],
+  [
+    "billing/invoices",
+    ["createInvoiceLedger", "createHttpsInvoiceDestination"],
+  ],
   ["wallet", wallet],
   ["agent/wallet", wallet],
   [
@@ -125,7 +128,20 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
-  ["createInvoiceLedger", { finalize: 0, reconcile: 0 }],
+  [
+    "createInvoiceLedger",
+    {
+      finalize: 0,
+      reconcile: 0,
+      backfillReport: 0,
+      authorizeCollection: 0,
+      deliverInvoice: 0,
+      refreshSettlement: 0,
+      reviewDelivery: 0,
+      deliveryWork: 0,
+      invoiceDeliveries: 0,
+    },
+  ],
   [
     "createStorefrontAftercareService",
     {

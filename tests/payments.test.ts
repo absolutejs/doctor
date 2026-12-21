@@ -352,3 +352,33 @@ test("invoice history requires a ledger, meter and roster", () => {
   expect(review(good.replace("transaction", "read"))).toBe("fail");
   expect(review("config")).toBe("skip");
 });
+test("invoice delivery checks endpoint, exact precision, review and approval wiring", () => {
+  const validate = (api: string, value: string, v = "0.25.0") =>
+    scan("billing/invoices", api, value, true, v).status;
+  const opts =
+    '{kind:"collect",id:"x",account:"PRIVATE_MARKER",mode:"review",endpoint:"https://example.org",token:()=>secret,minorDigits:{usd:2}}';
+  expect(validate("createHttpsInvoiceDestination", opts)).toBe("ok");
+  for (const bad of [
+    opts.replace("https", "http"),
+    opts.replace("usd:2", "usd:12"),
+    opts.replace("review", "retry"),
+    opts.replace("()=>secret", '"PRIVATE_MARKER"'),
+    opts.replace(".org", ".org?PRIVATE_MARKER"),
+  ])
+    expect(validate("createHttpsInvoiceDestination", bad)).toBe("fail");
+  const dest =
+    '{id:"x",kind:"collect",minorDigits:{usd:2},binding:"live",account:"a",mode:"review",submit(){},lookup(){}}';
+  const ledger =
+    "{ledger:{transaction(){}},meter:{reconcile(){}},roster(){},delivery:{approval(){},destinations:[" +
+    dest +
+    "]}}";
+  expect(validate("createInvoiceLedger", ledger)).toBe("ok");
+  for (const bad of [
+    ledger.replace("usd:2", "usd:-1"),
+    ledger.replace("approval", "unknown"),
+    ledger.replace("lookup", "other"),
+    ledger.replace(dest, dest + "," + dest),
+  ])
+    expect(validate("createInvoiceLedger", bad)).toBe("fail");
+  expect(validate("createInvoiceLedger", ledger, "0.24.0")).toBe("fail");
+});

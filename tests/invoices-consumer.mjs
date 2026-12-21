@@ -5,7 +5,7 @@ withConsumer(
   {
     "@absolutejs/metering": "0.10.0",
     "bun-types": "1.3.14",
-    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.24.0",
+    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.25.0",
   },
   ({ check, run, root }) => {
     const flags = ["--billing", "--production"];
@@ -39,7 +39,12 @@ withConsumer(
  const ledger=createSqliteMeterLedger(db);db.exec(INVOICE_SCHEMA)
  const meter=createMeter({ledger});
  const request={tenant:"owner",period:{start:1,end:10},revision:"r1"};
- const bills=createInvoiceLedger({ledger,meter,roster:async scope=>({...scope,complete:true,currency:"usd",planVersion:"p1",plan:{name:"test",pricedDimensions:{cpu:{perUnitMicros:100}}},sources:[{kind:"meter",id:"app",map:{cpuMs:"cpu"}}]})});
+ const tenant="owner";
+ const destination={id:"payments",binding:"merchant-v1",account:"merchant",kind:"collect",mode:"review",minorDigits:{usd:6},
+ async submit({key,body}){const {binding}=JSON.parse(body);await Bun.write("ack-"+key,JSON.stringify(binding));return {...binding,externalId:"payment"}},
+ async lookup({key}){return {...await Bun.file("ack-"+key).json(),externalId:"payment",version:1,status:"paid",paidMinor:29,refundedMinor:0,disputedMinor:0}}};
+ const delivery={destinations:[destination,{...destination,id:"books",kind:"report"}],approval:async()=>({tenant,invoiceId:await Bun.file("receipt.txt").text(),actor:"test",approvalId:"grant",destination:"payments",account:"merchant",customer:"customer",totalMicros:29,currency:"usd",denomination:1000000,minorDigits:6,amountMinor:29})}
+ const bills=createInvoiceLedger({ledger,meter,delivery,roster:async scope=>({...scope,complete:true,currency:"usd",planVersion:"p1",plan:{name:"test",pricedDimensions:{cpu:{perUnitMicros:100}}},sources:[{kind:"meter",id:"app",map:{cpuMs:"cpu"}}]})});
  `;
     assert(
       check(
@@ -50,6 +55,27 @@ withConsumer(
       ).some(
         (c) =>
           c.source?.api === "createInvoiceLedger.finalize" &&
+          c.status === "fail",
+      ),
+    );
+    const adapter =
+      'import {createHttpsInvoiceDestination} from "@absolutejs/billing/invoices";createHttpsInvoiceDestination({kind:"report",mode:"review",id:"r",account:"a",token:()=>secret,endpoint:"http://PRIVATE_MARKER"})';
+    assert(
+      check(adapter, flags, 1).some(
+        (c) =>
+          c.source?.api === "createHttpsInvoiceDestination" &&
+          c.status === "fail",
+      ),
+    );
+    assert(
+      check(
+        setup +
+          'await bills.reviewDelivery({tenant:"a",key:"k",actor:"operator",token:"PRIVATE_MARKER",reason:"reason",decision:"replay"})',
+        flags,
+        1,
+      ).some(
+        (c) =>
+          c.source?.api === "createInvoiceLedger.reviewDelivery" &&
           c.status === "fail",
       ),
     );
@@ -70,6 +96,20 @@ withConsumer(
  const {record,created}=await bills.finalize(request);
  assert(!created);assert.equal(record.id,await Bun.file("receipt.txt").text());
  assert.deepEqual((await bills.reconcile(request)).record,record);
+ assert.equal((await bills.deliveryWork({tenant,task:"send"})).length,1);
+ await bills.authorizeCollection({tenant,approvalId:"grant"});
+ assert.deepEqual((await bills.drainInvoices(tenant)).map(x=>x.status),["accepted","accepted"]);
+ await meter.dispose();db.close();`,
+    ]);
+    run(root, [
+      "-e",
+      setup +
+        `
+ const [work]=await bills.deliveryWork({tenant,task:"settlement"});
+ assert.equal(work.settlement,null);
+ assert.equal(await bills.refreshSettlement({tenant,key:work.key}),"verified");
+ assert.equal((await bills.deliveryWork({tenant,task:"settlement"}))[0].settlement.status,"paid");
+ assert.deepEqual(await bills.drainInvoices(tenant),[]);
  await meter.dispose();db.close();`,
     ]);
     console.log("Installed Billing, Metering and Doctor invoice checks passed");

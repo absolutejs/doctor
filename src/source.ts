@@ -278,6 +278,7 @@ export type SourceMember = {
   ): ReturnType<typeof literal> | undefined;
   returnedField?(method: string, key: string): ReturnType<typeof literal>;
   items?(key: string): SourceMember[] | undefined;
+  entries?(key: string): SourceMember[] | undefined;
   list?(key: string): ReturnType<typeof literal>[] | undefined;
   name?: string;
   literal: (key: string) => ReturnType<typeof literal>;
@@ -347,6 +348,7 @@ function members(
         );
       },
       items: (key) => members(at(key), "list", graph),
+      entries: (key) => members(at(key), "registry", graph),
       list: (key) =>
         members(at(key), "list", graph)?.map((item) => item.literal("$self")),
       callback: (key) => callable(at(key)),

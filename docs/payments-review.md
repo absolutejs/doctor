@@ -6,7 +6,7 @@ Doctor 0.35 and AbsoluteJS beta.554 use the installed package contracts. Run `ab
 | ------------------------------ | ----------------------- | --------------------------------------------------------------------------------------------------------- |
 | Wallet 0.12.0 and Agent 0.41.0 | `--wallet` or `--agent` | Funding store capability, distinct accounts, positive amounts and retry keys                              |
 | Wallet Stripe 0.6.0            | `--wallet-stripe`       | Raw signed bodies, endpoint identity, live mode and durable receipt configuration                         |
-| Billing 0.24.0                 | `--billing`             | [Invoice pricing and history](invoice-review.md), credits, handoffs and return paths                                      |
+| Billing 0.25.0                 | `--billing`             | [Invoice pricing, delivery and settlement](invoice-review.md), credits, handoffs and return paths                                      |
 | Commerce 0.40.1-beta.68        | `--commerce`            | Checkout lines, redirect URLs, payment service switches and reconciliation                                |
 | Commerce Stripe 0.25.1-beta.18 | `--commerce-stripe`     | [Adapter wiring](commerce-review.md), signing key rotation, hosted or embedded returns and refund amounts |
 | Commerce NMI 0.1.0-beta.3      | `--commerce-nmi`        | Trusted gateway origin, query and sale capabilities, raw signatures, vault tokens and transaction IDs     |

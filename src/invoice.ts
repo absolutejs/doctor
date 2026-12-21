@@ -54,7 +54,182 @@ export function inspectInvoice(
       errors.add("Invalid currency");
     else return v.toLowerCase();
   }
+  const modern = !lt(version, "0.25.0");
+  function choice(v: Value, allowed: string[], key: string) {
+    if (v === unknown) pending.add(key);
+    else if (typeof v !== "string" || !allowed.includes(v))
+      errors.add("Invalid " + key);
+  }
+  function route(read: (k: string) => Value) {
+    choice(
+      read("mode"),
+      ["review", "durable-idempotency"],
+      "delivery guarantee",
+    );
+    choice(read("kind"), ["collect", "report"], "destination kind");
+    for (const key of ["id", "account"]) {
+      const v = read(key);
+      if (v === unknown) pending.add("destination " + key);
+      else if (typeof v !== "string" || !v.trim() || v !== v.trim())
+        errors.add("Invalid destination " + key);
+    }
+  }
+  function digits(v: Value) {
+    const n = numeric(v, "currency precision", true);
+    if (n !== undefined && n > 9) errors.add("Unsupported currency precision");
+  }
+  if (api === "createHttpsInvoiceDestination") {
+    if (!modern) errors.add("Require Billing 0.25 for invoice delivery");
+    route(get);
+    callback("token");
+    const endpoint = get("endpoint");
+    if (endpoint === unknown) pending.add("endpoint");
+    else if (typeof endpoint !== "string" || !URL.canParse(endpoint))
+      errors.add("Supply an HTTPS endpoint");
+    else {
+      const url = new URL(endpoint);
+      if (
+        endpoint.trim() !== endpoint ||
+        url.protocol !== "https:" ||
+        url.username ||
+        url.password ||
+        url.port ||
+        endpoint.includes("?") ||
+        endpoint.includes("#")
+      )
+        errors.add(
+          "Use a fixed HTTPS endpoint on port 443 without embedded credentials, query or fragment",
+        );
+    }
+    if (get("kind") === "collect" && object("minorDigits")) {
+      const entries = call.members?.("minorDigits", "registry");
+      if (!entries) pending.add("currency precision");
+      else if (!entries.length) errors.add("Supply supported currencies");
+      else
+        for (const entry of entries) {
+          if (!/^[a-z]{3}$/.test(entry.name ?? ""))
+            errors.add("Use lowercase currency codes");
+          digits(entry.literal("$self"));
+        }
+    }
+    return finish();
+  }
+  if (
+    call.method &&
+    call.name === "createInvoiceLedger" &&
+    !["finalize", "reconcile"].includes(call.method)
+  ) {
+    if (!modern) errors.add("Require Billing 0.25 for invoice delivery");
+    text("tenant");
+    switch (call.method) {
+      case "deliveryWork": {
+        choice(get("task"), ["send", "review", "settlement"], "delivery task");
+        const limit = get("limit");
+        if (
+          limit !== absent &&
+          (numeric(limit, "batch limit", true, true) ?? 1) > 200
+        )
+          errors.add("Batch limit exceeds 200");
+        break;
+      }
+      case "authorizeCollection":
+        text("approvalId");
+        break;
+      case "invoiceDeliveries":
+        text("invoiceId");
+        break;
+      case "backfillReport":
+        for (const k of ["invoiceId", "destination", "actor", "reason"])
+          text(k);
+        break;
+      case "reviewDelivery": {
+        for (const k of ["key", "token", "actor", "reason"]) text(k);
+        choice(get("decision"), ["confirm", "replay"], "review decision");
+        if (get("decision") === "replay") {
+          const proof = get("confirmedNoEffect");
+          if (proof === unknown) pending.add("no effect confirmation");
+          else if (proof !== true)
+            errors.add("Confirm no external effect before replay");
+        }
+        break;
+      }
+      default:
+        text("key");
+    }
+    return finish();
+  }
   if (api === "createInvoiceLedger") {
+    if (get("delivery") !== absent) {
+      if (!modern && call.objectLiteral?.("delivery"))
+        errors.add("Upgrade to Billing 0.25 before enabling delivery");
+      if (object("delivery")) {
+        const timeout = get("delivery.timeoutMs");
+        if (
+          timeout !== absent &&
+          (numeric(timeout, "delivery timeout", true, true) ?? 1) > 300000
+        )
+          errors.add("Delivery timeout exceeds five minutes");
+        const targets = call.members?.("delivery.destinations", "list");
+        let approval = false;
+        const ids = new Set<string>();
+        if (!targets) {
+          if (get("delivery.destinations") === unknown)
+            pending.add("destinations");
+          else errors.add("Supply invoice destinations");
+        } else if (!targets.length) errors.add("Supply invoice destinations");
+        else
+          for (const d of targets) {
+            const factory = (key: string) =>
+              d.factoryArgument?.(
+                "@absolutejs/billing/invoices",
+                "createHttpsInvoiceDestination",
+                0,
+                key,
+              );
+            const kind = factory("kind") ?? d.literal("kind"),
+              id = factory("id") ?? d.literal("id");
+            if (typeof id === "string") {
+              if (ids.has(id)) errors.add("Duplicate destination");
+              ids.add(id);
+            }
+            if (kind === "collect") approval = true;
+            if (factory("kind") !== undefined) continue;
+            if (!d.object("$self")) {
+              if (d.literal("$self") === unknown) pending.add("destination");
+              else errors.add("Invalid destination");
+              continue;
+            }
+            route(d.literal);
+            const binding = d.literal("binding");
+            if (binding === unknown) pending.add("receiver identity");
+            else if (typeof binding !== "string" || !binding.trim())
+              errors.add("Supply a fixed receiver identity");
+            for (const key of ["submit", "lookup"]) {
+              const fn = d.callback(key);
+              if (fn === unknown) pending.add(key);
+              else if (fn !== true) errors.add("Supply a callable " + key);
+            }
+            if (kind === "collect") {
+              if (d.literal("minorDigits") !== unknown)
+                errors.add("Supply currency precision");
+              else {
+                const entries = d.entries?.("minorDigits");
+                if (!entries) pending.add("currency precision");
+                else if (!entries.length)
+                  errors.add("Supply supported currencies");
+                else
+                  for (const entry of entries) {
+                    if (!/^[a-z]{3}$/.test(entry.name ?? ""))
+                      errors.add("Use lowercase currency codes");
+                    digits(entry.literal("$self"));
+                  }
+              }
+            }
+          }
+        callback("delivery.approval", !approval);
+      }
+    }
+
     for (const [key, method] of [
       ["ledger", "transaction"],
       ["meter", "reconcile"],
