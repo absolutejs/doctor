@@ -1,0 +1,16 @@
+{
+  "bun": "1.4.2",
+  "command": [
+    "bash",
+    "-ec",
+    "export DOCTOR_SPEC=0.57.0\nbun tests/spend-consumer.mjs\nbun tests/ai-consumer.mjs\nbun tests/invoices-consumer.mjs\nbun tests/voice-consumer.mjs\nsha256sum .git/local-receipts/2a7ae4ca6bbd202552602784aef8266f27bfe7b7/npm/*.tgz"
+  ],
+  "contractVersion": 1,
+  "createdAt": "2026-12-21T23:27:34.800Z",
+  "sourceTree": "e3b301bcaecd90638038186d85778f2878391b21",
+  "attestation": {
+    "algorithm": "ed25519",
+    "keyId": "1ec58b74a9729498f3cb7222e5240a4f7776a95613c20a66777bda978c451340",
+    "signature": "aGUkICyTuuX8Mh5QI2pieUYKSlihleTn8KAD5SVk9M3Bq5CJZ4LawYDO0r6F7YFHwvI1MlNjdaPabX4fOKndAw=="
+  }
+}
