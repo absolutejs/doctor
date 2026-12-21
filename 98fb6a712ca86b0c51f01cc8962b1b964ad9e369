@@ -1,0 +1,38 @@
+{
+  "algorithm": "Ed25519",
+  "trust": "Temporary local signing key. No CI trust granted.",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMoLVIVquOonWkJyGky0uQHc3bANCVLJUcCLcv/2+hVQ=\n-----END PUBLIC KEY-----\n",
+  "signed": {
+    "commit": "98fb6a712ca86b0c51f01cc8962b1b964ad9e369",
+    "tree": "b623147f666ed4b9ab7385c5d8d20b91aef0bd20",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "platform": "linux",
+    "architecture": "x64",
+    "bun": "1.4.2",
+    "scope": "Local package checks and signed tarball. CI builds independently.",
+    "environment": {
+      "NODE_OPTIONS": "--max-old-space-size=2280",
+      "TELEMETRY_OFF": "1"
+    },
+    "artifact": "doctor.tgz",
+    "artifactSha256": "f70a249abf4dce99ef86baac1cea6e8e51233fe908c8fd7846f2d04a05f8e5c6",
+    "logSha256": "84874638e28b22baadccaaad8f7800308bbd5d1fc33d2af89e683f768c4844e2",
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-c",
+        "set -eo pipefail\nbun install --frozen-lockfile\nbun run check:package\nbun pm pack --ignore-scripts --quiet --filename \"$W/doctor.tgz\"\nsha256sum \"$W/doctor.tgz\"\nexport EGRESS_SPEC=0.4.0;bun tests/egress-consumer.mjs"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-21T08:47:36.784Z",
+      "sourceTree": "b623147f666ed4b9ab7385c5d8d20b91aef0bd20",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "57b60b06aa0ed54ef55e3a739c7d22154f3d7335ceb9c96ea2becb77baa0797d",
+        "signature": "nUhp3XhhzqwuLQvh61We5Ai/UuWv2q9L3Z/DPIp4zMqmRIGa6EgWlrGLXF50gYaGEpSNlZINx1KlN2b1siFkDQ=="
+      }
+    }
+  },
+  "signatureOfCompactJson": "kHUKcSOXnKbDk9CAXRhd5wBt63eOolt6cyFStDvHadO95W6wNmoff2+HINhZ6bQnJg+XRc1ycIzzphWjuZzVDA=="
+}
