@@ -1,3 +1,4 @@
+import { egressApis } from "./egress.js";
 import { secretApis } from "./secrets.js";
 import { paymentApis } from "./payments.js";
 import { controlApis } from "./control.js";
@@ -6,6 +7,7 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...egressApis(pkg),
     ...secretApis(pkg),
     ...paymentApis(pkg),
     ...controlApis(pkg),

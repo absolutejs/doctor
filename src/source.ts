@@ -357,6 +357,7 @@ export type ImportedCall = Reference & {
 
   receiverMembers?(key: string): SourceMember[] | undefined;
   receiverLiteral?(key: string): ReturnType<typeof literal>;
+  globalFetch?(key: string): boolean;
   reserialized?(key: string): boolean;
   argumentLiteral?(index: number, key?: string): ReturnType<typeof literal>;
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
@@ -609,6 +610,33 @@ function calls(
         },
         receiverLiteral(key) {
           return literal(receiverValue(key));
+        },
+        globalFetch(key) {
+          let node = rawField(options, key);
+          for (let n = 0; n < 16 && typeof node !== "symbol"; n++) {
+            if (node.isMemberExpression() && !node.node.computed) {
+              const base = node.get("object");
+              return (
+                base.isIdentifier({ name: "globalThis" }) &&
+                !base.scope.getBinding("globalThis") &&
+                node.get("property").isIdentifier({ name: "fetch" })
+              );
+            }
+            if (!node.isIdentifier()) return false;
+            const binding = node.scope.getBinding(node.node.name);
+            if (!binding) return node.node.name === "fetch";
+            if (
+              !binding.constant ||
+              binding.kind !== "const" ||
+              !binding.path.isVariableDeclarator() ||
+              !binding.path.get("id").isIdentifier()
+            )
+              return false;
+            const init = binding.path.get("init");
+            if (!init.isExpression()) return false;
+            node = init;
+          }
+          return false;
         },
         reserialized(key) {
           const body = value(key);

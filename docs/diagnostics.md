@@ -49,6 +49,8 @@ separately because those packages handle their own host checks.
 
 ## Review queue
 
+- **Egress** has an [outbound request review](egress-review.md).
+
 - **Auth, Auth Twilio and Auth Expo** have a [package review](auth-review.md).
   Repeat the consumer checks after changing the scanner or Auth manifests.
 - **Blob** has a [storage adapter review](blob-review.md). Run the packed

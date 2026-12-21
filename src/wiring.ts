@@ -5,6 +5,7 @@ import {
 } from "./payments.js";
 import { protocolArguments, webRegistries } from "./protocol.js";
 import { controlArguments, inspectControl } from "./control.js";
+import { inspectEgress } from "./egress.js";
 import { inspectSecrets } from "./secrets.js";
 import { reviewApis } from "./reviewApis.js";
 import { exchangeValues, inspectExchange } from "./exchange.js";
@@ -364,6 +365,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectEgress(call, loc, owner, production, versions.get(owner)) ??
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
