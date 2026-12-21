@@ -1,3 +1,4 @@
+import { runtime, router, inspectCapacity } from "./capacity.js";
 import { scaler, inspectScaler } from "./autoscaler.js";
 import { valid, lt } from "semver";
 import type { Check } from "./index.js";
@@ -10,6 +11,17 @@ import {
 
 const managed = "@absolutejs/observability";
 const rules = new Map<string, string[]>([
+  [
+    runtime,
+    [
+      "createRuntime",
+      "createMemoryRuntimeJournal",
+      "createSqliteRuntimeJournal",
+      "execCheckpointDriver",
+    ],
+  ],
+  [router, ["createRouter"]],
+  [router + "/bun", ["createBunGateway"]],
   [
     scaler,
     [
@@ -195,7 +207,18 @@ export function observations(production: boolean, environment: Set<string>) {
         errors.push("Use the project UUID required by the managed relay");
       return value;
     }
-    if (pkg === scaler) {
+    if (pkg === runtime || pkg === router) {
+      inspectCapacity(
+        call,
+        prod,
+        atLeast(pkg === runtime ? "0.9.0" : "0.12.0"),
+        errors,
+        warnings,
+        pending,
+      );
+      check.detail =
+        "Static admission settings checked. Verify actual capacity, lifetime and restart recovery separately.";
+    } else if (pkg === scaler) {
       inspectScaler(call, prod, atLeast("0.4.0"), errors, warnings, pending);
       check.detail =
         "Static scaling options checked. Verify timestamps, shared state and pending capacity at runtime.";

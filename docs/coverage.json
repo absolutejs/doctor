@@ -3564,8 +3564,8 @@
   },
   {
     "name": "@absolutejs/router",
-    "version": "0.11.4",
-    "integrity": "sha512-m+z3PFoTenLNzMcKWk0JdbFy8APJbOYxiA1I/kGs+uRknOr/RL2mZguKMuFGnsyPo4Uzqvn1UE93XyYZnXFlww==",
+    "version": "0.12.0",
+    "integrity": "sha512-H4ubh25FhYs9tpbaZxAHAsKsy34lQKNx2WctLOcD2xaLKXnNtyIC9RselAH+P1vRbqiWCVNa98QkCkezzgthVg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3576,7 +3576,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBunGateway()",
+      "createRouter()"
+    ]
   },
   {
     "name": "@absolutejs/rules",
@@ -3601,8 +3604,8 @@
   },
   {
     "name": "@absolutejs/runtime",
-    "version": "0.8.1",
-    "integrity": "sha512-j9NFrFtWjj3SkWUCAp3bE7ZEMV/5hApC9bdAqWRR1rIs5RabaktiTndWLRlB8d1mNcNgGRbOiWsTKiR4XK5aqg==",
+    "version": "0.9.0",
+    "integrity": "sha512-K0qKvXVZN9CfNamzi/mYewo5zQ3zrnb4/6HR8LjxFAQbqteA5ICpganJvVsm0kJmi13LvaMy0h9ZPE8zEfhAHQ==",
     "category": "infrastructure",
     "contract": 2,
     "bun": true,
@@ -3613,7 +3616,12 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMemoryRuntimeJournal()",
+      "createRuntime()",
+      "createSqliteRuntimeJournal()",
+      "execCheckpointDriver()"
+    ]
   },
   {
     "name": "@absolutejs/scoped-state",
