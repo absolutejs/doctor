@@ -1,0 +1,16 @@
+{
+  "outcome": {
+    "commit": "216f76865a97cbe43b57c9a236d967b353f6dd2e",
+    "package": "@absolutejs/doctor",
+    "version": "0.51.0",
+    "workflow": "https://github.com/absolutejs/doctor/actions/runs/50886366145",
+    "localCiAndNpmSha256": "f09205c65bba62441fcd691d040625d0678c077e5b4252ff761b193d57530f96",
+    "npmIntegrity": "sha512-JgqAlARF8xx3hpMyAxrU6bv72oVv5rbVjDxWIL33M9BufEzXKWz6Esh27c0WuJ6p3ChvXB9W7qkDQQEPTsgdVQ==",
+    "integration": {
+      "test": "tests/autoscaler-consumer.mjs",
+      "result": "Installed packages passed static diagnostics, redaction and SQLite execution."
+    }
+  },
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAzkdaYScQ2fFsK7A5D4Nefg2zmoT8VzE1uOS9dsAwbIc=\n-----END PUBLIC KEY-----\n",
+  "signature": "cQA5KN3vdt66Utr7/HtO0IQ06/l9zZuFN8GMOe3m9nCgJti7IUBZ4a1X6qyttPhUPojGQg7quCgb66S/H2tpAw=="
+}
