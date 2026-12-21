@@ -10,8 +10,8 @@ withConsumer(
     "@absolutejs/beacon": "0.7.0-beta.46",
     "@absolutejs/diagnostics": "0.6.2",
     "@absolutejs/errors": "0.12.4",
-    "@absolutejs/metrics": "0.6.2",
-    "@absolutejs/telemetry": "0.4.1",
+    "@absolutejs/metrics": process.env.METRICS_SPEC ?? "0.8.0",
+    "@absolutejs/telemetry": process.env.TELEMETRY_SPEC ?? "0.5.0",
   },
   ({ check }) => {
     const id = "6756f6d7-8e09-4ef9-b445-ed07092748ac";
@@ -67,6 +67,36 @@ createOtlpTracerProvider({endpoint:"ftp://invalid",serviceName:'',sampleRatio:-1
       "--telemetry",
       "--production",
     ];
+    const checks = ["--metrics", "--telemetry", "--production"];
+    const ready =
+      'const registry=createMetricsRegistry({maxBytes:65536,maxSamples:12});metricsPlugin({registry,authorize:()=>true});createOtlpTracerProvider({endpoint:"https://collector.invalid/v1/traces",serviceName:"app"});';
+    const valid = scan(ready, 0, checks);
+    for (const name of [
+      "metricsPlugin",
+      "createMetricsRegistry",
+      "createOtlpTracerProvider",
+    ])
+      assert(
+        valid.some((c) => c.source.api === name && c.status === "ok"),
+        JSON.stringify(valid),
+      );
+    const unsafe = scan(
+      'const registry=createMetricsRegistry({maxBytes:0});metricsPlugin({registry});createOtlpTracerProvider({endpoint:"http://PRIVATE_MARKER.test",serviceName:"app"});',
+      1,
+      checks,
+    );
+    for (const name of [
+      "metricsPlugin",
+      "createMetricsRegistry",
+      "createOtlpTracerProvider",
+    ])
+      assert(
+        unsafe.some((c) => c.source.api === name && c.status === "fail"),
+        JSON.stringify(unsafe),
+      );
+    assert(
+      !scan(ready, 0, ["--metrics", "--telemetry", "--metadata-only"]).length,
+    );
     const bad = scan(broken, 1, flags);
     for (const name of [
       "createBeacon",

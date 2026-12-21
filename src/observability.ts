@@ -74,6 +74,8 @@ export function observations(production: boolean, environment: Set<string>) {
     const errors: string[] = [],
       warnings: string[] = [],
       pending = new Set<string>();
+    const atLeast = (minimum: string) =>
+      !!(version && valid(version) && !lt(version, minimum));
     const prod = production && !call.outsideProduction;
     const get = (key: string) => call.literal(key);
     if (
@@ -133,6 +135,14 @@ export function observations(production: boolean, environment: Set<string>) {
           errors.push("Use a positive integer for " + key);
       }
     }
+    function limits(...keys: string[]) {
+      positive(...keys);
+      for (const key of keys) {
+        const value = get(key);
+        if (typeof value === "number" && value > 2147483647)
+          errors.push("Use at most 2147483647 for " + key);
+      }
+    }
     function ratio(key: string) {
       const v = get(key);
       if (v === unknown) pending.add(key);
@@ -180,7 +190,17 @@ export function observations(production: boolean, environment: Set<string>) {
         if (collector === false || collector === absent)
           errors.push("Register a callable metrics collector");
         if (collector === unknown) pending.add("collector");
-      } else return;
+      } else {
+        if (call.invalidOptions) errors.push("Supply registry options");
+        limits("timeoutMs", "maxSources", "maxSamples", "maxBytes");
+        if (
+          !atLeast("0.8.0") &&
+          ["maxSources", "maxSamples", "maxBytes"].some(
+            (k) => get(k) !== absent,
+          )
+        )
+          warnings.push("Upgrade Metrics to 0.8 for registry budgets");
+      }
     } else if (call.invalidOptions) errors.push("Supply an options object");
     else
       switch (api) {
@@ -335,28 +355,108 @@ export function observations(production: boolean, environment: Set<string>) {
             );
           break;
         }
-        case "metricsPlugin":
+        case "metricsPlugin": {
           need("registry");
-          callback("authorize", get("computeDashboard") === true);
-          if (prod && get("authorize") === absent)
-            warnings.push(
-              "Protect the metrics endpoint with authorize or an upstream access policy",
+          const open = get("publicScrape"),
+            dashboard = get("computeDashboard"),
+            auth = get("authorize");
+          for (const key of ["publicScrape", "computeDashboard"]) {
+            const value = get(key);
+            if (value === unknown) pending.add(key);
+            else if (value !== absent && typeof value !== "boolean")
+              errors.push("Supply a boolean for " + key);
+          }
+          const strict = atLeast("0.8.0");
+          callback(
+            "authorize",
+            dashboard === true || (strict && open !== true && open !== unknown),
+          );
+          callback("onUnauthorized");
+          limits("authorizeTimeoutMs");
+          if (
+            open === true &&
+            (dashboard === true ||
+              auth !== absent ||
+              get("onUnauthorized") !== absent)
+          )
+            errors.push(
+              "Use publicScrape only without dashboard or access hooks",
             );
           if (
-            get("path") !== absent &&
-            !text("path")?.startsWith("/") &&
-            get("path") !== unknown
+            !strict &&
+            (open !== absent || get("authorizeTimeoutMs") !== absent)
           )
-            errors.push("Start the metrics path with /");
+            warnings.push(
+              "Upgrade Metrics to 0.8 for explicit scrape access controls",
+            );
+          if (prod && auth === absent)
+            warnings.push(
+              "Protect anonymous metrics scrapes at the upstream boundary",
+            );
+          const path = text("path", false);
+          if (
+            path &&
+            (!/^\/[A-Za-z0-9_./-]*$/.test(path) ||
+              path.includes("//") ||
+              path.split("/").some((s) => s === "." || s === ".."))
+          )
+            errors.push("Use a static absolute metrics path");
           break;
-        case "createOtlpTracerProvider":
+        }
+        case "createOtlpTracerProvider": {
           text("serviceName");
           endpoint("endpoint", true, true);
+          const raw = get("endpoint");
+          if (typeof raw === "string" && atLeast("0.5.0")) {
+            try {
+              const url = new URL(raw);
+              if (
+                !/^https?:\/\//i.test(raw) ||
+                /[\s\\#]/.test(raw) ||
+                (url.protocol !== "https:" &&
+                  !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname))
+              )
+                errors.push(
+                  "Use an HTTPS collector without fragments outside loopback",
+                );
+            } catch {
+              /* endpoint already reported invalid input */
+            }
+          }
+          if (prod && !atLeast("0.5.0"))
+            warnings.push(
+              "Upgrade Telemetry to 0.5 for redirect protection and filtered OTLP exports",
+            );
           ratio("sampleRatio");
-          positive("maxBatchSize", "maxQueueSize", "scheduledDelayMs");
+          limits(
+            "maxBatchSize",
+            "maxQueueSize",
+            "scheduledDelayMs",
+            "timeoutMs",
+          );
+          for (const key of ["fetch", "onError", "redact", "attributeFilter"])
+            callback(key);
+          if (prod && call.callback?.("fetch") === true)
+            warnings.push(
+              "Check custom fetch redirect handling and cancellation",
+            );
+          for (const key of [
+            "host",
+            "connection",
+            "content-length",
+            "transfer-encoding",
+          ])
+            if (
+              call.objectLiteral?.("headers") &&
+              get("headers." + key) !== absent
+            )
+              errors.push(
+                "Remove routing and framing headers from OTLP settings",
+              );
           check.detail =
             "Exporter settings checked. Verify trace context separately across async boundaries and incoming traceparent headers.";
           break;
+        }
       }
     if (errors.length) check.status = "fail";
     else if (warnings.length) check.status = "warn";
