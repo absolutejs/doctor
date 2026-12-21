@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Metering ledger, budget, destination and workload reporter configuration without running consumer code"
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.53.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Runtime journal configuration, supervision and capacity alongside Router admission, shard and rate policies"
 				}
 			],

@@ -3051,24 +3051,25 @@
   },
   {
     "name": "@absolutejs/metering",
-    "version": "0.8.2",
-    "integrity": "sha512-/KT+L4MPLXUEKobSrIPCmx7HTOPZoxcIuoykS8+qZkIOlRePaE7gyFR1mXkgKDi1eW1A4MDivcgWZ13yLEMZaA==",
+    "version": "0.10.0",
+    "integrity": "sha512-ZXsW2PN9+gYBTUOnqGbKehNMrGMZ5vdLgPXn3g96mIB2JNGxiLA2lU3WKNHFFBrW4+9BGJs0kwX3EIuV6bMsAg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 3,
     "env": 0,
     "conditional": 0,
     "services": 0,
-    "slots": [
-      "sink"
-    ],
-    "implementations": 1,
-    "values": 1,
+    "slots": [],
+    "implementations": 0,
     "provider": null,
     "source": [
-      "consoleSink",
-      "createMeter.sink"
+      "createDurableSink()",
+      "createMeter()",
+      "createPostgresMeterLedger()",
+      "createSqliteMeterLedger()",
+      "createWorkloadMeterReporter()",
+      "workloadMeterElysia()"
     ]
   },
   {

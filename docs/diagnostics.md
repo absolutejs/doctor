@@ -91,6 +91,7 @@ separately because those packages handle their own host checks.
 - **Observability** has a [browser, relay, tracing and metrics review](observability-review.md).
 - **Autoscaler** has a [fleet policy and recovery review](autoscaler-review.md).
 - **Runtime and Router** have a [capacity and recovery review](capacity-review.md).
+- **Metering** has a [ledger, budget and delivery review](metering-review.md).
 - **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
 - Tooling follows. Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.

@@ -164,7 +164,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | meeting | 0.0.1-beta.15 | peers 1, slots 2, factories 1 | createBufferMeetingSourceFactory(), createMeetingManager.source, createMeetingManager.stt | — |
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
 | meeting-recall | 0.0.1-beta.17 | peers 2, env 1, factories 1 | createRecallMeetingSourceFactory() | — |
-| metering | 0.8.2 | peers 2, slots 1, values 1 | consoleSink, createMeter.sink | — |
+| metering | 0.10.0 | peers 3 | createDurableSink(), createMeter(), createPostgresMeterLedger(), createSqliteMeterLedger(), createWorkloadMeterReporter(), workloadMeterElysia() | — |
 | metrics | 0.8.1 | peers 2 | createIsolatedCollector(), createMetricsRegistry(), metricsPlugin() | — |
 | observability | 0.8.4 | peers 2, env 3 | createManagedObservability(), createManagedObservabilityRelay(), createManagedObservabilityRelayFromEnv() | — |
 | onchain | 0.1.4 | slots 1, factories 1 | createOnchain.adapters, localAdapter() | — |

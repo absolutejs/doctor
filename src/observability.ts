@@ -1,3 +1,4 @@
+import { metering, inspectMetering } from "./metering.js";
 import { runtime, router, inspectCapacity } from "./capacity.js";
 import { scaler, inspectScaler } from "./autoscaler.js";
 import { valid, lt } from "semver";
@@ -11,6 +12,17 @@ import {
 
 const managed = "@absolutejs/observability";
 const rules = new Map<string, string[]>([
+  [
+    metering,
+    [
+      "createMeter",
+      "createDurableSink",
+      "createSqliteMeterLedger",
+      "createPostgresMeterLedger",
+    ],
+  ],
+  [metering + "/reporter", ["createWorkloadMeterReporter"]],
+  [metering + "/elysia", ["workloadMeterElysia"]],
   [
     runtime,
     [
@@ -207,7 +219,11 @@ export function observations(production: boolean, environment: Set<string>) {
         errors.push("Use the project UUID required by the managed relay");
       return value;
     }
-    if (pkg === runtime || pkg === router) {
+    if (pkg === metering) {
+      inspectMetering(call, atLeast("0.10.0"), errors, warnings, pending);
+      check.detail =
+        "Static Metering options checked. Verify persistence, receiver guarantees and cursor acknowledgements separately.";
+    } else if (pkg === runtime || pkg === router) {
       inspectCapacity(
         call,
         prod,
