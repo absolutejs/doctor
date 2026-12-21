@@ -1,3 +1,4 @@
+import { scaler, inspectScaler } from "./autoscaler.js";
 import { valid, lt } from "semver";
 import type { Check } from "./index.js";
 import {
@@ -9,6 +10,16 @@ import {
 
 const managed = "@absolutejs/observability";
 const rules = new Map<string, string[]>([
+  [
+    scaler,
+    [
+      "createAutoscaler",
+      "createPolicy",
+      "ratioSignal",
+      "createMemoryFleetStore",
+    ],
+  ],
+  [scaler + "/sqlite", ["createSqliteFleetStore"]],
   ["@absolutejs/metrics/isolated", ["createIsolatedCollector"]],
   [managed, ["createManagedObservability"]],
   [
@@ -184,7 +195,11 @@ export function observations(production: boolean, environment: Set<string>) {
         errors.push("Use the project UUID required by the managed relay");
       return value;
     }
-    if (api === "createMetricsRegistry") {
+    if (pkg === scaler) {
+      inspectScaler(call, prod, atLeast("0.4.0"), errors, warnings, pending);
+      check.detail =
+        "Static scaling options checked. Verify timestamps, shared state and pending capacity at runtime.";
+    } else if (api === "createMetricsRegistry") {
       if (call.method) {
         text("$self");
         const collector = call.argumentCallback?.(1);

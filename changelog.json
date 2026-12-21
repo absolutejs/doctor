@@ -6,6 +6,20 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Autoscaler fleet configuration, signal evidence, policy bounds and production stores using optional factory argument and return field readers",
+					"symbols": [
+						"SourceMember",
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.51.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check isolated Metrics task URLs, resource caps, trusted modes and reply sizes."
 				}
 			],

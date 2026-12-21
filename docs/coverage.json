@@ -1145,19 +1145,25 @@
   },
   {
     "name": "@absolutejs/autoscaler",
-    "version": "0.2.4",
-    "integrity": "sha512-erGV7QmB2dK8tooN87CAKwuOtZ4PnDYQuOv8PELgpWWNwopvGi9Sm+HEBPla8HjhbTKWceVvRD3fs+mvUh0srQ==",
+    "version": "0.4.0",
+    "integrity": "sha512-F7NT3Yv47WNFAyogS2dgrGUBEpV1syJiXZQlzBqW9SeOSv47JAq6XgWiddEI6137O+1bItBS4ewDhDBR1xjzyg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
-    "peers": 0,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAutoscaler()",
+      "createMemoryFleetStore()",
+      "createPolicy()",
+      "createSqliteFleetStore()",
+      "ratioSignal()"
+    ]
   },
   {
     "name": "@absolutejs/beacon",

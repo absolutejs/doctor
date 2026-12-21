@@ -269,6 +269,13 @@ export type Reference = {
 };
 export type Factory = Reference | typeof absent | typeof unknown;
 export type SourceMember = {
+  factoryArgument?(
+    from: string,
+    name: string,
+    index: number,
+    key?: string,
+  ): ReturnType<typeof literal> | undefined;
+  returnedField?(method: string, key: string): ReturnType<typeof literal>;
   items?(key: string): SourceMember[] | undefined;
   list?(key: string): ReturnType<typeof literal>[] | undefined;
   name?: string;
@@ -319,6 +326,16 @@ function members(
     };
     result.push({
       name,
+      factoryArgument(from, name, index, key) {
+        if (!item?.isCallExpression()) return;
+        const ref = factory(item, graph);
+        if (typeof ref === "symbol" || ref.from !== from || ref.name !== name)
+          return;
+        return argumentValue(item.get("arguments"), index, key, graph);
+      },
+      returnedField(method, key) {
+        return outputField(at(method), key, graph);
+      },
       literal: (key) => literal(at(key)),
       items: (key) => members(at(key), "list", graph),
       list: (key) =>
@@ -347,7 +364,27 @@ function members(
   }
   return result;
 }
+function argumentValue(
+  args: NodePath[],
+  index: number,
+  key?: string,
+  graph?: Graph,
+) {
+  if (args.slice(0, index + 1).some((a) => a.isSpreadElement())) return unknown;
+  const arg = args[index];
+  if (!arg) return absent;
+  const p = unwrap(arg, graph);
+  if (!p) return unknown;
+  return literal(key ? field(p, key, graph) : p);
+}
+function outputField(input: Field, key: string, graph?: Graph) {
+  const p = returned(input, graph);
+  if (!p) return unknown;
+  if (literal(p) !== unknown || p.isArrayExpression()) return absent;
+  return literal(field(p, key, graph));
+}
 export type ImportedCall = Reference & {
+  argumentOutput?(index: number, key: string): ReturnType<typeof literal>;
   returnLiteral?(key: string): ReturnType<typeof literal>;
   members?(
     key: string,
@@ -669,13 +706,16 @@ function calls(
           return object ? literal(field(object, key, graph)) : unknown;
         },
         argumentLiteral(index, key) {
-          if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))
+          return argumentValue(args, index, key, graph);
+        },
+        argumentOutput(index, key) {
+          if (args.slice(0, index + 1).some((a) => a.isSpreadElement()))
             return unknown;
-          const arg = args[index];
-          if (!arg) return absent;
-          const resolved = unwrap(arg, graph);
-          if (!resolved) return unknown;
-          return literal(key ? field(resolved, key, graph) : resolved);
+          return outputField(
+            args[index] ? (unwrap(args[index]!, graph) ?? unknown) : absent,
+            key,
+            graph,
+          );
         },
         argumentCallback(index) {
           if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))
