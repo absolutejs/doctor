@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Check HTTP origins, request scopes, stream budgets and Rate Limit algorithms, proxy trust and identity settings offline. Add optional argumentFactoryLiteral to ImportedCall.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.48.0"
+		},
+		{
+			"changes": [
+				{
 					"detail": "Run absolute-doctor --egress --production to review outbound settings and locate custom transports needing runtime checks.",
 					"kind": "added",
 					"summary": "Check Egress policies, transport wiring, redirect origins and limits",

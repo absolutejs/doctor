@@ -1,3 +1,4 @@
+import { inspectNetwork } from "./network.js";
 import {
   paymentArguments,
   paymentMethods,
@@ -365,6 +366,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectNetwork(call, loc, owner, production, versions.get(owner)) ??
           inspectEgress(call, loc, owner, production, versions.get(owner)) ??
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??

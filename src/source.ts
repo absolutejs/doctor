@@ -359,6 +359,10 @@ export type ImportedCall = Reference & {
   receiverLiteral?(key: string): ReturnType<typeof literal>;
   globalFetch?(key: string): boolean;
   reserialized?(key: string): boolean;
+  argumentFactoryLiteral?(
+    index: number,
+    key: string,
+  ): ReturnType<typeof literal>;
   argumentLiteral?(index: number, key?: string): ReturnType<typeof literal>;
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
   sameBinding?(a: string, b: string): boolean;
@@ -651,6 +655,18 @@ function calls(
             !owner.scope.getBinding("JSON") &&
             target.get("property").isIdentifier({ name: "stringify" })
           );
+        },
+        argumentFactoryLiteral(index, key) {
+          const arg = args[index];
+          if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
+            return unknown;
+          const node = resolve(arg, graph);
+          if (!node || "from" in node || !node.isCallExpression())
+            return unknown;
+          const config = node.get("arguments")[0];
+          if (!config) return absent;
+          const object = unwrap(config, graph);
+          return object ? literal(field(object, key, graph)) : unknown;
         },
         argumentLiteral(index, key) {
           if (args.slice(0, index + 1).some((item) => item.isSpreadElement()))

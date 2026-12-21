@@ -49,6 +49,7 @@ separately because those packages handle their own host checks.
 
 ## Review queue
 
+- **HTTP and Rate Limit** have a [transport and admission review](network-review.md).
 - **Egress** has an [outbound request review](egress-review.md).
 
 - **Auth, Auth Twilio and Auth Expo** have a [package review](auth-review.md).
