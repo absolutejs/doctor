@@ -1,0 +1,34 @@
+{
+  "algorithm": "Ed25519",
+  "trust": "Ephemeral signing key, local build only",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAHW44SJDKpfOGYzRHluLNHRE8YERDepZVfnOSnsv/v/E=\n-----END PUBLIC KEY-----\n",
+  "signed": {
+    "commit": "8a16e9567c8b2c0d43e380f88edc3cfa92e60d2b",
+    "tree": "b5ae59712817a8640613c9205bb1e42065384406",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "scope": "Local checks and signed package. CI builds independently.",
+    "platform": "linux",
+    "architecture": "x64",
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-c",
+        "set -e; bun install --frozen-lockfile; bun run check:package; bun tests/observability-consumer.mjs; bun tests/isolated-consumer.mjs; DOCTOR_SPEC=0.50.0 ABSOLUTE_SPEC=file:$D/../candidate.tgz bun tests/isolated-consumer.mjs; if [[ doctor != doctor && doctor != metrics ]];then bun run check:package;fi; bun pm pack --quiet --ignore-scripts --filename /tmp/abs-compute-audit-DCdvOB/docs/doctor.tgz; sha256sum /tmp/abs-compute-audit-DCdvOB/docs/doctor.tgz"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-21T12:18:00.787Z",
+      "sourceTree": "b5ae59712817a8640613c9205bb1e42065384406",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "7e595ba229d005778bb2f1b69d6f28be0f13c8318fbb2aff73cd9355e89087c7",
+        "signature": "HBaxrCJEFZfxXX5fcU3reb/wzfyv3bHIS1ak5UoUaOHyBRsCJcIgygyeWXFwXwoHvuujBcZkFvHuR8rsaS4JDA=="
+      }
+    },
+    "artifact": "doctor.tgz",
+    "artifactSha256": "0de331397883dd62817a46842c0e5a95afbec818027612336dd25da9096cbd69",
+    "logSha256": "e59429e42152bcfa07c509518e448bc983d35e3865a1dd9d63b77407716b40dc"
+  },
+  "artifactSignature": "/L3EqUP+N6xbsKvuMSHZvd3U5IXVAM6x8AAMmkGSLiYm04dEDS9KU2O8dhCLX/QEVZAE2SCupZTHTNuaQLgoCw==",
+  "signatureOfCompactJson": "d07jpc3m7iuPAN5VX+YoIX8429oJ1bUktr9jDXbDoSaNGFcCpHZJ+405OtB2MS0+UF3NbUJAvhjB+gV0xUeVDg=="
+}
