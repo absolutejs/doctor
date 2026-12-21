@@ -96,7 +96,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | commerce-stripe | 0.25.1-beta.26 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
 | commerce-wishes | 0.2.0-beta.2 | peers 1 | — | — |
 | compliance | 0.13.0 | peers 1 | — | v1 |
-| compute | 0.12.2 | Bun, peers 1 | — | v1 |
+| compute | 0.13.1 | Bun, peers 1 | — | v1 |
 | consent | 0.3.0 | manifest | — | v1 |
 | crm | 0.0.10-alpha.14 | peers 8, env 3, services 4, slots 3, factories 6 | createCRMRuntime.localEntityStore, createCRMRuntime.syncQueue, createCRMRuntime.tokenStore, createInMemoryCRMLocalEntityStore(), createInMemoryCRMSyncQueue(), createInMemoryCRMTokenStore(), createPostgresCRMLocalEntityStore(), createPostgresCRMSyncQueue(), createPostgresCRMTokenStore() | — |
 | dataset-github | 0.0.3 | peers 1, factories 1 | githubSource() | — |
@@ -124,7 +124,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.5 | peers 3, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.0 | peers 3, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.3 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.49.0 | manifest | — | — |
+| doctor | 0.50.0 | manifest | — | — |
 | documents | 0.1.3 | manifest | — | — |
 | e2ee | 0.8.1 | manifest | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -165,7 +165,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
 | meeting-recall | 0.0.1-beta.17 | peers 2, env 1, factories 1 | createRecallMeetingSourceFactory() | — |
 | metering | 0.8.2 | peers 2, slots 1, values 1 | consoleSink, createMeter.sink | — |
-| metrics | 0.8.0 | peers 2 | createMetricsRegistry(), metricsPlugin() | — |
+| metrics | 0.8.1 | peers 2 | createIsolatedCollector(), createMetricsRegistry(), metricsPlugin() | — |
 | observability | 0.8.4 | peers 2, env 3 | createManagedObservability(), createManagedObservabilityRelay(), createManagedObservabilityRelayFromEnv() | — |
 | onchain | 0.1.4 | slots 1, factories 1 | createOnchain.adapters, localAdapter() | — |
 | onchain-base | 0.0.4 | env 4, factories 1 | baseAdapter() | — |
@@ -176,9 +176,9 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.6 | manifest | — | — |
 | pwa | 0.18.5 | env 2 | — | — |
-| queue | 0.13.1 | peers 2, slots 1, factories 1 | — | v1 |
-| queue-postgres | 0.2.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
-| queue-redis | 0.0.6 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
+| queue | 0.13.2 | peers 2, slots 1, factories 1 | — | v1 |
+| queue-postgres | 0.3.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
+| queue-redis | 0.1.1 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
 | rag | 0.30.0 | peers 9, env 5, slots 3, factories 8 | createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createVoyageRAGReranker(), geminiEmbeddings(), ollamaEmbeddings(), openaiEmbeddings() | — |
 | rag-pinecone | 0.1.1 | peers 3, env 1, services 1, factories 1 | createPineconeStore() | — |

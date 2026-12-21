@@ -51,3 +51,36 @@ checks host delegation. At deployment, test source timeouts, replacement,
 oversized replies and shutdown in a disposable delegated service. Verify
 the host stays outside the worker group and no children survive close.
 Run `bun tests/isolated-consumer.mjs` after building for an installed CLI test.
+
+### Isolation audit and benchmark
+
+On Linux, an ordinary collector that spun for 450 ms delayed a 100 ms
+registry timeout and still reported success. A separate Compute job with
+a shorter deadline let the registry continue serving healthy sources.
+An independent registry timeout initially left the job active. Register
+the isolated function directly to propagate cancellation. In-process
+collectors still have to yield to the event loop.
+
+Compute 0.13.1 bounds structured results before transport. Metrics uses
+256 KiB and suppresses worker error text. Allow additional memory for
+serialization in the worker and decoding in the server. The Linux
+delegated test exercised kernel throttling, an OOM kill, replacement and
+descendant cleanup. A thread still shares the host process. Neither
+isolation mode grants permission to run untrusted code.
+
+Measured with Bun 1.4.2 on Linux x64 in a disposable service, one gauge per
+scrape, ten warmups and 100 timed scrapes. All numbers are milliseconds.
+The cold column represents a single first invocation. Use the
+[benchmark](https://github.com/absolutejs/metrics/blob/315dc52/benchmarks/isolated.ts)
+to measure a deployment host with representative workloads.
+
+| Execution | Cold | Warm median | Warm p95 |
+| --- | ---: | ---: | ---: |
+| In process | 0.130 | 0.014 | 0.057 |
+| Trusted thread | 20.793 | 0.227 | 0.531 |
+| Trusted process | 15.654 | 0.267 | 0.431 |
+| Capped process | 16.340 | 0.192 | 0.359 |
+
+The deadline and memory behavior matter more than small differences between
+worker modes. Keep inexpensive snapshots local. Reserve a separate worker
+budget for tasks whose execution or allocation could disrupt the host.

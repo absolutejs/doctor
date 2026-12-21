@@ -1792,8 +1792,8 @@
   },
   {
     "name": "@absolutejs/compute",
-    "version": "0.12.2",
-    "integrity": "sha512-i6rhbASMyJJSxRRMcNe4Sou3BBDpKf9l4+kqGOufihNjjN1MsFhOBcjU+11iOOptP0/AJVy6QQvrJatXG8MW6g==",
+    "version": "0.13.1",
+    "integrity": "sha512-KHCeTnknX0aUBCSbexjHoTZck1O1rhL2Z9a+/Zwv/e5MMu8Pasug1XA4G3wkUNS4YhVyF0Chn+IjDD4xzwEDRw==",
     "category": "infrastructure",
     "contract": 2,
     "bun": true,
@@ -2332,8 +2332,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.49.0",
-    "integrity": "sha512-8d7UHIV+gTQjwzvIrip9i/hK4Jw9cKusUcHQa5YFaMVvZCHt3uBhiAav1DIGJj+PuNhPJw+nYmNwvRpUf3Kzdg==",
+    "version": "0.50.0",
+    "integrity": "sha512-oika5sKllVWTjHcjqs+9i+ijb/qnfZgcLmRX3xOAJ2lXky36J5NuofIr6KrKILKMHwfavH+vuYGBp8hg/xFPIA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3067,8 +3067,8 @@
   },
   {
     "name": "@absolutejs/metrics",
-    "version": "0.8.0",
-    "integrity": "sha512-m3pdWwffUJKJZdkYrBGtFZMWl1EyW5Rh37lber8ppac1IdXQNGk+0i1ycJ3thKXhg6RPTiE1O3RamM7fpnWccA==",
+    "version": "0.8.1",
+    "integrity": "sha512-0jKIjvTfkk+wTadisNQkjOMdWAHjEmvXkqUCiYYyPHPco9K/9SnlT8qSoWhYSMz+73Ate9AOV7sUM73X2id4qg==",
     "category": "observability",
     "contract": 2,
     "bun": false,
@@ -3080,6 +3080,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createIsolatedCollector()",
       "createMetricsRegistry()",
       "metricsPlugin()"
     ]
@@ -3269,8 +3270,8 @@
   },
   {
     "name": "@absolutejs/queue",
-    "version": "0.13.1",
-    "integrity": "sha512-VqIwhmjtR/gc2YprV8XDqH7VQBpaPGH5DG6mJk4TFPMHl0yjvL+5/cc+DpOWF4w90sW1uQgFJF0ltIpfGK1gtw==",
+    "version": "0.13.2",
+    "integrity": "sha512-KcpttyijTj3wchLKHkJTrqAQz7ZxfwwY4N0bw8mEPkbCcN4CaYAtRpNcNa5jL9IknuhERZhPBZ8j6npWvC6g2w==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3287,8 +3288,8 @@
   },
   {
     "name": "@absolutejs/queue-postgres",
-    "version": "0.2.1",
-    "integrity": "sha512-VFp6F862vmRQ8IqG3XFGm3uU1Z/R+eio3IrKiqSEXI3w/YACJKECtfcD8VRJiFMstGfFfR5CXvudBHWKbbtaIw==",
+    "version": "0.3.1",
+    "integrity": "sha512-Wr2YcSd+V3ARIKeJWeSvyBbu/CMAbrQFfGHAGHUSqrlrbMvVIUFIzLUWk5Kvi11msNO9NSOl0OyUA8N5RMYBzg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3306,8 +3307,8 @@
   },
   {
     "name": "@absolutejs/queue-redis",
-    "version": "0.0.6",
-    "integrity": "sha512-w2oU18wKY/6LEm0mAf+F1yOyJE6mx0yz/Vi1wcpJUdegNut68YWaIWhbt/re3MaGuiRKm6Pqdn91NpjTiIo2ug==",
+    "version": "0.1.1",
+    "integrity": "sha512-Cq9CL8kcZR+APyfOCv2Dba2A1H5af6F2ONpHl0xMUhKs+tP+8mJAVa8Y5hzGFRCImx66cAVscuQ1oNjagapGGA==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
