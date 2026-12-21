@@ -2332,8 +2332,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.46.0",
-    "integrity": "sha512-Ybzij/+k6v2m8b1HKUoW2cmhbXzFzmSXpFWx/7qd1WUJKQGRG3ju2Ab2D4dOuZzqt3a/UqH6Z+U/1R9WiHEf4g==",
+    "version": "0.47.0",
+    "integrity": "sha512-NUOtYeGXJmWKgyIORPCNQzIkO1cqT523g4JBE2pRtId5yIByNF8Lcvo9rDkIyy4dyyBRHNpLUsvX/zL1XaFqwQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2428,8 +2428,8 @@
   },
   {
     "name": "@absolutejs/egress",
-    "version": "0.3.5",
-    "integrity": "sha512-W9ou7BmVJrulBJYNiZlrKEcnykhDFY73O5u43aMVJURkSX3t8Na48vzKeDbJVO0NQQ8k/ePWXJto4z0MYY27dw==",
+    "version": "0.4.0",
+    "integrity": "sha512-UR06lksyZ+PRSyix3OKnS32kUUvFmtb3mjJebqSOghH5A5xTBq2M1zJLhI6CnQcRSLIs3dxFbhCmeDsSAQSnvw==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -2440,7 +2440,12 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEgressFetch()",
+      "createEgressPolicy()",
+      "createPinnedHttpsTransport()",
+      "pinnedPublicRequest()"
+    ]
   },
   {
     "name": "@absolutejs/email",
@@ -3325,12 +3330,12 @@
   },
   {
     "name": "@absolutejs/rag",
-    "version": "0.28.5",
-    "integrity": "sha512-Ij658Z+nIWtKGPh+g3JoUiI/8qC+aIMJgRrxQmqzRB+saOTWr6+qd0hUH/K0n4ZHTZoYcUCc0/3IM/DjtrDwFg==",
+    "version": "0.30.0",
+    "integrity": "sha512-ZPoOtgJPYvmoMhNOAqijvqnTbsIJxv2b2VLeh+1BJLB9YjQPITn5S8z1m998rkG+of9pbJMWXQlmanqqLkZhWA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
-    "peers": 8,
+    "peers": 9,
     "env": 5,
     "conditional": 0,
     "services": 0,
@@ -3393,8 +3398,8 @@
   },
   {
     "name": "@absolutejs/rag-sqlite",
-    "version": "0.0.14",
-    "integrity": "sha512-Kg5JklSrOLF6ix+K2YRvVvclK69kuBU9WL1dGJk2SBtv2gU9aKRpX0VKBlr4VQsbmv3I3zWxrAVaUV5PmJRWxQ==",
+    "version": "0.0.15",
+    "integrity": "sha512-D6zla7o98kQvb7XigwpZ0Dxs2NsKmRweHFs1rsbInMgj9D45KC2cPInZj9MgB+dNmbooCl4dDcft/tmKa8DZOw==",
     "category": "ai",
     "contract": 1,
     "bun": false,
@@ -3605,8 +3610,8 @@
   },
   {
     "name": "@absolutejs/search",
-    "version": "0.5.3",
-    "integrity": "sha512-ZHW2CZAyLn8uzyDz2MNDKmm943dNvPsGex5tfk4Q9zG1bkhj7iIUaKKTpQsGXITApKUcUSQqqKyoMR3GTk+/mg==",
+    "version": "0.6.0",
+    "integrity": "sha512-lkYRYsWiTLUBlUDDfhvPO20EBu/Ijc6MX6+mt7wPXXWOp8pRIHLVe80TqVKD0CQypGO4AmWDdX9Jabhx4HtU5A==",
     "category": "data",
     "contract": 2,
     "bun": false,
