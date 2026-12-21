@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Billing plans, explicit preview quantities, invoice periods and durable finalization wiring"
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.54.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Metering ledger, budget, destination and workload reporter configuration without running consumer code"
 				}
 			],

@@ -269,6 +269,7 @@ export type Reference = {
 };
 export type Factory = Reference | typeof absent | typeof unknown;
 export type SourceMember = {
+  globalInfinity?(key: string): boolean;
   factoryArgument?(
     from: string,
     name: string,
@@ -337,6 +338,14 @@ function members(
         return outputField(at(method), key, graph);
       },
       literal: (key) => literal(at(key)),
+      globalInfinity(key) {
+        const p = rawField(item, key);
+        return (
+          typeof p !== "symbol" &&
+          p.isIdentifier({ name: "Infinity" }) &&
+          !p.scope.getBinding("Infinity")
+        );
+      },
       items: (key) => members(at(key), "list", graph),
       list: (key) =>
         members(at(key), "list", graph)?.map((item) => item.literal("$self")),

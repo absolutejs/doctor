@@ -306,3 +306,49 @@ test("gift card data stays private and requires a durable checkout", () => {
   expect(row.detail).toContain("giftCard.limitCents");
   expect(row.detail).toContain("Reserve gift cards");
 });
+test("versioned invoice settings validate quantities, periods, currencies and tiers", () => {
+  const preview = (value: string) =>
+    scan("billing", "computeInvoice", value, true, "0.24.0").status;
+  const plan =
+    '{name:"PRIVATE_MARKER",currency:"usd",pricedDimensions:{r:{perUnitMicros:0.29}}}';
+  const good =
+    '{tenant:"test",period:{start:0,end:2},currency:"USD",usage:{r:0},plan:' +
+    plan +
+    "}";
+  expect(preview(good)).toBe("ok");
+  for (const bad of [
+    good.replace("r:0", ""),
+    good.replace("r:0", "r:-1"),
+    good.replace("end:2", "end:0"),
+    good.replace("USD", "eur"),
+    good.replace("0.29", "-1"),
+    good.replace("0.29", "1,unit:0"),
+    good.replace("0.29", "1,price:()=>1"),
+  ])
+    expect(preview(bad)).toBe("fail");
+  const tier = plan.replace(
+    "perUnitMicros:0.29",
+    "tiers:[{upTo:2,perUnitMicros:1},{upTo:Infinity,perUnitMicros:0}]",
+  );
+  const price = (value: string) =>
+    scan("billing", "createPlan", value, true, "0.24.0").status;
+  expect(price(tier)).toBe("ok");
+  expect(price(tier.replace("Infinity", "2"))).toBe("fail");
+  expect(price(tier.replace("Infinity", "dynamic"))).toBe("skip");
+  expect(price("settings")).toBe("skip");
+  expect(scan("billing", "createPlan", plan, true, "0.23.0").status).toBe(
+    "warn",
+  );
+});
+test("invoice history requires a ledger, meter and roster", () => {
+  const review = (options: string) =>
+    scan("billing/invoices", "createInvoiceLedger", options, true, "0.24.0")
+      .status;
+  const good =
+    "{ledger:{transaction(){}},meter:{reconcile(){}},roster:async()=>{}}";
+  expect(review(good)).toBe("ok");
+  expect(review("{}")).toBe("fail");
+  expect(review(good.replace("roster", "other"))).toBe("fail");
+  expect(review(good.replace("transaction", "read"))).toBe("fail");
+  expect(review("config")).toBe("skip");
+});

@@ -1,3 +1,4 @@
+import { inspectInvoice } from "./invoice.js";
 import { factoryReview } from "./factoryReview.js";
 import {
   absent,
@@ -20,6 +21,8 @@ const checkoutTools = [
   "createBillingManagementTool",
 ];
 const sources: [string, string[]][] = [
+  ["billing", ["createPlan", "computeInvoice"]],
+  ["billing/invoices", ["createInvoiceLedger"]],
   ["wallet", wallet],
   ["agent/wallet", wallet],
   [
@@ -122,6 +125,7 @@ const rules = new Map<string, string[]>(
   sources.map(([name, apis]) => ["@absolutejs/" + name, apis]),
 );
 const methods = new Map<string, Record<string, number>>([
+  ["createInvoiceLedger", { finalize: 0, reconcile: 0 }],
   [
     "createStorefrontAftercareService",
     {
@@ -268,6 +272,17 @@ export function inspectPayments(
   version?: string,
 ) {
   if (!rules.get(call.from)?.includes(call.name)) return;
+  if (
+    call.from === "@absolutejs/billing" ||
+    call.from === "@absolutejs/billing/invoices"
+  ) {
+    if (
+      call.method &&
+      !Object.hasOwn(methods.get(call.name) ?? {}, call.method)
+    )
+      return;
+    return inspectInvoice(call, loc, pkg, production, version);
+  }
   if (call.method && !Object.hasOwn(methods.get(call.name) ?? {}, call.method))
     return;
   const {
