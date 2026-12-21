@@ -2332,8 +2332,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.47.0",
-    "integrity": "sha512-NUOtYeGXJmWKgyIORPCNQzIkO1cqT523g4JBE2pRtId5yIByNF8Lcvo9rDkIyy4dyyBRHNpLUsvX/zL1XaFqwQ==",
+    "version": "0.48.1",
+    "integrity": "sha512-WhwERV8tcsPuQZk7JSRnqhZQF0eSL+fb6wpEZ2+6VUucxahwgHivxYuH146BqWD9VuSZw0BXt3yWbcvGASR0sg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2735,8 +2735,8 @@
   },
   {
     "name": "@absolutejs/http",
-    "version": "0.0.3",
-    "integrity": "sha512-Gx6duMTEv/wVKdq4tavAd5Dvcyvt5l5v7BOn7eUiS+zdN/tk4UA96U+bqywB3YKU6xVO3V+/sfGlz64lrnMmAg==",
+    "version": "0.1.0",
+    "integrity": "sha512-VcKycw0B66twf9F75b/aRG4pONkOEUyfglgHuqsVcavC0pItvnLCTY4TXGrTnQWdFGgaMFaa/P+CYbuSgY7hWw==",
     "category": "http",
     "contract": 2,
     "bun": false,
@@ -2747,7 +2747,16 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "assertAbsoluteHttpConformance()",
+      "createAbsoluteHttpClient()",
+      "createAbsoluteHttpTransport()",
+      "createSsrHttpTransport()",
+      "createWebHttpTransport()",
+      "inspectAbsoluteHttpConformance()",
+      "installAbsoluteHttpTransport()",
+      "withAbsoluteHttpTransport()"
+    ]
   },
   {
     "name": "@absolutejs/incidents",
@@ -3432,12 +3441,12 @@
   },
   {
     "name": "@absolutejs/rate-limit",
-    "version": "0.8.3",
-    "integrity": "sha512-rnq/5HvOsWMcdfLf/ApheHLyo6F5iZMprtxSLry6qCXWYiQ+O90iT/YMaGqIsOuZPAL6j1sKh0EX+IGCWOkNXw==",
+    "version": "0.10.1",
+    "integrity": "sha512-Mq55Wu3Z1HahjQvEF3+qCur9RkQZLgZdMmaxYBCnMAdzxtPTyH5kuIux7iR+QdTKRZfoWsOvKpumw2kNDIBpxw==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
-    "peers": 1,
+    "peers": 2,
     "env": 0,
     "conditional": 0,
     "services": 0,
@@ -3445,14 +3454,20 @@
       "algorithm",
       "store"
     ],
-    "implementations": 4,
+    "implementations": 5,
     "provider": null,
     "source": [
+      "combined()",
+      "extractIp()",
+      "fixedWindow()",
       "gcra()",
       "memoryStore()",
+      "postgresStore()",
+      "rateLimit()",
       "rateLimit.algorithm",
       "rateLimit.store",
       "slidingWindow()",
+      "sqlStore()",
       "tokenBucket()"
     ]
   },
@@ -4955,8 +4970,8 @@
   },
   {
     "name": "@absolutejs/webmcp",
-    "version": "0.3.2",
-    "integrity": "sha512-tKzFs37X5xcHNFyjXw5wfxjoJ5QViw+LlYeYWb8aBzqbEgmRq6lL6+hxkAK2rNWDAmX5AsXnh8BTYCrjvdv0ag==",
+    "version": "0.3.3",
+    "integrity": "sha512-GA/e/7wdT66nQyo+DFRJcf7Erj8yGOe84P0Gwv0YG8rKBB6IvwTsQk/AH6aOYuH9jPuJAHz9IVuUP1bMWPQi3g==",
     "category": "ai",
     "contract": 2,
     "bun": false,
