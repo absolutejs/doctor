@@ -382,3 +382,22 @@ test("invoice delivery checks endpoint, exact precision, review and approval wir
     expect(validate("createInvoiceLedger", bad)).toBe("fail");
   expect(validate("createInvoiceLedger", ledger, "0.24.0")).toBe("fail");
 });
+
+test("credit storage and provider policies require migrated Billing", () => {
+  const client = "{query(){},transaction(){}}";
+  for (const [entry, api] of [
+    ["provider-budget", "createProviderBudget"],
+    ["prepaid-postgres", "createCreditReconciliation"],
+    ["credit-work", "createPostgresCreditWork"],
+  ] as const) {
+    expect(scan("billing/" + entry, api, client, true, "0.25.0").status).toBe(
+      "fail",
+    );
+    expect(scan("billing/" + entry, api, client, true, "0.26.0").status).toBe(
+      "ok",
+    );
+    expect(scan("billing/" + entry, api, "{}", true, "0.26.0").status).toBe(
+      "fail",
+    );
+  }
+});

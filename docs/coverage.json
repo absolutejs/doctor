@@ -1186,8 +1186,8 @@
   },
   {
     "name": "@absolutejs/billing",
-    "version": "0.25.0",
-    "integrity": "sha512-2AtJ5qqa0G8zwjw44bPS8yIzcN90ZxObZyGrwWC2iS+yRwQvKo/vKU+sqhympG8pQ1Y7Z29rycTBY/IvJVCiuQ==",
+    "version": "0.26.0",
+    "integrity": "sha512-pgjQMlVhVnQc+OdHa2QmrUDBYTOTEQL7uaOuZOWDAlFecOuC7CY5KXC1tzK785dL+jvICRiDxdy4h4AdFwQwGg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1203,6 +1203,7 @@
       "checkoutSameOrigin()",
       "computeInvoice()",
       "createCreditAccountLedger()",
+      "createCreditReconciliation()",
       "createHttpsInvoiceDestination()",
       "createInvoiceLedger()",
       "createPaidWorkPolicy()",

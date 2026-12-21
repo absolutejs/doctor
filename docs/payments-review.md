@@ -110,3 +110,9 @@ Run `bun tests/payments-consumer.mjs` and `bun tests/commerce-consumer.mjs` from
 Doctor 0.35.0 and AbsoluteJS beta.554 were checked with the published Commerce 0.40.1-beta.68, NMI 0.1.0-beta.3 and Stripe 0.25.1-beta.18 archives. The archives matched the corresponding GitHub publisher artifacts. The installed-package test in `tests/reconciliation-consumer.mjs` covers merchant configuration, webhook inputs, recovery authorization and redacted reports.
 
 Both published readers also ran against disposable PGlite databases with simulated gateway transports. Each audit found a missing order, explicit recovery created one order, one fulfillment job and one confirmation event, and a second recovery returned `matched`. Doctor failed the original report and accepted the follow-up report for both providers. The [Commerce database tests](https://github.com/absolutejs/commerce/blob/1f74c0c/src/drizzle/settlement.test.ts) also cover rollback, concurrent delivery and trusted legacy mappings. These tests used no live merchant credentials or customer orders.
+
+## Prepaid credits and provider budgets
+
+Run `bunx @absolutejs/doctor@0.56.0 --billing --production` against Billing 0.26 or later. Doctor inspects literal policy and request fields, charge ceilings, provider outcomes and operator evidence. It also checks credit-work event identity, funding mismatches and the SQL client contract. Dynamic values require host review. A passing scan cannot verify database migrations, operator authority, effectiveness of a provider cap or absence of duplicate events.
+
+Follow the [credit migration](https://github.com/absolutejs/billing/blob/1c9f2497575037d442a741aa738e1be22950468c/docs/prepaid-credits.md#026-migration). Reconcile each account from its reviewed opening. Confirm real provider spend is bounded before enabling admission. Keep unknown effects reserved until evidence and totals match. Use `bun tests/invoices-consumer.mjs` for a packed CLI and ledger exercise.

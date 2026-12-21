@@ -39,7 +39,10 @@ const sources: [string, string[]][] = [
     ],
   ],
   ["billing/prepaid", ["createCreditAccountLedger", "inspectCreditReceipt"]],
-  ["billing/prepaid-postgres", ["createPostgresCreditAccountStore"]],
+  [
+    "billing/prepaid-postgres",
+    ["createPostgresCreditAccountStore", "createCreditReconciliation"],
+  ],
   ["billing/credit-work", ["createPostgresCreditWork"]],
   [
     "billing/checkout-handoff",
@@ -206,6 +209,22 @@ const methods = new Map<string, Record<string, number>>([
     },
   ],
   ["createStripeWalletReconciler", { reconcile: 0 }],
+  ["createCreditReconciliation", { reviewOpening: 0, reconcile: 0 }],
+  [
+    "createPostgresCreditWork",
+    { begin: 0, record: 0, handoff: 0, resolveDeferred: 0, finishDeferred: 0 },
+  ],
+  [
+    "createProviderBudget",
+    {
+      configure: 0,
+      reserve: 0,
+      settle: 0,
+      inspect: 0,
+      resolve: 0,
+      acknowledgeOverrun: 0,
+    },
+  ],
   ["createCreditAccountLedger", { execute: 2, receipt: 0 }],
   [
     "createPostgresCheckoutHandoffs",
@@ -469,6 +488,15 @@ export function inspectPayments(
           errors.add("Choose purchased or promotional for bucket");
         break;
       }
+      case "subscription":
+        text("membershipId");
+        text("periodId");
+        text("periodEnd");
+        number("revision");
+        number("allowance", 0);
+        if (required("revoked")) flag("revoked");
+        if (has("increasedFrom")) number("increasedFrom", 0);
+        return;
       case "period":
         text("periodId");
         if (get("periodEnd") !== null) text("periodEnd");
@@ -754,6 +782,133 @@ export function inspectPayments(
         value > max)
     )
       errors.add("Use a limit from 1 to " + max);
+  }
+  const creditFactory = [
+    "createCreditReconciliation",
+    "createPostgresCreditWork",
+    "createProviderBudget",
+  ].includes(call.name);
+  if (creditFactory && version && Bun.semver.satisfies(version, "<0.26.0"))
+    errors.add("Upgrade Billing to 0.26 and migrate credit and budget storage");
+  if (creditFactory && call.method) {
+    const method = call.method;
+    function amountAt(i: number, key?: string, min = 0) {
+      const v = arg(i, key);
+      if (v === unknown) pending.add(key ?? "amount");
+      else if (typeof v !== "number" || !Number.isSafeInteger(v) || v < min)
+        errors.add("Invalid " + (key ?? "amount"));
+      else return v;
+    }
+    function proof(i: number) {
+      for (const k of ["actor", "reason", "evidence"])
+        stringValue(
+          arg(i, k),
+          k,
+          call.name === "createPostgresCreditWork" ? 128 : 512,
+        );
+    }
+    function outcome(i: number, choices: string[]) {
+      const v = arg(i);
+      if (v === unknown) pending.add("outcome");
+      else if (typeof v !== "string" || !choices.includes(v))
+        errors.add("Invalid outcome");
+    }
+    if (call.name === "createProviderBudget") {
+      for (const k of ["scope", "period"]) stringValue(arg(0, k), k, 512);
+      if (method === "configure") {
+        amountAt(0, "maxMicros");
+        amountAt(0, "maxRequests");
+      } else if (method !== "inspect") {
+        for (const k of ["id", "requestDigest"]) stringValue(arg(0, k), k, 512);
+        const maximum = amountAt(0, "maximumMicros", 1);
+        if (
+          method === "reserve" &&
+          ["maxMicros", "maxRequests", "reserveMicros"].some(
+            (k) => arg(0, k) !== absent && arg(0, k) !== unknown,
+          )
+        )
+          errors.add(
+            "Configure limits separately and enforce a per-call maximum",
+          );
+        if (method === "acknowledgeOverrun") {
+          const actual = amountAt(1);
+          if (
+            maximum !== undefined &&
+            actual !== undefined &&
+            actual <= maximum
+          )
+            errors.add("Review requires an actual overrun");
+          proof(2);
+        }
+        if (method === "settle" || method === "resolve") {
+          outcome(
+            1,
+            method === "settle"
+              ? ["fulfilled", "unknown", "rejected"]
+              : ["fulfilled", "rejected"],
+          );
+          if (arg(1) === "unknown") {
+            if (arg(2) === unknown) pending.add("unknown cost");
+            else if (arg(2) !== null)
+              errors.add("Unknown outcomes require null cost");
+          } else if (
+            arg(1) !== unknown &&
+            amountAt(2) !== 0 &&
+            arg(1) === "rejected" &&
+            arg(2) !== unknown
+          )
+            errors.add("Rejected requests require zero cost");
+          if (method === "resolve") proof(3);
+        }
+      }
+    } else {
+      stringValue(
+        arg(0),
+        "accountId",
+        call.name === "createPostgresCreditWork" ? 128 : 256,
+      );
+      if (method === "reviewOpening") {
+        proof(2);
+        if (arg(1) === absent || arg(1) === null)
+          errors.add("Supply the verified opening state");
+        else pending.add("opening evidence");
+      }
+      if (call.name === "createPostgresCreditWork") {
+        stringValue(arg(1), "workId", 128);
+        if (method === "begin") {
+          stringValue(arg(2), "request", 256);
+          const estimate = amountAt(3, undefined, 1);
+          if (arg(6) !== absent) {
+            const cap = amountAt(6, "maxCredits", 1);
+            if (cap !== undefined && estimate !== undefined && cap < estimate)
+              errors.add("Metered ceiling is below reservation");
+            if (typeof arg(5, "actorId") === "string")
+              errors.add("Promotional work cannot use metered overages");
+          }
+        } else if (method === "record") {
+          stringValue(arg(2), "eventId", 128);
+          amountAt(3);
+          stringValue(arg(4), "reference", 128);
+          if (arg(5) !== absent) amountAt(5);
+        } else {
+          for (const k of ["effectId", "authorizationId"])
+            stringValue(arg(2, k), k, 128);
+          if (method !== "handoff")
+            outcome(
+              3,
+              method === "resolveDeferred"
+                ? ["succeeded", "failed"]
+                : ["succeeded", "failed", "unknown"],
+            );
+          if (method === "resolveDeferred") {
+            proof(5);
+            amountAt(5, "charged");
+            amountAt(5, "absorbed");
+          }
+        }
+      }
+    }
+    return finish();
   }
   if (version) {
     const minimum =
@@ -1344,6 +1499,7 @@ export function inspectPayments(
       } else if (receipts === unknown) pending.add("receipt source");
       break;
     }
+    case "createCreditReconciliation":
     case "createPostgresCreditAccountStore":
     case "createPostgresCreditWork":
     case "createProviderBudget":

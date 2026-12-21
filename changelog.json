@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check stored provider budgets, prepaid migration, work charges and evidence for reviewed outcomes"
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.56.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Inspect nested invoice destinations, approval readers, HTTPS settings and settlement review operations",
 					"symbols": [
 						"SourceMember"

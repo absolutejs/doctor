@@ -5,10 +5,68 @@ withConsumer(
   {
     "@absolutejs/metering": "0.10.0",
     "bun-types": "1.3.14",
-    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.25.0",
+    "@absolutejs/billing": process.env.BILLING_SPEC ?? "0.26.0",
   },
   ({ check, run, root }) => {
     const flags = ["--billing", "--production"];
+    const provider =
+      'import {createProviderBudget} from "@absolutejs/billing/provider-budget";const b=createProviderBudget({query(){},transaction(){}});b.';
+    const call =
+      '{scope:"team",period:"month",id:"PRIVATE_MARKER",requestDigest:"digest",maximumMicros:10}';
+    const work =
+      'import {createPostgresCreditWork} from "@absolutejs/billing/credit-work";const w=createPostgresCreditWork({query(){},transaction(){}});w.';
+    for (const [code, api, pass] of [
+      [
+        provider + "reserve(" + call + ")",
+        "createProviderBudget.reserve",
+        true,
+      ],
+      [
+        provider +
+          "reserve(" +
+          call.replace("maximumMicros", "reserveMicros") +
+          ")",
+        "createProviderBudget.reserve",
+        false,
+      ],
+      [
+        provider + "settle(" + call + ',"unknown",0)',
+        "createProviderBudget.settle",
+        false,
+      ],
+      [
+        provider +
+          "resolve(" +
+          call +
+          ',"fulfilled",2,{actor:"a",reason:"reason"})',
+        "createProviderBudget.resolve",
+        false,
+      ],
+      [
+        work + 'record("account","job","event",3,"ref",2)',
+        "createPostgresCreditWork.record",
+        true,
+      ],
+      [
+        work + 'record("account","job","event",3,"ref",-1)',
+        "createPostgresCreditWork.record",
+        false,
+      ],
+      [
+        work +
+          'resolveDeferred("a","j",{effectId:"e",authorizationId:"x"},"failed","result",{actor:"a",evidence:"e",reason:"r",charged:2,absorbed:0})',
+        "createPostgresCreditWork.resolveDeferred",
+        true,
+      ],
+    ]) {
+      const rows = check(code, flags, pass ? 0 : 1);
+      assert(
+        rows.some(
+          (r) => r.source?.api === api && r.status === (pass ? "ok" : "fail"),
+        ),
+        JSON.stringify(rows.map((r) => [r.source?.api, r.status, r.detail])),
+      );
+    }
     const code =
       'import {computeInvoice} from "@absolutejs/billing";computeInvoice({tenant:"PRIVATE_MARKER",period:{start:0,end:1},usage:{calls:0},plan:{name:"p",pricedDimensions:{calls:{perUnitMicros:1}}}})';
     assert(

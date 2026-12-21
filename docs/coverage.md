@@ -64,7 +64,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | auth-twilio | 0.4.2 | peers 2, env 3, factories 1 | createTwilioVerificationProvider() | — |
 | autoscaler | 0.4.0 | peers 1 | createAutoscaler(), createMemoryFleetStore(), createPolicy(), createSqliteFleetStore(), ratioSignal() | — |
 | beacon | 0.7.0-beta.46 | peers 1 | createBeacon(), initBeacon() | — |
-| billing | 0.25.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt() | — |
+| billing | 0.26.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createCreditReconciliation(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt() | — |
 | blob | 0.8.0 | peers 4, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
 | browser-session | 0.2.3 | manifest | — | — |
