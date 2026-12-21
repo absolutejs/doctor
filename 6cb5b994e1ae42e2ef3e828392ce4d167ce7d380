@@ -1,0 +1,22 @@
+{
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA2NMKn6A0ax8cg0D5bK171gwqMjwzkavmOVqiUqN5Aq4=\n-----END PUBLIC KEY-----\n",
+  "algorithm": "Ed25519",
+  "statement": {
+    "name": "@absolutejs/doctor",
+    "version": "0.52.0",
+    "repository": "https://github.com/absolutejs/doctor.git",
+    "commit": "6cb5b994e1ae42e2ef3e828392ce4d167ce7d380",
+    "tree": "e4179bbd7b7b606b31f4de9978fa19803e54c362",
+    "runtime": "bun 1.4.2",
+    "os": "linux",
+    "arch": "x64",
+    "target": "https://registry.npmjs.org/ latest public",
+    "workflow": "1d4cc2adb017e06e720a94f75afc3bb46f3c6ccb8a75e85e2de357405982c155",
+    "lock": "757a94ab1a732ee1e3c82f6d9aefae416a69adfef9436a47b87edb978742a77b",
+    "proof": "61d8e5cbd3806299947a5a25394602da4c03a497648738484ff067ea8aafc75e",
+    "diagnostics": "0888f0fe462325d5b68ce133b1acc86789ddb07fe75710d2433b1bf65e6b0854",
+    "archiveSha256": "9bc1fc3ca2a934a6f5e7ad6ccd7e62c2b3938c2094ab9192a053de2fc090ac89",
+    "archiveSignature": "L9H8rRae5emP5NxlPH072J8RlwfTs4np7pKgjuKc0O0/7zK3BTXycv/UOyJBAt+bZsxClCWFizfSUl4Me+drBA=="
+  },
+  "signature": "R4wEW7GkgeJdbI81oYK1DmhHGV/JVl3y8sw6ufmmGtP9xaWqpEKF74wWBrZvtR3yl7bXz3mENOVvCEjwBN8dBg=="
+}
