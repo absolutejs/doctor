@@ -341,9 +341,10 @@ export function wiring(
   });
   const spend = "@absolutejs/billing/spend";
   if (guarded.length) participants.add(spend);
-  let gatewayRun = false;
+  let gatewayRun = false,
+    embeddingRun = false;
   if (
-    focus.has("@absolutejs/ai") &&
+    (focus.has("@absolutejs/ai") || focus.has("@absolutejs/rag")) &&
     all.some((e) => e.info.name === "@absolutejs/ai-gateway")
   ) {
     participants.add("@absolutejs/ai-gateway");
@@ -386,12 +387,14 @@ export function wiring(
         policy = true;
       if (
         call.from === "@absolutejs/ai-gateway" &&
-        call.name === "createAIGateway" &&
+        ["createAIGateway", "createEmbeddingGateway"].includes(call.name) &&
         call.method === "run" &&
         !call.outsideProduction &&
         sameInstallation(call.importFile ?? loc.file, call.from)
-      )
-        gatewayRun = true;
+      ) {
+        if (call.name === "createAIGateway") gatewayRun = true;
+        else embeddingRun = true;
+      }
       const api = call.method ?? call.name;
       const id = call.method
         ? JSON.stringify([keyOf(call), call.method])
@@ -723,6 +726,27 @@ export function wiring(
     info: { name },
   } of guarded) {
     const billing = versions.get("@absolutejs/billing");
+    if (embeddingRun && name === "@absolutejs/rag") {
+      if (!Bun.semver.satisfies(versions.get(name) ?? "0.0.0", ">=0.33.1"))
+        checks.push({
+          id: name + "/embedding-adapter",
+          package: name,
+          label: "Gateway adapter identity",
+          status: "fail",
+          detail: "Upgrade RAG to 0.33.1 or newer for gateway adapter binding.",
+        });
+      if (!policy && billing && Bun.semver.satisfies(billing, ">=0.27.0")) {
+        checks.push({
+          id: name + "/embedding-scope",
+          package: name,
+          label: "Embedding spend scope",
+          status: "warn",
+          detail:
+            "The embedding gateway covers only its own adapter. Configure separate admission for reranking and extraction.",
+        });
+        continue;
+      }
+    }
     if (
       !billing ||
       !Bun.semver.satisfies(billing, ">=0.27.0") ||

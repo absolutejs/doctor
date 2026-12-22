@@ -443,3 +443,22 @@ test("gateway checks account binding, hard limits, retention and price validity 
   ] as const)
     expect(review(config.replace(k, v))).toBe("fail");
 });
+test("embedding gateway requires opt-in, supported dimensions and account pricing", () => {
+  const config =
+    '{project:"proj",organization:"org",apiKey:process.env.KEY,receipt:"accept-direct-https",dimensions:1536,budgetRounding:"ceil-per-attempt",client:{transaction(){},query(){}},price:{version:"1",project:"proj",organization:"org",termsId:"terms",approvedBy:"ops",model:"text-embedding-3-small",billing:"flat-embedding-input",currency:"USD",validFrom:0,expiresAt:4102444800000,inputMicrosPerMillion:20000}}';
+  const check = (s: string, v = "0.2.0") =>
+    scan("ai-gateway", "createEmbeddingGateway", s, true, v).status;
+  expect(check(config)).toBe("warn");
+  expect(check(config.replace("small", "large").replace("1536", "3072"))).toBe(
+    "warn",
+  );
+  expect(check(config, "0.1.1")).toBe("fail");
+  for (const [a, b] of [
+    ["1536", "1537"],
+    ["small", "other"],
+    ["accept-direct-https", "auto"],
+    ["process.env.KEY", '"PRIVATE_MARKER"'],
+    ["20000", "0"],
+  ] as const)
+    expect(check(config.replace(a, b))).toBe("fail");
+});

@@ -3,8 +3,9 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--ai-gateway",
   {
-    "@absolutejs/ai-gateway": process.env.GATEWAY_SPEC ?? "0.1.0",
+    "@absolutejs/ai-gateway": process.env.GATEWAY_SPEC ?? "0.2.0",
     "@absolutejs/billing": "0.27.0",
+    "@absolutejs/rag": process.env.RAG_SPEC ?? "0.33.1",
     "@absolutejs/ai": "0.13.0",
     "@absolutejs/voice": "0.1.0",
     "@absolutejs/voice-lmnt": "0.1.0",
@@ -12,6 +13,18 @@ withConsumer(
     elysia: "2.0.0-rc.1",
   },
   ({ check }) => {
+    const embedding =
+      'import {createEmbeddingGateway} from "@absolutejs/ai-gateway";const gateway=createEmbeddingGateway({dimensions:1537,price:{model:"text-embedding-3-small"}});gateway.run(grant,work)';
+    assert(
+      check(embedding, ["--ai-gateway"], 1).some(
+        (r) => r.status === "fail" && r.detail.includes("dimensions"),
+      ),
+    );
+    assert(
+      check(embedding, ["--rag"]).some((r) =>
+        r.id.endsWith("/embedding-scope"),
+      ),
+    );
     const init =
       'import {createAIGateway} from "@absolutejs/ai-gateway";const gateway=createAIGateway(config);';
     const rows = check(

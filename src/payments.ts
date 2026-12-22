@@ -21,7 +21,7 @@ const checkoutTools = [
   "createBillingManagementTool",
 ];
 const sources: [string, string[]][] = [
-  ["ai-gateway", ["createAIGateway"]],
+  ["ai-gateway", ["createAIGateway", "createEmbeddingGateway"]],
   ["billing", ["createPlan", "computeInvoice"]],
   [
     "billing/invoices",
@@ -143,6 +143,7 @@ const rules = new Map<string, string[]>(
 );
 const methods = new Map<string, Record<string, number>>([
   ["createAIGateway", { run: 0 }],
+  ["createEmbeddingGateway", { run: 0 }],
   [
     "createInvoiceLedger",
     {
@@ -944,6 +945,9 @@ export function inspectPayments(
       );
   }
   if (call.from === "@absolutejs/ai-gateway") {
+    const embedding = call.name === "createEmbeddingGateway";
+    if (embedding && version && Bun.semver.satisfies(version, "<0.2.0"))
+      errors.add("Upgrade AI Gateway to 0.2 or later");
     const exact = (key: string, expected: string | boolean) => {
       const v = get(key);
       if (v === unknown) pending.add(key);
@@ -952,10 +956,12 @@ export function inspectPayments(
     if (call.method === "run") {
       for (const k of ["scope", "period", "authorizationId", "runId"]) text(k);
       for (const k of ["maxMicros", "maxRequests", "expiresAt"]) number(k);
-      number("maxOutputTokens", 16);
-      const max = get("maxOutputTokens");
-      if (typeof max === "number" && max > 128000)
-        errors.add("Output cap exceeds the pinned model limit");
+      if (!embedding) {
+        number("maxOutputTokens", 16);
+        const max = get("maxOutputTokens");
+        if (typeof max === "number" && max > 128000)
+          errors.add("Output cap exceeds the pinned model limit");
+      }
       const work = call.argumentCallback?.(1);
       if (work === unknown) pending.add("work");
       else if (work !== true) errors.add("Provide a run callback");
@@ -964,8 +970,27 @@ export function inspectPayments(
       for (const k of ["project", "organization", "apiKey"]) text(k);
       if (prod && typeof get("apiKey") === "string")
         errors.add("Keep the provider credential outside source");
-      exact("storage", "accept-openai-retention");
-      exact("zeroDataRetention", false);
+      if (embedding) {
+        exact("receipt", "accept-direct-https");
+        number("dimensions");
+        const model = get("price.model"),
+          size = get("dimensions");
+        if (model === unknown) pending.add("price.model");
+        else if (
+          model !== "text-embedding-3-small" &&
+          model !== "text-embedding-3-large"
+        )
+          errors.add("Unsupported embedding model");
+        if (
+          typeof size === "number" &&
+          size > (model === "text-embedding-3-small" ? 1536 : 3072)
+        )
+          errors.add("Embedding dimensions exceed the model limit");
+        exact("price.billing", "flat-embedding-input");
+      } else {
+        exact("storage", "accept-openai-retention");
+        exact("zeroDataRetention", false);
+      }
       exact("budgetRounding", "ceil-per-attempt");
       if (object("price")) {
         for (const k of [
@@ -982,18 +1007,17 @@ export function inspectPayments(
           if (typeof a === "string" && typeof b === "string" && a !== b)
             errors.add("Price account mismatch");
         }
-        exact("price.model", "gpt-5.4-mini-2026-03-17");
         exact("price.currency", "USD");
-        exact("price.tier", "default");
-        exact("price.billing", "flat-text-only");
-        for (const k of [
-          "expiresAt",
-          "inputMicrosPerMillion",
-          "outputMicrosPerMillion",
-        ])
-          number("price." + k);
+        number("price.expiresAt");
+        number("price.inputMicrosPerMillion");
         number("price.validFrom", 0);
-        number("price.cachedMicrosPerMillion", 0);
+        if (!embedding) {
+          exact("price.model", "gpt-5.4-mini-2026-03-17");
+          exact("price.tier", "default");
+          exact("price.billing", "flat-text-only");
+          number("price.outputMicrosPerMillion");
+          number("price.cachedMicrosPerMillion", 0);
+        }
         const from = get("price.validFrom"),
           to = get("price.expiresAt"),
           cached = get("price.cachedMicrosPerMillion"),
@@ -1013,7 +1037,9 @@ export function inspectPayments(
       }
       if (prod)
         warnings.add(
-          "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
+          embedding
+            ? "Require a trusted direct receipt, immutable prices, a durable review workflow and RAG 0.33.1 or newer for retrieval"
+            : "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
         );
     }
     return finish();
