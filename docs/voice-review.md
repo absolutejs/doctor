@@ -37,3 +37,7 @@ The existing Voice gate determines failures. Doctor also flags degraded provider
 Run `bun tests/voice-consumer.mjs` in Doctor against installed tarballs. The consumer verifies all 19 public factories and checks redacted output. Run `bun run verify:manifests` in voice-adapters. Voice's local test suite exercises actual router events, coverage, provider counters and cross-session recovery without vendor calls.
 
 Review [mandatory provider spend admission](payments-review.md#provider-spend-admission-in-billing-027) with the host Billing policy before enabling paid routes.
+
+## Voice 0.2 tools
+
+Run `absolute-doctor --voice --production` with Doctor 0.66. Classify each tool as `read-only` or `side-effect`. Supply a host `authorize` callback for writes, including built-in call actions and HTTP requests. Configure MCP bridge policies by exact remote name. Unlisted tools remain hidden. Review dynamic policies and ensure the host binds each approval to the authenticated caller, business action and exact inputs. Verify durable recovery with a lost result and a fresh worker. A successful static check cannot prove that a tool is read-only or a grant is durable.

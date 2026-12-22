@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review durable MCP and Voice tool grants, task claims, retry limits and response bounds"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.66.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Inspect AI tool classification, side-effect authorization, durable ledger configuration and protected result storage"
 				}
 			],

@@ -12,7 +12,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | absolute | 0.20.0-beta.594 | Bun, peers 42 | — | — |
 | admin | 0.3.2 | manifest | — | — |
 | agency | 0.8.2 | peers 2 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
-| agent | 0.42.0 | peers 4 | assertConformance(), bootstrapWebMcpHttpActions(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createHmacSpendMandateSigner(), createManagedEffectReconciliationScheduler(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresA2aTaskStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
+| agent | 0.43.0 | peers 4 | assertConformance(), bootstrapWebMcpHttpActions(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createHmacSpendMandateSigner(), createManagedEffectReconciliationScheduler(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresA2aTaskStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
 | agent-conformance | 0.16.0 | manifest | assertConformance(), createAgentCertification(), inspectAgentConformance(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance() | — |
 | agent-control | 0.7.1 | peers 3 | createAgentControlHandler() | — |
 | agent-discovery | 0.2.7 | peers 1 | createAgentDiscoveryHandler(), createAgentRegistry(), createAgentRegistryHandler(), fetchAgentDocument(), submitAgentDocument() | — |
@@ -45,7 +45,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-sandbox | 0.2.5 | peers 1 | createAgentSandbox() | — |
 | agent-trust | 0.2.5 | peers 1 | compileAgentContext(), compileGuardedAgentContext(), deriveAgentValue(), enforceAgentTrustPolicy(), sanitizeAgentValue(), trustAgentValue() | — |
 | agents-mcp | 0.2.4 | manifest | createAgentsMcpServer(), serveAgentsMcpStdio() | — |
-| ai | 0.15.1 | peers 8, slots 2 | alibaba.provider, anthropic.provider, codeModeTool(), createOAuth2ClientCredentialsTokenSource.credentials, createOpenRouterClient.credentials, createOpenRouterSDK.credentials, createPostgresToolLedger(), deepseek.provider, gemini.provider, generateAIWithTools(), google.provider, hardenUntrustedTool(), hardenUntrustedTools(), meta.provider, mistralai.provider, moonshot.provider, ollama.provider, openai.provider, openaiCompatible.provider, openaiResponses.provider, openrouter.provider, openrouterMessages.provider, openrouterResponses.provider, streamAIWithTools(), xai.provider | — |
+| ai | 0.15.2 | peers 8, slots 2 | alibaba.provider, anthropic.provider, codeModeTool(), createOAuth2ClientCredentialsTokenSource.credentials, createOpenRouterClient.credentials, createOpenRouterSDK.credentials, createPostgresToolLedger(), deepseek.provider, gemini.provider, generateAIWithTools(), google.provider, hardenUntrustedTool(), hardenUntrustedTools(), meta.provider, mistralai.provider, moonshot.provider, ollama.provider, openai.provider, openaiCompatible.provider, openaiResponses.provider, openrouter.provider, openrouterMessages.provider, openrouterResponses.provider, streamAIWithTools(), xai.provider | — |
 | ai-gateway | 0.7.0 | manifest | createAIGateway(), createEmbeddingGateway(), createMediaGateway(), createOCRGateway(), createReplicateMediaGateway(), createRerankGateway(), createTranscriptionGateway() | — |
 | analytics | 0.1.3 | manifest | — | — |
 | angular-check | 0.1.3 | Bun, peers 2 | — | — |
@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.65.0 | manifest | — | — |
+| doctor | 0.66.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -160,7 +160,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | machines-bridge | 0.2.0-beta.3 | Bun | — | — |
 | manifest | 0.10.2 | peers 1 | — | v1 |
 | marketplace | 0.1.11 | peers 1 | — | — |
-| mcp | 0.36.1 | peers 3 | createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
+| mcp | 0.37.0 | peers 3 | createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
 | media | 0.0.1-beta.29 | peers 1, services 1 | — | — |
 | meeting | 0.0.1-beta.18 | peers 2, slots 2, factories 1 | createBufferMeetingSourceFactory(), createMeetingManager.source, createMeetingManager.stt | — |
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
@@ -187,7 +187,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | rag-sqlite | 0.0.15 | peers 1, factories 1 | createSQLiteRAGStore() | — |
 | rapier3d | 0.22.1 | manifest | — | — |
 | rate-limit | 0.10.3 | peers 2, slots 2, factories 5 | combined(), extractIp(), fixedWindow(), gcra(), memoryStore(), postgresStore(), rateLimit(), rateLimit.algorithm, rateLimit.store, slidingWindow(), sqlStore(), tokenBucket() | — |
-| reliability | 0.2.2 | peers 1 | — | v1 |
+| reliability | 0.2.3 | peers 1 | — | v1 |
 | rendering | 0.15.1 | peers 7 | — | — |
 | renown | 0.3.13 | manifest | — | — |
 | replay | 0.6.1 | peers 1 | createRecorder(), createReplayController() | — |
@@ -239,24 +239,24 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | telemetry | 0.5.0 | peers 2 | createOtlpTracerProvider() | — |
 | theme | 0.1.2 | peers 1 | — | — |
 | tour | 0.3.0-beta.11 | peers 2 | — | — |
-| voice | 0.1.3 | peers 7, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceFileSessionStore(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), deepgram.stt, elevenlabs.tts, gemini.realtime, gladia.stt, googleSpeech.stt, googleSpeechStream.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
-| voice-assemblyai | 0.1.0 | peers 1, env 1, factories 1 | assemblyai() | — |
-| voice-azure | 0.1.0 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
-| voice-cartesia | 0.1.0 | peers 1, env 1, factories 1 | cartesia() | — |
-| voice-deepgram | 0.1.0 | peers 1, env 1, factories 1 | deepgram() | — |
-| voice-elevenlabs | 0.1.0 | peers 1, env 1, factories 1 | elevenlabs() | — |
-| voice-gemini | 0.1.0 | peers 1, env 1, factories 1 | gemini() | — |
-| voice-gladia | 0.1.0 | peers 1, env 1, factories 1 | gladia() | — |
-| voice-google-speech | 0.1.0 | peers 1, env 2, factories 2 | googleSpeech(), googleSpeechStream() | — |
-| voice-lmnt | 0.1.0 | peers 1, env 1, factories 1 | lmnt() | — |
-| voice-neets | 0.1.0 | peers 1, env 1, factories 1 | neets() | — |
-| voice-openai | 0.2.0 | peers 1, env 1, factories 1 | openai() | — |
-| voice-openai-whisper | 0.2.0 | peers 1, factories 1 | openaiWhisper() | — |
-| voice-playht | 0.1.0 | peers 1, env 2, factories 1 | playht() | — |
-| voice-rime | 0.1.0 | peers 1, env 1, factories 1 | rime() | — |
-| voice-smallest | 0.1.0 | peers 1, env 1, factories 1 | smallest() | — |
-| voice-soniox | 0.1.0 | peers 1, env 1, factories 1 | soniox() | — |
-| voice-speechmatics | 0.1.0 | peers 1, env 1, factories 1 | speechmatics() | — |
+| voice | 0.2.0 | peers 7, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createVoiceAgent(), createVoiceAgentTool(), createVoiceApiRequestTool(), createVoiceDTMFTool(), createVoiceEndCallTool(), createVoiceFileSessionStore(), createVoiceMCPToolset(), createVoiceMemoryStore(), createVoicePostgresSessionStore(), createVoiceSQLiteSessionStore(), createVoiceToolRuntime(), createVoiceTransferCallTool(), createVoiceVoicemailDetectionTool(), deepgram.stt, elevenlabs.tts, fromVapiAssistantConfig(), gemini.realtime, gladia.stt, googleSpeech.stt, googleSpeechStream.stt, lmnt.tts, neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, rime.tts, smallest.tts, soniox.stt, speechmatics.stt, voice(), voice.realtime, voice.session, voice.stt, voice.tts | — |
+| voice-assemblyai | 0.1.2 | peers 1, env 1, factories 1 | assemblyai() | — |
+| voice-azure | 0.1.2 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
+| voice-cartesia | 0.1.2 | peers 1, env 1, factories 1 | cartesia() | — |
+| voice-deepgram | 0.1.2 | peers 1, env 1, factories 1 | deepgram() | — |
+| voice-elevenlabs | 0.1.2 | peers 1, env 1, factories 1 | elevenlabs() | — |
+| voice-gemini | 0.1.2 | peers 1, env 1, factories 1 | gemini() | — |
+| voice-gladia | 0.1.2 | peers 1, env 1, factories 1 | gladia() | — |
+| voice-google-speech | 0.1.2 | peers 1, env 2, factories 2 | googleSpeech(), googleSpeechStream() | — |
+| voice-lmnt | 0.1.2 | peers 1, env 1, factories 1 | lmnt() | — |
+| voice-neets | 0.1.2 | peers 1, env 1, factories 1 | neets() | — |
+| voice-openai | 0.2.2 | peers 1, env 1, factories 1 | openai() | — |
+| voice-openai-whisper | 0.2.2 | peers 1, factories 1 | openaiWhisper() | — |
+| voice-playht | 0.1.2 | peers 1, env 2, factories 1 | playht() | — |
+| voice-rime | 0.1.2 | peers 1, env 1, factories 1 | rime() | — |
+| voice-smallest | 0.1.2 | peers 1, env 1, factories 1 | smallest() | — |
+| voice-soniox | 0.1.2 | peers 1, env 1, factories 1 | soniox() | — |
+| voice-speechmatics | 0.1.2 | peers 1, env 1, factories 1 | speechmatics() | — |
 | voice-tester | 0.0.4-beta.8 | Bun, peers 5 | — | — |
 | vue-check | 0.4.1 | Bun, peers 1 | — | — |
 | vue-composables | 0.4.2 | peers 1 | — | — |

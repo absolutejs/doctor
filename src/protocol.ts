@@ -32,6 +32,21 @@ const web = [
   "validateWebMcpOrigins",
 ];
 export const protocolRules = new Map<string, string[]>([
+  [
+    "@absolutejs/voice",
+    [
+      "createVoiceMCPToolset",
+      "createVoiceAgentTool",
+      "createVoiceToolRuntime",
+      "createVoiceAgent",
+      "createVoiceDTMFTool",
+      "createVoiceTransferCallTool",
+      "createVoiceVoicemailDetectionTool",
+      "createVoiceEndCallTool",
+      "createVoiceApiRequestTool",
+      "fromVapiAssistantConfig",
+    ],
+  ],
   ["@absolutejs/mcp", mcp],
   ["@absolutejs/agent/mcp", mcp],
   ["@absolutejs/mcp/stdio", ["serveMcpStdio"]],
@@ -57,6 +72,7 @@ for (const [from, names] of protocolRules) {
 export function reviewProtocol(
   call: ImportedCall,
   r: ReturnType<typeof factoryReview>,
+  version?: string,
 ) {
   const {
     api,
@@ -331,6 +347,7 @@ export function reviewProtocol(
     !!call.method ||
     webRegistries.includes(api) ||
     [
+      "createVoiceToolRuntime",
       "serveAgentsMcpStdio",
       "createAgentsMcpServer",
       "validateWebMcpOrigins",
@@ -348,6 +365,87 @@ export function reviewProtocol(
       for (const entry of list("exposedTo") ?? [])
         url("exposedTo", entry.literal("$self"), "origin");
     return;
+  }
+  const voice = call.from === "@absolutejs/voice";
+  const min = voice
+    ? "0.2.0"
+    : call.from === "@absolutejs/agent/mcp"
+      ? "0.43.0"
+      : "0.37.0";
+  const legacy = !!version && Bun.semver.satisfies(version, "<" + min);
+  if (voice) {
+    if (legacy) {
+      warnings.add("Upgrade Voice to 0.2 for protected tool execution");
+      return;
+    }
+    if (api === "createVoiceToolRuntime") {
+      limit("timeoutMs");
+      limit("maxRetries", 0);
+      if (
+        typeof get("maxRetries") === "number" &&
+        Number(get("maxRetries")) > 10
+      )
+        errors.add("Limit read retries to ten");
+      return;
+    }
+    if (
+      api === "createVoiceAgentTool" ||
+      api === "createVoiceAgent" ||
+      api === "createVoiceMCPToolset"
+    ) {
+      const bridge = api === "createVoiceMCPToolset";
+      if (bridge) {
+        object("policies");
+        if (object("client")) {
+          callback("client.listTools");
+          callback("client.callTool");
+        }
+      }
+      if (api === "createVoiceAgent" && !has("tools")) return;
+      const tools =
+        api === "createVoiceAgentTool"
+          ? [{ literal: get, callback: call.callback }]
+          : call.members?.(
+              bridge ? "policies" : "tools",
+              bridge ? "registry" : "list",
+            );
+      if (!tools) pending.add("voice tool definitions");
+      for (const tool of tools ?? []) {
+        const kind = tool.literal("execution");
+        if (kind === unknown) pending.add("voice execution");
+        else if (kind === "side-effect") {
+          const grant = tool.callback?.("authorize");
+          if (grant === unknown) pending.add("voice grant");
+          else if (grant !== true) errors.add("Supply a host voice authorizer");
+        } else if (kind !== "read-only")
+          errors.add("Classify every voice tool");
+      }
+    } else {
+      callback("authorize");
+      if (api === "createVoiceApiRequestTool") url("url", get("url"));
+    }
+    if (prod)
+      warnings.add(
+        "Verify trusted classifications and scoped grants for writes",
+      );
+    return;
+  }
+  function toolPolicy(prefix: string) {
+    if (legacy) {
+      warnings.add("Upgrade for MCP tool claims and cancellation");
+      return;
+    }
+    const tools = call.members?.(prefix + "tools", "returned");
+    if (!tools) pending.add("tool classification");
+    for (const tool of tools ?? []) {
+      const mode = tool.literal("execution");
+      if (mode === unknown) pending.add("tool execution");
+      else if (mode === "side-effect") {
+        callback(prefix + "authorizeWrite");
+        if (prod) warnings.add("Verify durable grants and reviewed recovery");
+      } else if (mode !== "read-only")
+        errors.add("Classify MCP tool execution");
+    }
   }
   switch (api) {
     case "createA2aHandler":
@@ -374,6 +472,18 @@ export function reviewProtocol(
       break;
     case "createMcpHandler":
     case "mcpServer": {
+      toolPolicy("");
+      if (!legacy && has("tasks") && object("tasks") && object("tasks.store"))
+        for (const method of [
+          "claim",
+          "cancel",
+          "get",
+          "list",
+          "save",
+          "update",
+        ])
+          callback("tasks.store." + method);
+
       authorization();
       path("path");
       if (has("supportedProtocols")) strings("supportedProtocols", true);
@@ -444,9 +554,19 @@ export function reviewProtocol(
       callback("onElicit", true);
       flag("apps");
       limit("timeoutMs");
-      limit("maxResponseBytes", 0);
-      if (prod && (!has("maxResponseBytes") || get("maxResponseBytes") === 0))
-        warnings.add("Set maxResponseBytes to bound MCP responses");
+      limit("maxResponseBytes", legacy ? 0 : 1);
+      if (legacy)
+        warnings.add("Upgrade MCP for bounded replies and protected calls");
+      else {
+        if (
+          typeof get("maxResponseBytes") === "number" &&
+          Number(get("maxResponseBytes")) > 67108864
+        )
+          errors.add("Limit maxResponseBytes to 64 MiB");
+        callback("authorizeTool", true);
+        if (prod && !has("authorizeTool"))
+          warnings.add("Discovery only until authorizeTool is configured");
+      }
       if (has("protocolVersion")) text("protocolVersion");
       if (has("clientInfo") && object("clientInfo")) {
         text("clientInfo.name");
@@ -536,6 +656,7 @@ export function reviewProtocol(
         errors.add("Limit maxMessageBytes to 16 MiB");
       if (object("config")) {
         callback("config.tools");
+        toolPolicy("config.");
         if (object("config.serverInfo")) {
           text("config.serverInfo.name");
           text("config.serverInfo.version");

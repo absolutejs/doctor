@@ -66,7 +66,7 @@ test("MCP separates bearer verification, discovery and interactive authorization
     scan(
       "mcp/stdio",
       "serveMcpStdio",
-      '{config:{tools(){},serverInfo:{name:"demo",version:"1"}},input:stream,caller:user,write(){},maxMessageBytes:256}',
+      '{config:{tools(){return {}},serverInfo:{name:"demo",version:"1"}},input:stream,caller:user,write(){},maxMessageBytes:256}',
     ).status,
   ).toBe("ok");
 });
@@ -174,4 +174,56 @@ test("Agents MCP checks both registry clients and respects injected clients", ()
       '{client:{get(){},search(){}},endpoint:"http://unused.test",packageRegistry:{cacheTtlMs:0}}',
     ).status,
   ).toBe("ok");
+});
+
+test("MCP execution, grants, tasks and bounded clients", () => {
+  const options =
+    '{path:"/mcp",issuer:"https://example.test",authorize:()=>({ok:false,reason:"denied"}),serverInfo:{name:"a",version:"1"},tools:()=>({x:{handler(){},inputSchema:{},description:"send",execution:"side-effect"}})}';
+  for (const pkg of ["agent/mcp", "mcp"]) {
+    expect(scan(pkg, "createMcpHandler", options).status).toBe("fail");
+    expect(
+      scan(
+        pkg,
+        "createMcpHandler",
+        options.replace("authorize:", "authorizeWrite(){},authorize:"),
+      ).status,
+    ).not.toBe("fail");
+    expect(
+      scan(
+        pkg,
+        "mcpServer",
+        options.replace(
+          "authorize:",
+          "authorizeWrite(){},tasks:{store:{}},authorize:",
+        ),
+      ).status,
+    ).toBe("fail");
+    expect(
+      scan(
+        pkg,
+        "createMcpClient",
+        '{url:"https://example.test",maxResponseBytes:0}',
+      ).status,
+    ).toBe("fail");
+  }
+});
+test("Voice execution and bridge checks", () => {
+  expect(scan("voice", "createVoiceEndCallTool", "{}").status).toBe("fail");
+  expect(
+    scan("voice", "createVoiceAgentTool", '{execution:"side-effect"}').status,
+  ).toBe("fail");
+  expect(
+    scan("voice", "createVoiceAgentTool", '{execution:"read-only"}', false)
+      .status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "voice",
+      "createVoiceMCPToolset",
+      '{client:{listTools(){},callTool(){}},policies:{send:{execution:"side-effect"}}}',
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan("voice", "createVoiceToolRuntime", "{maxRetries:11}").status,
+  ).toBe("fail");
 });

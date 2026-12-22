@@ -77,6 +77,7 @@ export function inspectAgent(
   loc: SourceLocation,
   pkg: string,
   production: boolean,
+  version?: string,
 ): Check | undefined {
   if (!rules.get(call.from)?.includes(call.name)) return;
   if (
@@ -90,7 +91,7 @@ export function inspectAgent(
     return;
   const review = factoryReview(call, loc, pkg, production, "agent");
   if (protocolRules.has(call.from)) {
-    reviewProtocol(call, review);
+    reviewProtocol(call, review, version);
     if (
       !["createA2aHandler", "mcpServer", "createMcpHandler"].includes(call.name)
     )

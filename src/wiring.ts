@@ -417,7 +417,7 @@ export function wiring(
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
-          inspectAgent(call, loc, owner, production) ??
+          inspectAgent(call, loc, owner, production, versions.get(owner)) ??
           inspectControl(call, loc, owner, production, versions.get(owner)) ??
           inspectExchange(call, loc, owner, production, environment);
         if (finding) {

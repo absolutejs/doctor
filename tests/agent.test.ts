@@ -54,7 +54,7 @@ test("MCP registry checks stay inert and bind each tool to its handler and schem
         "}",
     );
   const tool =
-    'PRIVATE_MARKER:{description:"PRIVATE_MARKER",handler(){throw Error()},inputSchema:{}}';
+    'PRIVATE_MARKER:{execution:"read-only",description:"PRIVATE_MARKER",handler(){throw Error()},inputSchema:{}}';
   expect(check("async tools(){return {" + tool + "}}").status).toBe("ok");
   expect(
     check("tools:()=>({" + tool.replace("handler", "broken") + "})").status,
