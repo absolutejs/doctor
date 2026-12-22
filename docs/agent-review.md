@@ -62,3 +62,8 @@ destination, projection, delivery and administrative sync permissions.
 No application callbacks execute during these source checks. Verify actual
 ciphertext protection, operator privileges, subject attribution, retention and
 receiver high-water marks separately. Test erasure through the live index.
+
+For existing PostgreSQL journals use Agent 0.48.1 or later. Version 0.48.0
+reused a migration ID. The corrected runner validates known prior checksums
+and records the v3 schema separately. Never rewrite a checksum to force an
+upgrade. Complete the reviewed offline import before opening traffic.

@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.48.0",
-    "integrity": "sha512-Tyig5k4PoBovtkIO82c5eqfQrbalkr48sgdZ+YEph4idcIwcRFT/AofjhSQmKdS3C9/YqACKnr4/hIp1E3NhZw==",
+    "version": "0.48.1",
+    "integrity": "sha512-vWa3x0okCG1r6yeb5JLGsjNNz7w41SCgURdLSBKglOSayqjF3aisRTKjbwUkrlApUs7eWtRTz4vjr800Byf6sQ==",
     "category": "ai",
     "contract": 2,
     "bun": false,
