@@ -58,6 +58,7 @@ const sources: [string, string[]][] = [
       "createEmbeddingGateway",
       "createRerankGateway",
       "createMediaGateway",
+      "createReplicateMediaGateway",
       "createTranscriptionGateway",
       "createOCRGateway",
     ],
@@ -187,6 +188,7 @@ const methods = new Map<string, Record<string, number>>([
   ["createRerankGateway", { run: 0 }],
   ["createOCRGateway", { extract: 0 }],
   ["createMediaGateway", { enqueue: 0 }],
+  ["createReplicateMediaGateway", { approve: 0, enqueue: 0, runWorker: 0 }],
   ["createTranscriptionGateway", { transcribe: 0 }],
   [
     "createInvoiceLedger",
@@ -1074,7 +1076,93 @@ export function inspectPayments(
     return finish();
   }
   if (call.from === "@absolutejs/ai-gateway") {
-    if (call.name === "createMediaGateway") {
+    if (call.name === "createReplicateMediaGateway") {
+      if (version && Bun.semver.satisfies(version, "<0.7.0"))
+        errors.add("Upgrade AI Gateway to 0.7 for fixed media terms");
+      if (call.method === "approve") {
+        for (const k of [
+          "actor",
+          "jobId",
+          "period",
+          "authorizationId",
+          "prompt",
+        ])
+          stringValue(get(k), k, k === "prompt" ? 4096 : 128);
+        number("deadline");
+        const d = get("deadline");
+        if (
+          typeof d === "number" &&
+          (d <= Date.now() + 6000 || d > Date.now() + 86400000)
+        )
+          errors.add("Allow more than six seconds and at most one day");
+        for (const k of [
+          "url",
+          "model",
+          "maximumMicros",
+          "input",
+          "providerOptions",
+        ])
+          if (has(k) && get(k) !== unknown)
+            errors.add("Remove unsupported " + k);
+        return finish();
+      }
+      if (call.method === "runWorker") {
+        number("intervalMs", 250);
+        const v = get("intervalMs");
+        if (typeof v === "number" && v > 60000)
+          errors.add("Poll at least once a minute");
+        required("signal");
+        callback("onError");
+        return finish();
+      }
+      if (!call.method) {
+        text("tenant");
+        secret("apiToken");
+        required("encryptionKey");
+        if (typeof get("encryptionKey") === "string")
+          errors.add("Supply 32 secret bytes from a key manager");
+        if (prod && typeof get("apiToken") === "string")
+          errors.add("Keep Replicate credentials outside source");
+        storeMethods("client", ["query", "transaction"]);
+        storeMethods("blob", ["put", "getStream"]);
+        for (const k of ["account", "contractId", "approvedBy"])
+          text("terms." + k);
+        for (const k of ["validFrom", "expiresAt", "fixedMicros"])
+          number("terms." + k);
+        for (const [key, values] of Object.entries({
+          billing: ["binding-single-output-all-inclusive"],
+          currency: ["USD"],
+          accountType: ["organization", "user"],
+          model: [
+            "black-forest-labs/flux-1.1-pro",
+            "minimax/video-01-director",
+          ],
+        })) {
+          const k = "terms." + key,
+            v = get(k);
+          if (v === unknown) pending.add(k);
+          else if (typeof v !== "string" || !values.includes(v))
+            errors.add("Unsupported or missing " + k);
+        }
+        const start = get("terms.validFrom"),
+          end = get("terms.expiresAt");
+        if (
+          typeof start === "number" &&
+          typeof end === "number" &&
+          (start >= end || start > Date.now() || end <= Date.now())
+        )
+          errors.add("Use active account terms for new jobs");
+        if (prod)
+          warnings.add(
+            "Verify the binding Replicate contract, encrypted Blob retention and supervised worker for each active route",
+          );
+        return finish();
+      }
+    }
+    if (
+      call.name === "createMediaGateway" ||
+      call.name === "createReplicateMediaGateway"
+    ) {
       if (version && Bun.semver.satisfies(version, "<0.6.0"))
         errors.add("Upgrade AI Gateway to 0.6 for durable media jobs");
       if (call.method === "enqueue") {

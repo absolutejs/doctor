@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Replicate account terms, authorization fields, encrypted Blob wiring and supervised media workers"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.64.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed image and video job grants, adapters and storage"
 				}
 			],

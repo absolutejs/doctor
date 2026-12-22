@@ -555,3 +555,24 @@ test("managed media requires a durable ledger, protected store and complete host
     expect(scanMedia(config.replace(method, "bad"))).toBe("fail");
   expect(scanMedia(config, "0.5.0")).toBe("fail");
 });
+
+test("fixed media requires binding account terms, supported model, streaming storage and active prices", () => {
+  const config =
+    '{tenant:"t",apiToken:"fixture",encryptionKey:key,client:{transaction(){},query(){}},blob:{put(){},getStream(){}},terms:{model:"black-forest-labs/flux-1.1-pro",billing:"binding-single-output-all-inclusive",account:"t",accountType:"organization",currency:"USD",contractId:"approved",approvedBy:"ops",fixedMicros:1,validFrom:1,expiresAt:4102444800000}}';
+  const review = (s: string, v = "0.7.0") =>
+    scan("ai-gateway", "createReplicateMediaGateway", s, false, v).status;
+  expect(review(config)).not.toBe("fail");
+  for (const k of [
+    "getStream",
+    "put",
+    "accountType",
+    "fixedMicros",
+    "approvedBy",
+    "binding-single-output-all-inclusive",
+    "flux-1.1-pro",
+    "USD",
+    "4102444800000",
+  ])
+    expect(review(config.replace(k, "0"))).toBe("fail");
+  expect(review(config, "0.6.1")).toBe("fail");
+});

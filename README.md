@@ -589,3 +589,7 @@ Run Doctor on the recording worker and Voice host. It checks visible duration te
 ### Durable media jobs
 
 With AI Gateway 0.6, Doctor checks visible createMediaGateway configuration for a tenant, account, route, kind, transactional client, protected store and adapter methods. It checks visible enqueue grants for required identifiers, an input digest, a positive maximum and a deadline within 24 hours. Independently verify provider limits and settlement evidence, run durable workers and restrict cancellation and review to authorized callers. Static checks cannot prove these host guarantees.
+
+### Fixed-price media
+
+Doctor 0.64 recognizes AI Gateway 0.7's createReplicateMediaGateway, approve, enqueue and runWorker calls. It checks visible account terms, supported single-output models, Blob streaming, worker settings and approval fields. Review unresolved dynamic settings on the host. Verify contract coverage with the provider, use separate tenant budgets and keep credentials and encryption keys outside source.
