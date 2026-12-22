@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Inspect AI tool classification, side-effect authorization, durable ledger configuration and protected result storage"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.65.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Replicate account terms, authorization fields, encrypted Blob wiring and supervised media workers"
 				}
 			],

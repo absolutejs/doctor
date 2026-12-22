@@ -21,6 +21,18 @@ const checkoutTools = [
   "createBillingManagementTool",
 ];
 const sources: [string, string[]][] = [
+  [
+    "ai",
+    [
+      "generateAIWithTools",
+      "aiChat",
+      "streamAIWithTools",
+      "streamAIToSSE",
+      "streamAI",
+      "createPostgresToolLedger",
+    ],
+  ],
+  ["ai/tools", ["codeModeTool", "hardenUntrustedTool", "hardenUntrustedTools"]],
   ["voice-openai", ["openai"]],
   ["voice-openai-whisper", ["openaiWhisper"]],
   [
@@ -313,6 +325,8 @@ const methods = new Map<string, Record<string, number>>([
   ["createSquareTerminal", { startCheckout: 0, verifyWebhook: 0 }],
 ]);
 const positional = new Map([
+  ["streamAI", 3],
+  ["streamAIToSSE", 2],
   ["bindMembership", 1],
   ["getMembership", 1],
   ["auditMemberships", 1],
@@ -393,6 +407,88 @@ export function inspectPayments(
     limit,
     finish,
   } = factoryReview(call, loc, pkg, production, "payments");
+  if (call.from === "@absolutejs/ai" || call.from === "@absolutejs/ai/tools") {
+    if (version && Bun.semver.satisfies(version, "<0.15.0")) {
+      warnings.add(
+        "Upgrade AI to 0.15 and classify tools before enabling side effects",
+      );
+      return finish();
+    }
+    if (api === "createPostgresToolLedger") {
+      text("tenant");
+      text("account");
+      storeMethods("runner", ["transaction"]);
+      storeMethods("results", ["load", "save"]);
+      if (get("leaseMs") !== absent) {
+        number("leaseMs", 1000);
+        const lease = get("leaseMs");
+        if (typeof lease === "number" && lease > 3600000)
+          errors.add("Tool lease exceeds one hour");
+      }
+      if (prod)
+        warnings.add(
+          "Verify the tool schema, protected durable result storage and audited recovery",
+        );
+      return finish();
+    }
+    const single = api === "hardenUntrustedTool";
+    const key = single || api === "hardenUntrustedTools" ? "$self" : "tools";
+    if (
+      get(key) === absent &&
+      (api === "aiChat" || api === "streamAI" || api === "streamAIToSSE")
+    )
+      return;
+    if (api === "aiChat" && call.callback?.(key) === true) {
+      pending.add("dynamic tool definitions");
+      return finish();
+    }
+    if (!object(key)) return finish();
+    const tools = single
+      ? [{ literal: get, callback: call.callback, object: call.objectLiteral }]
+      : call.members?.(key, "registry");
+    if (!tools) pending.add("tool definitions");
+    for (const t of tools ?? []) {
+      const mode = t.literal("execution");
+      if (mode === unknown) {
+        pending.add("tool execution");
+        continue;
+      }
+      if (
+        mode !== "read-only" &&
+        (mode !== "side-effect" || call.from.endsWith("/tools"))
+      ) {
+        errors.add("Classify tools explicitly and use only read-only bridges");
+        continue;
+      }
+      for (const field of mode === "side-effect"
+        ? ["handler", "authorize"]
+        : ["handler"]) {
+        const fn = t.callback?.(field);
+        if (fn === unknown || fn === undefined) pending.add("tool " + field);
+        else if (fn !== true) errors.add("Provide tool " + field);
+      }
+      if (mode === "side-effect") {
+        if (t.object?.("ledger")) {
+          const flag = t.literal("ledger.durable");
+          const execute = t.callback?.("ledger.execute");
+          if (flag === unknown || execute === unknown)
+            pending.add("ledger implementation");
+          if (
+            (flag !== unknown && flag !== true) ||
+            (execute !== true && execute !== unknown)
+          )
+            errors.add("Require durable ledger execution");
+        } else if (t.literal("ledger") === unknown)
+          pending.add("ledger implementation");
+        else errors.add("Supply a durable tool ledger");
+        if (prod)
+          warnings.add(
+            "Verify exact host authorization, stable business keys and reviewed recovery",
+          );
+      }
+    }
+    return finish();
+  }
   const has = (key: string) => get(key) !== absent;
   const arg = (index: number, key?: string) =>
     call.argumentLiteral ? call.argumentLiteral(index, key) : unknown;

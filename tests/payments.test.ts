@@ -576,3 +576,55 @@ test("fixed media requires binding account terms, supported model, streaming sto
     expect(review(config.replace(k, "0"))).toBe("fail");
   expect(review(config, "0.6.1")).toBe("fail");
 });
+
+test("AI tools require classification, authorization and durable ledgers", () => {
+  const tool = (body: string) =>
+    scan(
+      "ai",
+      "generateAIWithTools",
+      "{tools:{submit:{handler(){}, " + body + "}}}",
+      true,
+      "0.15.0",
+    ).status;
+  expect(tool("")).toBe("fail");
+  expect(tool("execution:'read-only'")).toBe("ok");
+  expect(tool("execution:'side-effect'")).toBe("fail");
+  expect(
+    tool(
+      "execution:'side-effect',authorize(){},ledger:{durable:false,execute(){}}",
+    ),
+  ).toBe("fail");
+  expect(
+    tool(
+      "execution:'side-effect',authorize(){},ledger:{durable:true,execute(){}}",
+    ),
+  ).toBe("warn");
+  expect(
+    scan(
+      "ai/tools",
+      "codeModeTool",
+      "{tools:{submit:{execution:'side-effect', handler(){}}}}",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "ai",
+      "createPostgresToolLedger",
+      "{tenant:'t',account:'a',runner:{transaction(){}},results:{load(){}}}",
+    ).status,
+  ).toBe("fail");
+});
+
+test("AI chat accepts dynamic definitions for runtime review and rejects unclassified literals", () => {
+  expect(scan("ai", "aiChat", "{tools:()=>registry}").status).toBe("skip");
+  expect(scan("ai", "aiChat", "{tools:{sample:{handler(){}}}}").status).toBe(
+    "fail",
+  );
+  expect(
+    scan(
+      "ai/tools",
+      "hardenUntrustedTool",
+      "{execution:'read-only',handler(){}}",
+    ).status,
+  ).toBe("ok");
+});

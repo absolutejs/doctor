@@ -1,6 +1,6 @@
 # AI diagnostics
 
-Use AI 0.13 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
+Use AI 0.15 with Doctor 0.65. For the framework CLI check the bundled Doctor version. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
 
 ## Offline review
 
@@ -36,3 +36,9 @@ Run `absolute doctor --ai --evidence ai.json` for either report. Keep the file p
 Run `bun tests/ai-consumer.mjs` in Doctor for packaged imports, source findings and evidence. Set `ABSOLUTE_SPEC` to exercise the framework CLI. The AI suite covers independent limits, unavailable routes, cancellation, partial counting and interrupted streams.
 
 Review [mandatory provider spend admission](payments-review.md#provider-spend-admission-in-billing-027) with the host Billing policy before enabling paid routes.
+
+## Tool execution and recovery
+
+Doctor inspects direct tool registries in aiChat, generateAIWithTools, streamAIWithTools, streamAI and streamAIToSSE. Declare execution on every tool. Only read-only tools can use codeModeTool or untrusted wrappers. Side effects require a handler, authorize callback and durable ledger. When using createPostgresToolLedger, provide tenant and account, a transaction runner and a protected result store with save and load. The optional leaseMs range is 1,000 through 3,600,000.
+
+Dynamic definitions need runtime review. A static check cannot establish that a handler is read-only, that an operator is authorized or that storage is durable. Exercise simultaneous submissions and simulate a crash after dispatch. Verify that the same business key cannot repeat an uncertain action. Before confirming a result or approving a fresh attempt after verified no effect, fence the earlier worker and record evidence. See the [AI migration guide](https://github.com/absolutejs/ai#migrating-to-015) for the schema and grant contract.

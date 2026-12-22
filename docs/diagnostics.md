@@ -4,7 +4,7 @@ Use the [coverage matrix](coverage.md) to look up a package and the
 [machine-readable snapshot](coverage.json) for exact versions, archive
 digests, declared slots and observed calls. This is a maintained sample of
 published versions. A new release can be checked before moving the pin.
-The initial census matched 262 distinct public package names in the
+The refreshed census matched 264 distinct public package names in the
 AbsoluteJS checkouts, including workspace members and the BVM launcher.
 Private projects, worktrees, duplicate app copies and generated platform
 binaries are excluded. A package can have several kinds of evidence.
