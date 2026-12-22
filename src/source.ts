@@ -411,6 +411,14 @@ export type ImportedCall = Reference & {
     index: number,
     key: string,
   ): ReturnType<typeof literal>;
+  argumentField?(
+    index: number,
+    path: string,
+  ): {
+    literal: ReturnType<typeof literal>;
+    callback: ReturnType<typeof callable>;
+    returned: ReturnType<typeof literal>;
+  };
   argumentLiteral?(index: number, key?: string): ReturnType<typeof literal>;
   argumentCallback?(index: number): boolean | typeof unknown | typeof absent;
   sameBinding?(a: string, b: string): boolean;
@@ -716,6 +724,25 @@ function calls(
           const object = unwrap(config, graph);
           return object ? literal(field(object, key, graph)) : unknown;
         },
+        argumentField(index, key) {
+          const arg = args[index];
+          let item: Field = args
+            .slice(0, index + 1)
+            .some((a) => a.isSpreadElement())
+            ? unknown
+            : arg
+              ? (unwrap(arg, graph) ?? unknown)
+              : absent;
+          for (const part of key.split(".")) {
+            if (typeof item === "symbol") break;
+            item = field(item, part, graph);
+          }
+          return {
+            literal: literal(item),
+            callback: callable(item),
+            returned: literal(returned(item, graph) ?? unknown),
+          };
+        },
         argumentLiteral(index, key) {
           return argumentValue(args, index, key, graph);
         },
@@ -920,8 +947,9 @@ export function visitCalls(
   file: string,
   code: string,
   onCall: (call: ImportedCall) => void,
+  scan?: ScanOptions,
 ) {
-  calls(file, code, onCall);
+  calls(file, code, onCall, undefined, scan);
 }
 
 export type SourceLocation = {

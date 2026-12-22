@@ -238,10 +238,34 @@ export function inspectControl(
       errors.add("Provide an absolute URL for " + key);
     }
   }
+  const modern =
+    !!version &&
+    Bun.semver.satisfies(version, pkg === agent ? ">=0.50.0" : ">=0.3.0");
+  function upper(key: string, max: number) {
+    const n = get(key);
+    if (typeof n === "number" && n > max)
+      errors.add("Reduce " + key + " to at most " + max);
+  }
+  function scope(active: boolean) {
+    for (const id of ["tenantId", "userId", "agentId", "runId"]) {
+      if (active) text("evidence.scope." + id);
+      else {
+        const v = call.argumentField?.(2, "scope." + id)?.literal;
+        if (v === unknown) pending.add("evidence.scope." + id);
+        else if (typeof v !== "string" || !v.trim())
+          errors.add("Provide evidence.scope." + id);
+      }
+    }
+  }
   function policy(prefix: string) {
     text(prefix + "sink");
     list(prefix + "allowedPurposes");
     const proof = get(prefix + "requireVerifiedProof");
+    if (modern) {
+      if (proof === false || get(prefix + "requireDigest") === false)
+        errors.add("Require scoped proof and matching digest");
+      return;
+    }
     if (proof === true) {
       if (prefix) gate("verifyProof");
       else {
@@ -433,6 +457,15 @@ export function inspectControl(
       break;
     }
     case "createAgentRegistry": {
+      if (modern) {
+        component("store", "get", "commit", "list");
+        gate("authorize");
+        if (object("verifier")) gate("verifier.verify");
+        if (required("maxSignatureAgeMs")) limit("maxSignatureAgeMs");
+        if (get("requireVerified") !== absent)
+          errors.add("Remove obsolete requireVerified");
+        break;
+      }
       component("store", "get", "upsert", "remove", "list");
       const verified = get("requireVerified");
       if (verified === false) {
@@ -454,6 +487,7 @@ export function inspectControl(
       object("metadata");
       gate("authorizePublish", true);
       limit("maxSubmissionBytes");
+      if (modern) upper("maxSubmissionBytes", 262144);
       break;
     case "createAgentDiscoveryHandler":
       list("documents");
@@ -463,6 +497,10 @@ export function inspectControl(
       callback("fetch");
       limit("timeoutMs");
       limit("maxBytes");
+      if (modern) {
+        upper("maxBytes", 262144);
+        upper("timeoutMs", 60000);
+      }
       break;
     case "submitAgentDocument":
       endpoint("registryUrl");
@@ -474,6 +512,16 @@ export function inspectControl(
     case "trustAgentValue":
     case "deriveAgentValue":
       text("purpose");
+      if (
+        modern &&
+        get("purpose") === "instruction" &&
+        (api === "deriveAgentValue" ||
+          ["web", "agent", "tool", "file", "memory"].includes(
+            String(get("provenance.sourceType")),
+          ) ||
+          ["external", "model", "tool"].includes(String(get("authority"))))
+      )
+        errors.add("Keep derived and external content in the data channel");
       if (api === "trustAgentValue") text("authority");
       else if (object("transformation")) {
         text("transformation.id");
@@ -491,11 +539,25 @@ export function inspectControl(
       callback("run");
       break;
     case "enforceAgentTrustPolicy":
+      if (modern) {
+        scope(false);
+        const check = call.argumentField?.(2, "verifyProof");
+        if (check?.callback === unknown) pending.add("evidence.verifyProof");
+        else if (check?.callback !== true || (prod && check.returned === true))
+          errors.add("Provide a scoped proof verifier");
+      }
       policy("");
       break;
     case "compileGuardedAgentContext":
       list("values", false);
-      callback("verifyProof", true);
+      if (modern) {
+        if (object("evidence")) {
+          gate("evidence.verifyProof");
+          if (object("evidence.scope")) scope(true);
+        }
+        if (get("verifyProof") !== absent)
+          errors.add("Move verifyProof to scoped evidence");
+      } else callback("verifyProof", true);
       for (const key of ["instructionPolicy", "dataPolicy"])
         if (get(key) !== absent && object(key)) policy(key + ".");
       break;

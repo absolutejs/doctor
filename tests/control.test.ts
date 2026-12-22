@@ -1,12 +1,23 @@
 import { expect, test } from "bun:test";
-import { controlApis, inspectControl, controlReport } from "../src/control.js";
+import {
+  controlArguments,
+  controlApis,
+  inspectControl,
+  controlReport,
+} from "../src/control.js";
 import { visitCalls } from "../src/source.js";
 import {
   conformanceSuites,
   executionAdapterSuites,
   inspectAgentConformance,
 } from "@absolutejs/agent-conformance";
-function scan(name: string, api: string, args: string, production = true) {
+function scan(
+  name: string,
+  api: string,
+  args: string,
+  production = true,
+  version?: string,
+) {
   const from = "@absolutejs/" + name;
   const results: ReturnType<typeof inspectControl>[] = [];
   visitCalls(
@@ -18,9 +29,11 @@ function scan(name: string, api: string, args: string, production = true) {
         { file: "test.ts", path: "test.ts", id: "1", line: 1, label: "test" },
         from.split("/").slice(0, 2).join("/"),
         production,
+        version,
       );
       if (res) results.push(res);
     },
+    { optionsArguments: controlArguments },
   );
   expect(results).toHaveLength(1);
   expect(JSON.stringify(results)).not.toContain("PRIVATE_MARKER");
@@ -196,4 +209,47 @@ test("every execution path checks dispatch authorization and handler shape", () 
   expect(
     scan("execution", "createAgentRuntimeEffectExecutor", "{store:{}}").detail,
   ).toContain("authorize");
+});
+
+test("Discovery and Trust 0.3 through both consumer paths", () => {
+  for (const [prefix, version] of [
+    ["agent-", "0.3.0"],
+    ["agent/", "0.50.0"],
+  ] as const) {
+    const d = (opts: string) =>
+      scan(prefix + "discovery", "createAgentRegistry", opts, true, version);
+    const t = (api: string, args: string) =>
+      scan(prefix + "trust", api, args, true, version);
+    expect(
+      d(
+        "{store:db,verifier:{verify:check},authorize:permit,maxSignatureAgeMs:5000}",
+      ).status,
+    ).not.toBe("fail");
+    for (const options of [
+      "{store:db,verifier:{verify:check}}",
+      "{store:db,authorize:()=>true,verifier:{verify:check},maxSignatureAgeMs:1}",
+      "{store:db,authorize:permit,verifier:{verify:check},maxSignatureAgeMs:0}",
+    ])
+      expect(d(options).status).toBe("fail");
+    const host =
+      '{scope:{tenantId:"t",userId:"u",agentId:"a",runId:"r"},verifyProof:check}';
+    const policy = '{sink:"agent.actions",allowedPurposes:["data"]}';
+    expect(t("enforceAgentTrustPolicy", "v," + policy).status).toBe("fail");
+    expect(
+      t("enforceAgentTrustPolicy", "v," + policy + "," + host).status,
+    ).not.toBe("fail");
+    expect(
+      t("compileGuardedAgentContext", "{values:[],evidence:" + host + "}")
+        .status,
+    ).not.toBe("fail");
+    expect(
+      t("compileGuardedAgentContext", "{values:[],verifyProof:check}").status,
+    ).toBe("fail");
+    expect(
+      t(
+        "compileGuardedAgentContext",
+        "{values:[],evidence:" + host.replace("check", "()=>true") + "}",
+      ).status,
+    ).toBe("fail");
+  }
 });

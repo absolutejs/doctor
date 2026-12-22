@@ -30,3 +30,7 @@ Reissue signed evidence for each descriptor. Deactivate the adapter first if man
 
 
 Doctor 0.68 also checks [worker grants, compensation and Runtime integration](agent-review.md#runtime-and-operator-recovery-in-doctor-068) for Execution 0.17 and Agent 0.45.
+
+## Doctor 0.73 with Agent 0.50
+
+Use --agent-discovery and --agent-trust for direct 0.3 consumers or --agent for the umbrella. Check that publisher authority and exact endpoints are approved live. Review the offline PostgreSQL cutover and test revoked listings. Require authenticated tenant, user, agent and run evidence on privileged values. Keep external and model-derived content in the data channel. The public registry and Agents MCP 0.3 expose v2 snapshots. Always check current permissions before delegation.
