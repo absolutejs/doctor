@@ -241,3 +241,23 @@ test("Sandbox 0.3 checks host identity, lifecycle and custom isolation without d
     );
   }
 });
+
+test("managed Sandbox accepts defaults and rejects invalid isolation, quotas and pins", () => {
+  for (const from of ["agent-sandbox", "agent/sandbox"]) {
+    const review = (input: string) =>
+      inspect(from, "createManagedSandboxRuntime", input);
+    expect(review("{}").status).not.toBe("fail");
+    for (const bad of [
+      '{backend:"microvm",kernel:{path:"/boot/kernel",sha256:"PRIVATE_MARKER"}}',
+      '{backend:"unknown"}',
+      "{quota:{tenantEntries:200000}}",
+      '{image:"latest"}',
+      "{reapMs:0}",
+      "{maxConcurrent:30}",
+    ]) {
+      const check = review(bad);
+      expect(check.detail).not.toContain("PRIVATE_MARKER");
+      expect(check.status).toBe("fail");
+    }
+  }
+});

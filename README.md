@@ -598,3 +598,16 @@ Doctor 0.64 recognizes AI Gateway 0.7's createReplicateMediaGateway, approve, en
 See [Agent recovery](docs/agent-review.md#runtime-and-operator-recovery-in-doctor-068) for driver spend, scoped operator grants and compensation checks in Doctor 0.68.
 
 Doctor 0.69 adds [Sandbox grant and isolation checks](docs/agent-review.md#sandbox-03-and-agent-046) for direct imports and the Agent facade.
+
+## Managed Linux Sandbox
+
+Install @absolutejs/agent-sandbox 0.4.0 directly. Run
+`absolute-doctor --agent-sandbox --host --fix --dry-run` as the supervisor
+to preview private state provisioning in ~/.absolutejs-sandbox. Use --fix
+to install the verified helper and load the signed offline Docker image.
+Repeat with --host alone for a live disposable identity check. Select
+--gvisor to require runsc or --kernel /absolute/path --sha256 DIGEST for
+Linux x64 KVM. Verify the digest independently. The explicit host action
+uses Doctor's pinned runtime. It skips project repairs and provider execution.
+Check custom roots and images using the Sandbox host API. Ordinary scans
+and generic repairs do not provision runtimes.

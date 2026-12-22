@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.46.0",
-    "integrity": "sha512-Inbzb56JzbuOx0vqFkw7L7fdVYcSuwq+wzc+cOKv5xm8++XW52mnHy+mqxYcAR0k7UTIwoGk1+/AYL9X+Uup7Q==",
+    "version": "0.47.0",
+    "integrity": "sha512-3IxOZ3IAgRdK57PTx+OKEbvCux/9sTLgT/6KO/t/KDtSLmFWjeZL3YVdCbHXwO5GZz87QInyVrneM5/gX2ADvg==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -137,6 +137,7 @@
       "createLinuxProcessAdapter()",
       "createLinuxWorkspaceAdapter()",
       "createManagedEffectReconciliationScheduler()",
+      "createManagedSandboxRuntime()",
       "createMcpAuthorizationRequest()",
       "createMcpClient()",
       "createMcpHandler()",
@@ -773,8 +774,8 @@
   },
   {
     "name": "@absolutejs/agent-sandbox",
-    "version": "0.3.0",
-    "integrity": "sha512-dtWC8kbic1tDUqA6IPL6cAJYYffrCSnhQZQjKPV0lSAGC6YU1OiIiwwJjbWvvUJODSps0+jR4YtDOiVtwax0vA==",
+    "version": "0.4.0",
+    "integrity": "sha512-FYizkWDw6WrXOCiHRqFcwegNRn7TGAn0jIVW6qryDGrSqjYtwZnm0Hkka4leFFmciOZCwy/43bxvchkQikneaw==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -790,6 +791,7 @@
       "createFetchAgentSandboxAdapter()",
       "createLinuxProcessAdapter()",
       "createLinuxWorkspaceAdapter()",
+      "createManagedSandboxRuntime()",
       "createPostgresAgentSandboxOperationStore()"
     ]
   },
@@ -2392,8 +2394,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.69.0",
-    "integrity": "sha512-Vha5UgAJzodRLdYJiq+aqCVc6CKADJmYZuOMScgw3YMMN8TIkM2CymGnQKtJCu1To0wSPButbnE0F5V4TbDFQQ==",
+    "version": "0.70.0",
+    "integrity": "sha512-lTh/aAEkqZEEJQMkZ/5Lm8tY0/4S98lI8Qm3kKWzVaO5dnoC5dHDXvzrllh2Vr3CZuQxtckITc6xaWIWxU2LNQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

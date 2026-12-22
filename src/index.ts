@@ -438,6 +438,9 @@ export type RunOptions = Options & {
   /** Explicit, local runtime report for a single selected package. */
   evidence?: string;
   fix?: boolean;
+  sandboxHost?:
+    | { backend: "docker" | "gvisor" }
+    | { backend: "microvm"; kernel: { path: string; sha256: string } };
   trackAliases?: boolean;
   dryRun?: boolean;
   localOperations?: readonly Operation[];
@@ -587,6 +590,76 @@ export async function runDiagnostics(
     throw new DoctorError(
       "--track-aliases requires --fix and one selected package.",
     );
+  if (options.sandboxHost) {
+    const name = "@absolutejs/agent-sandbox";
+    if (
+      options.packages?.length !== 1 ||
+      options.packages[0] !== name ||
+      options.all ||
+      options.production ||
+      options.metadataOnly ||
+      options.build ||
+      options.trackAliases ||
+      options.evidence ||
+      options.localOperations ||
+      options.signal?.aborted
+    )
+      throw new DoctorError("Use --host with Sandbox only.");
+    const { entries } = selected(options);
+    if (entries[0]?.info.version !== "0.4.0")
+      throw new DoctorError(
+        "Install @absolutejs/agent-sandbox 0.4.0 to match this Doctor host probe.",
+      );
+    const { inspectSandboxHost } = await import("@absolutejs/agent-sandbox");
+    const probe = options.sandboxHost;
+    const result = await inspectSandboxHost(
+      probe.backend === "microvm"
+        ? { backend: "microvm", kernel: probe.kernel }
+        : { backend: probe.backend },
+      { fix: options.fix, dryRun: options.dryRun },
+    );
+    const repair =
+      probe.backend === "microvm"
+        ? "private directories and signed helper"
+        : "private directories, signed helper and bundled offline Docker image";
+    const instructions: Record<string, string> = {
+      "signed-assets":
+        "Run as an unprivileged Linux x64 or arm64 account and verify package integrity.",
+      "private-directories":
+        "Use a private supervisor-owned home. Review existing directory ownership and symlinks before provisioning.",
+      "workspace-helper":
+        "Check openat2 support and executable permissions. Quarantine any changed helper before reinstalling.",
+      "kvm-kernel":
+        "Check x64, /dev/kvm access, QEMU and the independent kernel digest.",
+      "identity-probe":
+        "Check guest startup and UID 65534. Do not serve traffic until the probe succeeds.",
+      "docker-image-runtime":
+        "Check local Docker access, cgroup v2 limits, seccomp, signed image and " +
+        (probe.backend === "gvisor" ? "runsc" : "runc") +
+        ".",
+    };
+    const detail = result.blocked
+      ? "Blocked at " +
+        result.blocked +
+        ". " +
+        (instructions[result.blocked] ?? "Check host permissions.")
+      : "Verified " + result.checks.join(", ") + ".";
+    return report(entries, [
+      {
+        id: name + "/host",
+        package: name,
+        label: "Sandbox " + probe.backend + " host",
+        detail: result.preview
+          ? "Preview only. Provision " + repair + ". " + detail
+          : detail +
+            " " +
+            (result.ready
+              ? result.image
+              : "Use --fix --dry-run to preview local setup."),
+        status: result.blocked ? "fail" : result.preview ? "warn" : "ok",
+      },
+    ]);
+  }
   if (!options.fix) return inspectProject(options);
   if (options.build || options.metadataOnly || options.all)
     throw new DoctorError("Repairs require local diagnostics.");

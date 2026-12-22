@@ -65,6 +65,7 @@ register("memory", "createAgentMemory");
 register(
   "sandbox",
   "createAgentSandbox",
+  "createManagedSandboxRuntime",
   "createLinuxWorkspaceAdapter",
   "createLinuxProcessAdapter",
   "createPostgresAgentSandboxOperationStore",
@@ -380,13 +381,48 @@ export function inspectAgent(
         registry("verifiers", "verify");
         limit("maxBodyBytes");
         break;
+      case "createManagedSandboxRuntime": {
+        if (get("$self") === absent) break;
+        const backend = get("backend");
+        if (
+          typeof backend === "string" &&
+          !["docker", "gvisor", "microvm"].includes(backend)
+        )
+          errors.add("Select docker, gvisor or microvm");
+        if (backend === "microvm") {
+          if (get("image") !== absent)
+            errors.add("MicroVM requires signed tools only");
+          if (object("kernel")) {
+            text("kernel.path");
+            text("kernel.sha256");
+            const pin = get("kernel.sha256");
+            if (typeof pin === "string" && !/^[a-f0-9]{64}$/.test(pin))
+              errors.add("Pin the kernel SHA-256");
+          }
+        } else {
+          const image = get("image");
+          if (
+            typeof image === "string" &&
+            !/^(?:[a-z0-9][a-z0-9./_-]*@)?sha256:[a-f0-9]{64}$/.test(image)
+          )
+            errors.add("Pin an approved image digest");
+        }
+        capped("maxConcurrent", 16);
+        capped("reapMs", 300000, 1000);
+        if (get("quota") !== absent)
+          for (const dimension of ["run", "tenant"]) {
+            capped("quota." + dimension + "Bytes", 1073741824);
+            capped("quota." + dimension + "Entries", 65536);
+          }
+        break;
+      }
       case "createLinuxProcessAdapter": {
         text("image");
         text("supervisor");
         const image = get("image");
         if (
           typeof image === "string" &&
-          !/^[a-z0-9][a-z0-9./_-]*@sha256:[a-f0-9]{64}$/.test(image)
+          !/^(?:[a-z0-9][a-z0-9./_-]*@)?sha256:[a-f0-9]{64}$/.test(image)
         )
           errors.add("Pin an approved image digest");
         const supervisor = get("supervisor");

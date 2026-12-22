@@ -45,3 +45,10 @@ Install one shared Runtime 0.4 peer with Agent and Execution 0.17.1 or newer in 
 Use standalone Doctor 0.69 with `--agent-sandbox --production` or `--agent --production` for facade imports. Earlier versions receive a migration warning. Visible calls are checked for trusted scope fields, verifyGrant, authorize, checkActive, resolveCredential, project and custom verifyIsolation callbacks. Production applications should use PostgreSQL with protected results. Synthetic transports and in-memory stores belong in tests. The Linux checks cover image digests, supervisor labels, process limits and workspace paths. Doctor also inspects visible execute calls for repeated capability IDs, invalid use budgets, wildcard HTTP origins and obsolete process options.
 
 Doctor does not run adapters, contact providers, verify signatures or prove that your host policies are correct. Before rollout run the [Sandbox integration tests](https://github.com/absolutejs/agent-modules/tree/main/sandbox) against a staging database and disposable containers. Verify canceled grants stop dispatch, confirmed output survives a lost completion, reviewed non-application requires a new authorization, and nested paid calls share the original permit. Reconcile historical operations under supervision.
+
+### Sandbox 0.4 and Agent 0.47
+
+Doctor 0.70 checks managed backend selection, pinned images and kernels,
+workspace budgets, concurrency and cleanup intervals. Use the standalone
+--agent-sandbox --host probe on each supervisor. Require an actual identity
+probe after provisioning. A dry run does not establish readiness.

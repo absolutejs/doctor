@@ -52,6 +52,8 @@ export function formatList(list: PackageInfo[]) {
 }
 
 const common = [
+  "--host",
+  "--gvisor",
   "--fix",
   "--track-aliases",
   "--dry-run",
@@ -70,11 +72,22 @@ export function parseDoctorArgs(
   host: "framework" | "standalone" = "standalone",
 ) {
   const packages: string[] = [];
+  let kernel: string | undefined, sha256: string | undefined;
   let evidence: string | undefined;
   const flags = new Set<string>();
   for (let i = 0; i < args.length; i++) {
     const arg = args[i]!;
-    if (arg === "--evidence") {
+    if (arg === "--kernel" || arg === "--sha256") {
+      const value = args[++i];
+      if (
+        !value ||
+        value.startsWith("-") ||
+        (arg === "--kernel" ? kernel : sha256)
+      )
+        throw new DoctorError("Supply one kernel path and one SHA-256 digest.");
+      if (arg === "--kernel") kernel = value;
+      else sha256 = value;
+    } else if (arg === "--evidence") {
       const path = args[++i];
       if (evidence || !path || path.startsWith("-"))
         throw new DoctorError("Supply one local report after --evidence.");
@@ -101,6 +114,27 @@ export function parseDoctorArgs(
     types = flags.has("--types"),
     fix = flags.has("--fix");
   const focused = packages.length > 0;
+  const probe = flags.has("--host");
+  if (
+    (probe || kernel || sha256 || flags.has("--gvisor")) &&
+    (!probe ||
+      packages.length !== 1 ||
+      packages[0] !== "@absolutejs/agent-sandbox" ||
+      evidence ||
+      [...flags].some(
+        (x) =>
+          !["--json", "--host", "--fix", "--dry-run", "--gvisor"].includes(x),
+      ) ||
+      ((kernel || sha256) &&
+        (!kernel?.startsWith("/") ||
+          !sha256 ||
+          !/^[a-f0-9]{64}$/.test(sha256) ||
+          flags.has("--gvisor"))))
+  )
+    throw new DoctorError(
+      "Use --agent-sandbox --host alone with optional --fix, --dry-run, --json and either --gvisor or --kernel /path --sha256 digest.",
+    );
+
   if (
     evidence &&
     (new Set(packages).size !== 1 ||
@@ -162,6 +196,21 @@ export function parseDoctorArgs(
     );
   return {
     packages: [...new Set(packages)],
+    ...(probe
+      ? {
+          sandboxHost:
+            kernel && sha256
+              ? {
+                  backend: "microvm" as const,
+                  kernel: { path: kernel, sha256 },
+                }
+              : {
+                  backend: flags.has("--gvisor")
+                    ? ("gvisor" as const)
+                    : ("docker" as const),
+                },
+        }
+      : {}),
     ...(evidence ? { evidence } : {}),
     build,
     ...(production ? { production: true } : {}),
