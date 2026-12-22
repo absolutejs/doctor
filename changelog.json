@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed image and video job grants, adapters and storage"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.63.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check transcription price and receipt settings, limits and per-turn Voice authorization."
 				}
 			],

@@ -57,6 +57,7 @@ const sources: [string, string[]][] = [
       "createAIGateway",
       "createEmbeddingGateway",
       "createRerankGateway",
+      "createMediaGateway",
       "createTranscriptionGateway",
       "createOCRGateway",
     ],
@@ -185,6 +186,7 @@ const methods = new Map<string, Record<string, number>>([
   ["createEmbeddingGateway", { run: 0 }],
   ["createRerankGateway", { run: 0 }],
   ["createOCRGateway", { extract: 0 }],
+  ["createMediaGateway", { enqueue: 0 }],
   ["createTranscriptionGateway", { transcribe: 0 }],
   [
     "createInvoiceLedger",
@@ -1072,6 +1074,51 @@ export function inspectPayments(
     return finish();
   }
   if (call.from === "@absolutejs/ai-gateway") {
+    if (call.name === "createMediaGateway") {
+      if (version && Bun.semver.satisfies(version, "<0.6.0"))
+        errors.add("Upgrade AI Gateway to 0.6 for durable media jobs");
+      if (call.method === "enqueue") {
+        for (const k of [
+          "jobId",
+          "authorizationId",
+          "model",
+          "period",
+          "inputHash",
+        ])
+          text(k);
+        number("maximumMicros");
+        number("deadline");
+        const hash = get("inputHash");
+        if (typeof hash === "string" && !/^[a-f0-9]{64}$/.test(hash))
+          errors.add("Invalid protected input digest");
+        const end = get("deadline");
+        if (
+          typeof end === "number" &&
+          (end <= Date.now() || end > Date.now() + 86400000)
+        )
+          errors.add("Set a future deadline within 24 hours");
+      } else {
+        for (const k of ["tenant", "account", "route"]) text(k);
+        const kind = get("kind");
+        if (kind === unknown) pending.add("kind");
+        else if (kind !== "image" && kind !== "video")
+          errors.add("Select image or video");
+        storeMethods("client", ["query", "transaction"]);
+        storeMethods("adapter", [
+          "authorize",
+          "submit",
+          "lookup",
+          "cancel",
+          "download",
+        ]);
+        storeMethods("storage", ["load", "save"]);
+        if (prod)
+          warnings.add(
+            "Verify host cost enforcement, durable worker scheduling and protected media storage",
+          );
+      }
+      return finish();
+    }
     const speech = call.name === "createTranscriptionGateway";
     if (speech && version && Bun.semver.satisfies(version, "<0.5.0"))
       errors.add("Upgrade AI Gateway to 0.5 for transcription");

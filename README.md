@@ -585,3 +585,7 @@ Doctor checks literal `createOCRGateway` configurations for tenant, page or whol
 ### Transcription in 0.62
 
 Run Doctor on the recording worker and Voice host. It checks visible duration terms, direct HTTPS receipt acceptance, protected storage methods, upload and turn limits, grant hashes and retired transcription settings. The buffered Voice adapter needs a turn gateway and authorize callback. Direct RAG transcribers need separate host admission. Verify runtime wiring, decoder installation and actual account pricing independently. Doctor processes source without playing or uploading recordings.
+
+### Durable media jobs
+
+With AI Gateway 0.6, Doctor checks visible createMediaGateway configuration for a tenant, account, route, kind, transactional client, protected store and adapter methods. It checks visible enqueue grants for required identifiers, an input digest, a positive maximum and a deadline within 24 hours. Independently verify provider limits and settlement evidence, run durable workers and restrict cancellation and review to authorized callers. Static checks cannot prove these host guarantees.

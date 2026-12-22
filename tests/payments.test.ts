@@ -535,3 +535,23 @@ test("transcription uses exact duration terms, credentials only in Gateway and p
   ).toBe("fail");
   expect(scan("rag", "createRAGMediaFileExtractor", "{}").status).toBe("fail");
 });
+test("managed media requires a durable ledger, protected store and complete host adapter", () => {
+  const config =
+    '{tenant:"t",account:"a",route:"fixed",kind:"video",client:{transaction(){},query(){}},adapter:{authorize(){},lookup(){},cancel(){},download(){},submit(){}},storage:{load(){},save(){}}}';
+  const scanMedia = (s: string, v = "0.6.0") =>
+    scan("ai-gateway", "createMediaGateway", s, false, v).status;
+  expect(scanMedia(config)).toBe("ok");
+  for (const method of [
+    "video",
+    "transaction",
+    "authorize",
+    "lookup",
+    "cancel",
+    "download",
+    "submit",
+    "load",
+    "save",
+  ])
+    expect(scanMedia(config.replace(method, "bad"))).toBe("fail");
+  expect(scanMedia(config, "0.5.0")).toBe("fail");
+});
