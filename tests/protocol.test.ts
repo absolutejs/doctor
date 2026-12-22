@@ -2,7 +2,13 @@ import { expect, test } from "bun:test";
 import { visitCalls } from "../src/source.js";
 import { inspectAgent } from "../src/agent.js";
 
-function scan(from: string, api: string, args: string, prod = true) {
+function scan(
+  from: string,
+  api: string,
+  args: string,
+  prod = true,
+  version?: string,
+) {
   const pkg = "@absolutejs/" + from;
   const checks: ReturnType<typeof inspectAgent>[] = [];
   visitCalls(
@@ -14,6 +20,7 @@ function scan(from: string, api: string, args: string, prod = true) {
         { file: "app.ts", path: "app.ts", line: 1, id: "a", label: "sample" },
         pkg.split("/").slice(0, 2).join("/"),
         prod,
+        version,
       );
       if (row) checks.push(row);
     },
@@ -258,4 +265,15 @@ test("protocol grants and approved destinations are required", () => {
     scan("webmcp/server", "createWebMcpActionServer", '{actions:[{risk:"R1"}]}')
       .detail,
   ).toContain("authorizeWrite");
+});
+
+test("Agency-enabled protocols require host business keys", () => {
+  for (const [pkg, api, version] of [
+    ["a2a", "createA2aHandler", "0.6.0"],
+    ["mcp", "createMcpHandler", "0.38.0"],
+    ["webmcp/server", "createWebMcpActionServer", "0.5.0"],
+  ] as const)
+    expect(scan(pkg, api, "{agency:{}}", true, version).detail).toContain(
+      "businessKey",
+    );
 });

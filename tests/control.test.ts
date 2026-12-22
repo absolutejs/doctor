@@ -305,3 +305,28 @@ test("tenant event ratings and denial gates require live checks", () => {
       ).status,
     ).toBe("fail");
 });
+
+test("Agency and Policy require tenant-specific authority", () => {
+  for (const [from, v] of [
+    ["agency", "0.9.0"],
+    ["agent/actions", "0.52.0"],
+  ] as const) {
+    const bad = scan(
+      from,
+      "createAgency",
+      "{policy:{evaluate(){}},store:{},authorize:()=>true}",
+      true,
+      v,
+    );
+    expect(bad.status).toBe("fail");
+    expect(bad.detail).toContain("policyRevision");
+  }
+  for (const [from, v] of [
+    ["policy", "0.6.0"],
+    ["agent/policy", "0.52.0"],
+  ] as const)
+    expect(
+      scan(from, "createPolicyEngine", "{store:{},adapters:{}}", true, v)
+        .status,
+    ).toBe("fail");
+});

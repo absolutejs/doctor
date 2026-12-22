@@ -8,36 +8,36 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 
 | Package | Version | Metadata | Shared source probe | Provider |
 | --- | --- | --- | --- | --- |
-| a2a | 0.5.0 | peers 3 | createA2aClient(), createA2aHandler(), createDrizzleA2aTaskStore(), createPostgresA2aTaskStore(), discoverA2aAgent(), parseA2aAgentCard(), validateA2aPushUrl() | — |
+| a2a | 0.6.0 | peers 3 | createA2aClient(), createA2aHandler(), createDrizzleA2aTaskStore(), createPostgresA2aTaskStore(), discoverA2aAgent(), parseA2aAgentCard(), validateA2aPushUrl() | — |
 | absolute | 0.20.0-beta.594 | Bun, peers 42 | — | — |
 | admin | 0.3.2 | manifest | — | — |
-| agency | 0.8.2 | peers 2 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
-| agent | 0.51.0 | peers 5 | assertConformance(), bootstrapWebMcpHttpActions(), compensateEffect(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentPlaygroundHandler(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeEffectExecutor(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createFetchAgentSandboxAdapter(), createHmacSpendMandateSigner(), createLinuxProcessAdapter(), createLinuxWorkspaceAdapter(), createManagedEffectReconciliationScheduler(), createManagedSandboxRuntime(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresA2aTaskStore(), createPostgresAgentSandboxOperationStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
+| agency | 0.9.0 | peers 2 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
+| agent | 0.52.0 | peers 5 | assertConformance(), bootstrapWebMcpHttpActions(), compensateEffect(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentPlaygroundHandler(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeEffectExecutor(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createFetchAgentSandboxAdapter(), createHmacSpendMandateSigner(), createLinuxProcessAdapter(), createLinuxWorkspaceAdapter(), createManagedEffectReconciliationScheduler(), createManagedSandboxRuntime(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPolicyEngine(), createPostgresA2aTaskStore(), createPostgresAgentSandboxOperationStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
 | agent-conformance | 0.17.0 | manifest | assertConformance(), createAgentCertification(), inspectAgentConformance(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance() | — |
-| agent-control | 0.8.0 | peers 3 | createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentPlaygroundHandler() | — |
+| agent-control | 0.8.1 | peers 3 | createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentPlaygroundHandler() | — |
 | agent-discovery | 0.3.0 | peers 1 | createAgentDiscoveryHandler(), createAgentRegistry(), createAgentRegistryHandler(), fetchAgentDocument(), submitAgentDocument() | — |
-| agent-exchange | 0.6.6 | peers 2 | createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority() | — |
-| agent-exchange-a2a | 0.4.0 | peers 2 | connectAgentExchangeA2a(), createAgentExchangeA2aClient(), createAgentExchangeA2aHandler() | — |
-| agent-exchange-broker | 0.4.0 | peers 1 | createTokenConfinedBroker() | — |
-| agent-exchange-browser | 0.3.2 | peers 2 | createBrowserVerificationDestination(), createExtensionVerificationPage() | — |
-| agent-exchange-destinations | 0.3.3 | manifest | createAgentExchangeDestinationRegistry() | — |
+| agent-exchange | 0.7.0 | peers 2 | createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority() | — |
+| agent-exchange-a2a | 0.4.1 | peers 2 | connectAgentExchangeA2a(), createAgentExchangeA2aClient(), createAgentExchangeA2aHandler() | — |
+| agent-exchange-broker | 0.4.1 | peers 1 | createTokenConfinedBroker() | — |
+| agent-exchange-browser | 0.3.4 | peers 2 | createBrowserVerificationDestination(), createExtensionVerificationPage() | — |
+| agent-exchange-destinations | 0.4.1 | peers 1 | createAgentExchangeDestinationRegistry() | — |
 | agent-exchange-discovery | 0.1.3 | peers 1 | discoverVerificationService(), verificationServiceOrigin() | — |
-| agent-exchange-email | 0.7.0 | peers 1 | createEmailVerificationCodeSource() | — |
+| agent-exchange-email | 0.7.2 | peers 1 | createEmailVerificationCodeSource() | — |
 | agent-exchange-google | 0.2.2 | manifest | GOOGLE_GMAIL_OAUTH_PROVIDER | — |
-| agent-exchange-http-destination | 0.3.2 | manifest | createAgentExchangeHttpDestination() | — |
-| agent-exchange-local | 0.2.0 | peers 2 | createLocalCodeRecipient() | — |
-| agent-exchange-mandate-stores | 0.2.3 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
-| agent-exchange-mandate-webcrypto | 0.2.2 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
+| agent-exchange-http-destination | 0.3.3 | manifest | createAgentExchangeHttpDestination() | — |
+| agent-exchange-local | 0.2.1 | peers 2 | createLocalCodeRecipient() | — |
+| agent-exchange-mandate-stores | 0.2.5 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
+| agent-exchange-mandate-webcrypto | 0.3.1 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
 | agent-exchange-microsoft | 0.2.2 | manifest | createMicrosoftGraphOAuthProvider() | — |
-| agent-exchange-oauth | 0.4.0 | peers 1 | createHardenedOAuthAuthorizationClient(), redeemOAuthGrant() | — |
+| agent-exchange-oauth | 0.4.2 | peers 1 | createHardenedOAuthAuthorizationClient(), redeemOAuthGrant() | — |
 | agent-exchange-oauth-stores | 0.2.1 | peers 1 | createPostgresOAuthAuthorizationSessionStore(), createRedisOAuthAuthorizationSessionStore(), createWebCryptoOAuthSessionSealer() | — |
 | agent-exchange-oauth-webcrypto | 0.2.3 | peers 1 | createWebCryptoDpopProofSigner() | — |
-| agent-exchange-permissions | 0.3.0 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
-| agent-exchange-postgres | 0.1.2 | peers 2 | createPostgresAgentExchangeStores() | — |
-| agent-exchange-provider-conformance | 0.4.0 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |
-| agent-exchange-secure-messaging | 0.1.2 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
-| agent-exchange-secure-messaging-stores | 0.0.3 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
-| agent-exchange-webauthn | 0.6.4 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
+| agent-exchange-permissions | 0.3.1 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
+| agent-exchange-postgres | 0.2.1 | peers 2 | createPostgresAgentExchangeStores() | — |
+| agent-exchange-provider-conformance | 0.4.2 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |
+| agent-exchange-secure-messaging | 0.2.1 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
+| agent-exchange-secure-messaging-stores | 0.1.1 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
+| agent-exchange-webauthn | 0.7.1 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
 | agent-inbox | 0.5.0 | peers 2 | createAgentInbox() | — |
 | agent-memory | 0.3.0 | peers 2 | createAgentMemory() | — |
 | agent-reputation | 0.5.0 | peers 2, services 2, slots 1, factories 3 | createAgentReputation(), createAgentReputation.store, createDrizzleAgentReputationStore.store, createMemoryAgentReputationStore.store, createPostgresAgentReputationStore.store, createReputationGate() | — |
@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.74.0 | manifest | — | — |
+| doctor | 0.75.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -159,8 +159,8 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | logs | 0.4.0 | peers 1, slots 1, factories 4 | — | v1 |
 | machines-bridge | 0.2.0-beta.3 | Bun | — | — |
 | manifest | 0.10.2 | peers 1 | — | v1 |
-| marketplace | 0.1.11 | peers 1 | — | — |
-| mcp | 0.37.0 | peers 3 | createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
+| marketplace | 0.1.12 | peers 1 | — | — |
+| mcp | 0.38.0 | peers 3 | createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
 | media | 0.0.1-beta.29 | peers 1, services 1 | — | — |
 | meeting | 0.0.1-beta.18 | peers 2, slots 2, factories 1 | createBufferMeetingSourceFactory(), createMeetingManager.source, createMeetingManager.stt | — |
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
@@ -173,7 +173,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | outcomes | 0.4.1 | peers 1, services 1, slots 1, factories 2 | createDrizzleOutcomeStore.store, createMemoryOutcomeStore.store | — |
 | partnership | 0.32.1 | peers 1 | — | — |
 | performance | 0.1.1-beta.6 | peers 1 | — | — |
-| policy | 0.5.2 | peers 2, services 2, slots 1, factories 3 | createDrizzlePolicyStore.store, createMemoryPolicyStore.store, createPolicyEngine.store, createPostgresPolicyStore.store | — |
+| policy | 0.6.0 | peers 2, services 2, slots 1, factories 3 | createDrizzlePolicyStore.store, createMemoryPolicyStore.store, createPolicyEngine(), createPolicyEngine.store, createPostgresPolicyStore.store | — |
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.7 | peers 1 | — | — |
 | pwa | 0.18.7 | env 2 | — | — |
@@ -197,7 +197,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | runtime | 0.9.0 | Bun, peers 1 | createMemoryRuntimeJournal(), createRuntime(), createSqliteRuntimeJournal(), execCheckpointDriver() | — |
 | scoped-state | 0.3.2 | peers 1 | — | — |
 | search | 0.7.0 | peers 2, env 1 | — | — |
-| secrets | 0.12.2 | peers 2, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
+| secrets | 0.13.0 | peers 2, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
 | secure-messaging | 0.7.1 | peers 1 | — | — |
 | secure-messaging-federation | 0.1.3 | peers 1 | — | — |
 | secure-messaging-federation-delivery | 0.0.3 | peers 2 | — | — |
@@ -267,8 +267,8 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | vulnerabilities-postgres | 0.10.0 | peers 3, env 1, services 2, factories 2 | createDrizzleVulnerabilityStore(), createPostgresVulnerabilityStore() | — |
 | vulnerabilities-report | 0.1.7 | peers 1 | — | — |
 | vulnerabilities-ubuntu | 0.1.10 | peers 2 | — | — |
-| vulnerabilities-witness | 0.7.17 | manifest | — | — |
+| vulnerabilities-witness | 0.7.20 | manifest | — | — |
 | vulnerabilities-worker | 0.3.0 | peers 2, services 1, factories 1 | createVulnerabilityIntelligenceWorker() | — |
-| wallet | 0.13.1 | peers 3, slots 2 | createAgentWallet(), createDrizzleWalletStore.store, createHmacSpendMandateSigner(), createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding, createWallet(), inspectWalletFunding(), inspectWalletFundingPolicy() | — |
-| wallet-stripe | 0.7.0 | peers 3, env 2, factories 1 | createPostgresStripeWalletReceipts(), createStripeWalletAdapter(), createStripeWalletReconciler(), probeStripeWalletWebhook(), toWalletFundingEvent() | — |
-| webmcp | 0.4.0 | peers 4 | bootstrapWebMcpHttpActions(), createWebMcpActionServer(), createWebMcpHttpActionTools(), createWebMcpRegistry(), tryCreateWebMcpRegistry(), validateWebMcpOrigins() | — |
+| wallet | 0.14.0 | peers 3, slots 2 | createAgentWallet(), createDrizzleWalletStore.store, createHmacSpendMandateSigner(), createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding, createWallet(), inspectWalletFunding(), inspectWalletFundingPolicy() | — |
+| wallet-stripe | 0.7.1 | peers 4, env 2, factories 1 | createPostgresStripeWalletReceipts(), createStripeWalletAdapter(), createStripeWalletReconciler(), probeStripeWalletWebhook(), toWalletFundingEvent() | — |
+| webmcp | 0.5.0 | peers 4 | bootstrapWebMcpHttpActions(), createWebMcpActionServer(), createWebMcpHttpActionTools(), createWebMcpRegistry(), tryCreateWebMcpRegistry(), validateWebMcpOrigins() | — |

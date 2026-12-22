@@ -23,6 +23,7 @@ function register(pkg: string, path: string, names: string[]) {
   rules.set("@absolutejs/" + pkg, names);
   rules.set(agent + "/" + path, names);
 }
+register("policy", "policy", ["createPolicyEngine"]);
 register("agency", "actions", [
   "createAgency",
   "createAgentControlPlane",
@@ -300,7 +301,41 @@ export function inspectControl(
     return finish();
   }
   switch (api) {
+    case "createPolicyEngine":
+      if (
+        version &&
+        Bun.semver.satisfies(version, pkg === agent ? "<0.52.0" : "<0.6.0")
+      ) {
+        if (prod) warnings.add("Move to tenant-scoped forward activation");
+        break;
+      }
+      text("tenantId");
+      gate("authorize");
+      object("adapters");
+      component("store", "activate", "get", "getActive", "list", "save");
+      break;
     case "createAgency":
+      if (
+        version &&
+        Bun.semver.satisfies(version, pkg === agent ? ">=0.52.0" : ">=0.9.0")
+      ) {
+        text("tenantId");
+        gate("authorize");
+        callback("policyRevision");
+        component("results", "save", "load");
+        if (prod && typeof call.returnLiteral?.("policyRevision") === "string")
+          warnings.add("Use a trusted current policy revision");
+        const results = call.factory("results");
+        if (
+          prod &&
+          typeof results === "object" &&
+          results.name === "createMemoryAgencyResults"
+        )
+          errors.add("Use protected durable Agency results");
+        component("store", "commit", "read", "list");
+      } else if (prod && version)
+        warnings.add("Upgrade for action-wide dispatch fencing");
+
       component("policy", "evaluate");
       component("store");
       limit("defaultLeaseTtlMs");

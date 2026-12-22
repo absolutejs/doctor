@@ -40,3 +40,7 @@ Use --agent-discovery and --agent-trust for direct 0.3 consumers or --agent for 
 Run `absolute-doctor --agent-reputation --agent-conformance --execution --production` for direct dependencies. Include `--agent` for the facade. The scanner checks required authority callbacks, positive age limits, gate thresholds, exception review and certificate identity. Runtime checks still have to verify the complete issuer evidence, current revocation, installation revision and score. Reports retain their oldest observed test time.
 
 Stop older writers before cutover. Keep 0.4 ratings offline until reviewed. Rerun adapter suites against the exact deployed descriptor and replace legacy certificates before activation. Keep read-only provider lookup available during review.
+
+## Agency 0.9 and Policy 0.6
+
+Run `absolute-doctor --agency --policy --production` for direct dependencies or use `--agent` for Agent 0.52. Check the tenant authority, current revision callback, protected output storage and conditional journal operations. Include the MCP, A2A and WebMCP selectors for installed protocol servers. Supply stable host business keys for verified callers and operations. Runtime tests must also verify policy rotation during dispatch, disputed outcomes, independent review evidence and protected replay after restart.

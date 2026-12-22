@@ -404,6 +404,19 @@ export function reviewProtocol(
             : call.from === "@absolutejs/agent/mcp"
               ? "0.43.0"
               : "0.37.0";
+  const scopedAgency = (minVersion: string) =>
+    !!version &&
+    Bun.semver.satisfies(
+      version,
+      call.from.startsWith("@absolutejs/agent/")
+        ? ">=0.52.0"
+        : ">=" + minVersion,
+    );
+  function businessKey(key: string) {
+    callback(key);
+    if (prod && typeof call.returnLiteral?.(key) === "string")
+      errors.add("Bind " + key + " to caller and operation");
+  }
   const legacy = !!version && Bun.semver.satisfies(version, "<" + min);
   if (exchange && !legacy) {
     callback("authorizeWrite");
@@ -559,6 +572,7 @@ export function reviewProtocol(
       if (has("agency") && object("agency")) {
         object("agency.agency");
         callback("agency.actionFor", true);
+        if (scopedAgency("0.6.0")) businessKey("agency.businessKey");
       }
       if (object("agentCard")) card("agentCard.");
       break;
@@ -575,6 +589,11 @@ export function reviewProtocol(
       break;
     case "createMcpHandler":
     case "mcpServer": {
+      if (scopedAgency("0.38.0") && has("agency") && object("agency")) {
+        businessKey("agency.businessKey");
+        callback("agency.resolveActor");
+        object("agency.enforcement");
+      }
       toolPolicy("");
       if (!legacy && has("tasks") && object("tasks") && object("tasks.store"))
         for (const method of [
@@ -867,7 +886,8 @@ export function reviewProtocol(
       if (prod && call.returnLiteral?.("authorize") === true)
         errors.add("Replace unconditional action approval");
       object("agency");
-      if (object("actionStore")) callback("actionStore.getAction");
+      if (scopedAgency("0.5.0")) businessKey("businessKey");
+      else if (object("actionStore")) callback("actionStore.getAction");
       if (object("rateLimit")) {
         required("rateLimit.algorithm");
         required("rateLimit.store");
