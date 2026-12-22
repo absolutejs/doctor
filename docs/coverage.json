@@ -823,8 +823,8 @@
   },
   {
     "name": "@absolutejs/ai",
-    "version": "0.15.0",
-    "integrity": "sha512-GwXIDr/IVPjaDW1/pvU0D4yTvM3mThmnBpp9dnTM+9za7tsL+Sq56qvmld/34fPEKPlq1kapo4Gy0rix4M6DLA==",
+    "version": "0.15.1",
+    "integrity": "sha512-ELMlckoYMFlxh5CiYjSobSHXcc5/84Y/ujZw1pMUeGwit64mP3woWNCNHIJsPFjUwbAdU5/j8FfPy1sV4FHTnA==",
     "category": "ai",
     "contract": 2,
     "bun": false,

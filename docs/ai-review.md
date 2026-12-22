@@ -1,6 +1,6 @@
 # AI diagnostics
 
-Use AI 0.15 with Doctor 0.65. For the framework CLI check the bundled Doctor version. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
+Use AI 0.15.1 with Doctor 0.65. For the framework CLI check the bundled Doctor version. Run `absolute doctor --ai --production` or `absolute-doctor --ai --production` in a project with AI installed directly.
 
 ## Offline review
 
@@ -42,3 +42,9 @@ Review [mandatory provider spend admission](payments-review.md#provider-spend-ad
 Doctor inspects direct tool registries in aiChat, generateAIWithTools, streamAIWithTools, streamAI and streamAIToSSE. Declare execution on every tool. Only read-only tools can use codeModeTool or untrusted wrappers. Side effects require a handler, authorize callback and durable ledger. When using createPostgresToolLedger, provide tenant and account, a transaction runner and a protected result store with save and load. The optional leaseMs range is 1,000 through 3,600,000.
 
 Dynamic definitions need runtime review. A static check cannot establish that a handler is read-only, that an operator is authorized or that storage is durable. Exercise simultaneous submissions and simulate a crash after dispatch. Verify that the same business key cannot repeat an uncertain action. Before confirming a result or approving a fresh attempt after verified no effect, fence the earlier worker and record evidence. See the [AI migration guide](https://github.com/absolutejs/ai#migrating-to-015) for the schema and grant contract.
+
+### Release checks
+
+The installed Doctor 0.65.0 CLI and AI 0.15.1 package were exercised together in an isolated Bun consumer. Doctor rejected a missing authorizer in aiChat, unclassified tools in generateAIWithTools, streamAI and streamAIToSSE, and a result store missing save. A classified read in streamAIWithTools passed. The CLI was run with `absolute-doctor --package @absolutejs/ai --json`.
+
+The [AI regression suite](https://github.com/absolutejs/ai/tree/a914a697ce5969d8330b9d40d49cc501f73714ea/test) covers cancellation during a pending SSE read and a loopback WebSocket disconnect with queued work. The [ledger fixture](https://github.com/absolutejs/ai/blob/a914a697ce5969d8330b9d40d49cc501f73714ea/scripts/verifyTools.ts) exercises concurrent admission, result integrity and reviewed recovery on PGlite and PostgreSQL. These offline checks use synthetic tools. Hosts must verify their own grants, result store and downstream idempotency.
