@@ -492,12 +492,41 @@ export function inspectExchange(
     errors.add("Supply a configuration object");
     return finish();
   }
+  const since = (min: string) =>
+    !!version && Bun.semver.satisfies(version, ">=" + min);
+  const scoped = since(
+    call.from === "@absolutejs/agent/exchange" ? "0.53.0" : "0.8.0",
+  );
+  function guard(needsLedger: boolean) {
+    if (get("guard") === "synthetic") {
+      if (prod)
+        errors.add("Replace the synthetic guard with live authorization");
+      return;
+    }
+    if (object("guard")) {
+      text("guard.tenantId");
+      text("guard.callerId");
+      callback("guard.authorize");
+      if (get("guard.projectReference") !== "omit")
+        callback("guard.projectReference");
+    }
+    if (needsLedger) {
+      adapter("ledger", "execute");
+      if (object("ledger")) {
+        const durable = get("ledger.durable");
+        if (durable === unknown) pending.add("ledger.durable");
+        else if (durable !== true) invalid("ledger.durable");
+      }
+    }
+  }
   switch (api) {
     case "approveAgentExchangeWithPasskey":
       callback("begin");
       callback("verify");
       break;
     case "createAgentExchangeSender":
+      if (scoped) guard(false);
+      if (scoped && object("agency")) callback("agency.getAction");
       adapter(
         "agency",
         "request",
@@ -514,7 +543,7 @@ export function inspectExchange(
         "store",
         "get",
         "getByActionId",
-        "getReceipt",
+        scoped ? "getReceiptDigest" : "getReceipt",
         "save",
         "saveReceipt",
       );
@@ -542,7 +571,8 @@ export function inspectExchange(
     case "createAgentExchangeReceiver":
       adapter("consent", "assertAllows");
       adapter("e2ee", "open");
-      adapter("replay", "consume");
+      if (scoped) guard(true);
+      else adapter("replay", "consume");
       adapter("sink", "submit");
       flag("allowInsecureLocalhost");
       limit("maxSecretBytes");
@@ -593,7 +623,10 @@ export function inspectExchange(
       break;
     case "createTokenConfinedBroker": {
       adapter("credentials", "resolve");
-      adapter("store", "claim", "complete", "fail");
+      if (since("0.5.0")) {
+        guard(true);
+        adapter("store", "available", "revoke");
+      } else adapter("store", "claim", "complete", "fail");
       if (object("providers")) {
         const rows = call.members?.("providers", "registry");
         if (!rows) pending.add("provider registry");
@@ -693,10 +726,14 @@ export function inspectExchange(
     case "createPostgresAgentExchangePermissionStore":
     case "createPostgresAgentExchangeStores":
     case "createPostgresAgentExchangeReceiptStore":
+      if (api === "createPostgresAgentExchangeReceiptStore" && since("0.2.0"))
+        adapter("codec", "seal", "open");
       adapter("client", "query");
       text("tenantId");
       break;
     case "createRedisAgentExchangeReceiptStore":
+      if (api === "createRedisAgentExchangeReceiptStore" && since("0.2.0"))
+        adapter("codec", "seal", "open");
       adapter("client", "get", "eval");
       text("tenantId");
       break;
@@ -729,6 +766,12 @@ export function inspectExchange(
     case "createAgentExchangeSecureMessagingHandler":
     case "createAgentExchangeSecureMessagingTransport": {
       const handler = api.endsWith("Handler");
+      if (since("0.3.0")) {
+        if (handler) callback("authorizeReceipt");
+        if (prod && get("synthetic") === true)
+          errors.add("Use protected messaging receipts in production");
+        if (get("receipts.protected") === false) invalid("receipts.protected");
+      }
       adapter("receipts", handler ? "save" : "get");
       for (const key of [
         "maximumTtlMs",
@@ -856,6 +899,7 @@ export function inspectExchange(
       url(get("origin"), "origin", "exact");
       break;
     case "createLocalCodeRecipient":
+      if (since("0.3.0")) guard(true);
       text("requestId");
       text("accountRef");
       url(get("serviceOrigin"), "serviceOrigin", "exact");

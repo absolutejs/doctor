@@ -5,7 +5,13 @@ import {
   exchangeApis,
 } from "../src/exchange.js";
 import { visitCalls } from "../src/source.js";
-function scan(suffix: string, api: string, options: string, prod = true) {
+function scan(
+  suffix: string,
+  api: string,
+  options: string,
+  prod = true,
+  version?: string,
+) {
   const from = "@absolutejs/agent-exchange" + (suffix ? "-" + suffix : "");
   const pkg = from.split("/").slice(0, 2).join("/");
   const checks: ReturnType<typeof inspectExchange>[] = [];
@@ -18,6 +24,7 @@ function scan(suffix: string, api: string, options: string, prod = true) {
       pkg,
       prod,
       new Set(),
+      version,
     );
     if (item) checks.push(item);
   });
@@ -257,4 +264,57 @@ test("Agent Exchange checks independent preparation and delivery grants", () => 
   expect(scan("a2a", "createAgentExchangeA2aHandler", "{}").status).toBe(
     "fail",
   );
+});
+test("current Exchange requires live scoped execution in production", () => {
+  const receiver =
+    "{consent:{assertAllows(){}},e2ee:{open(){}},sink:{submit(){}},guard:'synthetic'}";
+  expect(
+    scan("", "createAgentExchangeReceiver", receiver, true, "0.8.0").status,
+  ).toBe("fail");
+  expect(
+    scan("", "createAgentExchangeReceiver", receiver, false, "0.8.0").status,
+  ).toBe("ok");
+  const live = receiver.replace(
+    "'synthetic'",
+    "{tenantId:'t',callerId:'u',authorize(){},projectReference:'omit'},ledger:{durable:true,execute(){}}",
+  );
+  expect(
+    scan("", "createAgentExchangeReceiver", live, true, "0.8.0").status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "",
+      "createAgentExchangeReceiver",
+      live.replace("true", "false"),
+      true,
+      "0.8.0",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "",
+      "createAgentExchangeReceiver",
+      live.replace("durable:true,", ""),
+      true,
+      "0.8.0",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "secure-messaging-stores",
+      "createPostgresAgentExchangeReceiptStore",
+      "{client:{query(){}},tenantId:'t'}",
+      true,
+      "0.2.0",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "secure-messaging",
+      "createAgentExchangeSecureMessagingHandler",
+      "{synthetic:true}",
+      true,
+      "0.3.0",
+    ).detail,
+  ).toContain("authorizeReceipt");
 });
