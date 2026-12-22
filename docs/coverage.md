@@ -17,27 +17,27 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-control | 0.8.1 | peers 3 | createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentPlaygroundHandler() | — |
 | agent-discovery | 0.3.0 | peers 1 | createAgentDiscoveryHandler(), createAgentRegistry(), createAgentRegistryHandler(), fetchAgentDocument(), submitAgentDocument() | — |
 | agent-exchange | 0.8.0 | peers 2 | createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority() | — |
-| agent-exchange-a2a | 0.4.2 | peers 2 | connectAgentExchangeA2a(), createAgentExchangeA2aClient(), createAgentExchangeA2aHandler() | — |
-| agent-exchange-broker | 0.5.0 | peers 1 | createTokenConfinedBroker() | — |
-| agent-exchange-browser | 0.3.5 | peers 2 | createBrowserVerificationDestination(), createExtensionVerificationPage() | — |
-| agent-exchange-destinations | 0.4.2 | peers 1 | createAgentExchangeDestinationRegistry() | — |
-| agent-exchange-discovery | 0.1.3 | peers 1 | discoverVerificationService(), verificationServiceOrigin() | — |
+| agent-exchange-a2a | 0.4.3 | peers 2 | connectAgentExchangeA2a(), createAgentExchangeA2aClient(), createAgentExchangeA2aHandler() | — |
+| agent-exchange-broker | 0.5.1 | peers 1 | createTokenConfinedBroker() | — |
+| agent-exchange-browser | 0.3.6 | peers 2 | createBrowserVerificationDestination(), createExtensionVerificationPage() | — |
+| agent-exchange-destinations | 0.4.3 | peers 1 | createAgentExchangeDestinationRegistry() | — |
+| agent-exchange-discovery | 0.1.5 | peers 1 | discoverVerificationService(), verificationServiceOrigin() | — |
 | agent-exchange-email | 0.7.3 | peers 1 | createEmailVerificationCodeSource() | — |
 | agent-exchange-google | 0.2.2 | manifest | GOOGLE_GMAIL_OAUTH_PROVIDER | — |
 | agent-exchange-http-destination | 0.3.4 | manifest | createAgentExchangeHttpDestination() | — |
-| agent-exchange-local | 0.3.0 | peers 2 | createLocalCodeRecipient() | — |
-| agent-exchange-mandate-stores | 0.3.0 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
-| agent-exchange-mandate-webcrypto | 0.3.2 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
+| agent-exchange-local | 0.3.1 | peers 2 | createLocalCodeRecipient() | — |
+| agent-exchange-mandate-stores | 0.3.1 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
+| agent-exchange-mandate-webcrypto | 0.3.3 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
 | agent-exchange-microsoft | 0.2.2 | manifest | createMicrosoftGraphOAuthProvider() | — |
-| agent-exchange-oauth | 0.4.3 | peers 1 | createHardenedOAuthAuthorizationClient(), redeemOAuthGrant() | — |
-| agent-exchange-oauth-stores | 0.2.1 | peers 1 | createPostgresOAuthAuthorizationSessionStore(), createRedisOAuthAuthorizationSessionStore(), createWebCryptoOAuthSessionSealer() | — |
-| agent-exchange-oauth-webcrypto | 0.2.3 | peers 1 | createWebCryptoDpopProofSigner() | — |
-| agent-exchange-permissions | 0.3.2 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
-| agent-exchange-postgres | 0.3.0 | peers 2 | createPostgresAgentExchangeStores() | — |
-| agent-exchange-provider-conformance | 0.4.3 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |
-| agent-exchange-secure-messaging | 0.3.0 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
-| agent-exchange-secure-messaging-stores | 0.2.0 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
-| agent-exchange-webauthn | 0.7.2 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
+| agent-exchange-oauth | 0.4.4 | peers 1 | createHardenedOAuthAuthorizationClient(), redeemOAuthGrant() | — |
+| agent-exchange-oauth-stores | 0.2.3 | peers 1 | createPostgresOAuthAuthorizationSessionStore(), createRedisOAuthAuthorizationSessionStore(), createWebCryptoOAuthSessionSealer() | — |
+| agent-exchange-oauth-webcrypto | 0.2.5 | peers 1 | createWebCryptoDpopProofSigner() | — |
+| agent-exchange-permissions | 0.3.3 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
+| agent-exchange-postgres | 0.4.0 | peers 2 | createPostgresAgentExchangeStores(), createPostgresExchangeOperations(), createWebCryptoExchangeCodec() | — |
+| agent-exchange-provider-conformance | 0.4.4 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |
+| agent-exchange-secure-messaging | 0.3.1 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
+| agent-exchange-secure-messaging-stores | 0.2.1 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
+| agent-exchange-webauthn | 0.7.3 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
 | agent-inbox | 0.5.0 | peers 2 | createAgentInbox() | — |
 | agent-memory | 0.3.0 | peers 2 | createAgentMemory() | — |
 | agent-reputation | 0.5.0 | peers 2, services 2, slots 1, factories 3 | createAgentReputation(), createAgentReputation.store, createDrizzleAgentReputationStore.store, createMemoryAgentReputationStore.store, createPostgresAgentReputationStore.store, createReputationGate() | — |
@@ -68,7 +68,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | billing | 0.27.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createCreditReconciliation(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt(), installSyntheticSpendForTests(), paidTool(), reviewSpendRun(), withSpendRun(), withZeroCostSpend() | — |
 | blob | 0.9.1 | peers 5, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
-| browser-session | 0.2.4 | peers 1 | — | — |
+| browser-session | 0.2.5 | peers 1 | — | — |
 | bvm | 0.1.7 | manifest | — | — |
 | calendar | 0.5.0 | peers 1 | — | — |
 | changelog | 0.10.6 | manifest | — | v1 |
@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.76.0 | manifest | — | — |
+| doctor | 0.77.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |

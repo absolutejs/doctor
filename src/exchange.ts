@@ -40,7 +40,14 @@ const rules = new Map<string, string[]>([
     base + "-mandate-webcrypto",
     ["createWebCryptoMandateJwsSigner", "createWebCryptoMandateJwsVerifier"],
   ],
-  [base + "-postgres", ["createPostgresAgentExchangeStores"]],
+  [
+    base + "-postgres",
+    [
+      "createPostgresAgentExchangeStores",
+      "createPostgresExchangeOperations",
+      "createWebCryptoExchangeCodec",
+    ],
+  ],
   [
     base + "-oauth",
     ["createHardenedOAuthAuthorizationClient", "redeemOAuthGrant"],
@@ -724,6 +731,23 @@ export function inspectExchange(
       adapter("client", "query");
       break;
     case "createPostgresAgentExchangePermissionStore":
+    case "createPostgresExchangeOperations":
+      text("tenantId");
+      text("callerId");
+      adapter("runner", "transaction");
+      adapter("codec", "seal", "open");
+      callback("authorize");
+      if (prod && get("synthetic") === true) invalid("synthetic");
+      break;
+    case "createWebCryptoExchangeCodec": {
+      text("activeKeyId");
+      const id = get("activeKeyId");
+      if (typeof id === "string" && !/^[A-Za-z0-9_-]{1,80}$/.test(id))
+        invalid("activeKeyId");
+      if (object("keys"))
+        errors.add("Provide a key map with non-exportable keys");
+      break;
+    }
     case "createPostgresAgentExchangeStores":
     case "createPostgresAgentExchangeReceiptStore":
       if (api === "createPostgresAgentExchangeReceiptStore" && since("0.2.0"))

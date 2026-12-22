@@ -62,3 +62,7 @@ Run `bun tests/exchange-consumer.mjs` after building Doctor. It installs all 22 
 For Agent 0.53 and Exchange 0.8, review the live tenant and caller guard, the exact prepared request, Agency lookup and the protected durable ledger used by the receiver, broker and clipboard recipient. Production checks flag explicit synthetic configurations. Review dynamically supplied implementations separately. Static inspection cannot establish whether a grant remains current or storage is durable.
 
 Migrate Secure Messaging to contract 3 on both devices. Verify the independently prepared request and device pair before storing a receipt. Require a tenant-bound protected codec in Redis and PostgreSQL. Quarantine legacy receipts and pending writes offline. Reconcile each started delivery against provider evidence before issuing new authority. Test revocation between preparation and dispatch, duplicate delivery after restart and receipt conflicts.
+
+## PostgreSQL operations
+
+Exchange PostgreSQL 0.4 adds createPostgresExchangeOperations and createWebCryptoExchangeCodec. Run absolute-doctor --agent-exchange-postgres --production in the host application. Review the tenant, caller, transaction runner, current permission check, key map and storage codec. Doctor checks wiring without using keys, querying the database or calling a provider. Test revocation and key rotation against a disposable database before enabling traffic. Keep the migration and review APIs restricted to verified operators.

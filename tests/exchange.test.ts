@@ -318,3 +318,41 @@ test("current Exchange requires live scoped execution in production", () => {
     ).detail,
   ).toContain("authorizeReceipt");
 });
+
+test("checks PostgreSQL operations and key configuration without loading authority or keys", () => {
+  const run = (s: string) =>
+    scan("postgres", "createPostgresExchangeOperations", s, true, "0.4.0");
+  const valid =
+    "{tenantId:'real',callerId:'verified',authorize(){},runner:{transaction(){}},codec:{seal(){},open(){}}}";
+  expect(run(valid).status).toBe("ok");
+  for (const part of [
+    "authorize(){},",
+    "callerId:'verified',",
+    "transaction(){}",
+    "open(){}",
+    "seal(){},",
+  ]) {
+    expect(run(valid.replace(part, "")).status).toBe("fail");
+  }
+  expect(
+    scan(
+      "postgres",
+      "createWebCryptoExchangeCodec",
+      "{activeKeyId:'bad.key',keys:'private-material'}",
+      true,
+      "0.4.0",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "postgres",
+      "createWebCryptoExchangeCodec",
+      "{activeKeyId:'a',keys:{}}",
+      true,
+      "0.4.0",
+    ).status,
+  ).toBe("fail");
+  expect(run("{tenantId:'secret-sentinel'}").detail).not.toContain(
+    "secret-sentinel",
+  );
+});
