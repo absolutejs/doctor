@@ -1,0 +1,42 @@
+{
+  "statement": {
+    "commit": "2d529799d46d9d8f4aa9bc7c20220ec7b99db093",
+    "tree": "5782897014f73d5f811ea82a5ebf48a57a2e463a",
+    "target": "registry.npmjs.org public latest",
+    "artifacts": [
+      {
+        "name": "@absolutejs/doctor",
+        "version": "0.64.0",
+        "file": "doctor.tgz",
+        "sha256": "c5e46bcf810a88880a57947366de30570d637299fa44a35df90e1378f32a8ead",
+        "signature": "63WNbOoUc85nNr2qZdlybIArrWk43Fkw4SWgXokJfjZ7iNso8epmMyZGcG/ddZ4mY8RPxy7Ox6NjIopqohB8DA=="
+      }
+    ],
+    "build": [
+      "1.4.2",
+      "x64",
+      "linux"
+    ],
+    "proof": {
+      "bun": "1.4.2",
+      "command": [
+        "bash",
+        "-ec",
+        "bun install --frozen-lockfile\nbun run typecheck\nbun run build\nbun test tests --timeout 30000\nnode_modules/.bin/absolute-changelog check\nbun tests/packed.mjs\nbun pm pack --ignore-scripts --quiet --filename /home/alexkahn/abs/doctor/.git/local-receipts/2d529799d46d9d8f4aa9bc7c20220ec7b99db093/doctor.tgz\nsha256sum /home/alexkahn/abs/doctor/.git/local-receipts/2d529799d46d9d8f4aa9bc7c20220ec7b99db093/doctor.tgz"
+      ],
+      "contractVersion": 1,
+      "createdAt": "2026-12-22T02:29:53.512Z",
+      "sourceTree": "5782897014f73d5f811ea82a5ebf48a57a2e463a",
+      "attestation": {
+        "algorithm": "ed25519",
+        "keyId": "2d563b45c0c637e374f8316030014dffca46f48991751e0affbef7873caed4cc",
+        "signature": "z+JV5eZ7L42rozgrmBZbVvEJiJ9AuMQFOQWrpuGfDmBBa816LP2wFk3fONouxeI9gpe5oHNgk0OmBxGrm5VhDw=="
+      }
+    },
+    "lock": "757a94ab1a732ee1e3c82f6d9aefae416a69adfef9436a47b87edb978742a77b",
+    "publish": "1d4cc2adb017e06e720a94f75afc3bb46f3c6ccb8a75e85e2de357405982c155",
+    "log": "b104cfcbe69e69b870f43920431a39f1ac81a072b5553b028f4845828279cd7d"
+  },
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAD0LPZFcowep7dg+ksQ7jCWjKLMvAMROz1+W0J9QVfps=\n-----END PUBLIC KEY-----\n",
+  "signature": "NwjiM2F9eQjJSuT1F/3LNqVFy6YJvu35TmQAApDpK6jefKqlF6sFX9TbZnDiZREZj0DZUP+bHDy33QtEk/RgDg=="
+}
