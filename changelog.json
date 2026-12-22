@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check scoped Agent Memory, protected codecs, retention and versioned index delivery.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.71.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Probe managed Sandbox hosts and preview signed offline provisioning with explicit operator flags.",
 					"symbols": [
 						"runDiagnostics",

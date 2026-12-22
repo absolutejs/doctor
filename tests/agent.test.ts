@@ -261,3 +261,35 @@ test("managed Sandbox accepts defaults and rejects invalid isolation, quotas and
     }
   }
 });
+
+test("Memory 0.3 checks both entry points, live protection and versioned delivery", () => {
+  for (const [pkg, v] of [
+    ["agent-memory", "0.3.0"],
+    ["agent/memory", "0.48.0"],
+  ] as const) {
+    const review = (config: string) =>
+      inspect(pkg, "createAgentMemory", config, true, v);
+    const fields =
+      'mode:"live",epoch:"cutover3",store:db,verifyActor:verify,authorize:permit,validateWrite:validate,maxTtlMs:3000,codec:{encode(){},decode(){}}';
+    expect(review("{" + fields + "}").status).not.toBe("fail");
+    const index =
+      'index:{versioned:true,destination:"private",project(){},apply(){},search(){}}';
+    expect(
+      review("{" + fields + ",authorizeAdmin:check," + index + "}").status,
+    ).not.toBe("fail");
+    expect(review("{" + fields + "," + index + "}").status).toBe("fail");
+    for (const bad of [
+      fields.replace("live", "synthetic"),
+      fields.replace("maxTtlMs", "other"),
+      fields.replace("verifyActor", "other"),
+      fields.replace("validateWrite", "other"),
+      fields.replace("encode", "other"),
+      fields.replace("cutover3", "BAD"),
+      fields + ",authorizeAdmin:check," + index.replace("true", "false"),
+    ]) {
+      const result = review("{" + bad + "}");
+      expect(result.status).toBe("fail");
+      expect(result.detail).not.toContain("private");
+    }
+  }
+});

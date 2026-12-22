@@ -611,3 +611,8 @@ Linux x64 KVM. Verify the digest independently. The explicit host action
 uses Doctor's pinned runtime. It skips project repairs and provider execution.
 Check custom roots and images using the Sandbox host API. Ordinary scans
 and generic repairs do not provision runtimes.
+
+Use `absolute-doctor --agent-memory --production` for Memory 0.3 or
+`absolute-doctor --agent --production` for Agent 0.48. Review the migration
+guide before enabling writers. Source checks cannot establish whether an
+external index durably rejects delayed writes after erasure.

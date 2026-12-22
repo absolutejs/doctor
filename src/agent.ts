@@ -129,7 +129,15 @@ export function inspectAgent(
     checkCallback(key, optional);
     if (
       prod &&
-      ((key === "authorize" && api === "createAgentMemory") ||
+      (([
+        "authorize",
+        "verifyActor",
+        "authorizeAdmin",
+        "authorizeShared",
+        "validateWrite",
+        "verifyMigration",
+      ].includes(key) &&
+        api === "createAgentMemory") ||
         key === "verifyGrant") &&
       call.returnLiteral?.(key) === true
     )
@@ -335,6 +343,71 @@ export function inspectAgent(
       case "createAgentMemory":
         store("store", "createMemoryAgentMemoryStore");
         callback("authorize");
+        const modern = version
+          ? Bun.semver.satisfies(
+              version,
+              pkg === agent ? ">=0.48.0" : ">=0.3.0",
+            )
+          : get("mode") !== absent;
+        if (modern) {
+          callback("verifyActor");
+          for (const field of [
+            "authorizeAdmin",
+            "authorizeShared",
+            "verifyMigration",
+          ])
+            callback(field, true);
+          text("epoch");
+          const epoch = get("epoch");
+          if (typeof epoch === "string" && !/^[A-Za-z0-9_-]{8,64}$/.test(epoch))
+            errors.add("Use a fresh 8–64 character request epoch");
+          if (get("requireExpiration") !== absent)
+            errors.add(
+              "Remove requireExpiration and use maxTtlMs with UTC expiry",
+            );
+          const mode = get("mode");
+          if (mode === unknown) pending.add("mode");
+          else if (mode !== "live" && mode !== "synthetic")
+            errors.add("Select live or synthetic memory");
+          if (prod && mode === "synthetic")
+            errors.add("Use live memory in production");
+          limit("maxTtlMs");
+          const live = mode === "live" || prod;
+          if (live) {
+            required("maxTtlMs");
+            const storeFactory = call.factory("store");
+            if (
+              typeof storeFactory === "object" &&
+              storeFactory.name === "createMemoryAgentMemoryStore"
+            )
+              errors.add("Live memory requires durable storage");
+          }
+          callback("validateWrite", !live);
+          if ((live || get("codec") !== absent) && object("codec")) {
+            callback("codec.encode");
+            callback("codec.decode");
+          }
+          if (get("index") !== absent) {
+            callback("authorizeAdmin");
+            if (object("index")) {
+              text("index.destination");
+              if (get("index.versioned") === unknown)
+                pending.add("index.versioned");
+              else if (get("index.versioned") !== true)
+                errors.add(
+                  "Require a versioned index with durable deletion fences",
+                );
+              for (const method of ["project", "apply", "search"])
+                callback("index." + method);
+            }
+          }
+          if (get("verifyMigration") !== absent) callback("authorizeAdmin");
+          break;
+        }
+        if (version && prod)
+          warnings.add(
+            "Migrate Agent Memory with scoped request IDs and reviewed erasure",
+          );
         callback("validateWrite", true);
         limit("maxTtlMs");
         if (get("requireExpiration") === unknown)

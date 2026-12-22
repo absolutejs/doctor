@@ -52,3 +52,13 @@ Doctor 0.70 checks managed backend selection, pinned images and kernels,
 workspace budgets, concurrency and cleanup intervals. Use the standalone
 --agent-sandbox --host probe on each supervisor. Require an actual identity
 probe after provisioning. A dry run does not establish readiness.
+
+### Agent Memory 0.3 and Agent 0.48
+
+Use Doctor 0.71 with --agent-memory --production or --agent --production.
+The scanner checks ownership callbacks, the request epoch, durable mode,
+codec wiring, validation and TTL. Indexed deployments also need a versioned
+destination, projection, delivery and administrative sync permissions.
+No application callbacks execute during these source checks. Verify actual
+ciphertext protection, operator privileges, subject attribution, retention and
+receiver high-water marks separately. Test erasure through the live index.
