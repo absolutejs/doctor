@@ -23,15 +23,15 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-exchange-destinations | 0.4.3 | peers 1 | createAgentExchangeDestinationRegistry() | — |
 | agent-exchange-discovery | 0.1.5 | peers 1 | discoverVerificationService(), verificationServiceOrigin() | — |
 | agent-exchange-email | 0.7.3 | peers 1 | createEmailVerificationCodeSource() | — |
-| agent-exchange-google | 0.2.2 | manifest | GOOGLE_GMAIL_OAUTH_PROVIDER | — |
+| agent-exchange-google | 0.2.3 | manifest | GOOGLE_GMAIL_OAUTH_PROVIDER | — |
 | agent-exchange-http-destination | 0.3.4 | manifest | createAgentExchangeHttpDestination() | — |
 | agent-exchange-local | 0.3.1 | peers 2 | createLocalCodeRecipient() | — |
 | agent-exchange-mandate-stores | 0.3.1 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
 | agent-exchange-mandate-webcrypto | 0.3.3 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
-| agent-exchange-microsoft | 0.2.2 | manifest | createMicrosoftGraphOAuthProvider() | — |
+| agent-exchange-microsoft | 0.2.3 | manifest | createMicrosoftGraphOAuthProvider() | — |
 | agent-exchange-oauth | 0.4.4 | peers 1 | createHardenedOAuthAuthorizationClient(), redeemOAuthGrant() | — |
 | agent-exchange-oauth-stores | 0.2.3 | peers 1 | createPostgresOAuthAuthorizationSessionStore(), createRedisOAuthAuthorizationSessionStore(), createWebCryptoOAuthSessionSealer() | — |
-| agent-exchange-oauth-webcrypto | 0.2.5 | peers 1 | createWebCryptoDpopProofSigner() | — |
+| agent-exchange-oauth-webcrypto | 0.2.6 | peers 1 | createWebCryptoDpopProofSigner() | — |
 | agent-exchange-permissions | 0.3.3 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
 | agent-exchange-postgres | 0.4.0 | peers 2 | createPostgresAgentExchangeStores(), createPostgresExchangeOperations(), createWebCryptoExchangeCodec() | — |
 | agent-exchange-provider-conformance | 0.4.4 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |

@@ -411,8 +411,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange-google",
-    "version": "0.2.2",
-    "integrity": "sha512-LZ1um1GVk3wPLFqI7yKGHd6jhrALVUGi2MI9DNle6xP0cyLlnPO4zDs8Xxyy8Y6gs6YE4BYOF0iZTLmK0ztjKg==",
+    "version": "0.2.3",
+    "integrity": "sha512-cwOd4MbpNuNR9tP1pDpyldL/4cHWytvOwwBxrfLmAMQ+M+5+9zOXnLzJh3zEWK4BVmglPU83BRnQZ9PkfAzKhA==",
     "category": "agents",
     "contract": 2,
     "bun": false,
@@ -503,8 +503,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange-microsoft",
-    "version": "0.2.2",
-    "integrity": "sha512-s6SAOJKhPJ+rgZ/BKragQmQzY+yPoMriQ6Q7uNYQNNlzMU08UxOe9QcVO+pAJ5gXBa5idYtI9BUfAANkVdsn7A==",
+    "version": "0.2.3",
+    "integrity": "sha512-cwXmCB+GI8xBKRMxe+h13xvGqA/7ECOD5tPxMgrRx/BBWE6fMwTTcZk4d/YHPesyc7Y+F3VDFoy7bH6SGmoMyw==",
     "category": "agents",
     "contract": 2,
     "bun": false,
@@ -560,8 +560,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange-oauth-webcrypto",
-    "version": "0.2.5",
-    "integrity": "sha512-NBv60wtwn/ELR4nr87RWr8XxYWQTU6d7llKfqjUUHL56L3+WacSuzUTprxGyUY9J3XcQZkxss6L8LxIVUL7zdw==",
+    "version": "0.2.6",
+    "integrity": "sha512-WMqSBxMgFDaunlklwuk8xTOzfjE2gGxHIQRMPk7N1xDxgHK9LqJCrnuoFT6kYEbAUHeldsQfKdCakXuhbOc9Uw==",
     "category": "security",
     "contract": 2,
     "bun": false,
