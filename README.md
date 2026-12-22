@@ -581,3 +581,7 @@ Run `absolute-doctor --commerce --evidence fulfillment.json` to review a recent 
 ### Managed PDF checks in 0.61
 
 Doctor checks literal `createOCRGateway` configurations for tenant, page or whole-PDF mode, explicit limits, protected output callbacks, retention acceptance and multimodal pricing. It checks extraction grants and flags legacy local-trust omissions and retired OCR defaults in Documents and RAG. Dynamic values need host verification. Doctor does not open documents, test storage security or contact a model. Run the bounded PDF fixture on each Linux worker image before enabling paid work.
+
+### Transcription in 0.62
+
+Run Doctor on the recording worker and Voice host. It checks visible duration terms, direct HTTPS receipt acceptance, protected storage methods, upload and turn limits, grant hashes and retired transcription settings. The buffered Voice adapter needs a turn gateway and authorize callback. Direct RAG transcribers need separate host admission. Verify runtime wiring, decoder installation and actual account pricing independently. Doctor processes source without playing or uploading recordings.

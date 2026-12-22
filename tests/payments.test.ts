@@ -503,3 +503,35 @@ test("managed OCR requires explicit limits, separate terms and a protected store
     ).status,
   ).toBe("ok");
 });
+test("transcription uses exact duration terms, credentials only in Gateway and per-turn admission", () => {
+  const config =
+    '{tenant:"t",mode:"turn",client:{transaction(){},query(){}},apiKey:"fixture",project:"p",organization:"o",budgetRounding:"ceil-per-attempt",maxSeconds:60,maxFileBytes:1024,maxOutputBytes:1024,outputs:{load(){},save(){}},receipt:"accept-direct-https",price:{version:"v",termsId:"s",approvedBy:"ops",project:"p",organization:"o",model:"gpt-transcribe",billing:"ceil-seconds-per-file",microsPerMinute:123,currency:"USD",validFrom:1,expiresAt:4102444800000}}';
+  const review = (s: string) =>
+    scan("ai-gateway", "createTranscriptionGateway", s, false, "0.5.0").status;
+  expect(review(config)).toBe("ok");
+  for (const key of [
+    "maxSeconds:60",
+    "save",
+    "gpt-transcribe",
+    "microsPerMinute",
+    "accept-direct-https",
+  ])
+    expect(review(config.replace(key, "bad"))).toBe("fail");
+  expect(
+    scan("voice-openai-whisper", "openaiWhisper", '{apiKey:"secret"}').status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "voice-openai-whisper",
+      "openaiWhisper",
+      '{gateway:{mode:"turn",transcribe(){}},authorize(){}}',
+      false,
+      "0.2.0",
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan("voice-openai", "openai", '{inputTranscriptionModel:"whisper-1"}')
+      .status,
+  ).toBe("fail");
+  expect(scan("rag", "createRAGMediaFileExtractor", "{}").status).toBe("fail");
+});

@@ -21,10 +21,13 @@ const checkoutTools = [
   "createBillingManagementTool",
 ];
 const sources: [string, string[]][] = [
+  ["voice-openai", ["openai"]],
+  ["voice-openai-whisper", ["openaiWhisper"]],
   [
     "documents",
     [
       "createImageOCRExtractor",
+      "createMediaFileExtractor",
       "createPDFOCRExtractor",
       "createPagedPDFExtractor",
     ],
@@ -33,6 +36,11 @@ const sources: [string, string[]][] = [
     "rag",
     [
       "createRAGImageOCRExtractor",
+      "createManagedRAGMediaExtractor",
+      "createRAGMediaFileExtractor",
+      "openaiTranscriber",
+      "openaiCompatibleTranscriber",
+      "ollamaTranscriber",
       "createRAGPDFOCRExtractor",
       "createRAGPagedPDFExtractor",
       "createManagedRAGPDFExtractor",
@@ -49,6 +57,7 @@ const sources: [string, string[]][] = [
       "createAIGateway",
       "createEmbeddingGateway",
       "createRerankGateway",
+      "createTranscriptionGateway",
       "createOCRGateway",
     ],
   ],
@@ -176,6 +185,7 @@ const methods = new Map<string, Record<string, number>>([
   ["createEmbeddingGateway", { run: 0 }],
   ["createRerankGateway", { run: 0 }],
   ["createOCRGateway", { extract: 0 }],
+  ["createTranscriptionGateway", { transcribe: 0 }],
   [
     "createInvoiceLedger",
     {
@@ -976,6 +986,61 @@ export function inspectPayments(
         "Upgrade the adapter to " + minimum + " or later for this operation",
       );
   }
+  if (call.from === "@absolutejs/voice-openai") {
+    const m = get("inputTranscriptionModel");
+    if (m === unknown) pending.add("inputTranscriptionModel");
+    else if (m !== absent && m !== null && m !== "gpt-transcribe")
+      errors.add("Use gpt-transcribe or disable input transcription");
+    if (version && Bun.semver.satisfies(version, "<0.2.0"))
+      warnings.add("Migrate the legacy transcription default");
+    return finish();
+  }
+  if (
+    call.name === "openaiWhisper" ||
+    call.name === "createManagedRAGMediaExtractor"
+  ) {
+    const live = call.name === "openaiWhisper";
+    if (version && Bun.semver.satisfies(version, live ? "<0.2.0" : "<0.36.0"))
+      errors.add("Upgrade for managed transcription");
+    storeMethods("gateway", ["transcribe"]);
+    callback("authorize");
+    const mode = get("gateway.mode");
+    if (mode === unknown) pending.add("gateway.mode");
+    else if (mode !== (live ? "turn" : "upload"))
+      errors.add("Wrong transcription gateway mode");
+    if (live) {
+      for (const k of [
+        "apiKey",
+        "model",
+        "baseUrl",
+        "fetch",
+        "responseFormat",
+        "language",
+        "temperature",
+        "prompt",
+      ])
+        if (get(k) !== absent && get(k) !== unknown)
+          errors.add("Remove legacy " + k);
+      const bytes = get("maxBufferedBytes");
+      if (bytes !== absent) {
+        number("maxBufferedBytes", 2);
+        if (typeof bytes === "number" && bytes > 1920000)
+          errors.add("Turn exceeds 60 seconds");
+      }
+    }
+    return finish();
+  }
+  if (call.name.endsWith("Transcriber")) {
+    const m = get("defaultModel");
+    if (call.name === "openaiTranscriber") {
+      if (m === unknown) pending.add("defaultModel");
+      else if (m !== absent && m !== "gpt-transcribe")
+        errors.add("Use gpt-transcribe JSON");
+    } else text("defaultModel");
+    if (prod)
+      warnings.add("Direct transcription requires host Billing and recovery");
+    return finish();
+  }
   if (
     call.from === "@absolutejs/documents" ||
     call.from === "@absolutejs/rag"
@@ -990,10 +1055,10 @@ export function inspectPayments(
       if (value === unknown) pending.add("trust");
       else if (value !== "local")
         errors.add(
-          "Declare local trust only for local OCR or migrate to the durable gateway",
+          "Declare local trust only for local extraction or migrate to the durable gateway",
         );
       if (prod)
-        warnings.add("Confirm this OCR extractor only runs trusted local work");
+        warnings.add("Confirm this extractor only runs trusted local work");
     } else {
       text("defaultModel");
       const model = get("defaultModel");
@@ -1007,6 +1072,9 @@ export function inspectPayments(
     return finish();
   }
   if (call.from === "@absolutejs/ai-gateway") {
+    const speech = call.name === "createTranscriptionGateway";
+    if (speech && version && Bun.semver.satisfies(version, "<0.5.0"))
+      errors.add("Upgrade AI Gateway to 0.5 for transcription");
     const ocr = call.name === "createOCRGateway";
     if (ocr && version && Bun.semver.satisfies(version, "<0.4.0"))
       errors.add("Upgrade AI Gateway to 0.4 for managed PDFs");
@@ -1021,10 +1089,21 @@ export function inspectPayments(
       if (v === unknown) pending.add(key);
       else if (v !== expected) errors.add("Unsupported or missing " + key);
     };
-    if (call.method === "run" || (ocr && call.method === "extract")) {
+    if (
+      (speech && call.method === "transcribe") ||
+      call.method === "run" ||
+      (ocr && call.method === "extract")
+    ) {
       for (const k of ["scope", "period", "authorizationId", "runId"]) text(k);
       for (const k of ["maxMicros", "maxRequests", "expiresAt"]) number(k);
-      if (!embedding && !rerank) {
+      if (speech) {
+        text("sha256");
+        const hash = get("sha256");
+        if (typeof hash === "string" && !/^[a-f0-9]{64}$/.test(hash))
+          errors.add("Invalid audio digest");
+        return finish();
+      }
+      if (!embedding && !rerank && !speech) {
         number("maxOutputTokens", 16);
         const max = get("maxOutputTokens");
         if (typeof max === "number" && max > 128000)
@@ -1056,7 +1135,26 @@ export function inspectPayments(
         }
         storeMethods("outputs", ["load", "save"]);
       }
-      if (rerank) {
+      if (speech) {
+        text("tenant");
+        const mode = get("mode");
+        if (mode === unknown) pending.add("mode");
+        else if (mode !== "upload" && mode !== "turn")
+          errors.add("Select upload or turn");
+        for (const [key, max] of [
+          ["maxSeconds", mode === "turn" ? 60 : 600],
+          ["maxFileBytes", 33554432],
+          ["maxOutputBytes", 4194304],
+        ] as const) {
+          number(key);
+          const v = get(key);
+          if (typeof v === "number" && v > max) errors.add("Exceeded " + key);
+        }
+        storeMethods("outputs", ["load", "save"]);
+        exact("price.model", "gpt-transcribe");
+        exact("price.billing", "ceil-seconds-per-file");
+        exact("receipt", "accept-direct-https");
+      } else if (rerank) {
         exact("price.model", "rerank-2");
         exact("price.billing", "flat-voyage-rerank");
         exact("receipt", "accept-direct-https");
@@ -1103,9 +1201,11 @@ export function inspectPayments(
         }
         exact("price.currency", "USD");
         number("price.expiresAt");
-        number("price.inputMicrosPerMillion");
+        number(
+          speech ? "price.microsPerMinute" : "price.inputMicrosPerMillion",
+        );
         number("price.validFrom", 0);
-        if (!embedding && !rerank) {
+        if (!embedding && !rerank && !speech) {
           exact("price.model", "gpt-5.4-mini-2026-03-17");
           exact("price.tier", "default");
           exact("price.billing", ocr ? "flat-multimodal" : "flat-text-only");
@@ -1131,13 +1231,15 @@ export function inspectPayments(
       }
       if (prod)
         warnings.add(
-          ocr
-            ? "Verify protected output storage, Poppler, separate page and PDF budgets and reviewed recovery"
-            : rerank
-              ? "Verify the Voyage key belongs to the approved account and use audited review for missing direct receipts. Local evidence cannot be retrieved from Voyage."
-              : embedding
-                ? "Require a trusted direct receipt, immutable prices, a durable review workflow and RAG 0.33.1 or newer for retrieval"
-                : "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
+          speech
+            ? "Confirm protected storage, duration evidence, host price terms and reviewed recovery"
+            : ocr
+              ? "Verify protected output storage, Poppler, separate page and PDF budgets and reviewed recovery"
+              : rerank
+                ? "Verify the Voyage key belongs to the approved account and use audited review for missing direct receipts. Local evidence cannot be retrieved from Voyage."
+                : embedding
+                  ? "Require a trusted direct receipt, immutable prices, a durable review workflow and RAG 0.33.1 or newer for retrieval"
+                  : "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
         );
     }
     return finish();
