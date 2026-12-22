@@ -22,8 +22,35 @@ const checkoutTools = [
 ];
 const sources: [string, string[]][] = [
   [
+    "documents",
+    [
+      "createImageOCRExtractor",
+      "createPDFOCRExtractor",
+      "createPagedPDFExtractor",
+    ],
+  ],
+  [
+    "rag",
+    [
+      "createRAGImageOCRExtractor",
+      "createRAGPDFOCRExtractor",
+      "createRAGPagedPDFExtractor",
+      "createManagedRAGPDFExtractor",
+      "anthropicOCR",
+      "geminiOCR",
+      "openaiOCR",
+      "openaiCompatibleOCR",
+      "ollamaOCR",
+    ],
+  ],
+  [
     "ai-gateway",
-    ["createAIGateway", "createEmbeddingGateway", "createRerankGateway"],
+    [
+      "createAIGateway",
+      "createEmbeddingGateway",
+      "createRerankGateway",
+      "createOCRGateway",
+    ],
   ],
   ["billing", ["createPlan", "computeInvoice"]],
   [
@@ -148,6 +175,7 @@ const methods = new Map<string, Record<string, number>>([
   ["createAIGateway", { run: 0 }],
   ["createEmbeddingGateway", { run: 0 }],
   ["createRerankGateway", { run: 0 }],
+  ["createOCRGateway", { extract: 0 }],
   [
     "createInvoiceLedger",
     {
@@ -948,7 +976,40 @@ export function inspectPayments(
         "Upgrade the adapter to " + minimum + " or later for this operation",
       );
   }
+  if (
+    call.from === "@absolutejs/documents" ||
+    call.from === "@absolutejs/rag"
+  ) {
+    if (call.name === "createManagedRAGPDFExtractor") {
+      if (version && Bun.semver.satisfies(version, "<0.35.0"))
+        errors.add("Upgrade RAG to 0.35 for managed PDFs");
+      storeMethods("gateway", ["extract"]);
+      callback("authorize");
+    } else if (call.name.endsWith("Extractor")) {
+      const value = get("trust");
+      if (value === unknown) pending.add("trust");
+      else if (value !== "local")
+        errors.add(
+          "Declare local trust only for local OCR or migrate to the durable gateway",
+        );
+      if (prod)
+        warnings.add("Confirm this OCR extractor only runs trusted local work");
+    } else {
+      text("defaultModel");
+      const model = get("defaultModel");
+      if (
+        typeof model === "string" &&
+        /latest|^gemini-2\.|^claude-3/i.test(model)
+      )
+        errors.add("Replace retired or redirected OCR model");
+      if (prod) warnings.add("Direct OCR has no managed Gateway protection");
+    }
+    return finish();
+  }
   if (call.from === "@absolutejs/ai-gateway") {
+    const ocr = call.name === "createOCRGateway";
+    if (ocr && version && Bun.semver.satisfies(version, "<0.4.0"))
+      errors.add("Upgrade AI Gateway to 0.4 for managed PDFs");
     const embedding = call.name === "createEmbeddingGateway";
     const rerank = call.name === "createRerankGateway";
     if (rerank && version && Bun.semver.satisfies(version, "<0.3.0"))
@@ -960,7 +1021,7 @@ export function inspectPayments(
       if (v === unknown) pending.add(key);
       else if (v !== expected) errors.add("Unsupported or missing " + key);
     };
-    if (call.method === "run") {
+    if (call.method === "run" || (ocr && call.method === "extract")) {
       for (const k of ["scope", "period", "authorizationId", "runId"]) text(k);
       for (const k of ["maxMicros", "maxRequests", "expiresAt"]) number(k);
       if (!embedding && !rerank) {
@@ -969,6 +1030,7 @@ export function inspectPayments(
         if (typeof max === "number" && max > 128000)
           errors.add("Output cap exceeds the pinned model limit");
       }
+      if (ocr) return finish();
       const work = call.argumentCallback?.(1);
       if (work === unknown) pending.add("work");
       else if (work !== true) errors.add("Provide a run callback");
@@ -977,6 +1039,23 @@ export function inspectPayments(
       for (const k of ["project", "organization", "apiKey"]) text(k);
       if (prod && typeof get("apiKey") === "string")
         errors.add("Keep the provider credential outside source");
+      if (ocr) {
+        text("tenant");
+        const mode = get("mode");
+        if (mode === unknown) pending.add("mode");
+        else if (mode !== "page" && mode !== "whole-pdf")
+          errors.add("Select page or whole-pdf");
+        for (const key of ["maxFileBytes", "maxPages", "maxOutputBytes"]) {
+          number(key);
+          const value = get(key);
+          if (
+            typeof value === "number" &&
+            value > (key === "maxPages" ? 1000 : 16777216)
+          )
+            errors.add("Exceeded " + key);
+        }
+        storeMethods("outputs", ["load", "save"]);
+      }
       if (rerank) {
         exact("price.model", "rerank-2");
         exact("price.billing", "flat-voyage-rerank");
@@ -1029,7 +1108,7 @@ export function inspectPayments(
         if (!embedding && !rerank) {
           exact("price.model", "gpt-5.4-mini-2026-03-17");
           exact("price.tier", "default");
-          exact("price.billing", "flat-text-only");
+          exact("price.billing", ocr ? "flat-multimodal" : "flat-text-only");
           number("price.outputMicrosPerMillion");
           number("price.cachedMicrosPerMillion", 0);
         }
@@ -1052,11 +1131,13 @@ export function inspectPayments(
       }
       if (prod)
         warnings.add(
-          rerank
-            ? "Verify the Voyage key belongs to the approved account and use audited review for missing direct receipts. Local evidence cannot be retrieved from Voyage."
-            : embedding
-              ? "Require a trusted direct receipt, immutable prices, a durable review workflow and RAG 0.33.1 or newer for retrieval"
-              : "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
+          ocr
+            ? "Verify protected output storage, Poppler, separate page and PDF budgets and reviewed recovery"
+            : rerank
+              ? "Verify the Voyage key belongs to the approved account and use audited review for missing direct receipts. Local evidence cannot be retrieved from Voyage."
+              : embedding
+                ? "Require a trusted direct receipt, immutable prices, a durable review workflow and RAG 0.33.1 or newer for retrieval"
+                : "Verify provider storage acceptance, immutable account pricing and PostgreSQL recovery before enabling paid text",
         );
     }
     return finish();

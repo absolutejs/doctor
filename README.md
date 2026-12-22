@@ -577,3 +577,7 @@ Doctor 0.38 checks [discounts](docs/discount-review.md), stacked codes and paid 
 Doctor 0.37 checks [inventory reservations](docs/inventory-review.md) for counted variants. Checkout evidence reports paid orders waiting for stock.
 
 Run `absolute-doctor --commerce --evidence fulfillment.json` to review a recent [fulfillment audit](docs/fulfillment-review.md). Doctor 0.36 also checks CustomCat, Dubow, EasyPost and procurement recovery.
+
+### Managed PDF checks in 0.61
+
+Doctor checks literal `createOCRGateway` configurations for tenant, page or whole-PDF mode, explicit limits, protected output callbacks, retention acceptance and multimodal pricing. It checks extraction grants and flags legacy local-trust omissions and retired OCR defaults in Documents and RAG. Dynamic values need host verification. Doctor does not open documents, test storage security or contact a model. Run the bounded PDF fixture on each Linux worker image before enabling paid work.

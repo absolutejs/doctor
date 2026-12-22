@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed PDF budgets, storage, grants and local OCR configuration."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.61.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voyage rerank-2 receipt opt-in, pricing, candidate limits and RAG spend scopes."
 				}
 			],

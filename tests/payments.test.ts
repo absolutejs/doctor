@@ -479,3 +479,27 @@ test("Voyage needs a bounded approved direct receipt and correct gateway version
   ] as const)
     expect(check(config.replace(a, b))).toBe("fail");
 });
+
+test("managed OCR requires explicit limits, separate terms and a protected store", () => {
+  const config = `{tenant:"t",mode:"page",maxPages:20,maxFileBytes:10000,maxOutputBytes:50000,outputs:{load(){},save(){}},project:"proj",organization:"org",apiKey:process.env.KEY,storage:"accept-openai-retention",zeroDataRetention:false,budgetRounding:"ceil-per-attempt",client:{transaction(){},query(){}},price:{version:"1",project:"proj",organization:"org",termsId:"terms",approvedBy:"ops",model:"gpt-5.4-mini-2026-03-17",tier:"default",billing:"flat-multimodal",currency:"USD",validFrom:0,expiresAt:4102444800000,cachedMicrosPerMillion:1,inputMicrosPerMillion:2,outputMicrosPerMillion:3}}`;
+  const review = (s: string) =>
+    scan("ai-gateway", "createOCRGateway", s, true, "0.4.0").status;
+  expect(review(config)).toBe("warn");
+  for (const k of ["maxPages:20", "flat-multimodal", "load", "page"])
+    expect(review(config.replace(k, "invalid"))).toBe("fail");
+  expect(scan("documents", "createPagedPDFExtractor", "{}").status).toBe(
+    "fail",
+  );
+  expect(
+    scan("rag", "geminiOCR", '{defaultModel:"gemini-2.5-flash"}').status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "rag",
+      "createManagedRAGPDFExtractor",
+      "{gateway:{extract(){}},authorize(){}}",
+      false,
+      "0.35.0",
+    ).status,
+  ).toBe("ok");
+});
