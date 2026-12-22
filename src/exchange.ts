@@ -18,7 +18,21 @@ const core = [
   "createAgentExchangeReceiver",
   "createAgentExchangeStandingMandateAuthority",
 ];
+const messaging = "@absolutejs/secure-messaging";
 const rules = new Map<string, string[]>([
+  [messaging, ["createSecureMessagingClient"]],
+  [messaging + "/health", ["createSecureMessagingHealthChecks"]],
+  [messaging + "-postgres", ["createPostgresSecureMessagingStore"]],
+  [messaging + "-postgres/ledger", ["createPostgresMessagingLedger"]],
+  [messaging + "-redis", ["createRedisSecureMessagingStore"]],
+  [messaging + "-federation-delivery", ["createFederatedDeliveryService"]],
+  [
+    messaging + "-store-conformance",
+    [
+      "runSecureMessagingStoreConformance",
+      "runSecureMessagingDurabilityUncertaintyConformance",
+    ],
+  ],
   [base, core],
   ["@absolutejs/agent/exchange", core],
   [base + "-broker", ["createTokenConfinedBroker"]],
@@ -210,7 +224,13 @@ export function inspectExchange(
   version?: string,
 ): Check | undefined {
   if (call.method || !rules.get(call.from)?.includes(call.name)) return;
-  const review = factoryReview(call, loc, pkg, production, "exchange");
+  const review = factoryReview(
+    call,
+    loc,
+    pkg,
+    production,
+    pkg.startsWith(messaging) ? "messaging" : "exchange",
+  );
   if (call.from === base + "-a2a") reviewProtocol(call, review, version);
   const {
     api,
@@ -526,7 +546,115 @@ export function inspectExchange(
       }
     }
   }
+  function insist(key: string) {
+    const value = get(key);
+    if (value === unknown) pending.add(key);
+    else if (value !== true) invalid(key);
+  }
   switch (api) {
+    case "createSecureMessagingClient":
+      if (!since("0.8.0"))
+        errors.add(
+          "Migrate to Secure Messaging 0.8 and review pending frames offline",
+        );
+      if (object("deliveryGuard")) {
+        text("deliveryGuard.tenantId");
+        callback("deliveryGuard.authorize");
+        callback("deliveryGuard.review");
+      }
+      if (object("delivery")) {
+        insist("delivery.durableDeduplication");
+        for (const key of ["send", "receive", "acknowledge"])
+          callback("delivery." + key);
+      }
+      adapter("store", "getDispatch", "changeDispatch", "commit", "listOutbox");
+      adapter("membershipPolicy", "authorize", "reviewInvitation");
+      required("deviceCredential");
+      required("keyPackageDirectory");
+      required("policy");
+      break;
+    case "createSecureMessagingHealthChecks":
+      limit("windowMs");
+      limit("failAfter");
+      limit("graceMs", 0);
+      limit("outboxStaleAfterMs");
+      if (get("store") !== absent)
+        adapter("store", "listOutbox", "getDispatch");
+      break;
+    case "runSecureMessagingStoreConformance":
+      callback("createStore");
+      break;
+    case "runSecureMessagingDurabilityUncertaintyConformance":
+      callback("commitWithLostAcknowledgement");
+      callback("resolveAuthoritativeStore");
+      break;
+    case "createPostgresMessagingLedger":
+      text("tenantId");
+      text("deviceId");
+      adapter("runner", "transaction");
+      adapter("codec", "seal", "open");
+      break;
+    case "createRedisSecureMessagingStore":
+    case "createPostgresSecureMessagingStore": {
+      const redis = api === "createRedisSecureMessagingStore";
+      if (!since(redis ? "0.6.0" : "0.4.0"))
+        errors.add("Upgrade the store for atomic dispatch review");
+      text("tenantId");
+      text("deviceId");
+      required("client");
+      limit("maximumStateBytes");
+      limit("maximumOutboxBytes");
+      limit(redis ? "commandTimeoutMs" : "statementTimeoutMs");
+      if (redis) {
+        if (object("durability")) {
+          const mode = get("durability.mode");
+          if (mode === unknown) pending.add("durability.mode");
+          else if (mode === "memory") {
+            if (prod)
+              errors.add("Use persistent Redis for production deliveries");
+          } else if (mode === "replicated" || mode === "aof") {
+            required("durability.timeoutMilliseconds");
+            limit("durability.timeoutMilliseconds");
+            const key =
+              mode === "aof"
+                ? "durability.replicaFsyncs"
+                : "durability.replicas";
+            required(key);
+            limit(key, mode === "aof" ? 0 : 1);
+            if (prod && mode === "replicated")
+              warnings.add("Verify persistence across Redis restarts");
+          } else invalid("durability.mode");
+        }
+      } else {
+        const mode = get("durability");
+        if (mode === unknown) pending.add("durability");
+        else if (mode !== "local-wal" && mode !== "synchronous-replica")
+          invalid("durability");
+      }
+      break;
+    }
+    case "createFederatedDeliveryService":
+      if (!since("0.1.0"))
+        errors.add("Upgrade Federation Delivery for exact retries");
+      if (object("journal")) {
+        insist("journal.durable");
+        text("journal.tenantId");
+        text("journal.deviceId");
+        callback("journal.loadOrCreate");
+      }
+      if (object("transport")) {
+        insist("transport.durableDeduplication");
+        callback("transport.send");
+      }
+      text("localDomain");
+      required("directory");
+      required("replayStore");
+      required("limits");
+      required("signatureProvider");
+      required("maximumMessagesPerReceive");
+      limit("maximumMessagesPerReceive");
+      break;
+
     case "approveAgentExchangeWithPasskey":
       callback("begin");
       callback("verify");
@@ -791,6 +919,14 @@ export function inspectExchange(
     case "createAgentExchangeSecureMessagingTransport": {
       const handler = api.endsWith("Handler");
       if (since("0.3.0")) {
+        if (handler && since("0.4.0")) {
+          callback("authorize");
+          if (object("ledger")) {
+            insist("ledger.durable");
+            insist("ledger.protected");
+            callback("ledger.execute");
+          }
+        }
         if (handler) callback("authorizeReceipt");
         if (prod && get("synthetic") === true)
           errors.add("Use protected messaging receipts in production");

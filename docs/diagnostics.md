@@ -72,6 +72,7 @@ separately because those packages handle their own host checks.
 - **Wallet, Agent, Billing, MCP, Commerce, NMI, Stripe and Square** have a [payment review](payments-review.md).
 - **MCP, A2A, WebMCP and Agents MCP** have a [protocol and authorization review](protocol-review.md).
 - **Agency, Execution, Agent Trust, Discovery and Conformance** share an [authorization and certification review](control-review.md).
+- **Secure Messaging** has a [dispatch and recovery checklist](messaging-review.md).
 - **Agent Exchange** has a [permissions, OAuth, delivery and conformance review](exchange-review.md).
 - **Agent** has a [stack, execution and tool review](agent-review.md).
 - **AI** has a [provider and request review](ai-review.md).

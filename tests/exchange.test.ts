@@ -12,7 +12,9 @@ function scan(
   prod = true,
   version?: string,
 ) {
-  const from = "@absolutejs/agent-exchange" + (suffix ? "-" + suffix : "");
+  const from = suffix.startsWith("@")
+    ? suffix
+    : "@absolutejs/agent-exchange" + (suffix ? "-" + suffix : "");
   const pkg = from.split("/").slice(0, 2).join("/");
   const checks: ReturnType<typeof inspectExchange>[] = [];
   const code =
@@ -355,4 +357,48 @@ test("checks PostgreSQL operations and key configuration without loading authori
   expect(run("{tenantId:'secret-sentinel'}").detail).not.toContain(
     "secret-sentinel",
   );
+});
+
+test("messaging distinguishes dynamic guards, missing grants and unsafe storage", () => {
+  const root = "@absolutejs/secure-messaging";
+  const check = (suffix: string, api: string, args: string) =>
+    scan(root + suffix, api, args, true, "0.8.0");
+  expect(check("", "createSecureMessagingClient", "settings").status).toBe(
+    "skip",
+  );
+  const client = check(
+    "",
+    "createSecureMessagingClient",
+    "{delivery:{durableDeduplication:false}}",
+  );
+  expect(client.status).toBe("fail");
+  expect(client.detail).toContain("deliveryGuard");
+  expect(client.detail).toContain("durableDeduplication");
+  expect(
+    check(
+      "-postgres/ledger",
+      "createPostgresMessagingLedger",
+      "{tenantId:'t',deviceId:'d',runner:{transaction(){}},codec:{open(){},seal(){}}}",
+    ).status,
+  ).toBe("ok");
+  expect(
+    check(
+      "-redis",
+      "createRedisSecureMessagingStore",
+      "{tenantId:'t',deviceId:'d',client:db,durability:{mode:'memory'}}",
+    ).status,
+  ).toBe("fail");
+  expect(
+    check("-federation-delivery", "createFederatedDeliveryService", "{}")
+      .detail,
+  ).toContain("journal");
+  expect(
+    scan(
+      "secure-messaging",
+      "createAgentExchangeSecureMessagingHandler",
+      "{}",
+      true,
+      "0.4.0",
+    ).detail,
+  ).toContain("ledger");
 });
