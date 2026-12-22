@@ -616,3 +616,5 @@ Use `absolute-doctor --agent-memory --production` for Memory 0.3 or
 `absolute-doctor --agent --production` for Agent 0.48. Review the migration
 guide before enabling writers. Source checks cannot establish whether an
 external index durably rejects delayed writes after erasure.
+
+Doctor 0.72 checks Inbox 0.5 and Agent 0.49 delivery configuration. See the [Agent review guide](docs/agent-review.md) for offline migration requirements.

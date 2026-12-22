@@ -1,6 +1,6 @@
 # Agent diagnostics
 
-Use standalone Doctor 0.68 or a framework CLI with that engine. Select the package your app imports directly. The Agent selector covers the root and its runtime, memory, control, inbox, sandbox, MCP and A2A subpaths. Use the corresponding direct selectors for standalone packages. Run `absolute doctor --all --production` for a mixed app. The standalone CLI accepts the same flags.
+Use standalone Doctor 0.72 or a framework CLI with that engine. Select the package your app imports directly. The Agent selector covers the root and its runtime, memory, control, inbox, sandbox, MCP and A2A subpaths. Use the corresponding direct selectors for standalone packages. Run `absolute doctor --all --production` for a mixed app. The standalone CLI accepts the same flags.
 
 | Selection | What Doctor checks |
 | --- | --- |
@@ -10,7 +10,7 @@ Use standalone Doctor 0.68 or a framework CLI with that engine. Select the packa
 | `--agent-memory` | Authorization, validation hooks, storage and retention. A maximum TTL still allows writes without expiration unless expiration is required. |
 | `--agent-sandbox` | Trusted grant and run scope, live revocation, spend and projection callbacks, recovery storage, registered adapters and Linux limits. |
 | `--agent-control` | Operator authorization and scoped mutation callbacks for control, console and playground. |
-| `--agent-inbox` | Event verifiers, storage and payload size. |
+| `--agent-inbox` | Inbox 0.5 scope, durable storage, codec, verifier registry, body cap, Runtime handoff and review callbacks. |
 | `--mcp` | Caller authorization, endpoint details, tool registry handlers and schemas, Agency and commerce wiring, task ownership and storage. |
 | `--a2a` | Task store, sender, authorization, JSONRPC 1.0 interface and advertised push or extended card support. |
 
@@ -32,7 +32,7 @@ Run `absolute doctor --agent --evidence agent.json` within one minute. Missing o
 
 Run `bun tests/agent-consumer.mjs` after building Doctor. The fixture installs the packaged CLI and published dependencies, exercises direct and umbrella imports, and generates readiness snapshots using real Agent components. Set `ABSOLUTE_SPEC` to test the framework CLI.
 
-### Runtime and operator recovery in Doctor 0.68
+### Runtime and operator recovery in Doctor 0.72
 
 Run `absolute-doctor --agent-runtime --agent-control --execution --production` or select `--agent` for facade imports. Runtime 0.4 requires driverSpend and a durable submit, lookup and cancel executor. Agent Control 0.8 requires authorizeMutation on all live handlers. Read-only simulations need no write grant. Execution 0.17 requires authorizeDispatch on workers, queue handlers and compensation. Upgrade Agent to 0.45 for these contracts.
 
@@ -67,3 +67,7 @@ For existing PostgreSQL journals use Agent 0.48.1 or later. Version 0.48.0
 reused a migration ID. The corrected runner validates known prior checksums
 and records the v3 schema separately. Never rewrite a checksum to force an
 upgrade. Complete the reviewed offline import before opening traffic.
+
+## Inbox 0.5 and Agent 0.49
+
+Run `absolute-doctor --agent-inbox --production` or `--agent` for the umbrella dependency. Supply verified actor scope, live permissions, protected storage and a Runtime bridge or independent completion evidence. Review uncertain claims using independent host evidence. Static checks cannot establish the truth of a callback or confirm a database cutover. Stop existing workers, verify the old journal, quarantine historical event IDs offline and test expiry sweeps before resuming.

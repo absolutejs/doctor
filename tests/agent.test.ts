@@ -293,3 +293,48 @@ test("Memory 0.3 checks both entry points, live protection and versioned deliver
     }
   }
 });
+
+test("Inbox 0.5 validates both entry points while preserving legacy diagnostics", () => {
+  for (const [pkg, v] of [
+    ["agent-inbox", "0.5.0"],
+    ["agent/inbox", "0.49.0"],
+  ] as const) {
+    const review = (fields: string) =>
+      inspect(pkg, "createAgentInbox", "{" + fields + "}", true, v);
+    const fields =
+      'mode:"live",actor:{tenantId:"private",agentId:"a",userId:"u"},verifyActor:verify,authorize:allow,verifyReview:review,verifyCompletion:confirm,store:db,verifiers:{},codec:{encode(){},decode(){}}';
+    expect(review(fields).status).not.toBe("fail");
+    expect(
+      review(
+        fields.replace(
+          "verifyCompletion:confirm",
+          "runtime:{submit(){},lookup(){},cancel(){}}",
+        ),
+      ).status,
+    ).not.toBe("fail");
+    for (const bad of [
+      fields.replace("live", "synthetic"),
+      fields.replace("verifyActor", "other"),
+      fields.replace("authorize", "other"),
+      fields.replace("verifyCompletion", "other"),
+      fields.replace("tenantId", "other"),
+      fields.replace("decode", "other"),
+      fields + ",maxBodyBytes:1048577",
+      fields + ",runtime:{submit(){}}",
+      fields.replace("store:db", "store:{durable:false}"),
+    ]) {
+      const r = review(bad);
+      expect(r.status).toBe("fail");
+      expect(r.detail).not.toContain("private");
+    }
+  }
+  expect(
+    inspect(
+      "agent-inbox",
+      "createAgentInbox",
+      "{store:db,verifiers:{}}",
+      true,
+      "0.4.1",
+    ).status,
+  ).not.toBe("fail");
+});

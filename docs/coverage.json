@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.48.1",
-    "integrity": "sha512-vWa3x0okCG1r6yeb5JLGsjNNz7w41SCgURdLSBKglOSayqjF3aisRTKjbwUkrlApUs7eWtRTz4vjr800Byf6sQ==",
+    "version": "0.49.0",
+    "integrity": "sha512-3xAPUDBHfgGPpGVLaEPdB2WDLW2k2/EYMm22xbVh7QjzdDvv+x3+1cuo9ixyhGuh+9VcM77H5SNl4l6mAmEM3Q==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -696,8 +696,8 @@
   },
   {
     "name": "@absolutejs/agent-inbox",
-    "version": "0.4.1",
-    "integrity": "sha512-p8xO5ZWyi1TeNeW8wxYigsol84KDOmD6Nvf4iRpxXFYQIPelh4P41t7r6CL7Md+C06jKWfwGahd3pLoUK8AZdA==",
+    "version": "0.5.0",
+    "integrity": "sha512-pFdLF9cMO6Dc5Qkv5mSIFdfH+GRzHVdukHU8xgkvOy3m0b/9MShUfQGv5x6oA913r/GUVmA5UouuyGNfyL+rrA==",
     "category": "automation",
     "contract": 2,
     "bun": false,
@@ -2394,8 +2394,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.71.0",
-    "integrity": "sha512-E+GihkWh33wsfZaMyirkazjOObfiQsJHDmKSzXX+gI+fbOEuGNTvYca6IcFlelcUl356mJetuDp/1xQRQxiEvA==",
+    "version": "0.72.0",
+    "integrity": "sha512-78agIbrkj0DWnNRhN77wsimZemxoy5aftejkYBVuyLIcpYiWegBM55kPonffswk4UYTjnyA5LbyTGIpHD8Kp3A==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

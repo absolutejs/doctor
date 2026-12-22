@@ -138,6 +138,13 @@ export function inspectAgent(
         "verifyMigration",
       ].includes(key) &&
         api === "createAgentMemory") ||
+        (api === "createAgentInbox" &&
+          [
+            "verifyActor",
+            "authorize",
+            "verifyReview",
+            "verifyCompletion",
+          ].includes(key)) ||
         key === "verifyGrant") &&
       call.returnLiteral?.(key) === true
     )
@@ -449,11 +456,57 @@ export function inspectAgent(
           if (object("data")) callback("data.decideRun", true);
         } else object("control");
         break;
-      case "createAgentInbox":
+      case "createAgentInbox": {
         store("store", "createMemoryAgentInboxStore");
         registry("verifiers", "verify");
-        limit("maxBodyBytes");
+        const scoped = version
+          ? Bun.semver.satisfies(
+              version,
+              pkg === agent ? ">=0.49.0" : ">=0.5.0",
+            )
+          : get("mode") !== absent;
+        if (!scoped) {
+          limit("maxBodyBytes");
+          break;
+        }
+        capped("maxBodyBytes", 1048576);
+        const mode = get("mode");
+        if (mode === unknown) pending.add("mode");
+        else if (mode !== "live" && mode !== "synthetic")
+          errors.add("Select live or synthetic Inbox");
+        if (prod && mode === "synthetic")
+          errors.add("Use live Inbox in production");
+        if (object("actor"))
+          for (const field of ["tenantId", "userId", "agentId"])
+            text("actor." + field);
+        callback("verifyActor");
+        callback("authorize");
+        callback("verifyReview", true);
+        const live = prod || mode === "live";
+        if (live) {
+          const factory = call.factory("store");
+          if (
+            (typeof factory === "object" &&
+              factory.name === "createMemoryAgentInboxStore") ||
+            get("store.durable") === false
+          )
+            errors.add("Live Inbox requires durable storage");
+          if (get("verifyReview") === absent)
+            warnings.add(
+              "Configure independent evidence review before resolving uncertain deliveries",
+            );
+        }
+        if ((live || get("codec") !== absent) && object("codec")) {
+          callback("codec.encode");
+          callback("codec.decode");
+        }
+        const runtime = get("runtime") !== absent;
+        if (runtime && object("runtime"))
+          for (const key of ["submit", "lookup", "cancel"])
+            callback("runtime." + key);
+        callback("verifyCompletion", !live || runtime);
         break;
+      }
       case "createManagedSandboxRuntime": {
         if (get("$self") === absent) break;
         const backend = get("backend");
