@@ -242,6 +242,14 @@ export function reviewProtocol(
     if (prod && field("ok") === true && typeof field("caller") === "string")
       warnings.add("Review fixed caller identity in authorize");
     if (api === "createA2aHandler" && field("ok") === true) {
+      if (!legacy)
+        for (const id of ["callerId", "tenantId"]) {
+          const v = field(id);
+          if (v !== unknown && (typeof v !== "string" || !v.trim()))
+            errors.add("Resolve " + id + " from verified identity");
+          else if (prod && typeof v === "string")
+            warnings.add("Verify scope for " + id);
+        }
       const key = field("authorizationKey");
       if (key !== unknown && (typeof key !== "string" || !key.trim()))
         errors.add("Provide an authorizationKey for accepted requests");
@@ -279,7 +287,19 @@ export function reviewProtocol(
     for (const row of rows ?? []) {
       const binding = row.literal("protocolBinding"),
         v = row.literal("protocolVersion");
-      url(interfaces + ".url", row.literal("url"));
+      const endpoint = url(interfaces + ".url", row.literal("url"));
+      if (
+        !legacy &&
+        api === "createA2aClient" &&
+        !dynamic &&
+        !matched &&
+        binding === "JSONRPC" &&
+        v === version &&
+        endpoint &&
+        origins &&
+        !origins.has(endpoint.origin)
+      )
+        errors.add("Approve the selected A2A origin");
       if (binding === unknown || v === unknown) {
         pending.add(interfaces);
         if (
@@ -367,12 +387,95 @@ export function reviewProtocol(
     return;
   }
   const voice = call.from === "@absolutejs/voice";
-  const min = voice
-    ? "0.2.0"
-    : call.from === "@absolutejs/agent/mcp"
-      ? "0.43.0"
-      : "0.37.0";
+  const a2aApi = call.from.endsWith("/a2a"),
+    webApi = call.from.includes("/webmcp");
+  let origins: Set<string> | undefined;
+  const exchange = call.from === "@absolutejs/agent-exchange-a2a";
+  const min = exchange
+    ? "0.4.0"
+    : (a2aApi || webApi) && call.from.startsWith("@absolutejs/agent/")
+      ? "0.44.0"
+      : a2aApi
+        ? "0.5.0"
+        : webApi
+          ? "0.4.0"
+          : voice
+            ? "0.2.0"
+            : call.from === "@absolutejs/agent/mcp"
+              ? "0.43.0"
+              : "0.37.0";
   const legacy = !!version && Bun.semver.satisfies(version, "<" + min);
+  if (exchange && !legacy) {
+    callback("authorizeWrite");
+    if (api !== "createAgentExchangeA2aHandler") {
+      if (object("scope")) {
+        text("scope.tenantId");
+        text("scope.callerId");
+      }
+      const approved = strings("allowedOrigins", true);
+      for (const origin of approved ?? [])
+        url("allowedOrigins", origin, "origin");
+      if (api === "connectAgentExchangeA2a")
+        url("origin", get("origin"), "origin");
+      else required("agentCard");
+      if (has("prepare") || has("preparationEndpoint"))
+        callback("authorizePreparation");
+
+      if (has("preparationEndpoint")) {
+        url("preparationEndpoint", get("preparationEndpoint"));
+        if (has("prepare")) errors.add("Choose one preparation channel");
+      }
+      for (const k of ["origin", "preparationEndpoint"]) {
+        const value = get(k);
+        if (typeof value === "string" && approved)
+          try {
+            if (!approved.has(new URL(value).origin))
+              errors.add("Include " + k + " in allowedOrigins");
+          } catch {
+            errors.add("Invalid " + k);
+          }
+      }
+    }
+  }
+  if (legacy && (webApi || a2aApi || exchange))
+    warnings.add("Upgrade for scoped execution and durable write grants");
+  if (
+    !legacy &&
+    a2aApi &&
+    (api === "createA2aHandler" || api === "createA2aClient")
+  ) {
+    if (object("execution")) {
+      callback("execution.classify");
+      callback("execution.authorizeWrite", true);
+      const mode = call.returnLiteral?.("execution.classify");
+      if (mode === "side-effect" && !has("execution.authorizeWrite"))
+        errors.add("Supply execution.authorizeWrite for side effects");
+      if (
+        typeof mode === "string" &&
+        !["read-only", "side-effect"].includes(mode)
+      )
+        errors.add("Classify A2A sends as read-only or side-effect");
+      if (prod && !has("execution.authorizeWrite"))
+        warnings.add("Writes require scoped durable grants");
+    }
+    if (api === "createA2aClient") {
+      if (object("scope")) {
+        text("scope.tenantId");
+        text("scope.callerId");
+      }
+      origins = strings("allowedOrigins", true);
+      for (const origin of origins ?? [])
+        url("allowedOrigins", origin, "origin");
+    }
+    for (const k of ["maxRequestBytes", "maxResponseBytes"]) {
+      const v = get(k);
+      if (
+        typeof v === "number" &&
+        (!Number.isSafeInteger(v) || v < 1 || v > 67108864)
+      )
+        errors.add("Use a positive byte limit up to 64 MiB for " + k);
+    }
+  }
   if (voice) {
     if (legacy) {
       warnings.add("Upgrade Voice to 0.2 for protected tool execution");
@@ -715,6 +818,7 @@ export function reviewProtocol(
         limit(k);
       callback("authorize", true);
       callback("onAudit", true);
+      if (!legacy) callback("onAuditFailure", true);
       if (flag("allowUnreviewed") === true && prod && !has("authorize"))
         warnings.add("Require authorization before executing unreviewed tools");
       const policy = get("metadataPolicy");
@@ -727,6 +831,7 @@ export function reviewProtocol(
     }
     case "bootstrapWebMcpHttpActions":
     case "createWebMcpHttpActionTools":
+      if (!legacy && object("effectCatalog")) callback("effectCatalog.check");
       if (has("origin")) url("origin", get("origin"), "origin");
       path("actionBasePath", true);
       limit("maxResponseBytes");
@@ -742,7 +847,22 @@ export function reviewProtocol(
       }
       break;
     case "createWebMcpActionServer": {
-      list("actions");
+      const actions = list("actions");
+      if (!legacy) {
+        callback("authorizeWrite", true);
+        if (!has("authorizeWrite")) {
+          if (!actions) pending.add("verify durable grants for server writes");
+          for (const action of actions ?? []) {
+            const risk = action.literal("risk");
+            if (typeof risk === "string" && risk !== "R0")
+              errors.add("Provide authorizeWrite for server writes");
+            else if (prod)
+              warnings.add(
+                "Verify the effect list contains only read operations",
+              );
+          }
+        }
+      }
       callback("authorize");
       if (prod && call.returnLiteral?.("authorize") === true)
         errors.add("Replace unconditional action approval");

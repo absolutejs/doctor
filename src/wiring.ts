@@ -419,7 +419,14 @@ export function wiring(
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
           inspectAgent(call, loc, owner, production, versions.get(owner)) ??
           inspectControl(call, loc, owner, production, versions.get(owner)) ??
-          inspectExchange(call, loc, owner, production, environment);
+          inspectExchange(
+            call,
+            loc,
+            owner,
+            production,
+            environment,
+            versions.get(owner),
+          );
         if (finding) {
           observed.add(owner);
           checks.push(finding);

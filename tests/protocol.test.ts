@@ -100,7 +100,9 @@ test("A2A client checks the negotiated version and every advertised destination"
   const card =
     '{name:"sample",description:"demo",version:"1",defaultInputModes:[],defaultOutputModes:[],skills:[],supportedInterfaces:[{protocolBinding:"JSONRPC",protocolVersion:"1.1",url:"https://example.test"}],capabilities:{extensions:[{uri:"urn:test",required:true}]}}';
   const client =
-    "{agentCard:" + card + ',extensions:["urn:test"],protocolVersion:"1.1"}';
+    '{execution:{classify(){return "read-only"},authorizeWrite(){}},scope:{tenantId:"t",callerId:"c"},allowedOrigins:["https://example.test"],agentCard:' +
+    card +
+    ',extensions:["urn:test"],protocolVersion:"1.1"}';
   expect(scan("agent/a2a", "createA2aClient", client).status).toBe("ok");
   expect(
     scan("a2a", "createA2aClient", client.replace("1.1", "1.0")).status,
@@ -123,7 +125,7 @@ test("A2A client checks the negotiated version and every advertised destination"
     scan(
       "a2a",
       "createA2aHandler",
-      '{authorize:()=>({ok:true,caller:user,actor:user,authorizationKey:"PRIVATE_MARKER"}),taskStore:db,agentCard:' +
+      '{execution:{classify(){return "read-only"}},authorize:()=>({ok:true,caller:user,actor:user,tenantId:tenant,callerId:caller,authorizationKey:"PRIVATE_MARKER"}),taskStore:db,agentCard:' +
         card.replace("1.1", "1.0") +
         ",sendMessage(){}}",
     ).status,
@@ -143,7 +145,7 @@ test("WebMCP checks exposure, same-origin actions and atomic credential use", ()
     ).status,
   ).toBe("fail");
   const http =
-    '{origin:"https://example.test",actionBasePath:"/api/",tools:[],approval:{confirmPath:"/confirm",requestAssertion(){}}}';
+    '{effectCatalog:{check(){}},origin:"https://example.test",actionBasePath:"/api/",tools:[],approval:{confirmPath:"/confirm",requestAssertion(){}}}';
   expect(scan("webmcp", "createWebMcpHttpActionTools", http).status).toBe("ok");
   for (const path of ["//elsewhere.test/", "/api", "/api/?a", "/api/#x"])
     expect(
@@ -226,4 +228,34 @@ test("Voice execution and bridge checks", () => {
   expect(
     scan("voice", "createVoiceToolRuntime", "{maxRetries:11}").status,
   ).toBe("fail");
+});
+
+test("protocol grants and approved destinations are required", () => {
+  for (const pkg of ["a2a", "agent/a2a"]) {
+    const result = scan(
+      pkg,
+      "createA2aClient",
+      '{agentCard:card,execution:{classify:()=>"side-effect"},allowedOrigins:["https://example.test/path"],scope:{tenantId:"PRIVATE_MARKER"}}',
+    );
+    expect(result.status).toBe("fail");
+    expect(result.detail).toContain("callerId");
+    expect(
+      scan(
+        pkg,
+        "createA2aHandler",
+        "{authorize:()=>({ok:true,actor:user,authorizationKey:key,caller:user}),taskStore:store,agentCard:card,sendMessage(){},execution:{classify(){}}}",
+      ).status,
+    ).toBe("fail");
+  }
+  expect(
+    scan(
+      "webmcp",
+      "bootstrapWebMcpHttpActions",
+      '{actionBasePath:"/tools/",manifestPath:"/manifest"}',
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan("webmcp/server", "createWebMcpActionServer", '{actions:[{risk:"R1"}]}')
+      .detail,
+  ).toContain("authorizeWrite");
 });

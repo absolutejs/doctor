@@ -1,3 +1,4 @@
+import { reviewProtocol } from "./protocol.js";
 import type { Check } from "./index.js";
 import { record } from "./discover.js";
 import { factoryReview } from "./factoryReview.js";
@@ -199,8 +200,11 @@ export function inspectExchange(
   pkg: string,
   production: boolean,
   environment: Set<string>,
+  version?: string,
 ): Check | undefined {
   if (call.method || !rules.get(call.from)?.includes(call.name)) return;
+  const review = factoryReview(call, loc, pkg, production, "exchange");
+  if (call.from === base + "-a2a") reviewProtocol(call, review, version);
   const {
     api,
     prod,
@@ -214,7 +218,7 @@ export function inspectExchange(
     callback,
     limit,
     finish,
-  } = factoryReview(call, loc, pkg, production, "exchange");
+  } = review;
   const invalid = (key: string) => errors.add("Check " + key);
   function adapter(key: string, ...methods: string[]) {
     const factory = call.factory(key);

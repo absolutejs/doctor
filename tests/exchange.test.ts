@@ -245,3 +245,16 @@ test("active A2A scenarios require the sandbox acknowledgment, reports require a
     exchangeReport({ ...data, checks: { ...data.checks, profile: 1 } }),
   ).toBeUndefined();
 });
+
+test("Agent Exchange checks independent preparation and delivery grants", () => {
+  const args =
+    '{origin:"https://example.test",allowedOrigins:["https://example.test"],scope:{tenantId:"t",callerId:"c"},timeoutMs:-1,authorizeWrite(){},preparationEndpoint:"https://other.test/prepare"}';
+  const row = scan("a2a", "connectAgentExchangeA2a", args);
+  expect(row.status).toBe("fail");
+  expect(row.detail).toContain("authorizePreparation");
+  expect(row.detail).toContain("allowedOrigins");
+  expect(row.detail).toContain("timeoutMs");
+  expect(scan("a2a", "createAgentExchangeA2aHandler", "{}").status).toBe(
+    "fail",
+  );
+});

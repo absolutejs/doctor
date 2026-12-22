@@ -1,8 +1,8 @@
 [
   {
     "name": "@absolutejs/a2a",
-    "version": "0.4.2",
-    "integrity": "sha512-PT0ZKI4sREpJlyeond+nDINlVVGdYDyExLKYVZmbDZ50vaBeaHhKlOH14GW110VPvNxwo1cp2mKQYRWdsYYqhg==",
+    "version": "0.5.0",
+    "integrity": "sha512-ajPP4yNDtcEnvSjwgNuFshaCWNWaMRmncOIA1CjSyXBeobZQRJ2i2dzmyrmGRHI+qS52rk2c/O8fw4EuD84yxw==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.43.0",
-    "integrity": "sha512-ks/nijB/83xGjTRtRP4b2e6MLF/M6IoB4YLmM2gqgVRVLc91oVvKQIqLVK5pGExjxYtiuV5wRGx4v7cZJ0pEwg==",
+    "version": "0.44.0",
+    "integrity": "sha512-XryMm5rJBB/WMTkDfI8bUxulAjSCMoyVRm6hcyH1QNy+8DqmxkiakAEDRuUAVZswDOxYWGwamqspH+6GDMPTfA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -267,8 +267,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange",
-    "version": "0.6.4",
-    "integrity": "sha512-iSWR3FdzZ9yN3hQadCm7L6nMSjkFdHobv4OQdA35a9FDXbLxBAklq71nTjG1kn+l9yxeqk9mD0AHrgeOr8Z2Jg==",
+    "version": "0.6.6",
+    "integrity": "sha512-WscQW1K/oixffiDw4XK618uUhOpbtkW+PRopyM/DfdKadwLmgKfG3eDklsUXaVR//D4KC4z1VhIfnnPMNQ++ww==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -287,8 +287,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange-a2a",
-    "version": "0.3.3",
-    "integrity": "sha512-A5NxPBE7tcyFr8r3xbVlwB9vf5gX4fvYy2JPFOoZmmikQyvhnEN0RaUDoucVjyHF8j1QA/jNQ8qF3uBh2BxNzw==",
+    "version": "0.4.0",
+    "integrity": "sha512-g7FaU1yfGtafWPSxzPVQyJSSXijEdK4IhwixJvs7PICW+e5FaKbKApYb1KbQAZQk67iItAWOIROcEbwUx3zCww==",
     "category": "agents",
     "contract": 2,
     "bun": false,
@@ -2378,8 +2378,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.66.0",
-    "integrity": "sha512-siEHIAnELfRZ8cRRhtFUI6rml/V7csEEFFn3TGT2KHVbXd3ZY7en/IY25JE3esMV/rh6WZcvOP9rMMigQgHzWA==",
+    "version": "0.67.0",
+    "integrity": "sha512-nNDW5KzGUsAM25Y7fM9o5sVhkzwE+8aUnI7s22JLvu2YqjNThz9wUD2jdis+7vFfpbmKk67UHBbh3WlcoaWcmA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -5058,8 +5058,8 @@
   },
   {
     "name": "@absolutejs/webmcp",
-    "version": "0.3.5",
-    "integrity": "sha512-HULEqnZC9bVNeTbSHX3F3B6a7ke+d0NkgrQVcpkdhqoHQYTnE/Wbg3MF79MIUvEU9oMGIpf3K3Y5zhtFnCokgg==",
+    "version": "0.4.0",
+    "integrity": "sha512-iFzNyVp4JAhtxToVexOwjmDTwTBdAmIh6n28QxB5bwBOeOcF4fFisP8yOeMv6aq7m7FaVJ+h337Hk4ilqzWeqA==",
     "category": "ai",
     "contract": 2,
     "bun": false,

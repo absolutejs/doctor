@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review scoped A2A delegation and WebMCP server write policies"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.67.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Review durable MCP and Voice tool grants, task claims, retry limits and response bounds"
 				}
 			],
