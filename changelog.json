@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Sandbox grant scope, durable recovery, projection and Linux isolation settings",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.69.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Runtime spend, durable execution recovery and scoped operator mutations across Agent and direct imports",
 					"symbols": [
 						"diagnose"

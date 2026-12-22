@@ -194,3 +194,50 @@ test("older Runtime and Control pins receive migration warnings", () => {
     ).detail,
   ).toContain("Upgrade Agent Control");
 });
+
+test("Sandbox 0.3 checks host identity, lifecycle and custom isolation without disclosing configured values", () => {
+  for (const from of ["agent-sandbox", "agent/sandbox"]) {
+    const review = (config: string) =>
+      inspect(from, "createAgentSandbox", config);
+    const minimal =
+      "store:db,verifyGrant:verify,resolveCredential:resolve,adapters:{process:{execute(){}}}";
+    const bad = review("{" + minimal + "}");
+    expect(bad.status).toBe("fail");
+    expect(bad.detail).toContain("verifyIsolation");
+    expect(bad.detail).toContain("checkActive");
+    expect(
+      review(
+        "{" +
+          minimal +
+          ",verifyIsolation:check,scope:verified,authorize:approve,checkActive:check,project:pick}",
+      ).status,
+    ).not.toBe("fail");
+    expect(
+      inspect(
+        from,
+        "createLinuxProcessAdapter",
+        '{image:"PRIVATE_MARKER",supervisor:"valid",memoryMiB:513}',
+      ).detail,
+    ).toContain("digest");
+    expect(
+      inspect(
+        from,
+        "createLinuxWorkspaceAdapter",
+        '{root:"/srv/private",helper:"/srv/private/PRIVATE_MARKER"}',
+      ).status,
+    ).toBe("fail");
+    expect(
+      inspect(
+        from,
+        "createPostgresAgentSandboxOperationStore",
+        "{client:pg,results:{load(){}}}",
+      ).detail,
+    ).toContain("results.save");
+    expect(
+      inspect(from, "createFetchAgentSandboxAdapter", "{fetch:foo}").status,
+    ).toBe("fail");
+    expect(inspect(from, "createFetchAgentSandboxAdapter", "").status).not.toBe(
+      "fail",
+    );
+  }
+});

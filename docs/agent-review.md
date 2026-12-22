@@ -8,7 +8,7 @@ Use standalone Doctor 0.68 or a framework CLI with that engine. Select the packa
 | `--agent` | Component names, capability names, instances and production coverage in literal stacks. A partial stack warns in production. |
 | `--agent-runtime` | Store, driver and effect callbacks, worker polling, leases and per-claim step counts. Run starts check actor and descriptor pins, goals and nonnegative safe integer budgets. A zero limit is meaningful. An empty budget leaves the run without a total limit even when each claim has a step limit. |
 | `--agent-memory` | Authorization, validation hooks, storage and retention. A maximum TTL still allows writes without expiration unless expiration is required. |
-| `--agent-sandbox` | Grant verification, credential resolution, operation storage and registered action executors. |
+| `--agent-sandbox` | Trusted grant and run scope, live revocation, spend and projection callbacks, recovery storage, registered adapters and Linux limits. |
 | `--agent-control` | Operator authorization and scoped mutation callbacks for control, console and playground. |
 | `--agent-inbox` | Event verifiers, storage and payload size. |
 | `--mcp` | Caller authorization, endpoint details, tool registry handlers and schemas, Agency and commerce wiring, task ownership and storage. |
@@ -39,3 +39,9 @@ Run `absolute-doctor --agent-runtime --agent-control --execution --production` o
 Doctor inspects visible wiring. Verify the host separately with a stopped worker, a revoked operator and a lost completion. Confirm one provider call, no automatic compensation after expiry and operator evidence tied to the original attempt. Test durable Billing with the same per-step run ID across approved AI calls.
 
 Install one shared Runtime 0.4 peer with Agent and Execution 0.17.1 or newer in 0.17. Two physical copies can cause a confirmed cancellation to remain in review even at the same version. Doctor compares installed paths when those dependencies are visible.
+
+### Sandbox 0.3 and Agent 0.46
+
+Use standalone Doctor 0.69 with `--agent-sandbox --production` or `--agent --production` for facade imports. Earlier versions receive a migration warning. Visible calls are checked for trusted scope fields, verifyGrant, authorize, checkActive, resolveCredential, project and custom verifyIsolation callbacks. Production applications should use PostgreSQL with protected results. Synthetic transports and in-memory stores belong in tests. The Linux checks cover image digests, supervisor labels, process limits and workspace paths. Doctor also inspects visible execute calls for repeated capability IDs, invalid use budgets, wildcard HTTP origins and obsolete process options.
+
+Doctor does not run adapters, contact providers, verify signatures or prove that your host policies are correct. Before rollout run the [Sandbox integration tests](https://github.com/absolutejs/agent-modules/tree/main/sandbox) against a staging database and disposable containers. Verify canceled grants stop dispatch, confirmed output survives a lost completion, reviewed non-application requires a new authorization, and nested paid calls share the original permit. Reconcile historical operations under supervision.

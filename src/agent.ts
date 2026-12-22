@@ -62,7 +62,14 @@ function register(path: string, ...names: string[]) {
 }
 register("runtime", "createAgentRuntime", "createAgentRuntimeWorker");
 register("memory", "createAgentMemory");
-register("sandbox", "createAgentSandbox");
+register(
+  "sandbox",
+  "createAgentSandbox",
+  "createLinuxWorkspaceAdapter",
+  "createLinuxProcessAdapter",
+  "createPostgresAgentSandboxOperationStore",
+  "createFetchAgentSandboxAdapter",
+);
 register("inbox", "createAgentInbox");
 register(
   "control",
@@ -91,7 +98,8 @@ export function inspectAgent(
       webRegistries.includes(call.name) &&
       ["register", "registerAll"].includes(call.method)
     ) &&
-    !(call.name === "createAgentRuntime" && call.method === "start")
+    !(call.name === "createAgentRuntime" && call.method === "start") &&
+    !(call.name === "createAgentSandbox" && call.method === "execute")
   )
     return;
   const review = factoryReview(call, loc, pkg, production, "agent");
@@ -188,6 +196,30 @@ export function inspectAgent(
       method(row, fn, key + "." + fn);
     }
   }
+  function capped(key: string, max: number, min = 1) {
+    limit(key, min);
+    const value = get(key);
+    if (typeof value === "number" && value > max)
+      errors.add("Reduce " + key + " to at most " + max);
+  }
+  function sandboxScope(prefix: string) {
+    text(prefix + "runId");
+    if (object(prefix + "actor"))
+      for (const key of ["tenantId", "agentId", "userId"])
+        text(prefix + "actor." + key);
+    if (object(prefix + "agent"))
+      for (const key of [
+        "descriptorId",
+        "descriptorVersion",
+        "descriptorDigest",
+      ])
+        text(prefix + "agent." + key);
+  }
+  const legacySandbox =
+    !!version &&
+    Bun.semver.satisfies(version, pkg === agent ? "<0.46.0" : "<0.3.0");
+  if (api === "createFetchAgentSandboxAdapter" && get("$self") === absent)
+    return finish();
   if (api === "defineAgentStack") {
     const rows = call.members?.("$self", "list");
     if (!rows) {
@@ -348,7 +380,185 @@ export function inspectAgent(
         registry("verifiers", "verify");
         limit("maxBodyBytes");
         break;
+      case "createLinuxProcessAdapter": {
+        text("image");
+        text("supervisor");
+        const image = get("image");
+        if (
+          typeof image === "string" &&
+          !/^[a-z0-9][a-z0-9./_-]*@sha256:[a-f0-9]{64}$/.test(image)
+        )
+          errors.add("Pin an approved image digest");
+        const supervisor = get("supervisor");
+        if (
+          typeof supervisor === "string" &&
+          !/^[a-z0-9-]{1,48}$/.test(supervisor)
+        )
+          errors.add("Supply a stable supervisor label");
+        capped("memoryMiB", 512, 16);
+        capped("pids", 64);
+        capped("cpuMillis", 1000, 10);
+        break;
+      }
+      case "createLinuxWorkspaceAdapter": {
+        for (const key of ["root", "helper"]) {
+          text(key);
+          const path = get(key);
+          if (
+            typeof path === "string" &&
+            (!path.startsWith("/") ||
+              path === "/" ||
+              path
+                .slice(1)
+                .split("/")
+                .some((x) => !x || x === "." || x === ".."))
+          )
+            errors.add("Use a dedicated absolute " + key + " path");
+        }
+        const root = get("root"),
+          helper = get("helper");
+        if (
+          typeof root === "string" &&
+          typeof helper === "string" &&
+          helper.startsWith(root + "/")
+        )
+          errors.add("Install the helper outside the workspace");
+        break;
+      }
+      case "createFetchAgentSandboxAdapter":
+        if (legacySandbox) warnings.add("Upgrade Sandbox to use pinned Egress");
+        else {
+          if (get("fetch") !== absent && call.objectLiteral?.("$self"))
+            errors.add("Remove the legacy fetch option");
+          if (
+            prod &&
+            get("fixtures") !== absent &&
+            call.objectLiteral?.("$self")
+          )
+            errors.add("Remove synthetic transport fixtures from production");
+        }
+        break;
+      case "createPostgresAgentSandboxOperationStore":
+        if (!legacySandbox) {
+          if (object("results")) {
+            callback("results.load");
+            callback("results.save");
+          }
+          if (object("client")) callback("client.transaction");
+          capped("leaseMs", 3600000, 1000);
+        }
+        break;
+      case "createAgentSandbox.execute":
+        if (!legacySandbox) {
+          if (object("grant")) {
+            sandboxScope("grant.");
+            text("grant.id");
+            text("grant.issuer");
+            text("grant.issuedAt");
+            text("grant.expiresAt");
+            const caps = call.members?.("grant.capabilities", "list");
+            if (!caps) required("grant.capabilities");
+            else {
+              const ids = new Set<string>();
+              if (!caps.length || caps.length > 64)
+                errors.add("Use one to 64 capabilities");
+              for (const cap of caps) {
+                const id = cap.literal("id");
+                if (typeof id === "string") {
+                  if (!id.trim() || ids.has(id))
+                    errors.add("Provide unique capability IDs");
+                  ids.add(id);
+                }
+                const kind = cap.literal("kind");
+                const uses = cap.literal("maxUses");
+                if (
+                  uses !== unknown &&
+                  uses !== absent &&
+                  !(
+                    typeof uses === "number" &&
+                    Number.isSafeInteger(uses) &&
+                    uses > 0 &&
+                    uses <= 1000000
+                  )
+                )
+                  errors.add("Bound maxUses");
+                if (
+                  kind === "process" &&
+                  (cap.literal("argumentPrefixes") !== absent ||
+                    cap.literal("credentialBindings") !== absent)
+                )
+                  errors.add("Use exact process arguments without credentials");
+                if (
+                  kind === "http" &&
+                  cap
+                    .list?.("origins")
+                    ?.some(
+                      (x) =>
+                        typeof x === "string" &&
+                        (!x.startsWith("https://") || x.includes("*")),
+                    )
+                )
+                  errors.add("Use exact HTTPS origins");
+              }
+            }
+          }
+          if (object("action")) {
+            text("action.requestId");
+            text("action.capabilityId");
+            text("action.kind");
+            if (
+              get("action.kind") === "process" &&
+              get("action.credentials") !== absent
+            )
+              errors.add("Remove process credentials");
+          }
+        }
+        break;
       case "createAgentSandbox":
+        if (legacySandbox)
+          warnings.add(
+            "Upgrade Sandbox for scoped grants, protected results and reviewed recovery",
+          );
+        else {
+          if (object("scope")) sandboxScope("scope.");
+          callback("authorize");
+          callback("checkActive");
+          callback("project");
+          callback("verifyIsolation", true);
+          if (prod)
+            for (const key of ["verifyIsolation", "checkActive"])
+              if (call.returnLiteral?.(key) === true)
+                errors.add("Replace unconditional approval in " + key);
+          capped("timeoutMs", 120000);
+          capped("maxResultBytes", 4194304);
+          const mode = get("mode"),
+            ref = call.factory("store");
+          if (
+            mode !== absent &&
+            mode !== unknown &&
+            mode !== "production" &&
+            mode !== "synthetic"
+          )
+            errors.add("Select production or synthetic mode");
+          if (prod && mode === "synthetic")
+            errors.add("Disable synthetic mode in production");
+          if (
+            mode !== "synthetic" &&
+            mode !== unknown &&
+            typeof ref === "object" &&
+            ref.name === "createMemoryAgentSandboxOperationStore"
+          )
+            errors.add("Use a durable Sandbox store");
+          if (
+            mode !== "synthetic" &&
+            get("verifyIsolation") === absent &&
+            call
+              .members?.("adapters", "registry")
+              ?.some((r) => r.object("$self"))
+          )
+            errors.add("Require verifyIsolation for custom adapters");
+        }
+
         store("store", "createMemoryAgentSandboxOperationStore");
         callback("verifyGrant");
         callback("resolveCredential");

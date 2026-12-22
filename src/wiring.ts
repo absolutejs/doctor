@@ -201,6 +201,10 @@ export function wiring(
       agentApis(pkg).some(([, names]) => names.includes("createAgentRuntime"))
     )
       methods.add("start");
+    if (
+      agentApis(pkg).some(([, names]) => names.includes("createAgentSandbox"))
+    )
+      methods.add("execute");
     participants.add(pkg);
     if (
       agentApis(pkg).some(([, names]) =>

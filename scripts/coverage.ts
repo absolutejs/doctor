@@ -61,46 +61,51 @@ function probe(root: string, all: Entry[], entry: Entry) {
   );
   for (const id of exchangeValues(info.name)) values.add(id);
   const rules = bindings(entry);
-  const body = [...imports.values()]
-    .map(
-      ([from, name], i) =>
-        "import {" +
-        name +
-        " as check" +
-        i +
-        "} from " +
-        JSON.stringify(from) +
-        ";" +
-        (values.has(JSON.stringify([from, name]))
-          ? "const reference" + i + "=check" + i + ";"
-          : "check" +
-            i +
-            "(" +
-            "undefined,".repeat(
-              rules.get(JSON.stringify([from, name]))?.optionsArgument ?? 0,
-            ) +
-            "{" +
-            keys.join(",") +
-            "});" +
-            [...(rules.get(JSON.stringify([from, name]))?.methods ?? [])]
-              .map(
-                ([method, spec]) =>
-                  "check" +
-                  i +
-                  "({})." +
-                  method +
-                  "(" +
-                  [
-                    "undefined,".repeat(spec.argument),
-                    spec.fields ? "{field:custom()}" : "custom()",
-                  ].join("") +
-                  ");",
-              )
-              .join("")),
-    )
-    .join("\n");
-  writeFileSync(join(root, "probe.ts"), body);
-  const checks = wiring(all, [entry], { root, packages: [info.name] });
+  const probes = [...imports.values()].map(
+    ([from, name], i) =>
+      "import {" +
+      name +
+      " as check" +
+      i +
+      "} from " +
+      JSON.stringify(from) +
+      ";" +
+      (values.has(JSON.stringify([from, name]))
+        ? "const reference" + i + "=check" + i + ";"
+        : "check" +
+          i +
+          "(" +
+          "undefined,".repeat(
+            rules.get(JSON.stringify([from, name]))?.optionsArgument ?? 0,
+          ) +
+          "{" +
+          keys.join(",") +
+          "});" +
+          [...(rules.get(JSON.stringify([from, name]))?.methods ?? [])]
+            .map(
+              ([method, spec]) =>
+                "check" +
+                i +
+                "({})." +
+                method +
+                "(" +
+                [
+                  "undefined,".repeat(spec.argument),
+                  spec.fields ? "{field:custom()}" : "custom()",
+                ].join("") +
+                ");",
+            )
+            .join("")),
+  );
+  // Exercise large facades in independent batches within the CLI scan budget.
+  const checks: ReturnType<typeof wiring> = [];
+  for (let offset = 0; offset < probes.length; offset += 40) {
+    writeFileSync(
+      join(root, "probe.ts"),
+      probes.slice(offset, offset + 40).join("\n"),
+    );
+    checks.push(...wiring(all, [entry], { root, packages: [info.name] }));
+  }
   if (checks.some((c) => c.id.endsWith("/source/partial")))
     throw Error("Incomplete probe: " + info.name);
   return [

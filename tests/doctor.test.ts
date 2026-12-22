@@ -2071,3 +2071,22 @@ test("duplicate Runtime installations break nominal cancellation even with match
   });
   expect((await split())?.status).toBe("fail");
 });
+test("Sandbox actions under Agent reject unsafe process fields and never disclose arguments", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  const name = "@absolutejs/agent";
+  project({ dependencies: { [name]: "0.46.0" } });
+  install(name, {}, { version: "0.46.0" });
+  write(
+    join(root, "main.ts"),
+    `import {createAgentSandbox} from "@absolutejs/agent/sandbox"
+ const broker=createAgentSandbox(opts)
+ broker.execute({grant:{capabilities:[{id:"same",kind:"http",origins:["https://*.example.org"]},{id:"same",kind:"process",argumentPrefixes:[]}]},action:{kind:"process",credentials:{key:"PRIVATE_MARKER"}}})`,
+  );
+  const check = (
+    await runDiagnostics({ root, packages: [name], production: true })
+  ).checks.find((c) => c.label === "createAgentSandbox.execute");
+  expect(check?.status).toBe("fail");
+  expect(check?.detail).toContain("process credentials");
+  expect(check?.detail).toContain("unique capability");
+  expect(JSON.stringify(check)).not.toContain("PRIVATE_MARKER");
+});
