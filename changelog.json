@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voyage rerank-2 receipt opt-in, pricing, candidate limits and RAG spend scopes."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.60.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check embedding receipt opt-in, model dimensions, price approval and RAG adapter compatibility."
 				}
 			],

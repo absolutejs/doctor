@@ -462,3 +462,20 @@ test("embedding gateway requires opt-in, supported dimensions and account pricin
   ] as const)
     expect(check(config.replace(a, b))).toBe("fail");
 });
+test("Voyage needs a bounded approved direct receipt and correct gateway version", () => {
+  const config =
+    '{project:"proj",organization:"org",apiKey:process.env.KEY,receipt:"accept-direct-https",maxCandidates:1000,budgetRounding:"ceil-per-attempt",client:{transaction(){},query(){}},price:{version:"1",project:"proj",organization:"org",termsId:"terms",approvedBy:"ops",model:"rerank-2",billing:"flat-voyage-rerank",currency:"USD",validFrom:0,expiresAt:4102444800000,inputMicrosPerMillion:50000}}';
+  const check = (s: string, v = "0.3.0") =>
+    scan("ai-gateway", "createRerankGateway", s, true, v).status;
+  expect(check(config)).toBe("warn");
+  expect(check(config, "0.2.0")).toBe("fail");
+  for (const [a, b] of [
+    ["1000", "1001"],
+    ["1000", "0"],
+    ["rerank-2", "rerank-3"],
+    ["accept-direct-https", "auto"],
+    ["50000", "0"],
+    ["process.env.KEY", '"PRIVATE_MARKER"'],
+  ] as const)
+    expect(check(config.replace(a, b))).toBe("fail");
+});

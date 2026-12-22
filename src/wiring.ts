@@ -342,7 +342,8 @@ export function wiring(
   const spend = "@absolutejs/billing/spend";
   if (guarded.length) participants.add(spend);
   let gatewayRun = false,
-    embeddingRun = false;
+    embeddingRun = false,
+    rerankRun = false;
   if (
     (focus.has("@absolutejs/ai") || focus.has("@absolutejs/rag")) &&
     all.some((e) => e.info.name === "@absolutejs/ai-gateway")
@@ -387,13 +388,18 @@ export function wiring(
         policy = true;
       if (
         call.from === "@absolutejs/ai-gateway" &&
-        ["createAIGateway", "createEmbeddingGateway"].includes(call.name) &&
+        [
+          "createAIGateway",
+          "createEmbeddingGateway",
+          "createRerankGateway",
+        ].includes(call.name) &&
         call.method === "run" &&
         !call.outsideProduction &&
         sameInstallation(call.importFile ?? loc.file, call.from)
       ) {
         if (call.name === "createAIGateway") gatewayRun = true;
-        else embeddingRun = true;
+        else if (call.name === "createEmbeddingGateway") embeddingRun = true;
+        else rerankRun = true;
       }
       const api = call.method ?? call.name;
       const id = call.method
@@ -726,8 +732,24 @@ export function wiring(
     info: { name },
   } of guarded) {
     const billing = versions.get("@absolutejs/billing");
-    if (embeddingRun && name === "@absolutejs/rag") {
-      if (!Bun.semver.satisfies(versions.get(name) ?? "0.0.0", ">=0.33.1"))
+    if (
+      rerankRun &&
+      name === "@absolutejs/rag" &&
+      !Bun.semver.satisfies(versions.get(name) ?? "0.0.0", ">=0.34.0")
+    )
+      checks.push({
+        id: name + "/rerank-adapter",
+        package: name,
+        label: "Reranking validation",
+        status: "warn",
+        detail:
+          "Upgrade RAG to 0.34 for bounded vendor responses and strict reranking validation.",
+      });
+    if ((embeddingRun || rerankRun) && name === "@absolutejs/rag") {
+      if (
+        embeddingRun &&
+        !Bun.semver.satisfies(versions.get(name) ?? "0.0.0", ">=0.33.1")
+      )
         checks.push({
           id: name + "/embedding-adapter",
           package: name,
@@ -737,12 +759,12 @@ export function wiring(
         });
       if (!policy && billing && Bun.semver.satisfies(billing, ">=0.27.0")) {
         checks.push({
-          id: name + "/embedding-scope",
+          id: name + (rerankRun ? "/rerank-scope" : "/embedding-scope"),
           package: name,
-          label: "Embedding spend scope",
+          label: "Retrieval spend scope",
           status: "warn",
           detail:
-            "The embedding gateway covers only its own adapter. Configure separate admission for reranking and extraction.",
+            "Each gateway covers only its own adapter. Keep other providers and extraction under separate admission.",
         });
         continue;
       }
