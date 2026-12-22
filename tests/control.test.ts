@@ -111,6 +111,7 @@ test("discovery defaults and trust policy proof dependencies", () => {
 test("execution evidence requires every complete suite and rejects unknown keys", () => {
   const rows = executionAdapterSuites.map((suite) => ({
     suite,
+    observedAt: Date.now(),
     passed: conformanceSuites[suite]!.length,
     failed: 0,
     results: conformanceSuites[suite]!.map((name) => ({ name, passed: true })),
@@ -252,4 +253,55 @@ test("Discovery and Trust 0.3 through both consumer paths", () => {
       ).status,
     ).toBe("fail");
   }
+});
+
+test("tenant event ratings and denial gates require live checks", () => {
+  expect(
+    scan(
+      "agent-reputation",
+      "createAgentReputation",
+      '{tenantId:"t",maxAgeMs:500,authorize:()=>true,verifyEvidence:()=>true,store:{}}',
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "agent-reputation",
+      "createAgentReputation",
+      '{tenantId:"t",maxAgeMs:500,authorize(){},verifyEvidence(){},store:{get(){},put(){},list(){},update(){}}}',
+    ).status,
+  ).toBe("ok");
+  const fields =
+    "minimumScore:60,minimumConfidence:.25,minimumIssuers:1,minimumEvidence:2,maxAssessmentAgeMs:500,assess(){}";
+  expect(
+    scan("agent-reputation", "createReputationGate", "{" + fields + "}").status,
+  ).toBe("ok");
+  expect(
+    scan(
+      "agent-reputation",
+      "createReputationGate",
+      "{" + fields + ",exceptions:{verify:()=>true}}",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "agent-reputation",
+      "createReputationGate",
+      "{" + fields.replace(".25", "1.5") + "}",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      "execution",
+      "createEffectAdapterExecutionHandler",
+      "{reputation:()=>true}",
+    ).detail,
+  ).toContain("reputation");
+  for (const from of ["agent-conformance", "agent/conformance"])
+    expect(
+      scan(
+        from,
+        "createAgentCertification",
+        '{subject:{name:"a",version:"1"},reports:[{}]}',
+      ).status,
+    ).toBe("fail");
 });

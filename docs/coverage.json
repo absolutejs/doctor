@@ -78,8 +78,8 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.50.0",
-    "integrity": "sha512-bBrwaJfHfIl+VTcvFXFFpCsK8K8jAr7BfZTHrtWdzYYvEO9ThC8/e34+3KiMGmI8cP4LuaWblNQgwc58aIZc7w==",
+    "version": "0.51.0",
+    "integrity": "sha512-JFamQUxDyGK6wv1dsQxVOSxUdJvA5wMwAebHpb8LdE6+RHd68IbbluyDkee5usDR4CHgY6sGcVesYo/IzzBlxA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -194,8 +194,8 @@
   },
   {
     "name": "@absolutejs/agent-conformance",
-    "version": "0.16.0",
-    "integrity": "sha512-P2WwU+uKrjG4E4tim6zst+qi44icD5dsX72gyuzNvQjQV10O6GtN7tpYcgKMdtAgI1AdNXr38CIzi8B0LucwXQ==",
+    "version": "0.17.0",
+    "integrity": "sha512-XGE1nqCE98iEWDzN4mPMoXyALU+XzyivXA/Evlr6fImULo+pV6XIo/Ib5oyHsvPRBp9yglgWq0KLVpguhrWKpA==",
     "category": "testing",
     "contract": 2,
     "bun": false,
@@ -732,8 +732,8 @@
   },
   {
     "name": "@absolutejs/agent-reputation",
-    "version": "0.4.2",
-    "integrity": "sha512-/414DSgP4Iv72CvM2+NFPV7BiCg/YUlLCmnESk1EWVqopO6O5u4pneyyWIQ6W+urWI7je2gIbipvzH6BupY8pQ==",
+    "version": "0.5.0",
+    "integrity": "sha512-ce5hBqrxFZ25Ik5P+fEW8tcnCJdyRHOAApagOLYqaKI8slqCrBTJABfuAwX2ncifLTFrkDQ5tw7rIuasbyKwxA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -747,10 +747,12 @@
     "implementations": 3,
     "provider": null,
     "source": [
+      "createAgentReputation()",
       "createAgentReputation.store",
       "createDrizzleAgentReputationStore.store",
       "createMemoryAgentReputationStore.store",
-      "createPostgresAgentReputationStore.store"
+      "createPostgresAgentReputationStore.store",
+      "createReputationGate()"
     ]
   },
   {
@@ -2394,8 +2396,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.73.0",
-    "integrity": "sha512-yJRFkCWYuB/8/HmtR2SKlVKB7RiYslY4wM1yKE5Dz+fmOMcSbLpfeHwwxq4WMH905bCAfTDp34e5AngWqB/EOA==",
+    "version": "0.74.0",
+    "integrity": "sha512-nxJThm7KP2vtZE76iRmwaoTsffK0RJ+50t7bi67vkEROWDG68PgFwuXj7nEC5SSd/FqF4KrQ1xSJuWTMtyTx3w==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2694,8 +2696,8 @@
   },
   {
     "name": "@absolutejs/execution",
-    "version": "0.17.1",
-    "integrity": "sha512-xb8UPcvhHGjtubtZc1q+zwsrkPVMR9m65RIT/jvo0cZFR++745j9M9NpiKwwk5pl9h6o0NjwfSZ8XzD4hrWDcA==",
+    "version": "0.18.0",
+    "integrity": "sha512-KrcPC/MFUbWytHyCtTybEFebFihWkh1zmzmWMbWqKuQf+bwlxSeemuiDTnuZtgxcmi3L3ZkHd4tNgdbEfk85cg==",
     "category": "ai",
     "contract": 2,
     "bun": false,

@@ -44,6 +44,10 @@ register("execution", "execution", [
   "createExecutionQueueHandler",
   "createExecutionOutboxDispatcher",
 ]);
+rules.set("@absolutejs/agent-reputation", [
+  "createAgentReputation",
+  "createReputationGate",
+]);
 register("agent-discovery", "discovery", [
   "createAgentRegistry",
   "createAgentRegistryHandler",
@@ -320,10 +324,64 @@ export function inspectControl(
       if (prod && typeof get("authorization") === "string")
         warnings.add("Load authorization from a credential provider");
       break;
+    case "createAgentReputation":
+      if (version && Bun.semver.satisfies(version, "<0.5.0")) {
+        warnings.add(
+          "Review legacy ratings offline and upgrade to a tenant event ledger",
+        );
+        break;
+      }
+      text("tenantId");
+      positive("maxAgeMs");
+      component("store", "put", "update", "get", "list");
+      gate("authorize");
+      gate("verifyEvidence");
+      if (get("allowUnverified") !== absent)
+        errors.add("Remove legacy allowUnverified");
+      for (const key of ["halfLifeMs", "maxEvidencePerIssuer"]) limit(key);
+      upper("maxEvidencePerIssuer", 1000);
+      break;
+    case "createReputationGate":
+      callback("assess");
+      for (const key of [
+        "minimumIssuers",
+        "minimumEvidence",
+        "maxAssessmentAgeMs",
+      ])
+        positive(key);
+      for (const [key, max] of [
+        ["minimumScore", 100],
+        ["minimumConfidence", 1],
+      ] as const) {
+        if (!required(key)) continue;
+        const value = get(key);
+        if (value === unknown) pending.add(key);
+        else if (
+          typeof value !== "number" ||
+          !Number.isFinite(value) ||
+          value < 0 ||
+          value > max
+        )
+          errors.add("Check range of " + key);
+      }
+      if (get("exceptions") !== absent && object("exceptions")) {
+        positive("exceptions.maxDurationMs");
+        callback("exceptions.lookup");
+        gate("exceptions.verify");
+      }
+      break;
     case "createEffectAdapterRegistry":
       component("store", "get", "save", "list");
       gate("verifyEvidence");
       limit("certificateMaxAgeMs");
+      if (
+        prod &&
+        version &&
+        Bun.semver.satisfies(version, pkg === agent ? "<0.51.0" : "<0.18.0")
+      )
+        warnings.add(
+          "Upgrade and recertify the exact descriptor before dispatch",
+        );
       if (
         prod &&
         version &&
@@ -338,6 +396,7 @@ export function inspectControl(
       gate("verifyMandate");
       break;
     case "createEffectAdapterExecutionHandler":
+      gate("reputation", true);
       if (object("driver")) {
         text("driver.adapterId");
         text("driver.version");
@@ -562,6 +621,29 @@ export function inspectControl(
         if (get(key) !== absent && object(key)) policy(key + ".");
       break;
     case "createAgentCertification":
+      if (
+        !version ||
+        Bun.semver.satisfies(version, pkg === agent ? ">=0.51.0" : ">=0.17.0")
+      ) {
+        text("issuer");
+        text("evidenceReference");
+        text("expiresAt");
+        const digest = get("subject.descriptorDigest");
+        text("subject.descriptorDigest");
+        if (typeof digest === "string" && !/^sha256:[a-f0-9]{64}$/.test(digest))
+          errors.add("Check subject.descriptorDigest");
+        const end = get("expiresAt");
+        if (
+          typeof end === "string" &&
+          (!Number.isFinite(Date.parse(end)) ||
+            new Date(end).toISOString() !== end ||
+            Date.parse(end) <= Date.now())
+        )
+          errors.add("Provide current UTC expiresAt");
+      } else if (prod)
+        warnings.add(
+          "Replace legacy certificates with descriptor-bound evidence",
+        );
       if (object("subject")) {
         text("subject.name");
         text("subject.version");

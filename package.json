@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/doctor",
-  "version": "0.73.0",
+  "version": "0.74.0",
   "type": "module",
   "description": "Local project diagnostics for Bun and AbsoluteJS using installed package manifests.",
   "license": "BUSL-1.1",
@@ -64,7 +64,7 @@
   },
   "dependencies": {
     "@absolutejs/agent-sandbox": "0.4.0",
-    "@absolutejs/agent-conformance": "0.16.0",
+    "@absolutejs/agent-conformance": "0.17.0",
     "@absolutejs/manifest": "^0.10.0",
     "@babel/parser": "7.29.20",
     "@babel/traverse": "7.29.20",

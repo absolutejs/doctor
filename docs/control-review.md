@@ -34,3 +34,9 @@ Doctor 0.68 also checks [worker grants, compensation and Runtime integration](ag
 ## Doctor 0.73 with Agent 0.50
 
 Use --agent-discovery and --agent-trust for direct 0.3 consumers or --agent for the umbrella. Check that publisher authority and exact endpoints are approved live. Review the offline PostgreSQL cutover and test revoked listings. Require authenticated tenant, user, agent and run evidence on privileged values. Keep external and model-derived content in the data channel. The public registry and Agents MCP 0.3 expose v2 snapshots. Always check current permissions before delegation.
+
+## Reviewed adapter evidence in Doctor 0.74
+
+Run `absolute-doctor --agent-reputation --agent-conformance --execution --production` for direct dependencies. Include `--agent` for the facade. The scanner checks required authority callbacks, positive age limits, gate thresholds, exception review and certificate identity. Runtime checks still have to verify the complete issuer evidence, current revocation, installation revision and score. Reports retain their oldest observed test time.
+
+Stop older writers before cutover. Keep 0.4 ratings offline until reviewed. Rerun adapter suites against the exact deployed descriptor and replace legacy certificates before activation. Keep read-only provider lookup available during review.
