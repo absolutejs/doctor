@@ -594,3 +594,5 @@ With AI Gateway 0.6, Doctor checks visible createMediaGateway configuration for 
 ### Fixed-price media
 
 Doctor 0.64 recognizes AI Gateway 0.7's createReplicateMediaGateway, approve, enqueue and runWorker calls. It checks visible account terms, supported single-output models, Blob streaming, worker settings and approval fields. Review unresolved dynamic settings on the host. Verify contract coverage with the provider, use separate tenant budgets and keep credentials and encryption keys outside source.
+
+See [Agent recovery](docs/agent-review.md#runtime-and-operator-recovery-in-doctor-068) for driver spend, scoped operator grants and compensation checks in Doctor 0.68.

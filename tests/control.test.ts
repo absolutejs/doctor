@@ -177,3 +177,23 @@ test("each installed conformance runner emits a recognized, redacted report", as
   expect(JSON.stringify(data)).not.toContain("PRIVATE_MARKER");
   expect(controlReport(data)?.status).toBe("fail");
 });
+test("every execution path checks dispatch authorization and handler shape", () => {
+  for (const name of ["agent/execution", "execution"])
+    for (const api of [
+      "createEffectWorker",
+      "compensateEffect",
+      "createExecutionQueueHandler",
+    ]) {
+      const config =
+        'workerId:"w",effectId:"e",store:{},handlers:{send:{execute(){},compensate(){}}}';
+      expect(scan(name, api, "{" + config + "}").detail).toContain(
+        "authorizeDispatch",
+      );
+      expect(
+        scan(name, api, "{" + config + ",authorizeDispatch(){}}").status,
+      ).not.toBe("fail");
+    }
+  expect(
+    scan("execution", "createAgentRuntimeEffectExecutor", "{store:{}}").detail,
+  ).toContain("authorize");
+});

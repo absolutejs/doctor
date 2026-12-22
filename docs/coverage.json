@@ -78,12 +78,12 @@
   },
   {
     "name": "@absolutejs/agent",
-    "version": "0.44.0",
-    "integrity": "sha512-XryMm5rJBB/WMTkDfI8bUxulAjSCMoyVRm6hcyH1QNy+8DqmxkiakAEDRuUAVZswDOxYWGwamqspH+6GDMPTfA==",
+    "version": "0.45.0",
+    "integrity": "sha512-gUciloRIqaEc9yycKJp/qfNFDYE8XxkB+4c+9V1nAoDe3WMyRGg6aRhPx4DCM/hcP0aCkmHAO48FSowy76KNVA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
-    "peers": 4,
+    "peers": 5,
     "env": 0,
     "conditional": 0,
     "services": 0,
@@ -93,12 +93,14 @@
     "source": [
       "assertConformance()",
       "bootstrapWebMcpHttpActions()",
+      "compensateEffect()",
       "compileAgentContext()",
       "compileGuardedAgentContext()",
       "createA2aClient()",
       "createA2aHandler()",
       "createAgency()",
       "createAgentCertification()",
+      "createAgentControlConsoleHandler()",
       "createAgentControlHandler()",
       "createAgentControlPlane()",
       "createAgentDelegationAuthority()",
@@ -108,9 +110,11 @@
       "createAgentExchangeStandingMandateAuthority()",
       "createAgentInbox()",
       "createAgentMemory()",
+      "createAgentPlaygroundHandler()",
       "createAgentRegistry()",
       "createAgentRegistryHandler()",
       "createAgentRuntime()",
+      "createAgentRuntimeEffectExecutor()",
       "createAgentRuntimeWorker()",
       "createAgentSandbox()",
       "createAgentWallet()",
@@ -227,8 +231,8 @@
   },
   {
     "name": "@absolutejs/agent-control",
-    "version": "0.7.1",
-    "integrity": "sha512-qGW7cZvJGZ4MFtUj25aSE9az5tMGSZLd8xxaAjSiL6LnDpkDKBRWgU3EgoBQ9+W18zKznpDrg3044uy/LgSisQ==",
+    "version": "0.8.0",
+    "integrity": "sha512-+OF7VwKg6iBrTNVN+cchXafFsMdIcuW01yGXBANEh7c2+apqAYKnECsqG3Epy2dIqyZJfbuIN0zlLidY/UlJzQ==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -240,7 +244,9 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createAgentControlHandler()"
+      "createAgentControlConsoleHandler()",
+      "createAgentControlHandler()",
+      "createAgentPlaygroundHandler()"
     ]
   },
   {
@@ -744,8 +750,8 @@
   },
   {
     "name": "@absolutejs/agent-runtime",
-    "version": "0.3.1",
-    "integrity": "sha512-8LQawbShSBmiGgqc3TmevVqT8tmgDV8VCDfI72AuKlxjemWVU8ICBrCJGKRQkY7tA6kjT5nwO9QkY/qGQbzYuw==",
+    "version": "0.4.0",
+    "integrity": "sha512-kYrzNroLwcRGqmS4gbhx7gLJJe/hxSLj7ynOCPOCg3GlKIF1xYst1Tj93G6Gi9Y50HcrszxPQ2xdnzeyjXygrA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -2378,8 +2384,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.67.0",
-    "integrity": "sha512-nNDW5KzGUsAM25Y7fM9o5sVhkzwE+8aUnI7s22JLvu2YqjNThz9wUD2jdis+7vFfpbmKk67UHBbh3WlcoaWcmA==",
+    "version": "0.68.0",
+    "integrity": "sha512-0LwU89SWxCpouk6QtiS+nnhf/mcs90xnS5BCvWwgdqFGmrwLCrtBqQVQSCYQcJQPzFJ+VwkFCWSvQORvJJ9eYg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2678,8 +2684,8 @@
   },
   {
     "name": "@absolutejs/execution",
-    "version": "0.16.1",
-    "integrity": "sha512-2KJDfyuSs/BtdGybYaCPgm4E7h9lF4ahqtpYYH5mWsc5CVcONrA0xXs5UmiDxEu7H21V/JCsR628xca5gvCvhw==",
+    "version": "0.17.1",
+    "integrity": "sha512-xb8UPcvhHGjtubtZc1q+zwsrkPVMR9m65RIT/jvo0cZFR++745j9M9NpiKwwk5pl9h6o0NjwfSZ8XzD4hrWDcA==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -2691,6 +2697,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "compensateEffect()",
+      "createAgentRuntimeEffectExecutor()",
       "createEffectAdapterExecutionHandler()",
       "createEffectAdapterHealthOperations()",
       "createEffectAdapterInstallationRegistry()",

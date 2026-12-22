@@ -64,7 +64,12 @@ register("runtime", "createAgentRuntime", "createAgentRuntimeWorker");
 register("memory", "createAgentMemory");
 register("sandbox", "createAgentSandbox");
 register("inbox", "createAgentInbox");
-register("control", "createAgentControlHandler");
+register(
+  "control",
+  "createAgentControlHandler",
+  "createAgentControlConsoleHandler",
+  "createAgentPlaygroundHandler",
+);
 for (const [from, names] of protocolRules) rules.set(from, names);
 export function agentApis(pkg: string) {
   return [...rules].filter(
@@ -221,7 +226,37 @@ export function inspectAgent(
       case "createAgentRuntime":
         store("store", "createMemoryAgentRuntimeStore");
         if (object("driver")) callback("driver.next");
-        if (object("effects")) callback("effects.execute");
+        if (
+          version &&
+          Bun.semver.satisfies(version, pkg === agent ? "<0.45.0" : "<0.4.0")
+        ) {
+          warnings.add(
+            "Upgrade Runtime for scoped recovery and driver spend gates",
+          );
+          if (object("effects")) callback("effects.execute");
+        } else {
+          callback("driverSpend");
+          callback("recoverDriver", true);
+          const executor = call.factory("effects");
+          if (
+            !(
+              typeof executor === "object" &&
+              !executor.asValue &&
+              executor.name === "createAgentRuntimeEffectExecutor" &&
+              ["@absolutejs/execution", "@absolutejs/agent/execution"].includes(
+                executor.from,
+              )
+            ) &&
+            object("effects")
+          ) {
+            if (get("effects.durable") === unknown)
+              pending.add("effects.durable");
+            else if (get("effects.durable") !== true)
+              errors.add("Require effects.durable to be true");
+            for (const method of ["submit", "lookup", "cancel"])
+              callback("effects." + method);
+          }
+        }
         limit("leaseMs");
         limit("maxStepsPerClaim");
         callback("onEvent", true);
@@ -282,9 +317,31 @@ export function inspectAgent(
           );
         break;
       case "createAgentControlHandler":
-        store("operations", "createMemoryOperationStore");
+      case "createAgentControlConsoleHandler":
+      case "createAgentPlaygroundHandler":
+        if (
+          version &&
+          Bun.semver.satisfies(version, pkg === agent ? "<0.45.0" : "<0.8.0")
+        ) {
+          warnings.add(
+            "Upgrade Agent Control for scoped durable mutation grants",
+          );
+          if (api === "createAgentControlHandler")
+            store("operations", "createMemoryOperationStore");
+        } else {
+          callback("authorizeMutation");
+          if (get("operations") !== absent && get("operations") !== unknown)
+            warnings.add(
+              "Replace legacy operations with reviewed mutation grants",
+            );
+        }
         callback("authorize");
-        object("control");
+        if (api === "createAgentPlaygroundHandler") {
+          object("adapter");
+          object("plans");
+        } else if (api === "createAgentControlConsoleHandler") {
+          if (object("data")) callback("data.decideRun", true);
+        } else object("control");
         break;
       case "createAgentInbox":
         store("store", "createMemoryAgentInboxStore");

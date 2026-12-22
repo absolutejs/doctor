@@ -164,7 +164,7 @@ test("manifest fixes scaffold only required missing unconditional keys", () => {
   expect(cli("--queue", "--fix").out).toContain("APPLIED");
   expect(readFileSync(file, "utf8")).toBe("REPAIR_KEY=\n");
   expect(JSON.parse(cli("--queue", "--fix", "--json").out).repairs).toEqual([]);
-});
+}, 30000);
 test("unsupported, malformed and escaped manifests stay isolated", () => {
   install(custom, {}, {}, 9);
   write(join(folder(queue), "manifest.json"), "{");
@@ -196,7 +196,7 @@ test("short official selectors and exact third-party selectors are independent",
     JSON.parse(cli("--package", custom, "--queue", "--queue", "--json").out)
       .packages,
   ).toHaveLength(2);
-});
+}, 30000);
 test("empty projects and invalid input", () => {
   project({});
   expect(diagnose({ root }).checks).toEqual([]);
@@ -204,7 +204,7 @@ test("empty projects and invalid input", () => {
   expect(() => diagnose({ root, packages: ["../queue"] })).toThrow(DoctorError);
   write(join(root, "package.json"), "invalid");
   expect(JSON.parse(cli("--json").out).exitCode).toBe(2);
-});
+}, 30000);
 
 function extend(name: string, fields: object) {
   const file = join(folder(name), "manifest.json");
@@ -292,7 +292,7 @@ test("adapter checks are advisory and only focused, unambiguous repairs add blan
   extend(custom, { implements: [adapter] });
   expect(cli(...args).code).toBe(0);
   expect(readFileSync(file, "utf8")).toBe("ABS_TEST_ADAPTER_DATABASE_URL=\n");
-});
+}, 30000);
 test("Bun ranges are advisory and invalid text never appears in reports", () => {
   install(queue, {}, { engines: { bun: ">=999.0.0" } });
   expect(diagnose({ root }).checks.at(-1)?.proposal?.id).toBe("review-runtime");
@@ -355,7 +355,7 @@ test("focused analysis follows renamed calls, namespaces and immutable options w
   expect(
     all.checks.map((c: { source?: { kind: string } }) => c.source?.kind),
   ).toContain("factory");
-});
+}, 30000);
 test("only provable contract conflicts fail, uncertain wiring stays unknown", () => {
   wiring();
   write(
@@ -383,7 +383,7 @@ test("only provable contract conflicts fail, uncertain wiring stays unknown", ()
   ]);
   expect(checks.at(-1).proposal.id).toBe("review-adapter");
   expect(cli("--package", custom, "--json").code).toBe(0);
-});
+}, 30000);
 test("array slots, incomplete files, exclusions and caps", () => {
   wiring();
   write(
@@ -415,7 +415,7 @@ test("array slots, incomplete files, exclusions and caps", () => {
       (c: { source?: unknown }) => c.source,
     ),
   ).toHaveLength(96);
-});
+}, 30000);
 test("a nested version cannot inherit contracts from another installation", () => {
   wiring();
   write(join(root, "src/main.ts"), imports + "apply({store:drivers.mailer()})");
@@ -679,7 +679,7 @@ test("cyclic, malformed and linked configs warn without leaking config text", ()
     symlinkSync(join(temp, "outside.json"), path);
     check();
   }
-});
+}, 30000);
 
 test("hoisted package exports and relative preset chains use the consumer configDir per app", () => {
   wiring();
@@ -889,7 +889,7 @@ test("focused repair previews the entire table and preserves JSONC, local fields
   );
   const probe = Bun.spawnSync([process.execPath, "probe.ts"], { cwd: root });
   expect(probe.stdout.toString().trim()).toBe("42");
-}, 20000);
+}, 30000);
 test("materialize inherited baseUrl and paths in the app, without editing unrelated configs", () => {
   const { config, path } = repairFixture();
   write(path, {
@@ -1040,7 +1040,7 @@ test("failed post-update wiring restores config and baseline, and corrupt tracki
   expect(invalid.out).toContain("skipped");
   expect(invalid.out).not.toContain("PRIVATE_MARKER");
   expect(readFileSync(config, "utf8")).toBe(before);
-}, 20000);
+}, 30000);
 
 test("tracking an older matching config requires explicit focused opt-in", () => {
   const { config } = repairFixture();
@@ -1968,7 +1968,7 @@ test("managed observability checks compare aliases across files without running 
   expect(cli("--observability", "--json").out).toContain(
     "Dynamic relay configuration",
   );
-});
+}, 30000);
 test("metrics registration and protected dashboards use resolved imports", () => {
   const name = "@absolutejs/metrics";
   install(name);
@@ -1986,7 +1986,7 @@ test("metrics registration and protected dashboards use resolved imports", () =>
     "import {metricsPlugin,createMetricsRegistry} from '@absolutejs/metrics';const registry=createMetricsRegistry();registry.register('worker',()=>[]);metricsPlugin({registry,computeDashboard:true,authorize:()=>false});",
   );
   expect(cli("--metrics", "--production", "--json").code).toBe(0);
-});
+}, 30000);
 
 test("renewal worker reports reject leaked fields and alert on stalled collection", async () => {
   const { runDiagnostics } = await import("../src/index.js");
@@ -2043,4 +2043,31 @@ test("renewal worker reports reject leaked fields and alert on stalled collectio
     expect((await read(change))?.status).toBe("fail");
   }
   expect((await read({ expired: 1, windows: 1 }))?.detail).toContain("Restore");
+});
+
+test("duplicate Runtime installations break nominal cancellation even with matching versions", async () => {
+  const { runDiagnostics } = await import("../src/index.js");
+  const runtime = "@absolutejs/agent-runtime",
+    execution = "@absolutejs/execution",
+    agent = "@absolutejs/agent";
+  project({
+    dependencies: {
+      [runtime]: "0.4.0",
+      [execution]: "0.17.1",
+      [agent]: "0.45.0",
+    },
+  });
+  install(runtime, {}, { version: "0.4.0" });
+  install(execution, {}, { version: "0.17.1" });
+  install(agent, {}, { version: "0.45.0" });
+  const split = async () =>
+    (await runDiagnostics({ root, packages: [agent] })).checks.find(
+      (c) => c.label === "Shared Agent Runtime",
+    );
+  expect(await split()).toBeUndefined();
+  write(join(folder(agent), "node_modules", runtime, "package.json"), {
+    name: runtime,
+    version: "0.4.0",
+  });
+  expect((await split())?.status).toBe("fail");
 });

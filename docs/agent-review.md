@@ -1,6 +1,6 @@
 # Agent diagnostics
 
-Use Doctor 0.30 or AbsoluteJS 0.20.0-beta.549. Select the package your app imports directly. The Agent selector covers the root and its runtime, memory, control, inbox, sandbox, MCP and A2A subpaths. Use the corresponding direct selectors for standalone packages. Run `absolute doctor --all --production` for a mixed app. The standalone CLI accepts the same flags.
+Use standalone Doctor 0.68 or a framework CLI with that engine. Select the package your app imports directly. The Agent selector covers the root and its runtime, memory, control, inbox, sandbox, MCP and A2A subpaths. Use the corresponding direct selectors for standalone packages. Run `absolute doctor --all --production` for a mixed app. The standalone CLI accepts the same flags.
 
 | Selection | What Doctor checks |
 | --- | --- |
@@ -9,7 +9,7 @@ Use Doctor 0.30 or AbsoluteJS 0.20.0-beta.549. Select the package your app impor
 | `--agent-runtime` | Store, driver and effect callbacks, worker polling, leases and per-claim step counts. Run starts check actor and descriptor pins, goals and nonnegative safe integer budgets. A zero limit is meaningful. An empty budget leaves the run without a total limit even when each claim has a step limit. |
 | `--agent-memory` | Authorization, validation hooks, storage and retention. A maximum TTL still allows writes without expiration unless expiration is required. |
 | `--agent-sandbox` | Grant verification, credential resolution, operation storage and registered action executors. |
-| `--agent-control` | Operator authorization, control plane and operation store. |
+| `--agent-control` | Operator authorization and scoped mutation callbacks for control, console and playground. |
 | `--agent-inbox` | Event verifiers, storage and payload size. |
 | `--mcp` | Caller authorization, endpoint details, tool registry handlers and schemas, Agency and commerce wiring, task ownership and storage. |
 | `--a2a` | Task store, sender, authorization, JSONRPC 1.0 interface and advertised push or extended card support. |
@@ -31,3 +31,11 @@ await writeFile("agent.json", JSON.stringify(report), { flag: "wx", mode: 0o600 
 Run `absolute doctor --agent --evidence agent.json` within one minute. Missing or failed capabilities fail. Capabilities present without a passing hook warn. One passing hook per capability is enough. Reports contain fixed capability labels and timing metadata. Doctor treats the snapshot as an operator assertion. Keep it under 4 KiB and remove it after review.
 
 Run `bun tests/agent-consumer.mjs` after building Doctor. The fixture installs the packaged CLI and published dependencies, exercises direct and umbrella imports, and generates readiness snapshots using real Agent components. Set `ABSOLUTE_SPEC` to test the framework CLI.
+
+### Runtime and operator recovery in Doctor 0.68
+
+Run `absolute-doctor --agent-runtime --agent-control --execution --production` or select `--agent` for facade imports. Runtime 0.4 requires driverSpend and a durable submit, lookup and cancel executor. Agent Control 0.8 requires authorizeMutation on all live handlers. Read-only simulations need no write grant. Execution 0.17 requires authorizeDispatch on workers, queue handlers and compensation. Upgrade Agent to 0.45 for these contracts.
+
+Doctor inspects visible wiring. Verify the host separately with a stopped worker, a revoked operator and a lost completion. Confirm one provider call, no automatic compensation after expiry and operator evidence tied to the original attempt. Test durable Billing with the same per-step run ID across approved AI calls.
+
+Install one shared Runtime 0.4 peer with Agent and Execution 0.17.1 or newer in 0.17. Two physical copies can cause a confirmed cancellation to remain in review even at the same version. Doctor compares installed paths when those dependencies are visible.

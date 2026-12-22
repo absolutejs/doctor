@@ -38,6 +38,8 @@ register("execution", "execution", [
   "createEffectAdapterReconciliationRuntime",
   "createEffectAdapterHealthOperations",
   "createManagedEffectReconciliationScheduler",
+  "createAgentRuntimeEffectExecutor",
+  "compensateEffect",
   "createEffectWorker",
   "createExecutionQueueHandler",
   "createExecutionOutboxDispatcher",
@@ -362,6 +364,16 @@ export function inspectControl(
       callback("run");
       if (object("defaultPolicy")) positive("defaultPolicy.intervalMs");
       break;
+    case "createAgentRuntimeEffectExecutor": {
+      component("store");
+      const store = call.factory("store");
+      if (typeof store === "object" && store.name === "createMemoryEffectStore")
+        errors.add("Use a durable effect store for Runtime");
+      gate("authorize");
+      limit("pollAfterMs");
+      break;
+    }
+    case "compensateEffect":
     case "createEffectWorker":
     case "createExecutionQueueHandler":
     case "createExecutionOutboxDispatcher": {
@@ -372,20 +384,37 @@ export function inspectControl(
         text("workerId");
       if (api === "createExecutionOutboxDispatcher") component("queue");
       else {
-        callback("isRetryableError", true);
+        if (
+          version &&
+          Bun.semver.satisfies(version, pkg === agent ? "<0.45.0" : "<0.17.0")
+        )
+          warnings.add(
+            "Upgrade Execution for reviewed dispatch and compensation recovery",
+          );
+        else gate("authorizeDispatch");
+        if (api === "compensateEffect") text("effectId");
+        else callback("isRetryableError", true);
         if (object("handlers")) {
-          const handlers = call.members?.("handlers", "registry");
-          if (
-            !handlers ||
-            handlers.some((h) => h.callback("$self") === unknown)
-          )
-            pending.add("handlers");
-          if (
-            handlers &&
-            (!handlers.length ||
-              handlers.some((h) => h.callback("$self") === false))
-          )
-            errors.add("Provide callable effect handlers");
+          const entries = call.members?.("handlers", "registry");
+          if (!entries) pending.add("handlers");
+          else {
+            if (!entries.length) errors.add("Provide callable effect handlers");
+            for (const entry of entries) {
+              const key = api === "compensateEffect" ? "compensate" : "execute";
+              if (
+                !entry.object("$self") &&
+                entry.literal("$self") === unknown &&
+                entry.callback("$self") !== true
+              ) {
+                pending.add("handlers");
+                continue;
+              }
+              const value = entry.callback(key);
+              if (value === unknown) pending.add("handlers." + key);
+              else if (value !== true)
+                errors.add("Provide callable effect handlers with " + key);
+            }
+          }
         }
       }
       if (api === "createExecutionQueueHandler") {

@@ -371,6 +371,38 @@ export function wiring(
     return match;
   }
   const checks: Check[] = [];
+  const runtime = "@absolutejs/agent-runtime",
+    execution = "@absolutejs/execution",
+    facade = "@absolutejs/agent";
+  const owner = [execution, facade, runtime].find((name) => focus.has(name));
+  if (
+    owner &&
+    directories.has(execution) &&
+    (directories.has(facade) || directories.has(runtime))
+  ) {
+    const copies = new Set<string>();
+    const direct = directories.get(runtime);
+    if (direct) copies.add(direct);
+    for (const parent of [execution, facade]) {
+      const directory = directories.get(parent);
+      if (!directory) continue;
+      try {
+        const resolved = locate(directory, runtime)?.directory;
+        if (resolved) copies.add(resolved);
+      } catch {
+        /* Missing or unreadable dependencies have separate installation diagnostics. */
+      }
+    }
+    if (copies.size > 1)
+      checks.push({
+        id: owner + "/source/runtime-identity",
+        package: owner,
+        label: "Shared Agent Runtime",
+        status: "fail",
+        detail:
+          "Resolve Agent and Execution to one @absolutejs/agent-runtime installation so deferral and cancellation errors retain their identity.",
+      });
+  }
   const observed = new Set<string>();
   const result = scanCalls(
     options.root ?? process.cwd(),

@@ -1,7 +1,13 @@
 import { test, expect } from "bun:test";
 import { agentReport, inspectAgent } from "../src/agent.js";
 import { visitCalls } from "../src/source.js";
-function inspect(pkg: string, api: string, config: string, production = true) {
+function inspect(
+  pkg: string,
+  api: string,
+  config: string,
+  production = true,
+  version?: string,
+) {
   const file = "index.ts";
   const from = "@absolutejs/" + pkg;
   const checks: ReturnType<typeof inspectAgent>[] = [];
@@ -14,6 +20,7 @@ function inspect(pkg: string, api: string, config: string, production = true) {
         { file, path: file, line: 1, id: "1", label: "test" },
         from.split("/").slice(0, 2).join("/"),
         production,
+        version,
       );
       if (check) checks.push(check);
     },
@@ -130,4 +137,60 @@ test("constant decisions and tenant keys are flagged only with literal evidence"
   );
   expect(result.status).toBe("warn");
   expect(result.detail).toContain("caller");
+});
+test("Runtime requires durable recovery and per-step spend through both entry points", () => {
+  for (const name of ["agent-runtime", "agent/runtime"]) {
+    const base = "store:db,driver:{next(){}}";
+    const bad = inspect(
+      name,
+      "createAgentRuntime",
+      "{" + base + ",effects:{execute(){}}}",
+    );
+    expect(bad.detail).toContain("driverSpend");
+    expect(bad.detail).toContain("effects.lookup");
+    expect(
+      inspect(
+        name,
+        "createAgentRuntime",
+        "{" +
+          base +
+          ",driverSpend(){},effects:{durable:true,submit(){},lookup(){},cancel(){}}}",
+      ).status,
+    ).not.toBe("fail");
+  }
+});
+test("live operator surfaces require mutation grants", () => {
+  for (const api of [
+    "createAgentControlHandler",
+    "createAgentControlConsoleHandler",
+    "createAgentPlaygroundHandler",
+  ]) {
+    expect(
+      inspect(
+        "agent-control",
+        api,
+        "{authorize(){},operations:{},adapter:{},plans:{},control:{},data:{}}",
+      ).detail,
+    ).toContain("authorizeMutation");
+  }
+});
+test("older Runtime and Control pins receive migration warnings", () => {
+  expect(
+    inspect(
+      "agent/runtime",
+      "createAgentRuntime",
+      "{store:db,driver:{next(){}},effects:{execute(){}}}",
+      true,
+      "0.44.0",
+    ).detail,
+  ).toContain("Upgrade Runtime");
+  expect(
+    inspect(
+      "agent-control",
+      "createAgentControlHandler",
+      "{operations:db,authorize(){},control:{}}",
+      true,
+      "0.7.0",
+    ).detail,
+  ).toContain("Upgrade Agent Control");
 });

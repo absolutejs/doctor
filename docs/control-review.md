@@ -28,3 +28,5 @@ Run `absolute doctor --agent-conformance --evidence report.json` within one minu
 
 Reissue signed evidence for each descriptor. Deactivate the adapter first if manual reactivation is required. Call `certify`, check inventory eligibility, then activate and verify tenant installations. A retained active record may become eligible immediately after certification. Drain older workers before resuming traffic. If inventory reports `required_suite_missing_or_failed`, keep the adapter disabled and rerun its suites.
 
+
+Doctor 0.68 also checks [worker grants, compensation and Runtime integration](agent-review.md#runtime-and-operator-recovery-in-doctor-068) for Execution 0.17 and Agent 0.45.

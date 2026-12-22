@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Runtime spend, durable execution recovery and scoped operator mutations across Agent and direct imports",
+					"symbols": [
+						"diagnose"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.68.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Review scoped A2A delegation and WebMCP server write policies"
 				}
 			],
