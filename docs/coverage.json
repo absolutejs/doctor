@@ -2445,8 +2445,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.102.0",
-    "integrity": "sha512-1uPsFQ28YVF//8aZ5WNAXqdADeqaUWJ9Wc89NaiMv8fFW6RLO0CuFLxcpCnNevaD+Ka+hINc1BdYG6s8kJ0L9Q==",
+    "version": "0.103.0",
+    "integrity": "sha512-e60IVsDz01aMPtv9EzDJlreI2CkLvu1TOoLwCatIbFiO6cCI2dcjMMq+hX8yZXZRvwqv90VhxAaN14W/vb3DQw==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4213,8 +4213,8 @@
   },
   {
     "name": "@absolutejs/sync",
-    "version": "4.6.0",
-    "integrity": "sha512-/Hl9J/y8cAIoJ6qosIz85xirp2S+kgEcjrSEJdFP3s927B8pz/5xvSiapRk3oYqWrkoUIbCUUTeTmeWsHju5Nw==",
+    "version": "4.7.1",
+    "integrity": "sha512-v1qwHwOsRlQWJtK2X16JygVEb6360haaaOjgSA22AfrfbZUNqOA0Ps0JSdVvszSQwBMdC8UzGZkcz78Kp0xxXg==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4239,12 +4239,20 @@
       "createPostgresClusterBus.clusterBus",
       "createRedisClusterBus.clusterBus",
       "createSyncCheckpoint()",
+      "createSyncClient()",
+      "createSyncCollection()",
       "createSyncEngine()",
       "createSyntheticCheckpointStore()",
       "defineReactiveQuery()",
+      "installSyncClientRuntimeTransport()",
+      "openSyncSession()",
+      "quarantineSyncNamespace()",
       "registerCrdt.crdt",
+      "reviewSyncOperation()",
       "rgaText",
-      "scheduled()"
+      "runHeadlessSync()",
+      "scheduled()",
+      "syncStore()"
     ]
   },
   {
@@ -4306,8 +4314,8 @@
   },
   {
     "name": "@absolutejs/sync-capacitor",
-    "version": "0.9.7",
-    "integrity": "sha512-FPTH7K+i4qF105tBpv1hV1Uaeo1kqD/tyoqHe1eluFWRtLfVH8lUl02svpjGrA1NOw5obgVryHeY+Khyni+K3g==",
+    "version": "0.10.0",
+    "integrity": "sha512-bUlda+Ue3EEdj9MLwPxTxFKMeD1ApqCUiyl8IKX+GFLtdExHVf6r7mVqKXSKk7gXePHM2oEndtLCcYyBbthxEw==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4318,12 +4326,17 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "configureCapacitorBackgroundSync()",
+      "createCapacitorSyncLocalStore()",
+      "createNativeSyncBroker()",
+      "runCapacitorSyncWorker()"
+    ]
   },
   {
     "name": "@absolutejs/sync-expo",
-    "version": "0.0.8",
-    "integrity": "sha512-qRj+097s+VcWYW5tCAuC5Rq92phO5Ai/nIz0V/MORmpeW54dqhhm37ydDmnaPkGStBnfNer+NUQiPG2uVGy47g==",
+    "version": "0.1.0",
+    "integrity": "sha512-0bkpvt7Z7Z4s1fv64Ts448kJAoJeCcO3wT5Alt8SBbT5HRdTJ8HufqhxGKJSQBPt4FPTu7MoArkuUCu6vO4vDA==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4334,7 +4347,12 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createExpoManagedSyncBridge()",
+      "createExpoSyncBridgeHost()",
+      "createExpoSyncBridgeLocalStore()",
+      "createExpoSyncLocalStore()"
+    ]
   },
   {
     "name": "@absolutejs/sync-loro",

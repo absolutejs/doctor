@@ -113,3 +113,26 @@ test("inspect reactive limits and literal scope without exposing scope values", 
   ).toBe("skip");
   expect(check("defineReactiveQuery", "{key:x=>x.id,run:()=>[]}")).toBe("warn");
 });
+
+test("durable clients require scoped sessions and protected mobile stores", () => {
+  const client = "@absolutejs/sync/client";
+  expect(
+    check("openSyncSession", '{identity:{actor:"PRIVATE_MARKER"}}', client),
+  ).toBe("fail");
+  expect(check("createSyncClient", "{durable:{namespace,store}}", client)).toBe(
+    "fail",
+  );
+  expect(
+    check("runHeadlessSync", "{session,synthetic:true}", client + "/headless"),
+  ).toBe("fail");
+  expect(check("createExpoSyncLocalStore", "{}", "@absolutejs/sync-expo")).toBe(
+    "fail",
+  );
+  expect(
+    check(
+      "configureCapacitorBackgroundSync",
+      "{}",
+      "@absolutejs/sync-capacitor",
+    ),
+  ).toBe("fail");
+});

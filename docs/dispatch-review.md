@@ -134,3 +134,9 @@ resource access, rollback and expired-session handling separately. Notifications
 ## Reactive queries and Counters
 
 Run `absolute-doctor --sync --production` and `absolute-doctor --sync-pack-counters --production` with Sync 4.6 and Counters 0.3. Doctor inspects cache and recheck limits, visibility, permission hooks and row filters. Production fixtures fail. Review dynamic bindings, permission revisions and any shared scope with the host. Test revoked sessions and tenant separation on a running server.
+
+## Mobile Sync sessions
+
+Run absolute-doctor --sync --production and select sync-expo or sync-capacitor with --package using the full package name. Doctor checks literal session configuration, durable clients, legacy persistence, background workers and cutover reviews. Verify dynamic checks with two independent client runtimes, a lost response and a logout during reconnect. Confirm the server resolves the same scope from authentication for HTTP and sockets, and that a new login cannot reopen a retired namespace. Enable durable-receipts only after testing atomic deduplication with the actual mutation receiver.
+
+For Sync 4.7.1, check createNativeSyncBroker from @absolutejs/sync-capacitor/server and createExpoManagedSyncBridge from @absolutejs/sync-expo/bridge. Exercise device revocation between lease and send, duplicate token consumption, concurrent wakes, WebView navigation during a delayed read and denial during a subscription. Verify native origin metadata independently. A static check cannot establish the provenance of the frame or atomicity of the host store.

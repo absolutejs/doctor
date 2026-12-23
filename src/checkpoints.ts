@@ -21,6 +21,42 @@ const rules = new Map<string, string[]>([
       "createSyntheticCheckpointStore",
     ],
   ],
+  [
+    sync + "/client",
+    [
+      "openSyncSession",
+      "createSyncClient",
+      "runHeadlessSync",
+      "createSyncCollection",
+      "syncStore",
+      "installSyncClientRuntimeTransport",
+      "quarantineSyncNamespace",
+      "reviewSyncOperation",
+    ],
+  ],
+  [sync + "/client/headless", ["runHeadlessSync"]],
+  [
+    sync + "-capacitor",
+    [
+      "createCapacitorSyncLocalStore",
+      "configureCapacitorBackgroundSync",
+      "runCapacitorSyncWorker",
+    ],
+  ],
+  [sync + "-capacitor/server", ["createNativeSyncBroker"]],
+  [
+    sync + "-expo",
+    [
+      "createExpoSyncLocalStore",
+      "createExpoSyncBridgeHost",
+      "createExpoManagedSyncBridge",
+    ],
+  ],
+  [
+    sync + "-expo/bridge",
+    ["createExpoSyncBridgeHost", "createExpoManagedSyncBridge"],
+  ],
+  [sync + "-expo/client", ["createExpoSyncBridgeLocalStore"]],
   [sync + "/scheduled", ["scheduled"]],
   [sync + "/mysql", [poll]],
   [sync + "/sqlite", [poll]],
@@ -59,6 +95,119 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  if (
+    call.from.startsWith(sync + "/client") ||
+    pkg === sync + "-expo" ||
+    pkg === sync + "-capacitor"
+  ) {
+    const offline =
+      get("synthetic") === true || get("durable.synthetic") === true;
+    if (offline && prod)
+      errors.add("Synthetic sessions are offline fixtures only");
+    if (pkg !== sync) {
+      if (
+        api === "createNativeSyncBroker" ||
+        api === "createExpoManagedSyncBridge"
+      ) {
+        text("origin");
+        const origin = get("origin");
+        if (
+          typeof origin === "string" &&
+          !/^https:\/\/[a-z0-9.-]+$/.test(origin)
+        )
+          errors.add("Require an exact HTTPS origin");
+        callback("authorize");
+        if (api === "createNativeSyncBroker") {
+          for (const k of ["authenticate", "issue", "consume", "dispatch"])
+            callback(k);
+          pending.add(
+            "verify atomic single-use leases and exact server receipt binding",
+          );
+        } else {
+          for (const k of ["session", "signal", "routes"]) required(k);
+          callback("emit");
+          pending.add(
+            "verify native frame identity, navigation cancellation and output projection",
+          );
+        }
+      } else if (api === "runCapacitorSyncWorker") {
+        required("session");
+        pending.add("verify current session and scoped endpoint on every wake");
+      } else if (api.startsWith("createExpoSyncBridge")) {
+        if (!offline || prod)
+          errors.add("Raw WebView storage is for synthetic fixtures only");
+      } else if (api === "configureCapacitorBackgroundSync") {
+        if (prod)
+          errors.add(
+            "Use a managed session worker instead of the legacy background sender",
+          );
+      } else if (
+        prod &&
+        [absent, null, false].some((value) => value === get("protection"))
+      )
+        errors.add("Provide protected SQLite persistence");
+      else if (prod) pending.add("verify protected native storage at runtime");
+    } else if (api === "openSyncSession") {
+      for (const k of ["store", "namespace", "signal", "readUntil"])
+        required(k);
+      callback("verify");
+      if (object("identity"))
+        for (const key of [
+          "tenant",
+          "actor",
+          "account",
+          "permissionRevision",
+          "sessionId",
+        ])
+          text("identity." + key);
+      const retry = get("retry");
+      if (
+        retry !== absent &&
+        retry !== unknown &&
+        retry !== "review" &&
+        retry !== "durable-receipts"
+      )
+        errors.add("Unknown Sync retry policy");
+      if (retry === "durable-receipts")
+        pending.add("atomic server receipt retention and exact account scope");
+      if (typeof get("readUntil") === "number")
+        errors.add("Derive readUntil from a bounded verified lease");
+    } else if (api === "quarantineSyncNamespace") {
+      required("store");
+      required("namespace");
+      if (object("review")) {
+        for (const k of ["operator", "reason", "evidence"]) text("review." + k);
+        if (get("review.stopped") !== true)
+          errors.add("Require stopped writers before migration");
+      }
+    } else if (api === "reviewSyncOperation") {
+      callback("verify");
+      for (const k of [
+        "namespace",
+        "operationId",
+        "operator",
+        "reason",
+        "evidence",
+        "outcome",
+      ])
+        text(k);
+    } else if (api === "createSyncCollection" || api === "syncStore") {
+      if ((get("cache") !== absent || get("storage") !== absent) && !offline)
+        errors.add(
+          "Move legacy persistence to createSyncClient with a managed session",
+        );
+    } else if (!offline) {
+      const bg = api === "runHeadlessSync";
+      if (bg || (get("durable") !== absent && object("durable"))) {
+        for (const k of ["store", "namespace", "session"]) {
+          const key = (bg ? "" : "durable.") + k;
+          if (required(key) && get(key) === false) errors.add("Invalid " + key);
+        }
+        pending.add("verify session ownership and expiry");
+      }
+    }
+    return finish();
+  }
   if (api === "createSyncEngine" || api === "defineReactiveQuery") {
     if (version && /^([0-3]\.|4\.[0-5]\.)/.test(version)) {
       if (prod)
@@ -68,6 +217,16 @@ export function inspectCheckpoint(
       return finish();
     }
     if (api === "createSyncEngine") {
+      if (get("sessionKey") !== absent) {
+        callback("sessionKey");
+        if (object("durableMutations")) {
+          callback("durableMutations.scope");
+          callback("durableMutations.run");
+        }
+        pending.add(
+          "verify that both callbacks independently resolve the authenticated session scope",
+        );
+      }
       limit("reactiveRecheckMs", 10);
       const interval = get("reactiveRecheckMs");
       if (typeof interval === "number" && interval > 60000)
