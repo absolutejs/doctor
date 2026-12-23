@@ -682,3 +682,12 @@ against Agency and the receiver. Pass the JSON to absolute-doctor --queue
 --production --evidence <file>. An unresolved attempt or mismatched
 receipt fails the check. A trusted host must supply the evidence. Doctor
 does not contact providers or approve retries.
+
+### Approved provider requests
+
+With Queue 0.16.2 use a fresh managed queue recoveryReport(id) as local
+--evidence for --queue --production. This checks current provider agreement
+without sending request content to Doctor. Expiration and revocation block
+new dispatch. Unresolved attempts need review. A verified completion remains
+valid if separate read access confirms it. Reviewed erasure is historical
+and reports a warning. Never resubmit to recreate missing evidence.

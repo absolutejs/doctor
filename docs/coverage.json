@@ -57,8 +57,8 @@
   },
   {
     "name": "@absolutejs/agency",
-    "version": "0.9.1",
-    "integrity": "sha512-BRNuSmVHpASRvRJLLiqPBgU/m4AAsnmx3TbU+jiGKp76OG2RH2GOBrPIobYYJnWbIS3Gvwen77dac0DEeVNlcA==",
+    "version": "0.9.2",
+    "integrity": "sha512-n8IWdq12mpmQU/SswPAgngOsiaNXXwDjJGasgoVwSrVADTTVLDmGtzQwWmJ7esIv9wEizLJ6A5O8q8pV5qp92Q==",
     "category": "auth",
     "contract": 2,
     "bun": false,
@@ -2409,8 +2409,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.92.0",
-    "integrity": "sha512-GlHW6l3pXtGA6AWy5Ut2LpFBg+9NBkP5ERRW05sHHsssfepM6FT/vy7zXPEXn+N4lDQF5CSXLYwDGg+H21VmZw==",
+    "version": "0.93.0",
+    "integrity": "sha512-VWdAVnxQCCsYLyyReHesBBeWvyL6P167hnDr4He5+Mr6U+eJDO50nCi1NNnKCF13WtDfipBxRIDeK4SzhHSucA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2758,8 +2758,8 @@
   },
   {
     "name": "@absolutejs/git",
-    "version": "0.32.1",
-    "integrity": "sha512-+IIw3/vdoDqIwa8PkPURZH5WRFzXOGdIMENg238S4gMOgASmvF4V5F874oFEa+wso1csq9hwH1b/pOFQ/lWEfA==",
+    "version": "0.32.2",
+    "integrity": "sha512-FpLitXrp2wG3a8lHcIL6qOZNu9vT7Kyh6SwwiPGDhkEIo2iKCqcT6zGR85N82QQw+jZRpSZOU+ePyAov4AR+nQ==",
     "category": "infrastructure",
     "contract": 1,
     "bun": false,
@@ -3383,8 +3383,8 @@
   },
   {
     "name": "@absolutejs/queue",
-    "version": "0.16.1",
-    "integrity": "sha512-ZFXx5H7+5r6lEXdbWZ+dsxHZXsatD2GFoXRZJvNrLAfdFhJPuHASCU9FZYF59Gtnz+zhNbP23PqNXGCGca7fNg==",
+    "version": "0.16.2",
+    "integrity": "sha512-Gg3aHnZIDI3fopRnkYQiNK2A84/xfAlfK4ZTwennn/XoOmgPuH6ETL9oYBk28xAYwXX09HZKd3PA05H5Ga++SA==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,

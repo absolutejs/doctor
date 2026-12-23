@@ -70,3 +70,34 @@ test("Agency completion needs verified receiver agreement", () => {
     jobReport({ ...r, verified: true, state: "review", receipt: false }),
   ).toBeUndefined();
 });
+test("reviewed erasure is historical and expired work cannot pass", () => {
+  const r = {
+    protected: true,
+    state: "done",
+    attempts: 1,
+    receipt: true,
+    expired: false,
+    durable: true,
+    authority: "agency",
+    verified: false,
+    requestState: "closed",
+    requestRevision: 4,
+  };
+  expect(jobReport(r)?.status).toBe("warn");
+  expect(jobReport({ ...r, state: "review", receipt: false })?.status).toBe(
+    "fail",
+  );
+  expect(jobReport({ ...r, verified: true })?.status).toBe("fail");
+  expect(jobReport({ ...r, requestRevision: 0 })).toBeUndefined();
+  expect(
+    jobReport({
+      ...r,
+      requestState: "expired",
+      state: "pending",
+      receipt: false,
+    })?.status,
+  ).toBe("fail");
+  expect(
+    jobReport({ ...r, requestState: "revoked", verified: true })?.status,
+  ).toBe("ok");
+});

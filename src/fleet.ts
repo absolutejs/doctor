@@ -20,6 +20,39 @@ export function jobReport(d: Data): Result | undefined {
       (state === "done") !== d.receipt
     )
       return;
+    if (d.requestState !== undefined || d.requestRevision !== undefined) {
+      if (
+        d.authority !== "agency" ||
+        typeof d.verified !== "boolean" ||
+        !count(d.requestRevision) ||
+        d.requestRevision === 0 ||
+        !["closed", "active", "expired", "revoked"].includes(
+          String(d.requestState),
+        ) ||
+        typeof d.requestState !== "string"
+      )
+        return;
+      if (d.requestState === "closed") {
+        if (
+          !d.durable ||
+          d.expired ||
+          d.verified ||
+          !["done", "canceled"].includes(String(state))
+        )
+          return fail(
+            "Conflicting closed request evidence. Inspect the approval history and original job.",
+          );
+        return {
+          status: "warn",
+          detail:
+            "Reviewed closure erased request content. This historical outcome cannot verify current provider state.",
+        };
+      }
+      if (d.requestState !== "active" && state !== "done")
+        return fail(
+          "Request expired or revoked. Stop writes, reconcile independently and review closure.",
+        );
+    }
     if (d.authority !== undefined || d.verified !== undefined) {
       if (
         d.authority !== "agency" ||

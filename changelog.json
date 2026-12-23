@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Distinguish reviewed erasure from live verification of protected Queue provider requests.",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.93.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Require current receiver agreement when checking completed Queue jobs supervised by Agency.",
 					"symbols": [
 						"runDiagnostics"

@@ -11,7 +11,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | a2a | 0.6.0 | peers 3 | createA2aClient(), createA2aHandler(), createDrizzleA2aTaskStore(), createPostgresA2aTaskStore(), discoverA2aAgent(), parseA2aAgentCard(), validateA2aPushUrl() | — |
 | absolute | 0.20.0-beta.594 | Bun, peers 42 | — | — |
 | admin | 0.3.2 | manifest | — | — |
-| agency | 0.9.1 | peers 2 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
+| agency | 0.9.2 | peers 2 | createAgency(), createAgentControlPlane(), createAgentDelegationAuthority(), createAuthzenPolicyDecisionPoint() | — |
 | agent | 0.53.0 | peers 5 | assertConformance(), bootstrapWebMcpHttpActions(), compensateEffect(), compileAgentContext(), compileGuardedAgentContext(), createA2aClient(), createA2aHandler(), createAgency(), createAgentCertification(), createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentControlPlane(), createAgentDelegationAuthority(), createAgentDiscoveryHandler(), createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), createAgentInbox(), createAgentMemory(), createAgentPlaygroundHandler(), createAgentRegistry(), createAgentRegistryHandler(), createAgentRuntime(), createAgentRuntimeEffectExecutor(), createAgentRuntimeWorker(), createAgentSandbox(), createAgentWallet(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createDrizzleA2aTaskStore(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createFetchAgentSandboxAdapter(), createHmacSpendMandateSigner(), createLinuxProcessAdapter(), createLinuxWorkspaceAdapter(), createManagedEffectReconciliationScheduler(), createManagedSandboxRuntime(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPolicyEngine(), createPostgresA2aTaskStore(), createPostgresAgentSandboxOperationStore(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), createWallet(), createWebMcpHttpActionTools(), createWebMcpRegistry(), defineAgentStack(), deriveAgentValue(), discoverA2aAgent(), discoverMcpAuthorization(), enforceAgentTrustPolicy(), fetchAgentDocument(), inspectAgentConformance(), inspectWalletFunding(), inspectWalletFundingPolicy(), mcpServer(), parseA2aAgentCard(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance(), sanitizeAgentValue(), submitAgentDocument(), trustAgentValue(), tryCreateWebMcpRegistry(), validateA2aPushUrl(), validateWebMcpOrigins(), verifyBearer() | — |
 | agent-conformance | 0.17.0 | manifest | assertConformance(), createAgentCertification(), inspectAgentConformance(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance() | — |
 | agent-control | 0.8.1 | peers 3 | createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentPlaygroundHandler() | — |
@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.92.0 | manifest | — | — |
+| doctor | 0.93.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -143,7 +143,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | esign-docusign | 0.0.6 | peers 1 | — | — |
 | esign-dropbox-sign | 0.0.6 | peers 1 | — | — |
 | execution | 0.18.0 | peers 3 | compensateEffect(), createAgentRuntimeEffectExecutor(), createEffectAdapterExecutionHandler(), createEffectAdapterHealthOperations(), createEffectAdapterInstallationRegistry(), createEffectAdapterReconciliationRuntime(), createEffectAdapterRegistry(), createEffectEvidenceIngestion(), createEffectRecoveryOperations(), createEffectWorker(), createExecutionOutboxDispatcher(), createExecutionQueueHandler(), createManagedEffectReconciliationScheduler() | — |
-| git | 0.32.1 | peers 1 | createAzureDevOpsUserClient(), createBitbucketUserClient(), createGitHubAppUserClient(), createGitLabUserClient(), createGiteaUserClient() | — |
+| git | 0.32.2 | peers 1 | createAzureDevOpsUserClient(), createBitbucketUserClient(), createGitHubAppUserClient(), createGitLabUserClient(), createGiteaUserClient() | — |
 | handoff | 0.2.1 | peers 1 | — | — |
 | hcss | 0.1.1 | manifest | — | — |
 | health | 0.7.0 | peers 1 | — | v1 |
@@ -177,7 +177,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.7 | peers 1 | — | — |
 | pwa | 0.18.7 | env 2 | — | — |
-| queue | 0.16.1 | peers 2, slots 1, factories 1 | — | v1 |
+| queue | 0.16.2 | peers 2, slots 1, factories 1 | — | v1 |
 | queue-postgres | 0.3.4 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.2.2 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
