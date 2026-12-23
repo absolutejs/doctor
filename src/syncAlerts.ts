@@ -2,6 +2,41 @@ import { factoryReview } from "./factoryReview.js";
 import { absent, type ImportedCall, type SourceLocation } from "./source.js";
 const packs = new Map<string, [number, string[]]>([
   [
+    "@absolutejs/sync-pack-presence",
+    [
+      8,
+      [
+        "createManagedPresence",
+        "createPresencePack",
+        "createInMemoryPresenceStore",
+      ],
+    ],
+  ],
+  [
+    "@absolutejs/sync-pack-favorites",
+    [
+      6,
+      [
+        "createManagedFavorites",
+        "createFavoritesPack",
+        "createInMemoryFavoritesStore",
+      ],
+    ],
+  ],
+  [
+    "@absolutejs/sync-pack-triage",
+    [
+      7,
+      [
+        "createManagedTriage",
+        "createTriageWake",
+        "createTriagePack",
+        "createInMemoryTriageStore",
+      ],
+    ],
+  ],
+  ["@absolutejs/sync-pack-utils", [1, ["postgresScopedStore"]]],
+  [
     "@absolutejs/sync-pack-chat",
     [
       3,
@@ -80,9 +115,66 @@ export function inspectAlerts(
     (version?.startsWith("0.") && Number(version.split(".")[1]) < p[0])
   )
     return;
-  const { api, text, get, object, callback, errors, prod, finish } =
-    factoryReview(call, loc, pkg, production, "sync-alerts");
-  if (api === "createManagedComments" || api === "createManagedChat") {
+  const {
+    api,
+    text,
+    get,
+    object,
+    callback,
+    errors,
+    prod,
+    finish,
+    required,
+    limit,
+  } = factoryReview(call, loc, pkg, production, "sync-alerts");
+  if (api === "createManagedPresence") {
+    callback("identify");
+    callback("authorize");
+    for (const field of ["maxLifetimeMs", "ttlMs", "maxRows"]) {
+      required(field);
+      limit(field);
+    }
+    limit("typingMs");
+    const ttl = get("ttlMs"),
+      lifetime = get("maxLifetimeMs");
+    if (
+      typeof ttl === "number" &&
+      typeof lifetime === "number" &&
+      ttl > lifetime
+    )
+      errors.add("ttlMs must fit the session lifetime");
+  } else if (
+    api === "createManagedFavorites" ||
+    api === "createManagedTriage"
+  ) {
+    callback("identify");
+    callback("authorize");
+    callback("verifyAdoption");
+    object("store");
+    if (get("store.durable") === false)
+      errors.add("Use durable transactional storage");
+    if (object("codec")) {
+      callback("codec.seal");
+      callback("codec.open");
+    }
+    if (api === "createManagedTriage") callback("activity");
+    else callback("joinResource", true);
+  } else if (api === "createTriageWake") {
+    for (const field of ["tenant", "workspace", "id", "configuration"])
+      text(field);
+    object("agency");
+    object("store");
+    if (get("store.durable") === false || get("synthetic") !== absent)
+      errors.add("Use durable Queue scheduling with Agency");
+    for (const field of [
+      "authorize",
+      "verifyReview",
+      "invalidate",
+      "confirmed",
+    ])
+      callback(field);
+  } else if (api === "postgresScopedStore") callback("transaction");
+  else if (api === "createManagedComments" || api === "createManagedChat") {
     object("store");
     if (get("store.durable") === false) errors.add("Use a durable store");
     if (object("codec")) {

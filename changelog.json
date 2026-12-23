@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Inspect scoped Sync state, session bounds, reviewed adoption and Triage wake invalidation."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.101.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Inspect managed Comments and Chat, fixture-only paths and comment alert visibility."
 				}
 			],

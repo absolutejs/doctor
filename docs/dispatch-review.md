@@ -122,3 +122,11 @@ checks cover account revisions, verified adapters, recovery and authorization.
 Production checks reject the old fixture factories. Verify that every
 comment.mention inbox binds visibleMention on the server. Static inspection
 cannot establish the live result of a permission or storage callback.
+
+## Presence, Favorites and Triage
+
+Doctor checks live session and capacity limits for Presence 0.8, protected state
+and reviewed adoption for Favorites 0.6 and Triage 0.7, and managed Queue wake
+configuration. Offline factories fail production review. Exercise live identity,
+resource access, rollback and expired-session handling separately. Notifications
+0.7.2 reuses Sync Pack Utils 0.1.8 without changing the inbox table or key format.

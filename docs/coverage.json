@@ -2445,8 +2445,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.100.0",
-    "integrity": "sha512-aVDDA0X10SrdzR0Vny9eP8mh0XuUOTac1ma6i5Y5NHl9gx/LvOPl+fFQHsEUja44E1F3cerwZ5Rg0DKqwHgXHg==",
+    "version": "0.101.0",
+    "integrity": "sha512-SazWc5kWQlRJdHrmJBj2gxiw6w7rNCDShcZK0f5vZbbrO/0wlPz16JT+kGsfeZ3iKVn4RTZuSIwgxBrv2wxSvA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4438,8 +4438,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-favorites",
-    "version": "0.4.3",
-    "integrity": "sha512-ZljV3A6P1lduf5/Da61KB0qN5B0LXHue6yjKn3JIG8xO/PEuOQ1wPTvcwzZ2fEPZltH/XMN/2dfWfs/Bb8Uhmw==",
+    "version": "0.6.0",
+    "integrity": "sha512-OOaLs+niDL5+7aX4jRZ6bp1O+5YkLeLH90BLF4smcV4dN1DD0j23o9ZTKJBkFjMXKQ2H2pEMYAHKzZ/+Rakyug==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4450,7 +4450,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createFavoritesPack()",
+      "createInMemoryFavoritesStore()",
+      "createManagedFavorites()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-mentions",
@@ -4474,8 +4478,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-notifications",
-    "version": "0.7.1",
-    "integrity": "sha512-9MqC/P3qyrcxBoOuhgEHvIzHiGzJzxmOCZDIzVMadFjUm/s1H6pN9oAtZYpmQE8zLtt3mwhpbDSgSCV0Wmzo2A==",
+    "version": "0.7.2",
+    "integrity": "sha512-n4eqUXhWGluGFYQ5YTmrbfhRh3X1BgvvhhXwDjT9A2YU8FkyCzYK3h6/SlRr/0NlyJfGRGNANjV7Jhx0FnBAjQ==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4497,8 +4501,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-presence",
-    "version": "0.6.3",
-    "integrity": "sha512-GPLeiYUC7H33TOd8TZo9W/Sgu5uw3isqWqp5ARwdnZ/AjWFVSY9olw6z+88CUWaT6M7fMbaHQ/7ucZsTsFRbmg==",
+    "version": "0.8.0",
+    "integrity": "sha512-CnePOJAxUJOJ6yElna5SPPp8TKk7VMBCX06lb9Pea1BasF+j1Xk95ufTz+/ShwAjWiYMUTsyE3YmMA6BR64Umw==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4509,12 +4513,16 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createInMemoryPresenceStore()",
+      "createManagedPresence()",
+      "createPresencePack()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-triage",
-    "version": "0.5.1",
-    "integrity": "sha512-rr6AN7UK5ksqITws4W1bftzu+qAoveWqq/Iw+vLcCOaSTzJt4OWs33xDKSfNRtFOaCO50dNwEHISOpln6AA8Fw==",
+    "version": "0.7.0",
+    "integrity": "sha512-QZNpWEquJKTA2il6uFtnVWZC63tIrcVkzwVS7XPFEWzriWiXk6hVC99fF+qsv7wad2xp5qG3AGCQ1kckwhW47g==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4525,23 +4533,30 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createInMemoryTriageStore()",
+      "createManagedTriage()",
+      "createTriagePack()",
+      "createTriageWake()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-utils",
-    "version": "0.1.7",
-    "integrity": "sha512-fzlC2BQXhN7dYdbtsAXik4Qp0sW0BUmfFIeUcSvSaT9Ei9wrsvAFj9zAf2+TmVIlXYOonhop1bjDY8cTyuNLrw==",
+    "version": "0.1.8",
+    "integrity": "sha512-5HOFpRyu4Yc7sX/z6EW/Enj5Nu58jlz5OL0+Il3ahPgiJkMSiGUNO9wcBWPIPgsAEtnuTyV1NxIdCQWpJ/WpeQ==",
     "category": "sync",
     "contract": 2,
     "bun": false,
-    "peers": 1,
+    "peers": 2,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "postgresScopedStore()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pubsub",
