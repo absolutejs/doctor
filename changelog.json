@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Sync 4.9 collaborative editors, transaction locks, protected sessions and reviewed adoption."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.105.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed Sync 4.8 server authorization, PostgreSQL session fences and offline receipt migration."
 				}
 			],

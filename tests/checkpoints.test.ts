@@ -164,3 +164,28 @@ test("managed servers require live checks and fenced transactions", () => {
     ),
   ).toBe("fail");
 });
+test("managed documents require locked storage, authorization, and protected editors", () => {
+  const client = "@absolutejs/sync/client";
+  const engine = "@absolutejs/sync/engine";
+  const config =
+    '{collection:"notes",adapter,store:{read(){},lock(){},save(){}},authorize(){},tenant(){},verifyText(){}}';
+  expect(check("defineDocument", config, engine, "4.9.0")).toBe("skip");
+  for (const key of ["lock(){},", "tenant(){},", "verifyText(){}"])
+    expect(
+      check("defineDocument", config.replace(key, ""), engine, "4.9.0"),
+    ).toBe("fail");
+  expect(
+    check("createCollaborativeText", "{synthetic:true}", client, "4.9.0"),
+  ).toBe("fail");
+  expect(
+    check(
+      "createCollaborativeText",
+      '{field:"body",id:"1",collection:"notes",session,onStorageError(){}}',
+      client,
+      "4.9.0",
+    ),
+  ).toBe("skip");
+  expect(
+    check("createSyncEngine", "{syntheticCollaboration:true}", engine, "4.9.0"),
+  ).toBe("fail");
+});

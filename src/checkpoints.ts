@@ -12,6 +12,7 @@ const rules = new Map<string, string[]>([
   [
     sync + "/engine",
     [
+      "defineDocument",
       "defineReactiveQuery",
       "createSyncEngine",
       poll,
@@ -24,6 +25,7 @@ const rules = new Map<string, string[]>([
   [
     sync + "/client",
     [
+      "createCollaborativeText",
       "openSyncSession",
       "createSyncClient",
       "runHeadlessSync",
@@ -60,6 +62,7 @@ const rules = new Map<string, string[]>([
   [
     sync + "/postgres",
     [
+      "createPostgresDocumentStore",
       "createPostgresSessionFence",
       "createPostgresMutationRunner",
       "reviewPostgresReceipt",
@@ -103,6 +106,53 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  if (
+    api === "createSyncEngine" &&
+    get("syntheticCollaboration") === true &&
+    prod
+  )
+    errors.add("Synthetic collaboration is restricted to offline fixtures");
+  if (
+    [
+      "defineDocument",
+      "createCollaborativeText",
+      "createPostgresDocumentStore",
+    ].includes(api) &&
+    version &&
+    !Bun.semver.satisfies(version, ">=4.9.0")
+  )
+    errors.add("Upgrade to Sync 4.9 after reviewed document migration");
+  if (api === "defineDocument") {
+    text("collection");
+    required("adapter");
+    if (object("store"))
+      for (const k of ["read", "lock", "save"]) callback("store." + k);
+    callback("authorize");
+    callback("tenant");
+    callback("verifyText");
+    pending.add(
+      "verify transaction locks, deletion fences and independent visible text evidence",
+    );
+    return finish();
+  }
+  if (api === "createCollaborativeText") {
+    if (get("synthetic") === true) {
+      if (prod) errors.add("Synthetic editor is offline only");
+      return finish();
+    }
+    object("session");
+    text("id");
+    text("collection");
+    callback("onStorageError");
+    for (const k of ["mutation", "replica", "keyField", "params"])
+      if (get(k) !== absent) errors.add("Remove legacy " + k);
+    if (get("field") !== "body" && get("field") !== unknown)
+      errors.add("Require the body field");
+    pending.add(
+      "verify fresh openDocumentSession, protected drafts and scoped recovery",
+    );
+    return finish();
+  }
   if (
     call.from.startsWith(sync + "/client") ||
     pkg === sync + "-expo" ||

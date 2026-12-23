@@ -18,7 +18,7 @@ const packages = {
   "react-native": "0.86.3",
 };
 for (const [name, v] of Object.entries({
-  sync: "4.8.0",
+  sync: "4.9.0",
   "sync-expo": "0.1.0",
   "sync-capacitor": "0.10.0",
 })) {
@@ -28,6 +28,18 @@ for (const [name, v] of Object.entries({
 }
 withConsumer("--sync", packages, ({ run, check, root }) => {
   for (const [from, api, args, detail] of [
+    [
+      "sync/client",
+      "createCollaborativeText",
+      '{field:"body",id:"x",collection:"notes"}',
+      "session",
+    ],
+    [
+      "sync/engine",
+      "defineDocument",
+      '{collection:"notes",store:{read(){},save(){}}}',
+      "lock",
+    ],
     [
       "sync/client",
       "openSyncSession",
