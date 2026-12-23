@@ -499,3 +499,46 @@ test("messaging enrollment requires verified authority and durable storage", () 
     ).status,
   ).toBe("fail");
 });
+test("Secure Transfer requires live scoped access and protected resumable sources", () => {
+  const pkg = "@absolutejs/secure-transfer";
+  const client = (options: string, version = "0.4.0") =>
+    scan(pkg, "createSecureTransferClient", options, true, version).status;
+  const options = `{cryptoProvider:provider,store:objects,policy:policy,revocations:denials,access:{actor:{tenantId:"t",identityId:"i",deviceId:"d",enrollmentRevision:1},store:ledger,protector:keys,authorize:async()=>permission},resumable:{store:receipts,protector:keys,leaseDurationMs:100,verifySource:async()=>verified,createSha256:()=>hasher}}`;
+  expect(client(options)).toBe("ok");
+  expect(client("settings")).toBe("skip");
+  expect(client(options, "0.3.6")).toBe("fail");
+  for (const change of [
+    options.replace("Revision:1", "Revision:0"),
+    options.replace("authorize:", "synthetic:true,authorize:"),
+    options.replace("verifySource:", "missing:"),
+    options.replace("authorize:", "missing:"),
+    options.replace("policy:policy", "policy:{maximumTtlMs:99}"),
+  ])
+    expect(client(change)).toBe("fail");
+  expect(scan(pkg, "createSyntheticAttachmentStore", "").status).toBe("fail");
+  expect(
+    scan(
+      pkg,
+      "createPostgresAttachmentStore",
+      '{client:{transaction:()=>db},durability:"local-wal"}',
+    ).status,
+  ).toBe("ok");
+  expect(
+    scan(pkg, "createPostgresAttachmentStore", '{client:{},durability:"off"}')
+      .status,
+  ).toBe("fail");
+  expect(
+    scan(pkg + "-local", "localProtectedReceiptStore", '{root:""}').status,
+  ).toBe("fail");
+  expect(
+    scan(pkg + "-s3", "s3SecureTransferStore", '{bucket:"bucket",client:{}}')
+      .status,
+  ).toBe("fail");
+  expect(
+    scan(
+      pkg + "-webcrypto",
+      "createSecureTransferWebcryptoReceiptProtector",
+      '{key:"PRIVATE_MARKER"}',
+    ).status,
+  ).toBe("fail");
+});

@@ -28,3 +28,9 @@ Start with a verified roster and an empty package pool. Apply migrations/enrollm
 Use createMessagingDirectory with a host-verified tenant and actor, current authority callbacks and a durable shared store. Keep enrollment and revocation administrative. Require a positive enrollmentRevision at the client, invitation and recovery boundaries. Do not expose authority callbacks, the store, signing material or local device handles through browser-controlled configuration. Keep synthetic storage and syntheticDirectory confined to tests.
 
 Exercise simultaneous claims through independent connections. Only one should receive the package. Stop the worker after consumption, inspect the approval ID, and verify that a second worker cannot reclaim the package. Test revocation during pending work and require removal or reviewed recovery before resuming applications. Check each lost device against its exact revoked credential. Re-enrollment requires fresh credentials and a higher revision. Doctor can inspect static wiring. Test host identity, actual durability, permission changes and provider verification independently.
+
+## Secure Transfer 0.4
+
+Doctor checks the client for scoped device authorization, protected attachment state and resumable source verification. It flags synthetic storage in production and checks literal PostgreSQL durability settings, local roots, S3 clients and Web Crypto receipt key configuration. Dynamic settings still require host review.
+
+Stop old writers before installing the attachment ledger. Review and adopt verified descriptors offline, restart incomplete uploads with fresh transfer IDs and retain completed protected receipts for authorized retries. Test membership revocation during a download and verify that the sink never publishes staged bytes after access ends. Verify the live permissions and tenant separation of each storage backend separately.

@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Secure Transfer 0.4 authority, storage and protected receipt configuration."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.82.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check verified messaging enrollment, authorization callbacks, store durability and synthetic production use."
 				}
 			],

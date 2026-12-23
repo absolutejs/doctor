@@ -18,8 +18,34 @@ const core = [
   "createAgentExchangeReceiver",
   "createAgentExchangeStandingMandateAuthority",
 ];
+const transfer = "@absolutejs/secure-transfer";
 const messaging = "@absolutejs/secure-messaging";
 const rules = new Map<string, string[]>([
+  [
+    transfer,
+    [
+      "createSecureTransferClient",
+      "createPostgresAttachmentStore",
+      "createSyntheticAttachmentStore",
+    ],
+  ],
+  [
+    transfer + "-local",
+    [
+      "localSecureTransferStore",
+      "localProtectedReceiptStore",
+      "localSecureTransferRevocationStore",
+    ],
+  ],
+  [
+    transfer + "-s3",
+    [
+      "s3SecureTransferStore",
+      "s3ProtectedReceiptStore",
+      "s3SecureTransferRevocationStore",
+    ],
+  ],
+  [transfer + "-webcrypto", ["createSecureTransferWebcryptoReceiptProtector"]],
   [
     messaging,
     [
@@ -260,7 +286,9 @@ export function inspectExchange(
     loc,
     pkg,
     production,
-    pkg.startsWith(messaging) ? "messaging" : "exchange",
+    pkg.startsWith(messaging) || pkg.startsWith(transfer)
+      ? "messaging"
+      : "exchange",
   );
   if (call.from === base + "-a2a") reviewProtocol(call, review, version);
   const {
@@ -546,6 +574,11 @@ export function inspectExchange(
   }
   if (api === "createWebCryptoDpopProofSigner" && get("$self") === absent)
     return finish();
+  if (api === "createSyntheticAttachmentStore") {
+    if (prod)
+      errors.add("Replace synthetic attachment storage with a durable ledger");
+    return finish();
+  }
   if (call.invalidOptions || get("$self") === absent) {
     errors.add("Supply a configuration object");
     return finish();
@@ -583,6 +616,65 @@ export function inspectExchange(
     else if (value !== true) invalid(key);
   }
   switch (api) {
+    case "createSecureTransferClient":
+      if (!since("0.4.0"))
+        errors.add(
+          "Migrate Secure Transfer to 0.4 or later and review historical descriptors offline",
+        );
+      for (const k of ["cryptoProvider", "store", "policy", "revocations"])
+        required(k);
+      if (object("access")) {
+        if (object("access.actor")) {
+          for (const k of ["tenantId", "identityId", "deviceId"])
+            text("access.actor." + k);
+          required("access.actor.enrollmentRevision");
+          limit("access.actor.enrollmentRevision");
+        }
+        callback("access.authorize");
+        required("access.store");
+        required("access.protector");
+        if (
+          prod &&
+          (get("access.synthetic") === true ||
+            get("access.store.durability") === "synthetic")
+        )
+          errors.add("Remove synthetic attachment access in production");
+      }
+      if (get("resumable") !== absent && object("resumable")) {
+        callback("resumable.verifySource");
+        callback("resumable.createSha256");
+        required("resumable.store");
+        required("resumable.protector");
+        required("resumable.leaseDurationMs");
+        limit("resumable.leaseDurationMs");
+        const ttl = get("policy.maximumTtlMs"),
+          lease = get("resumable.leaseDurationMs");
+        if (typeof ttl === "number" && typeof lease === "number" && lease > ttl)
+          invalid("resumable.leaseDurationMs");
+      }
+      break;
+    case "createPostgresAttachmentStore": {
+      adapter("client", "transaction");
+      const d = get("durability");
+      if (d === unknown) pending.add("durability");
+      else if (d !== "local-wal" && d !== "synchronous-replica")
+        invalid("durability");
+      break;
+    }
+    case "localProtectedReceiptStore":
+    case "localSecureTransferStore":
+    case "localSecureTransferRevocationStore":
+      text("root");
+      break;
+    case "s3ProtectedReceiptStore":
+    case "s3SecureTransferStore":
+    case "s3SecureTransferRevocationStore":
+      text("bucket");
+      adapter("client", "send");
+      break;
+    case "createSecureTransferWebcryptoReceiptProtector":
+      if (required("key") && get("key") !== unknown) invalid("key");
+      break;
     case "createSyntheticEnrollmentStore":
       if (prod)
         errors.add(
