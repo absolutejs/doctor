@@ -2445,8 +2445,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.101.0",
-    "integrity": "sha512-SazWc5kWQlRJdHrmJBj2gxiw6w7rNCDShcZK0f5vZbbrO/0wlPz16JT+kGsfeZ3iKVn4RTZuSIwgxBrv2wxSvA==",
+    "version": "0.102.0",
+    "integrity": "sha512-1uPsFQ28YVF//8aZ5WNAXqdADeqaUWJ9Wc89NaiMv8fFW6RLO0CuFLxcpCnNevaD+Ka+hINc1BdYG6s8kJ0L9Q==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4213,8 +4213,8 @@
   },
   {
     "name": "@absolutejs/sync",
-    "version": "4.5.1",
-    "integrity": "sha512-JjI9YAcahf1yH2wjifYF9S7xT2GfPCl+Bk3o8tCgLTJShUCKso2XybnAOKXeIIAPFjaftqOVpnqhfDGadVkqCg==",
+    "version": "4.6.0",
+    "integrity": "sha512-/Hl9J/y8cAIoJ6qosIz85xirp2S+kgEcjrSEJdFP3s927B8pz/5xvSiapRk3oYqWrkoUIbCUUTeTmeWsHju5Nw==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4239,7 +4239,9 @@
       "createPostgresClusterBus.clusterBus",
       "createRedisClusterBus.clusterBus",
       "createSyncCheckpoint()",
+      "createSyncEngine()",
       "createSyntheticCheckpointStore()",
+      "defineReactiveQuery()",
       "registerCrdt.crdt",
       "rgaText",
       "scheduled()"
@@ -4402,8 +4404,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-counters",
-    "version": "0.2.3",
-    "integrity": "sha512-0J0Y4h6znRf0INuHGPxXBEkuVSU15dE/HEdnR7ozjiLliS7Au+AFKZxp2OCfURCKv9NEg6eL9Tcnuvlp1qkWUA==",
+    "version": "0.3.0",
+    "integrity": "sha512-gw7IGOTX7FZzg1I+BCp4S55s/m/fvziqy1lFaN/8IFB/R+1l47nboZ0zUWxqmv1VkCiRF4CwRFg1mgkbJ1fz/w==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4414,7 +4416,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createCountersPack()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-digest",

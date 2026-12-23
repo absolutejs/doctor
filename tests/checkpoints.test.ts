@@ -19,7 +19,7 @@ function check(api: string, args: string, pkg = "@absolutejs/sync/engine") {
           },
           pkg.split("/").slice(0, 2).join("/"),
           true,
-          pkg.endsWith("rag") ? "0.40.1" : "4.5.1",
+          pkg.endsWith("rag") ? "0.40.1" : "4.6.0",
         ),
       ),
   );
@@ -96,4 +96,20 @@ test("production flags local triggers and missing managed schedule proof", () =>
   expect(
     check("createManagedRAGTask", task.replace("authorizeJob(){}", ""), rag),
   ).toBe("fail");
+});
+
+test("inspect reactive limits and literal scope without exposing scope values", () => {
+  expect(check("createSyncEngine", "{}")).toBe("ok");
+  expect(check("createSyncEngine", "{reactiveRecheckMs:9}")).toBe("fail");
+  expect(check("createSyncEngine", "{reactiveCache:{ttlMs:-1}}")).toBe("fail");
+  const query =
+    "{key:x=>x.id,run:()=>[],authorize:()=>true,accessScope:()=>({scope:'PRIVATE_MARKER',share:true})}";
+  expect(check("defineReactiveQuery", query)).toBe("fail");
+  expect(
+    check(
+      "defineReactiveQuery",
+      query.replace("share:true", "permissionRevision:'1',share:true"),
+    ),
+  ).toBe("skip");
+  expect(check("defineReactiveQuery", "{key:x=>x.id,run:()=>[]}")).toBe("warn");
 });

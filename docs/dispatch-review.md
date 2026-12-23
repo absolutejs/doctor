@@ -130,3 +130,7 @@ and reviewed adoption for Favorites 0.6 and Triage 0.7, and managed Queue wake
 configuration. Offline factories fail production review. Exercise live identity,
 resource access, rollback and expired-session handling separately. Notifications
 0.7.2 reuses Sync Pack Utils 0.1.8 without changing the inbox table or key format.
+
+## Reactive queries and Counters
+
+Run `absolute-doctor --sync --production` and `absolute-doctor --sync-pack-counters --production` with Sync 4.6 and Counters 0.3. Doctor inspects cache and recheck limits, visibility, permission hooks and row filters. Production fixtures fail. Review dynamic bindings, permission revisions and any shared scope with the host. Test revoked sessions and tenant separation on a running server.

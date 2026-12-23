@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review reactive cache bounds, authorization and scoped Counters configuration in production."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.102.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Inspect scoped Sync state, session bounds, reviewed adoption and Triage wake invalidation."
 				}
 			],

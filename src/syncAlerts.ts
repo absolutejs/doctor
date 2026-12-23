@@ -1,6 +1,12 @@
 import { factoryReview } from "./factoryReview.js";
-import { absent, type ImportedCall, type SourceLocation } from "./source.js";
+import {
+  absent,
+  unknown,
+  type ImportedCall,
+  type SourceLocation,
+} from "./source.js";
 const packs = new Map<string, [number, string[]]>([
+  ["@absolutejs/sync-pack-counters", [3, ["createCountersPack"]]],
   [
     "@absolutejs/sync-pack-presence",
     [
@@ -122,12 +128,37 @@ export function inspectAlerts(
     object,
     callback,
     errors,
+    pending,
     prod,
     finish,
     required,
     limit,
   } = factoryReview(call, loc, pkg, production, "sync-alerts");
-  if (api === "createManagedPresence") {
+  if (api === "createCountersPack") {
+    if (get("synthetic") === true) {
+      if (prod) errors.add("Synthetic counters are offline fixtures only");
+    } else {
+      if (get("synthetic") === unknown) pending.add("synthetic");
+      callback("identify");
+      callback("allowRow");
+      if (object("counters")) {
+        const entries = call.members?.("counters", "registry");
+        if (!entries) pending.add("counter definitions");
+        for (const entry of entries ?? []) {
+          const v = entry.literal("visibility");
+          if (v === unknown) pending.add("counter visibility");
+          else if (v !== "private" && v !== "public")
+            errors.add("Declare private or public visibility for each counter");
+          for (const k of ["authorize", "compute"]) {
+            const c = entry.callback(k);
+            if (c === unknown) pending.add(k);
+            else if (c !== true) errors.add("Provide per-counter " + k);
+          }
+        }
+      }
+    }
+    return finish();
+  } else if (api === "createManagedPresence") {
     callback("identify");
     callback("authorize");
     for (const field of ["maxLifetimeMs", "ttlMs", "maxRows"]) {

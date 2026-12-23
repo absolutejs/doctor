@@ -12,6 +12,8 @@ const rules = new Map<string, string[]>([
   [
     sync + "/engine",
     [
+      "defineReactiveQuery",
+      "createSyncEngine",
       poll,
       "createManagedSyncTask",
       "createSyncCheckpoint",
@@ -57,6 +59,58 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  if (api === "createSyncEngine" || api === "defineReactiveQuery") {
+    if (version && /^([0-3]\.|4\.[0-5]\.)/.test(version)) {
+      if (prod)
+        warnings.add(
+          "Upgrade to Sync 4.6 before relying on reactive isolation",
+        );
+      return finish();
+    }
+    if (api === "createSyncEngine") {
+      limit("reactiveRecheckMs", 10);
+      const interval = get("reactiveRecheckMs");
+      if (typeof interval === "number" && interval > 60000)
+        errors.add("Keep reactiveRecheckMs at or below 60000");
+      if (get("reactiveCache") !== absent && object("reactiveCache")) {
+        limit("reactiveCache.max", 0);
+        limit("reactiveCache.ttlMs", 0);
+      }
+    } else {
+      callback("run");
+      callback("key");
+      callback("authorize", true);
+      callback("accessScope", true);
+      if (get("authorize") === absent && prod)
+        warnings.add("Verify public access or enforce live permission checks");
+      if (get("accessScope") !== absent) {
+        const fields = call.members?.("accessScope", "returned");
+        if (fields) {
+          for (const key of ["scope", "permissionRevision"]) {
+            const field = fields.find((f) => f.name === key)?.literal("$self");
+            if (
+              field !== unknown &&
+              (typeof field !== "string" || !field.trim())
+            )
+              errors.add("Return nonblank " + key + " from accessScope");
+          }
+          const shared = fields
+            .find((f) => f.name === "share")
+            ?.literal("$self");
+          if (
+            shared !== unknown &&
+            shared !== undefined &&
+            typeof shared !== "boolean"
+          )
+            errors.add("Use a boolean for share");
+        }
+        pending.add(
+          "verify trusted scope and permissionRevision for each subscriber before sharing",
+        );
+      }
+    }
+    return finish();
+  }
   if (
     ["scheduled", "createRAGSourceSchedule", "createRAGSyncScheduler"].includes(
       api,
