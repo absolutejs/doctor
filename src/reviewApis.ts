@@ -1,3 +1,4 @@
+import { emailApis } from "./email.js";
 import { networkApis } from "./network.js";
 import { egressApis } from "./egress.js";
 import { secretApis } from "./secrets.js";
@@ -9,6 +10,7 @@ import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
     ...networkApis(pkg),
+    ...emailApis(pkg),
     ...egressApis(pkg),
     ...secretApis(pkg),
     ...paymentApis(pkg),

@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Email delivery, authenticated ingestion, mailbox leases and scoped checkpoint configuration."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.86.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check PostgreSQL recovery checkpoint configuration, cluster separation and bounded tenant scans."
 				}
 			],
