@@ -574,10 +574,11 @@ export function inspectExchange(
   }
   switch (api) {
     case "createSecureMessagingClient":
-      if (!since("0.8.0"))
+      if (!since("0.9.0"))
         errors.add(
-          "Migrate to Secure Messaging 0.8 and review pending frames offline",
+          "Migrate to Secure Messaging 0.9 and review pending frames offline",
         );
+      adapter("lifecycle", "authorize", "verifyRejoin", "review");
       if (object("deliveryGuard")) {
         text("deliveryGuard.tenantId");
         callback("deliveryGuard.authorize");

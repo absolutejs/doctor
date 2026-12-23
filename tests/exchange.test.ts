@@ -362,7 +362,7 @@ test("checks PostgreSQL operations and key configuration without loading authori
 test("messaging distinguishes dynamic guards, missing grants and unsafe storage", () => {
   const root = "@absolutejs/secure-messaging";
   const check = (suffix: string, api: string, args: string) =>
-    scan(root + suffix, api, args, true, "0.8.0");
+    scan(root + suffix, api, args, true, "0.9.0");
   expect(check("", "createSecureMessagingClient", "settings").status).toBe(
     "skip",
   );
@@ -373,6 +373,20 @@ test("messaging distinguishes dynamic guards, missing grants and unsafe storage"
   );
   expect(client.status).toBe("fail");
   expect(client.detail).toContain("deliveryGuard");
+  expect(client.detail).toContain("lifecycle");
+  const live =
+    "{deliveryGuard:{tenantId:'t',authorize(){},review(){}},delivery:{durableDeduplication:true,send(){},receive(){},acknowledge(){}},store:{getDispatch(){},changeDispatch(){},commit(){},listOutbox(){}},membershipPolicy:{authorize(){},reviewInvitation(){}},deviceCredential:{},keyPackageDirectory:{},policy:{},lifecycle:{authorize(){},verifyRejoin(){},review(){}}}";
+  expect(check("", "createSecureMessagingClient", live).status).toBe("ok");
+  expect(
+    check(
+      "",
+      "createSecureMessagingClient",
+      live.replace("verifyRejoin(){},", ""),
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(root, "createSecureMessagingClient", live, true, "0.8.0").status,
+  ).toBe("fail");
   expect(client.detail).toContain("durableDeduplication");
   expect(
     check(

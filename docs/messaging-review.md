@@ -14,3 +14,9 @@ Static checks cannot prove durable commits, authority, codec protection or remot
 Check the Federation, HTTPS, Delivery, WebCrypto and MIMI packages with `absolute doctor --all --production`. Bind the durable inbox, outbound journal and live session directory to the verified domain, tenant and receiving device. Enforce one active lease per scope. Verify cursor fencing after a worker crash, exact redelivery and idempotent acknowledgement. Keep one-shot replay claims outside the delivery path.
 
 Migrate peers together to HTTPS v2. Reject an empty 202, wrong batch digest, an unrecognized queue outcome or a stale advertisement. Verify certificate pins and current session authorization. Block the affected conversation on revocation, conflict or expiry and require audited review. Never release expired or conflicting entries. Test actual durable storage and peer behavior independently of the static checks.
+
+## Secure Messaging 0.9 cutover
+
+Stop previous writers and reconcile every legacy frame offline before adoption. Preserve the journals and exact outbox IDs. Supply lifecycle.authorize for current device permission, verifyRejoin for a fresh independently verified invitation after revocation and review for privileged decisions. Verify each legacy state against independent membership and revision history before adopting. Use durable revocation when access ends. Closing a cached conversation alone leaves durable state intact.
+
+Claims never time out. Stop the former worker, drain its outstanding writes and reconcile its side effects before reviewing the exact claim with evidence and confirmation that the worker stopped. Keep ambiguous sends and membership updates ordered for review. Expired or obsolete application frames may be automatically discarded with a recorded reason only before the first send attempt. Doctor checks the callback shape. Test actual revocation, competing clients, journal durability and crash recovery on the host.
