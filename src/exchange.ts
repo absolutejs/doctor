@@ -25,6 +25,7 @@ const rules = new Map<string, string[]>([
     transfer,
     [
       "createSecureTransferClient",
+      "initializeTransferCapacity",
       "createPostgresAttachmentStore",
       "createSyntheticAttachmentStore",
     ],
@@ -574,6 +575,49 @@ export function inspectExchange(
   }
   if (api === "createWebCryptoDpopProofSigner" && get("$self") === absent)
     return finish();
+  if (api === "initializeTransferCapacity") {
+    const read = (key: string) => call.argumentLiteral?.(1, key) ?? absent;
+    for (const key of [
+      "tenantId",
+      "reviewer",
+      "evidence",
+      "inventoryComplete",
+      "writersStopped",
+      "policy.inactivityMs",
+      "policy.cleanupLeaseMs",
+      ...["tenant", "user"].flatMap((scope) =>
+        ["bytes", "records", "uploads"].map((k) => "policy." + scope + "." + k),
+      ),
+    ]) {
+      const value = read(key);
+      if (value === unknown) {
+        pending.add(key);
+        continue;
+      }
+      if (key.startsWith("policy.")) {
+        if (
+          typeof value !== "number" ||
+          !Number.isSafeInteger(value) ||
+          value < 1
+        )
+          invalid(key);
+        if (key.startsWith("policy.user.")) {
+          const max = read(key.replace(".user.", ".tenant."));
+          if (
+            typeof max === "number" &&
+            typeof value === "number" &&
+            value > max
+          )
+            invalid(key);
+        }
+      } else if (key === "writersStopped" || key === "inventoryComplete") {
+        if (value !== true) invalid(key);
+      } else if (typeof value !== "string" || !value.trim()) invalid(key);
+    }
+    if (read("inventory") !== unknown) invalid("inventory");
+    if (call.argumentLiteral?.(0) !== unknown) invalid("store");
+    return finish();
+  }
   if (api === "createSyntheticAttachmentStore") {
     if (prod)
       errors.add("Replace synthetic attachment storage with a durable ledger");
@@ -617,9 +661,9 @@ export function inspectExchange(
   }
   switch (api) {
     case "createSecureTransferClient":
-      if (!since("0.4.0"))
+      if (!since("0.5.0"))
         errors.add(
-          "Migrate Secure Transfer to 0.4 or later and review historical descriptors offline",
+          "Migrate Secure Transfer to 0.5 or later and initialize quotas after reviewing inventory offline",
         );
       for (const k of ["cryptoProvider", "store", "policy", "revocations"])
         required(k);
@@ -631,6 +675,7 @@ export function inspectExchange(
           limit("access.actor.enrollmentRevision");
         }
         callback("access.authorize");
+        callback("access.verifyStopped");
         required("access.store");
         required("access.protector");
         if (
@@ -664,11 +709,23 @@ export function inspectExchange(
     case "localProtectedReceiptStore":
     case "localSecureTransferStore":
     case "localSecureTransferRevocationStore":
+      if (prod && !since("0.4.0"))
+        errors.add(
+          "Upgrade the local adapter to 0.4 and review old locks offline",
+        );
+      if (api === "localProtectedReceiptStore")
+        for (const k of ["lockRetryMs", "lockTimeoutMs", "maximumLockAttempts"])
+          limit(k);
       text("root");
       break;
     case "s3ProtectedReceiptStore":
     case "s3SecureTransferStore":
     case "s3SecureTransferRevocationStore":
+      if (prod && !since("0.4.0"))
+        errors.add(
+          "Upgrade the S3 adapter to 0.4 and verify conditional deletion before cutover",
+        );
+      bounded("maximumConditionalRetries", 10, 0);
       text("bucket");
       adapter("client", "send");
       break;

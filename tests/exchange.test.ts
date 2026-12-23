@@ -501,13 +501,14 @@ test("messaging enrollment requires verified authority and durable storage", () 
 });
 test("Secure Transfer requires live scoped access and protected resumable sources", () => {
   const pkg = "@absolutejs/secure-transfer";
-  const client = (options: string, version = "0.4.0") =>
+  const client = (options: string, version = "0.5.0") =>
     scan(pkg, "createSecureTransferClient", options, true, version).status;
-  const options = `{cryptoProvider:provider,store:objects,policy:policy,revocations:denials,access:{actor:{tenantId:"t",identityId:"i",deviceId:"d",enrollmentRevision:1},store:ledger,protector:keys,authorize:async()=>permission},resumable:{store:receipts,protector:keys,leaseDurationMs:100,verifySource:async()=>verified,createSha256:()=>hasher}}`;
+  const options = `{cryptoProvider:provider,store:objects,policy:policy,revocations:denials,access:{actor:{tenantId:"t",identityId:"i",deviceId:"d",enrollmentRevision:1},store:ledger,protector:keys,verifyStopped:async()=>proof,authorize:async()=>permission},resumable:{store:receipts,protector:keys,leaseDurationMs:100,verifySource:async()=>verified,createSha256:()=>hasher}}`;
   expect(client(options)).toBe("ok");
   expect(client("settings")).toBe("skip");
   expect(client(options, "0.3.6")).toBe("fail");
   for (const change of [
+    options.replace("verifyStopped:", "missing:"),
     options.replace("Revision:1", "Revision:0"),
     options.replace("authorize:", "synthetic:true,authorize:"),
     options.replace("verifySource:", "missing:"),
@@ -541,4 +542,49 @@ test("Secure Transfer requires live scoped access and protected resumable source
       '{key:"PRIVATE_MARKER"}',
     ).status,
   ).toBe("fail");
+});
+
+test("offline transfer cutover checks flags and nested tenant and user limits", () => {
+  const check = (args: string) =>
+    scan(
+      "@absolutejs/secure-transfer",
+      "initializeTransferCapacity",
+      args,
+      true,
+      "0.5.0",
+    ).status;
+  const config =
+    'ledger,{tenantId:"t",reviewer:"operator",evidence:"PRIVATE_MARKER",inventoryComplete:true,writersStopped:true,inventory:[],policy:{inactivityMs:200,cleanupLeaseMs:50,tenant:{bytes:99,records:9,uploads:2},user:{bytes:33,records:3,uploads:1}}}';
+  expect(check(config)).toBe("ok");
+  expect(check("ledger,settings")).toBe("skip");
+  for (const bad of [
+    config.replace("uploads:1", "uploads:3"),
+    config.replace("bytes:99", "bytes:0"),
+    config.replace("writersStopped:true", "writersStopped:false"),
+    config.replace("inventory:[]", "other:[]"),
+    config.replace("inactivityMs:200", "inactivityMs:-1"),
+  ])
+    expect(check(bad)).toBe("fail");
+});
+test("transfer workers require current storage contracts and bounded settings", () => {
+  const local = (version: string) =>
+    scan(
+      "@absolutejs/secure-transfer-local",
+      "localProtectedReceiptStore",
+      '{root:"/volume"}',
+      true,
+      version,
+    );
+  expect(local("0.3.1").status).toBe("fail");
+  expect(local("0.4.0").status).toBe("ok");
+  const s3 = (n: number) =>
+    scan(
+      "@absolutejs/secure-transfer-s3",
+      "s3SecureTransferStore",
+      `{client:{send:async()=>result},bucket:"b",maximumConditionalRetries:${n}}`,
+      true,
+      "0.4.0",
+    );
+  expect(s3(0).status).toBe("ok");
+  expect(s3(11).status).toBe("fail");
 });

@@ -386,7 +386,13 @@ function argumentValue(
   if (!arg) return absent;
   const p = unwrap(arg, graph);
   if (!p) return unknown;
-  return literal(key ? field(p, key, graph) : p);
+  let value: Field = p;
+  if (key)
+    for (const part of key.split(".")) {
+      if (typeof value === "symbol") return value;
+      value = field(value, part, graph);
+    }
+  return literal(value);
 }
 function outputField(input: Field, key: string, graph?: Graph) {
   const p = returned(input, graph);

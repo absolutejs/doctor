@@ -2399,8 +2399,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.82.0",
-    "integrity": "sha512-1bfDegcRXq0gNpyYz3Q6HIwwG7mLgtyAucnRBZGV//4sM3nDTY3z2uFD4Ab/smN/mJAyjFDZA7U02kuRwSQg0w==",
+    "version": "0.83.0",
+    "integrity": "sha512-pIiMAOxmqM+Oe51cLFQlLN5RlUd/8AuojlzALZ/6+4HpRW4wrzk0vDMTaBk4SrHsKniwS3Yb//kJ98bVT5LcfA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3772,8 +3772,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging",
-    "version": "0.10.1",
-    "integrity": "sha512-f3KvdVeUS7w8Tugzo07TZSasgWRz9iEbpMA6EXVCEQN33+HWus2DN1d1lk+Ck0JWwu960qKXHbUU6UNX+a4YPw==",
+    "version": "0.10.2",
+    "integrity": "sha512-4ZDQRxiN88IN4kv4fzbkeKtTlABtoz/IOW7U2TJz4+qeQrXLS4hnZs0LnJw0mi6kvWuhflTFN34puHaY2d1qnw==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -3944,8 +3944,8 @@
   },
   {
     "name": "@absolutejs/secure-transfer",
-    "version": "0.4.0",
-    "integrity": "sha512-3FfkoqwW2QRAOWOGvw08mPzQ2mbYyBadSMZih3OoDO1jlMyIzx8TIgsEGzKSN+2Hxh4Xtp1E0M6Faiic5n3T7g==",
+    "version": "0.5.0",
+    "integrity": "sha512-ELfcXCXnni8tZMIzmrrdPpGRXE8qcy9qxlgg95usNf9oyeZUwwD9ffRr3yI784SZPNV/HLglIxffoT0P6ARqzw==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -3959,13 +3959,14 @@
     "source": [
       "createPostgresAttachmentStore()",
       "createSecureTransferClient()",
-      "createSyntheticAttachmentStore()"
+      "createSyntheticAttachmentStore()",
+      "initializeTransferCapacity()"
     ]
   },
   {
     "name": "@absolutejs/secure-transfer-local",
-    "version": "0.3.1",
-    "integrity": "sha512-tmwvz51fmkoXAN49TftPsVuz2frxz2JYivyaYnpxUEa2tn20yv/DzTLwP4oAMlv+QvmY/X8rk6hHrfp/W+mljQ==",
+    "version": "0.4.0",
+    "integrity": "sha512-yfd/VhelMzUnYOZsjLmKRy3ovkCQWLWvgcQbSdPTliUwzpQZExkKIceizK1K/YdbkspFnQaCUQBZTBDAuMo2ag==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -3984,8 +3985,8 @@
   },
   {
     "name": "@absolutejs/secure-transfer-s3",
-    "version": "0.3.1",
-    "integrity": "sha512-Z7b6mhCMO2jPqyJaBDiQuhVlbwZyXU4NUcKmzeTHSA1ox51MY8/bRO5Sjhfi8LyLkFMHjaC2DqDH1c5HsKvfqA==",
+    "version": "0.4.0",
+    "integrity": "sha512-uVU3jcr3EU9CfW77ImlTVaGuO+t3lVdbEwH0HIKT6o/iGuFIOa1SeFcUDDJTC1sixSkmLpth1IStg85M9WpdUA==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -4004,8 +4005,8 @@
   },
   {
     "name": "@absolutejs/secure-transfer-webcrypto",
-    "version": "0.1.4",
-    "integrity": "sha512-Q+Swem18Y9Ri4fJg3kUzOuP160pLvZSv3E/7qN2ExtvKwcMxNg1b5aYywHc8HG2pzZ7452/elcr+MlGU4xTEHg==",
+    "version": "0.1.5",
+    "integrity": "sha512-OMgowajuYN9Q8lLqUwf4oo2yt3jomfthLo7N/CQ6dIT79yiAAITe/RwcPX+V1dJ/K91GvhNTQBNyso7DWwW4SQ==",
     "category": "security",
     "contract": 2,
     "bun": false,

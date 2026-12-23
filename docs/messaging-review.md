@@ -34,3 +34,7 @@ Exercise simultaneous claims through independent connections. Only one should re
 Doctor checks the client for scoped device authorization, protected attachment state and resumable source verification. It flags synthetic storage in production and checks literal PostgreSQL durability settings, local roots, S3 clients and Web Crypto receipt key configuration. Dynamic settings still require host review.
 
 Stop old writers before installing the attachment ledger. Review and adopt verified descriptors offline, restart incomplete uploads with fresh transfer IDs and retain completed protected receipts for authorized retries. Test membership revocation during a download and verify that the sink never publishes staged bytes after access ends. Verify the live permissions and tenant separation of each storage backend separately.
+
+## Secure Transfer 0.5 capacity
+
+Doctor checks the current writer recovery callback, explicit offline review, positive tenant and user limits, inactivity timeout and cleanup lease. It rejects user limits above tenant limits and obsolete production storage adapters. Check the mounted volume or conditional deletion behavior independently. Doctor cannot certify a live backend, reconcile inventory or confirm that a worker stopped. Schedule cleanup per tenant and storage namespace, review outstanding writers and monitor both usage counters. See the [cutover procedure](https://github.com/absolutejs/secure-transfer/blob/1f39ef609f5592ec7bf51592c0af9cc4b4e94203/README.md#migration-to-05).
