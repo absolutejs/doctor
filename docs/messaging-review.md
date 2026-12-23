@@ -8,3 +8,9 @@ Run `absolute doctor --secure-messaging --production` and check the store, Feder
 4. Simulate a lost send acknowledgement. Check durable transport deduplication and byte equality across retries. For Federation, persist the first signed envelope before dispatch and reject changed routes or bytes. Exercise concurrent journal writes with the conformance package.
 
 Static checks cannot prove durable commits, authority, codec protection or remote deduplication. Keep audit evidence private.
+
+## Federation 0.2
+
+Check the Federation, HTTPS, Delivery, WebCrypto and MIMI packages with `absolute doctor --all --production`. Bind the durable inbox, outbound journal and live session directory to the verified domain, tenant and receiving device. Enforce one active lease per scope. Verify cursor fencing after a worker crash, exact redelivery and idempotent acknowledgement. Keep one-shot replay claims outside the delivery path.
+
+Migrate peers together to HTTPS v2. Reject an empty 202, wrong batch digest, an unrecognized queue outcome or a stale advertisement. Verify certificate pins and current session authorization. Block the affected conversation on revocation, conflict or expiry and require audited review. Never release expired or conflicting entries. Test actual durable storage and peer behavior independently of the static checks.

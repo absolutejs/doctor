@@ -402,3 +402,52 @@ test("messaging distinguishes dynamic guards, missing grants and unsafe storage"
     ).detail,
   ).toContain("ledger");
 });
+test("Federation flags stale imports, mismatched device scopes and incomplete authorities", () => {
+  const base = "@absolutejs/secure-messaging-federation";
+  const result = scan(
+    base + "-delivery",
+    "createFederatedDeliveryService",
+    '{inbox:{deviceId:"a"},journal:{deviceId:"b"},replayStore:old}',
+    true,
+    "0.2.0",
+  );
+  expect(result.detail).toContain("inbox.deviceId");
+  expect(result.detail).toContain("replay");
+  expect(
+    scan(
+      base,
+      "createPostgresFederationStore",
+      "{leaseMs:300001,authority:{}}",
+      true,
+      "0.2.0",
+    ).detail,
+  ).toContain("authority.review");
+  expect(
+    scan(
+      base + "-https",
+      "acceptFederationHttpsRequest",
+      "{inbox:{durable:false}}",
+      true,
+      "0.1.0",
+    ).status,
+  ).toBe("fail");
+  expect(
+    scan(
+      base + "-https",
+      "createHttpsFederationTransportAdapter",
+      "config",
+      true,
+      "0.1.0",
+    ).status,
+  ).toBe("skip");
+  expect(
+    scan(
+      base + "-webcrypto",
+      "createWebCryptoFederationSignatureProvider",
+      "{privateKey:'secret-value'}",
+    ).detail,
+  ).not.toContain("secret-value");
+  expect(scan(base + "-mimi", "createMimiDraftProfile", "{}").status).toBe(
+    "fail",
+  );
+});

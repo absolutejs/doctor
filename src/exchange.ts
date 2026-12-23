@@ -25,6 +25,27 @@ const rules = new Map<string, string[]>([
   [messaging + "-postgres", ["createPostgresSecureMessagingStore"]],
   [messaging + "-postgres/ledger", ["createPostgresMessagingLedger"]],
   [messaging + "-redis", ["createRedisSecureMessagingStore"]],
+  [
+    messaging + "-federation",
+    [
+      "createPostgresFederationStore",
+      "authenticateFederationEnvelope",
+      "verifyFederationEnvelope",
+    ],
+  ],
+  [
+    messaging + "-federation-https",
+    [
+      "createHttpsFederationTransportAdapter",
+      "acceptFederationHttpsRequest",
+      "createFederationHttpsPeerDirectory",
+    ],
+  ],
+  [
+    messaging + "-federation-webcrypto",
+    ["createWebCryptoFederationSignatureProvider"],
+  ],
+  [messaging + "-federation-mimi", ["createMimiDraftProfile"]],
   [messaging + "-federation-delivery", ["createFederatedDeliveryService"]],
   [
     messaging + "-store-conformance",
@@ -633,11 +654,109 @@ export function inspectExchange(
       }
       break;
     }
-    case "createFederatedDeliveryService":
+    case "createMimiDraftProfile":
+      required("contentTypes");
+      required("maximumFrameBytes");
+      limit("maximumFrameBytes");
+      if (get("experimentalOptIn") === unknown)
+        pending.add("experimentalOptIn");
+      else if (
+        get("experimentalOptIn") !==
+        "I understand MIMI drafts are work in progress"
+      )
+        invalid("experimentalOptIn");
+      if (prod) warnings.add("Verify draft interoperability before production");
+      break;
+    case "createWebCryptoFederationSignatureProvider":
+      text("keyId");
+      text("localDomain");
+      required("privateKey");
+      callback("resolvePublicKey");
+      if (typeof get("privateKey") === "string") invalid("privateKey");
+      break;
+    case "createFederationHttpsPeerDirectory":
+      callback("resolveAddresses");
+      adapter("client", "request");
+      for (const k of [
+        "maximumAdvertisementBytes",
+        "maximumAdvertisementTtlMs",
+        "maximumClockSkewMs",
+      ]) {
+        required(k);
+        limit(k, k === "maximumClockSkewMs" ? 0 : 1);
+      }
+      break;
+    case "createPostgresFederationStore":
+      text("tenantId");
+      text("deviceId");
+      text("localDomain");
+      required("limits");
+      adapter("authority", "resolve", "authorize", "review");
+      adapter("runner", "transaction");
+      adapter("signatureProvider", "verify");
+      required("capacity");
+      bounded("capacity", 100000);
+      required("leaseMs");
+      bounded("leaseMs", 300000);
+      break;
+    case "authenticateFederationEnvelope":
+    case "verifyFederationEnvelope":
+      text("localDomain");
+      required("limits");
+      required("session");
+      required("signed");
+      required("now");
+      adapter("signatureProvider", "verify");
+      if (api === "verifyFederationEnvelope") {
+        adapter("replayStore", "claim");
+        if (prod)
+          warnings.add("Keep one-shot replay claims outside leased delivery");
+      } else if (prod)
+        warnings.add(
+          "Confirm durable inbox admission before handling authenticated data",
+        );
+      break;
+    case "createHttpsFederationTransportAdapter":
+    case "acceptFederationHttpsRequest":
       if (!since("0.1.0"))
-        errors.add("Upgrade Federation Delivery for exact retries");
+        errors.add("Migrate both peers to HTTPS v2 receipts");
+      text("localDomain");
+      required("limits");
+      if (object("inbox")) {
+        insist("inbox.durable");
+        text("inbox.localDomain");
+        if (api === "acceptFederationHttpsRequest") callback("inbox.enqueue");
+        else {
+          callback("inbox.lease");
+          callback("inbox.acknowledge");
+        }
+      }
+      if (api === "acceptFederationHttpsRequest") required("request");
+      else {
+        adapter("client", "request");
+        adapter("peers", "resolve");
+      }
+      break;
+    case "createFederatedDeliveryService":
+      if (!since("0.2.0"))
+        errors.add("Upgrade Federation Delivery for leased batches");
+      if (object("inbox")) {
+        insist("inbox.durable");
+        for (const k of ["tenantId", "deviceId", "localDomain"]) {
+          text("inbox." + k);
+          const a = get("inbox." + k),
+            b = get("journal." + k);
+          if (typeof a === "string" && typeof b === "string" && a !== b)
+            invalid("inbox." + k);
+        }
+        for (const k of ["lease", "acknowledge", "assertCurrent", "quarantine"])
+          callback("inbox." + k);
+      }
+      if (get("replayStore") !== absent)
+        errors.add("Replace eager replay claims with inbox leases");
       if (object("journal")) {
         insist("journal.durable");
+        text("journal.localDomain");
         text("journal.tenantId");
         text("journal.deviceId");
         callback("journal.loadOrCreate");
@@ -648,7 +767,7 @@ export function inspectExchange(
       }
       text("localDomain");
       required("directory");
-      required("replayStore");
+
       required("limits");
       required("signatureProvider");
       required("maximumMessagesPerReceive");

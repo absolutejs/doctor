@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Federation inbox leases, scoped delivery, durable HTTPS receipts and peer configuration."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.79.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Secure Messaging delivery guards, durable journals, protected handler ledgers and Federation retries."
 				}
 			],
