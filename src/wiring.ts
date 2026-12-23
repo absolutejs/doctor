@@ -1,3 +1,4 @@
+import { inspectWebPush } from "./webPush.js";
 import { inspectIntake } from "./dispatchIntake.js";
 import { inspectCheckpoint } from "./checkpoints.js";
 import { inspectLinked } from "./linked.js";
@@ -457,6 +458,7 @@ export function wiring(
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
+          inspectWebPush(call, loc, owner, production, versions.get(owner)) ??
           inspectIntake(call, loc, owner, production, versions.get(owner)) ??
           inspectCheckpoint(
             call,

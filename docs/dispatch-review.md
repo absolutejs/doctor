@@ -91,3 +91,11 @@ Use the production selector for each installed adapter. Review the scope, runner
 ## Native push in Doctor 0.96
 
 Use --dispatch --production with Dispatch 0.12. Check --dispatch-apns and --dispatch-fcm for synthetic transports or custom network configuration. Native subscriptions need verified re-registration, an exact route, a protected capture and a revision-aware store. The CLI inspects visible settings. Exercise live permissions, the stopped-worker procedure, storage and device proof verification separately with offline fixtures. Provider success counts as acceptance. Only a matching device acknowledgement counts as delivery.
+
+## Web Push and installation ownership in Doctor 0.97
+
+Review Dispatch 0.13 and PWA 0.20 together. Run `doctor --package @absolutejs/pwa --production` alongside the Dispatch, Auth and Devices adapter checks. The scanner checks visible key configuration, exact service origins, bounded timeouts, foreground rotation, action route paths and the registration and removal callbacks. Dynamic inputs still need host review. Doctor never sends a notification or validates a live browser subscription.
+
+Before enabling writes, stop old writers and run the push-postgres 0.6 history migration. Preserve fingerprint history and quarantine unbound subscriptions. Require reviewed removal, local unsubscribe and verified fresh registration. Confirm that the server selects the route, authorizes the current principal and compares installation revisions during both updates and deletes.
+
+Test a stale device and a lost response. Require protected capture and matching 201 acceptance evidence. Verify the device acknowledgement separately. Reject redirects, ambiguous replies and unapproved origins. Only retire on captured 404 or 410 for the same revision. Disable while offline and test account switching before and after confirmed removal. Clicks must target host-configured routes that independently approve the current user, registration revision, receipt and action.

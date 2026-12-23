@@ -108,6 +108,7 @@ export function dispatchHost(
   production: boolean,
   protectedVersion = false,
   nativeVersion = false,
+  webVersion = false,
 ): Check {
   const invalid: string[] = [],
     review: string[] = [],
@@ -150,7 +151,11 @@ export function dispatchHost(
           ["createApnsAdapter", "createFcmAdapter"].includes(push.name);
         if (direct || lifecycle || value("protection.native") !== absent) {
           const native = value("protection.native");
-          if (native === absent && !direct) {
+          if (webVersion && lifecycle && native === absent)
+            invalid.push(
+              "Supply protection.native for Web Push and native devices",
+            );
+          else if (native === absent && !direct) {
             if (lifecycle)
               review.push(
                 "Verify that this lifecycle is Web Push only or configure native registration and capture",
@@ -164,6 +169,15 @@ export function dispatchHost(
             else if (!call.objectLiteral?.("protection.native"))
               pending.push("native capture");
             if (lifecycle) {
+              const removal = call.callback?.(
+                "protection.native.verifyRemoval",
+              );
+              if (
+                webVersion &&
+                call.objectLiteral?.("protection.native") &&
+                (removal === absent || removal === false)
+              )
+                invalid.push("Verify installation ownership before removal");
               const verify = call.callback?.(
                 "protection.native.verifyRegistration",
               );

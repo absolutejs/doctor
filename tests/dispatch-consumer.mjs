@@ -1,21 +1,21 @@
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  apns: "0.4.0",
-  "aws-end-user-messaging": "0.4.1",
-  fcm: "0.4.0",
-  infobip: "0.4.1",
-  postmark: "0.2.1",
-  "push-postgres": "0.5.0",
-  resend: "0.9.2",
-  sinch: "0.6.1",
-  smsboosting: "0.4.1",
-  telnyx: "0.6.1",
-  twilio: "0.9.1",
-  vonage: "0.5.1",
-  "whatsapp-cloud": "0.2.1",
+  apns: "0.4.1",
+  fcm: "0.4.1",
+  "push-postgres": "0.6.0",
+  "aws-end-user-messaging": "0.4.2",
+  infobip: "0.4.2",
+  postmark: "0.2.2",
+  resend: "0.9.3",
+  sinch: "0.6.2",
+  smsboosting: "0.4.2",
+  telnyx: "0.6.2",
+  twilio: "0.9.2",
+  vonage: "0.5.2",
+  "whatsapp-cloud": "0.2.2",
 };
 const names = {
   apns: ["createApnsAdapter"],
@@ -53,6 +53,13 @@ withConsumer(
   "--dispatch",
   {
     ...adapters,
+    "web-push": "3.6.7",
+    "@absolutejs/devices-capacitor": spec("devices-capacitor", "0.8.4"),
+    "@absolutejs/devices-expo": spec("devices-expo", "0.0.15"),
+    "@absolutejs/devices": spec("devices", "0.7.4"),
+    "@absolutejs/auth": spec("auth", "0.119.0"),
+    elysia: "2.0.0-rc.1",
+    "@absolutejs/pwa": spec("pwa", "0.20.0"),
     "@absolutejs/sync": "4.0.0",
     "@absolutejs/sync-pack-notifications": spec(
       "sync-pack-notifications",
@@ -66,9 +73,59 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.12.0"),
+    "@absolutejs/dispatch": spec("dispatch", "0.13.0"),
   },
   ({ root, check, run }) => {
+    const findings = check(
+      "import {createWebPush,pushServiceWorker} from '@absolutejs/pwa';createWebPush({subject:'s',privateKey:'private-fixture',publicKey:'pub',origins:['https://bad.example/path']});pushServiceWorker({resubscribe:{}})",
+      ["--package", "@absolutejs/pwa"],
+      1,
+    );
+    assert(findings.some((c) => c.detail.includes("HTTPS push origins")));
+    assert(findings.some((c) => c.detail.includes("background registration")));
+    assert(!JSON.stringify(findings).includes("private-fixture"));
+    for (const [name, api, path, expr] of [
+      ["auth", "pushRoutes", "", "{config:{registrar:{},tenant:'host'}}"],
+      [
+        "devices-expo",
+        "createExpoPushNotificationsCapability",
+        "/push-notifications",
+        "{onRegistration:false}",
+      ],
+      [
+        "devices-capacitor",
+        "createCapacitorPushNotificationsCapability",
+        "/push-notifications",
+        "{onUnregistration:false}",
+      ],
+      ["pwa", "recoverPushInstallation", "/client", "true"],
+      [
+        "dispatch",
+        "createPushLifecycle",
+        "",
+        "{store,adapterFor:()=>route,protection:{native:{verifyRegistration:()=>true,capture}}}",
+      ],
+    ]) {
+      const pkg = "@absolutejs/" + name;
+      const checks = check(
+        "import {" +
+          api +
+          "} from '" +
+          pkg +
+          path +
+          "';" +
+          api +
+          "(" +
+          expr +
+          ")",
+        ["--package", pkg],
+        1,
+      );
+      assert(
+        checks.some((c) => c.source?.api === api && c.status === "fail"),
+        api,
+      );
+    }
     const prefix =
       "import {createDispatcher,createPushLifecycle,memoryPushSubscriptionStore} from '@absolutejs/dispatch';" +
       Object.entries(names)
@@ -302,6 +359,15 @@ withConsumer(
     evidence({ delivered: 3 }, "fail", "valid local report");
     evidence({ webhookFailures: 1 }, "fail", "valid local report");
     evidence({ observedAt: 1 }, "fail", "expired");
+    if (process.env.DISPATCH_TEST_DATABASE_URL) {
+      run(root, [
+        "-e",
+        readFileSync(
+          new URL("./web-push-postgres.mjs", import.meta.url),
+          "utf8",
+        ),
+      ]);
+    }
     console.log("Dispatch host, readiness and 13 adapter packages passed");
   },
 );

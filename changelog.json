@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check protected Web Push routes, installation revisions, account removal and foreground registration."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.97.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Review native push routes, production transports, registration checks and device acknowledgement evidence."
 				}
 			],

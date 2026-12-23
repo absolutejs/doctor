@@ -1,3 +1,4 @@
+import { webPushApis } from "./webPush.js";
 import { intakeApis } from "./dispatchIntake.js";
 import { checkpointApis } from "./checkpoints.js";
 import { linkedApis } from "./linked.js";
@@ -12,6 +13,7 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...webPushApis(pkg),
     ...intakeApis(pkg),
     ...networkApis(pkg),
     ...emailApis(pkg),
