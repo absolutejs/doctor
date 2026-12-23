@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Inspect managed Sync notification, mention and digest wiring and flag live fixture callbacks."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.99.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check recipient permission wiring, signed STOP handling and suppressed push outcomes."
 				}
 			],

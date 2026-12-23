@@ -46,6 +46,16 @@ export function withConsumer(flag, packages, test) {
         JSON.stringify({
           private: true,
           dependencies,
+          ...(process.env.SYNC_PACKS
+            ? {
+                overrides: Object.fromEntries(
+                  Object.entries(dependencies).filter(
+                    ([name, spec]) =>
+                      name !== "@absolutejs/doctor" && spec.startsWith("file:"),
+                  ),
+                ),
+              }
+            : {}),
           ...(process.env.ABSOLUTE_SPEC && process.env.DOCTOR_OVERRIDE === "1"
             ? {
                 overrides: {

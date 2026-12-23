@@ -106,3 +106,10 @@ providers and fanout. Confirm recordStop commits before acknowledgment and START
 requires reviewed clearance. Inspect suppressed totals separately from failures.
 Doctor can inspect visible wiring. Verify host evidence and transaction isolation
 in integration tests.
+
+### Managed Sync notifications
+
+For Digest 0.5, Notifications 0.7 and Mentions 0.5 inspect Queue authority,
+verified source hooks, protected storage and Dispatch preferences. Keep
+synthetic factories outside production. Verify scope, evidence, disabled
+periods and crash recovery in the deployment. Static checks only inspect wiring.

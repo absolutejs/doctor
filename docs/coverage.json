@@ -2135,8 +2135,8 @@
   },
   {
     "name": "@absolutejs/dispatch",
-    "version": "0.14.0",
-    "integrity": "sha512-VWvm9aSTRrpdOXwvT21SbKxnu6kVPL/BEBgJBrXvhQzZplwBXzBBl9W0bhdVZC4sSr0gigf8M0tQGaG/qZBPZQ==",
+    "version": "0.14.1",
+    "integrity": "sha512-vLQQkl+HpEtVJ9pwXhqXCXGSRFsjj8q/fE5WDFlghd2twgkoQlwhLw7TTL8M+sLdirXZcsQWBQV5W+htKLveeg==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2445,8 +2445,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.98.0",
-    "integrity": "sha512-Hu4+TdH4FVR/VFa4amMcN+Jmtw2Y3aOBzsRB5ueRDNEj3Cw1vNeyGcOzfwUFpW4HZWuxCBevweYpzD1STMmxfg==",
+    "version": "0.99.0",
+    "integrity": "sha512-o0P48EYyVFmgpjM+SWpeBleOo3au0aDO1jKcghhmpxw2OXs+38fdwIW5FmBwCUMo5dWZF9uwfQX+gsZB0swAng==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3656,8 +3656,8 @@
   },
   {
     "name": "@absolutejs/reliability",
-    "version": "0.2.3",
-    "integrity": "sha512-jecp94uioEo16vKC90R0ibYujrWXVSOcy/6MqqVfPE1GhTie2WGUULYHyHqpblI+MlaxhoE+X4UtPVQsWL4wQA==",
+    "version": "0.2.4",
+    "integrity": "sha512-YgSlLFDSP/I46KkSfuG26/g1RhLhzR0qSEfvhSak6S4m5FXSPlT6lFDT9xOsm2l9Gv6+ixvCj8BDub/Nql0txQ==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -4407,8 +4407,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-digest",
-    "version": "0.3.3",
-    "integrity": "sha512-HXkg2+vMXB/ylcvcYbF3D65owSmn/UACoMruuP8BaWSdurdBQ72EG/RrROOLnwenWAT1XWmZZyQ3kdr54Kwvog==",
+    "version": "0.5.0",
+    "integrity": "sha512-V39vE2cUzl8ngRJEtvoGqvu5k9qNyxSR3XZjqeyxXaKIxyV4wy5xUwMVv6/1Yi9/8u7dEE7h3Y/AVeoG0UWvsQ==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4419,7 +4419,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDigestPack()",
+      "createInMemoryDigestStore()",
+      "createManagedDigest()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-favorites",
@@ -4439,24 +4443,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-mentions",
-    "version": "0.3.3",
-    "integrity": "sha512-EvgriDiNbfBvFBwCQUZX+8hK+4zM+vFhCbhgBoj6s8IF6AsLjbBzUJ0swPmK4qA+1wzDQYaScDqwGMI2oOvhVg==",
-    "category": "sync",
-    "contract": 2,
-    "bun": false,
-    "peers": 1,
-    "env": 0,
-    "conditional": 0,
-    "services": 0,
-    "slots": [],
-    "implementations": 0,
-    "provider": null,
-    "source": []
-  },
-  {
-    "name": "@absolutejs/sync-pack-notifications",
-    "version": "0.5.4",
-    "integrity": "sha512-0oNsr+iK7N45UoKewJvYFcGTV2so8SMqZMl12tMMBtUB7UPnFAXMrW4w8Zt/muYtyIb8AG/a2tmtOUAOJmv1hQ==",
+    "version": "0.5.0",
+    "integrity": "sha512-IVPCf8BlZRdayd+M1jpAmspxWmjLuaXJz+xI4cVc2cuV5d7XPS6LlbB5h4XbaJFoe8LhdYF+xQPu6P2J23ew6g==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4468,8 +4456,32 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createInMemoryMentionsStore()",
+      "createManagedMentions()",
+      "createMentionsPack()"
+    ]
+  },
+  {
+    "name": "@absolutejs/sync-pack-notifications",
+    "version": "0.7.0",
+    "integrity": "sha512-3KByWnEBbTIIt2/1rPEtW81AkUnfi/pbrcoV6Fc/K8yJVjOLG50hnccMCLQKFujlqiBqJFGj7cw8xMOXRbp2CQ==",
+    "category": "sync",
+    "contract": 2,
+    "bun": false,
+    "peers": 1,
+    "env": 0,
+    "conditional": 0,
+    "services": 0,
+    "slots": [],
+    "implementations": 0,
+    "provider": null,
+    "source": [
+      "createActorInbox()",
+      "createInMemoryNotificationsStore()",
+      "createManagedNotificationsPack()",
       "createNotificationsPack()",
-      "createPersistentNotificationsPack()"
+      "createPersistentNotificationsPack()",
+      "postgresInboxStore()"
     ]
   },
   {

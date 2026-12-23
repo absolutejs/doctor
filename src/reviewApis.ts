@@ -1,3 +1,4 @@
+import { alertApis } from "./syncAlerts.js";
 import { webPushApis } from "./webPush.js";
 import { intakeApis } from "./dispatchIntake.js";
 import { checkpointApis } from "./checkpoints.js";
@@ -15,6 +16,7 @@ export function reviewApis(pkg: string) {
   return [
     ...webPushApis(pkg),
     ...intakeApis(pkg),
+    ...alertApis(pkg),
     ...networkApis(pkg),
     ...emailApis(pkg),
     ...linkedApis(pkg),
