@@ -2399,8 +2399,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.84.0",
-    "integrity": "sha512-xH6sSher+zzcPU3cGAO8iMRlkR8TPyuZ4TpWqUO7mVnfONbxhAgTgMv6ij9J9WUwkkBFTrNLP3rm/ya49zHtWw==",
+    "version": "0.85.0",
+    "integrity": "sha512-Lab3si5mt1wzTXitfsPkebPgRhbMSNIQTDwbZ3tj8rg7Eukv/gnFze/CWyMBTQyt48+pY1HIHQPp3Z2rqJN2VA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3887,8 +3887,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging-postgres",
-    "version": "0.5.1",
-    "integrity": "sha512-CbKFDxxHOXuHI0PZv/K/kZCCpegDYK/kWIydu7KelcN7zlCMgaXp4bexow1IaKmSziLRfPs7pYKe6hgpbHTbtQ==",
+    "version": "0.5.2",
+    "integrity": "sha512-0ir9/eh8lxhJ3Zw20co/4yxeCTiU9IqOjWwpLu9XEuBM6zRTKIobDUrrVm73PzTIGxlgFFfaRNpIHoZPq2U4lQ==",
     "category": "storage",
     "contract": 2,
     "bun": false,
@@ -3900,9 +3900,12 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createCheckpointedEnrollmentStore()",
       "createPostgresEnrollmentStore()",
+      "createPostgresMessagingCheckpoints()",
       "createPostgresMessagingLedger()",
-      "createPostgresSecureMessagingStore()"
+      "createPostgresSecureMessagingStore()",
+      "provisionMessagingRecovery()"
     ]
   },
   {

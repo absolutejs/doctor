@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check PostgreSQL recovery checkpoint configuration, cluster separation and bounded tenant scans."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.85.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check independent recovery configuration and conversation continuity in Secure Messaging 0.11."
 				}
 			],

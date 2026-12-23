@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.84.0 | manifest | — | — |
+| doctor | 0.85.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -204,7 +204,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | secure-messaging-federation-https | 0.1.0 | peers 1 | acceptFederationHttpsRequest(), createFederationHttpsPeerDirectory(), createHttpsFederationTransportAdapter() | — |
 | secure-messaging-federation-mimi | 0.0.3 | peers 1 | createMimiDraftProfile() | — |
 | secure-messaging-federation-webcrypto | 0.0.4 | peers 1 | createWebCryptoFederationSignatureProvider() | — |
-| secure-messaging-postgres | 0.5.1 | peers 1 | createPostgresEnrollmentStore(), createPostgresMessagingLedger(), createPostgresSecureMessagingStore() | — |
+| secure-messaging-postgres | 0.5.2 | peers 1 | createCheckpointedEnrollmentStore(), createPostgresEnrollmentStore(), createPostgresMessagingCheckpoints(), createPostgresMessagingLedger(), createPostgresSecureMessagingStore(), provisionMessagingRecovery() | — |
 | secure-messaging-redis | 0.6.3 | peers 1 | createRedisSecureMessagingStore() | — |
 | secure-messaging-store-conformance | 0.3.3 | peers 1 | runSecureMessagingDurabilityUncertaintyConformance(), runSecureMessagingStoreConformance() | — |
 | secure-transfer | 0.5.0 | peers 1 | createPostgresAttachmentStore(), createSecureTransferClient(), createSyntheticAttachmentStore(), initializeTransferCapacity() | — |

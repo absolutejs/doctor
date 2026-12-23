@@ -42,3 +42,7 @@ Doctor checks the current writer recovery callback, explicit offline review, pos
 ## Secure Messaging 0.11
 
 Doctor checks literal recovery settings and the continuity API. Verify database separation, tenant isolation and the live external continuity check operationally. Stop writers and reconcile revocations, consumed IDs and each active record before offline adoption. After authority loss, block access until independent evidence establishes continuity. Missing history requires fresh enrollment and invitations in a clean scope.
+
+## Optional PostgreSQL checkpoints
+
+With secure-messaging-postgres 0.5.2, Doctor checks provisioning, checkpoint storage and enrollment factories for pinned, distinct cluster IDs where visible, durable compare-and-set, bounded scans and both verification callbacks. Dynamic values need runtime review. Doctor never connects to either cluster. Confirm independent recovery domains, initialize each tenant offline and exercise the adapter restore drill before cutover.

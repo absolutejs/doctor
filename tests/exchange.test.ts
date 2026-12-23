@@ -590,3 +590,34 @@ test("transfer workers require current storage contracts and bounded settings", 
   expect(s3(0).status).toBe("ok");
   expect(s3(11).status).toBe("fail");
 });
+
+test("messaging checkpoint setup requires separate pinned clusters and review", () => {
+  const pkg = "@absolutejs/secure-messaging-postgres";
+  const db = "client:{transaction(){}},clusterId:'101',durability:'local-wal'";
+  const run = (api: string, args: string, v = "0.5.2") =>
+    scan(pkg, api, args, true, v).status;
+  const setup = "{enrollment:{" + db + "},checkpoints:{" + db + "}}";
+  expect(run("provisionMessagingRecovery", setup)).toBe("fail");
+  expect(run("provisionMessagingRecovery", setup.replace("101", "202"))).toBe(
+    "ok",
+  );
+  expect(run("createPostgresMessagingCheckpoints", "{" + db + "}")).toBe("ok");
+  const api = "createCheckpointedEnrollmentStore";
+  const valid =
+    "{" +
+    db +
+    ",checkpoints:{independent:true,clusterId:'202',read(){},compareAndSet(){}},maxEntries:300,maxBytes:20000,verifyReview(){},verifyContinuity(){}}";
+  expect(run(api, valid)).toBe("ok");
+  expect(run(api, valid, "0.5.1")).toBe("fail");
+  for (const bad of [
+    valid.replace("202", "101"),
+    valid.replace("true", "false"),
+    valid.replace("300", "100001"),
+    valid.replace("20000", "0"),
+    valid.replace("verifyReview(){},", ""),
+    valid.replace("verifyContinuity", "unknown"),
+    valid.replace("compareAndSet", "write"),
+    valid.replace("maxBytes:20000,", ""),
+  ])
+    expect(run(api, bad)).toBe("fail");
+});

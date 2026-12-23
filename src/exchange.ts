@@ -58,7 +58,13 @@ const rules = new Map<string, string[]>([
   [messaging + "/health", ["createSecureMessagingHealthChecks"]],
   [
     messaging + "-postgres",
-    ["createPostgresSecureMessagingStore", "createPostgresEnrollmentStore"],
+    [
+      "createPostgresSecureMessagingStore",
+      "createPostgresEnrollmentStore",
+      "createPostgresMessagingCheckpoints",
+      "createCheckpointedEnrollmentStore",
+      "provisionMessagingRecovery",
+    ],
   ],
   [messaging + "-postgres/ledger", ["createPostgresMessagingLedger"]],
   [messaging + "-redis", ["createRedisSecureMessagingStore"]],
@@ -738,6 +744,64 @@ export function inspectExchange(
           "Synthetic enrollment storage cannot authorize production devices",
         );
       break;
+    case "createPostgresMessagingCheckpoints":
+    case "provisionMessagingRecovery":
+    case "createCheckpointedEnrollmentStore": {
+      if (!since("0.5.2"))
+        errors.add(
+          "Install messaging PostgreSQL 0.5.2 or later for independent checkpoints",
+        );
+      function cluster(key: string) {
+        const id = get(key);
+        if (id === unknown) pending.add(key);
+        else if (typeof id !== "string" || !/^[1-9][0-9]{0,19}$/.test(id))
+          invalid(key);
+        return id;
+      }
+      function db(prefix: string) {
+        adapter(prefix + "client", "transaction");
+        const d = get(prefix + "durability");
+        if (d === unknown) pending.add(prefix + "durability");
+        else if (d !== "local-wal" && d !== "synchronous-replica")
+          invalid(prefix + "durability");
+        return cluster(prefix + "clusterId");
+      }
+      const provisioning = api === "provisionMessagingRecovery";
+      const enrollment = db(provisioning ? "enrollment." : "");
+      if (api === "createPostgresMessagingCheckpoints") break;
+      if (!provisioning) {
+        for (const [key, max] of [
+          ["maxBytes", 1073741824],
+          ["maxEntries", 100000],
+        ] as const) {
+          required(key);
+          bounded(key, max);
+        }
+        callback("verifyReview");
+        callback("verifyContinuity");
+        const factory = call.factory("checkpoints");
+        if (
+          typeof factory === "object" &&
+          factory.name === "createPostgresMessagingCheckpoints"
+        ) {
+          pending.add("Confirm distinct PostgreSQL cluster IDs at runtime");
+          break;
+        }
+      }
+      if (object("checkpoints")) {
+        if (!provisioning) {
+          insist("checkpoints.independent");
+          callback("checkpoints.read");
+          callback("checkpoints.compareAndSet");
+        }
+        const other = provisioning
+          ? db("checkpoints.")
+          : cluster("checkpoints.clusterId");
+        if (typeof enrollment === "string" && other === enrollment)
+          errors.add("Use distinct enrollment and checkpoint clusters");
+      }
+      break;
+    }
     case "createPostgresEnrollmentStore": {
       if (!since("0.5.0"))
         errors.add(
