@@ -3873,8 +3873,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging-postgres",
-    "version": "0.4.0",
-    "integrity": "sha512-/DsioaMj1uYTBRC6Ls/ZVkJGbcBBglBWGPirDmXRlrEdHQtg+/s9BfySehb+j+u/6IfxkYvemSYUG5KnHKVOrw==",
+    "version": "0.4.1",
+    "integrity": "sha512-VEXEDGRewDLeixKVD6ivcC2YITxG2ZGrc0FRym/ePCkZlrbrr+/oNrdcXkv7ICuFxDfQASeUScLj45jtlnn8Xg==",
     "category": "storage",
     "contract": 2,
     "bun": false,

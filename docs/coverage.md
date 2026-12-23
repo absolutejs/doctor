@@ -204,7 +204,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | secure-messaging-federation-https | 0.0.4 | peers 1 | — | — |
 | secure-messaging-federation-mimi | 0.0.2 | peers 1 | — | — |
 | secure-messaging-federation-webcrypto | 0.0.2 | peers 1 | — | — |
-| secure-messaging-postgres | 0.4.0 | peers 1 | createPostgresMessagingLedger(), createPostgresSecureMessagingStore() | — |
+| secure-messaging-postgres | 0.4.1 | peers 1 | createPostgresMessagingLedger(), createPostgresSecureMessagingStore() | — |
 | secure-messaging-redis | 0.6.0 | peers 1 | createRedisSecureMessagingStore() | — |
 | secure-messaging-store-conformance | 0.3.0 | peers 1 | runSecureMessagingDurabilityUncertaintyConformance(), runSecureMessagingStoreConformance() | — |
 | secure-transfer | 0.3.5 | peers 1 | — | — |
