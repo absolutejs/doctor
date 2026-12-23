@@ -673,3 +673,12 @@ or synthetic job cannot establish completion. A current protected job report
 must show a verified receipt. Inspect the provider independently before
 confirming or authorizing another attempt. Keep tenant identifiers and
 provider credentials out of reports.
+
+### Queue and Agency
+
+For Queue 0.16.1 Agency jobs, collect a fresh store.recoveryReport(id)
+under an authorized host identity. This performs read-only verification
+against Agency and the receiver. Pass the JSON to absolute-doctor --queue
+--production --evidence <file>. An unresolved attempt or mismatched
+receipt fails the check. A trusted host must supply the evidence. Doctor
+does not contact providers or approve retries.

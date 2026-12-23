@@ -20,6 +20,18 @@ export function jobReport(d: Data): Result | undefined {
       (state === "done") !== d.receipt
     )
       return;
+    if (d.authority !== undefined || d.verified !== undefined) {
+      if (
+        d.authority !== "agency" ||
+        typeof d.verified !== "boolean" ||
+        (d.verified && state !== "done")
+      )
+        return;
+      if (state === "done" && !d.verified)
+        return fail(
+          "Agency and the receiver could not confirm the same current evidence. Inspect both records without resubmitting the job.",
+        );
+    }
     if (!d.durable)
       return fail(
         "Synthetic job evidence cannot establish durable completion.",
@@ -32,7 +44,10 @@ export function jobReport(d: Data): Result | undefined {
       case "done":
         return {
           status: "ok",
-          detail: "The selected protected job has a confirmed receipt.",
+          detail:
+            d.authority === "agency"
+              ? "Agency and the receiver confirmed the same job receipt."
+              : "The selected protected job has a confirmed receipt.",
         };
       case "review":
         return fail(

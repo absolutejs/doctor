@@ -53,3 +53,20 @@ test("historical interruptions are advisory and synthetic snapshots cannot prove
   expect(run({ uncertain: -1 })).toBeUndefined();
   expect(run({ execution: "read-only", uncertain: undefined })).toBe("warn");
 });
+test("Agency completion needs verified receiver agreement", () => {
+  const r = {
+    protected: true,
+    state: "done",
+    attempts: 1,
+    receipt: true,
+    expired: false,
+    durable: true,
+    authority: "agency",
+  };
+  expect(jobReport({ ...r, verified: true })?.status).toBe("ok");
+  expect(jobReport({ ...r, verified: false })?.status).toBe("fail");
+  expect(jobReport(r)).toBeUndefined();
+  expect(
+    jobReport({ ...r, verified: true, state: "review", receipt: false }),
+  ).toBeUndefined();
+});
