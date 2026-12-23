@@ -10,6 +10,47 @@ const count = (n: unknown): n is number =>
 
 export function jobReport(d: Data): Result | undefined {
   const { state, attempts, earlierFailure } = d;
+  if (d.protected !== undefined) {
+    if (
+      d.protected !== true ||
+      !count(attempts) ||
+      typeof d.durable !== "boolean" ||
+      typeof d.expired !== "boolean" ||
+      typeof d.receipt !== "boolean" ||
+      (state === "done") !== d.receipt
+    )
+      return;
+    if (!d.durable)
+      return fail(
+        "Synthetic job evidence cannot establish durable completion.",
+      );
+    if (d.expired)
+      return fail(
+        "Lease expired. Reap the claim and verify the original attempt before recovery.",
+      );
+    switch (state) {
+      case "done":
+        return {
+          status: "ok",
+          detail: "The selected protected job has a confirmed receipt.",
+        };
+      case "review":
+        return fail(
+          "Job held for review. Reconcile the exact provider receipt or prove no effect with stopped workers and fresh authorization.",
+        );
+      case "started":
+      case "claimed":
+        return attempts
+          ? fail("Job is still in flight. Do not replay.")
+          : undefined;
+      case "pending":
+        return fail("Job pending. Wait for verified completion.");
+      case "canceled":
+        return fail("Job canceled without confirmed completion.");
+      default:
+        return;
+    }
+  }
   if (!count(attempts) || typeof earlierFailure !== "boolean") return;
   switch (state) {
     case "done":

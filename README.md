@@ -657,3 +657,19 @@ This gate checks visible source wiring. It cannot validate runtime values,
 prove that an Agency journal survives restart or follow arbitrary wrappers.
 Custom stores and unresolved factories need independent review and do not
 satisfy the strict gate. Check receipts, policies and checkpoints separately.
+
+## Protected Queue jobs in 0.91
+
+Use Queue 0.16 with a durable job journal and live authorization. Run
+`absolute-doctor --queue --production` to check visible factories. The Queue
+provider reports missing protection, removed runHandlerOnce calls, synthetic
+journals and explicit retry-safe modes. Dynamic settings need host review.
+
+Capture worker.diagnostics() and store.recoveryReport(id) separately from
+trusted live instances. Pass each as a private local file to
+`absolute-doctor --queue --evidence /absolute/path/to/report.json`.
+The interruption counter is historical. A held, expired, pending, canceled
+or synthetic job cannot establish completion. A current protected job report
+must show a verified receipt. Inspect the provider independently before
+confirming or authorizing another attempt. Keep tenant identifiers and
+provider credentials out of reports.

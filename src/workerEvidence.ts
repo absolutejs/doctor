@@ -53,6 +53,27 @@ export function workerReport(
         d.mode !== "stopped")
     )
       return;
+    if (d.execution !== undefined || d.uncertain !== undefined) {
+      if (d.execution === "protected" || d.execution === "synthetic") {
+        if (!counts(d, "uncertain") || (!d.polls && d.uncertain)) return;
+        if (d.execution === "synthetic")
+          failures.push("Synthetic storage cannot protect live jobs.");
+        if (d.uncertain)
+          warnings.push(
+            d.uncertain +
+              " interrupted attempts since startup. Inspect the journal and check individual recovery reports.",
+          );
+        facts.push("Protected dispatch.");
+      } else if (
+        (d.execution === "read-only" ||
+          d.execution === "durable-idempotency") &&
+        d.uncertain === undefined
+      ) {
+        warnings.push(
+          "Explicit retry safety. Verify the entire registry and receiver retention before enabling retries.",
+        );
+      } else return;
+    }
     facts.push(
       d.mode +
         " mode. " +

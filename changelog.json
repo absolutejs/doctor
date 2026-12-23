@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check Queue protected worker safety, interruptions and durable recovery receipts",
+					"symbols": [
+						"runDiagnostics"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.91.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Add strict managed scheduling checks for Queue, Sync and RAG with --require-managed-schedules",
 					"symbols": [
 						"diagnose",
