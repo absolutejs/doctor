@@ -333,7 +333,15 @@ export function inspectBinding(
     name === "@absolutejs/dispatch" &&
     ["createDispatcher", "createPushLifecycle"].includes(call.name)
   )
-    checks.push(dispatchHost(call, loc, production));
+    checks.push(
+      dispatchHost(
+        call,
+        loc,
+        production,
+        Number(entry.info.version.split(".")[1]) >= 11 ||
+          Number(entry.info.version.split(".")[0]) > 0,
+      ),
+    );
   if (
     name === "@absolutejs/sync-pack-notifications" &&
     ["createNotificationsPack", "createPersistentNotificationsPack"].includes(
@@ -509,7 +517,18 @@ export function inspectSelf(
   }
   const invalid: string[] = [],
     unresolved: string[] = [];
-  if (rule.argument === "callback") {
+  if (
+    owner === "@absolutejs/dispatch-resend" &&
+    call.name === "createResendEffectAdapterDriver" &&
+    impl?.wiring?.code?.includes("(protection,")
+  ) {
+    if (value("$self") !== unknown || call.callback?.("$self") === true)
+      invalid.push("Supply Dispatch protection");
+    const state = call.argumentCallback?.(1);
+    if (state === absent || state === false)
+      invalid.push("Supply a client factory callback");
+    else unresolved.push("Dispatch protection and client factory");
+  } else if (rule.argument === "callback") {
     const state = call.callback?.("$self");
     if (state === unknown) unresolved.push("callback");
     else if (state !== true) invalid.push("Supply a client factory callback");

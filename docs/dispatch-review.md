@@ -1,7 +1,7 @@
 # Messaging and notifications
 
 Use `absolute-doctor --dispatch --production` or `absolute doctor --dispatch --production`.
-Dispatch 0.10.0 advertises both host factories. Doctor 0.26 reads source without
+Dispatch 0.11 advertises both host factories. Doctor 0.94 reads source without
 loading your app or calling a provider. Use a focused selector such as
 `--dispatch-twilio` for a single dependency. The consumer test exercises 16
 factories across 13 adapter packages, including both PostgreSQL stores and the
@@ -18,15 +18,26 @@ const messaging = createTwilioAdapter({
   messagingServiceSid,
   statusCallbackUrl: "https://example.org/hooks/status",
 });
-createDispatcher({ messaging });
+createDispatcher({ messaging, protection });
 ```
 
 A missing primary, an empty backup list or a blank idempotency scope fails.
-For keyed failover, share one durable operation store across workers. Only
-fail over on an explicit provider decline. Never automatically replay an
-uncertain send. Use Reliability 0.2 for atomic first claims. See the [recovery review](reliability-review.md) for scoped inbox migration, execution fencing and reviewed replay.
-Give push fanout a durable claim store and stable keys. A failed receipt write
-after acceptance now returns an indeterminate outcome without sending again.
+Dispatch 0.11 requires protection for live sends. Doctor checks the visible
+tenant, account, reviewed cutover prefix, durable ledger and callbacks. It
+rejects explicit synthetic mode in production. Verify dynamic configuration
+at runtime, including each route's SDK retry settings, credential scope and
+the evidence behind verifyAcceptance. Resend's effect adapter needs protection
+and a client factory. Direct vendor sends require a one-use Dispatch permit.
+
+Stop old writers. Inventory legacy claims using dispatch-push-postgres 0.4,
+quarantine the old keys and require a new reviewed prefix for new work. Grant
+the exact request and each frozen recipient separately. Recheck permission
+and device credentials before sending. Keep receipts protected and distinguish
+provider acceptance from confirmed delivery. Only switch providers after a
+trusted refusal that proves no effect. Resolve uncertain sends through audited
+confirmation or verified no effect with fresh approval. See the
+[Dispatch migration](https://github.com/absolutejs/dispatch#breaking-migration-to-011)
+and [Reliability review](reliability-review.md).
 
 ## Private evidence
 

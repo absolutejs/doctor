@@ -28,6 +28,13 @@ export function dispatchReport(
     )
   )
     return;
+  const accepted = data.accepted ?? 0;
+  if (
+    typeof accepted !== "number" ||
+    !Number.isSafeInteger(accepted) ||
+    accepted < 0
+  )
+    return;
   const {
     checks,
     providers,
@@ -47,7 +54,8 @@ export function dispatchReport(
     providers > checks ||
     failures > checks - pending ||
     webhookFailures > failures ||
-    delivered + failed + indeterminate + skipped + retired !== targeted ||
+    accepted + delivered + failed + indeterminate + skipped + retired !==
+      targeted ||
     (retries > 0 && targeted === skipped)
   )
     return;
@@ -58,7 +66,8 @@ export function dispatchReport(
       " across " +
       count(providers, "provider report") +
       ".",
-    delivered +
+    accepted +
+      delivered +
       " of " +
       targeted +
       " targeted pushes accepted. Acceptance does not confirm device delivery.",
@@ -97,6 +106,7 @@ export function dispatchHost(
   call: ImportedCall,
   loc: SourceLocation,
   production: boolean,
+  protectedVersion = false,
 ): Check {
   const invalid: string[] = [],
     review: string[] = [],
@@ -121,11 +131,54 @@ export function dispatchHost(
         review.push("Replace the development " + key + " in production");
     }
   }
+  if (protectedVersion) {
+    const synthetic = value("synthetic"),
+      protection = value("protection");
+    if (synthetic === true) {
+      if (prod)
+        invalid.push("Synthetic Dispatch cannot authorize production sends");
+      if (protection !== absent) invalid.push("Choose one Dispatch mode");
+    } else {
+      if (synthetic === unknown) pending.push("synthetic");
+      if (protection !== unknown || call.isArray?.("protection"))
+        invalid.push(
+          "Require Dispatch protection with a reviewed cutover and durable grants",
+        );
+      else {
+        for (const key of [
+          "approve",
+          "authorize",
+          "verifyAcceptance",
+          "retriesDisabled",
+        ]) {
+          const state = call.callback?.("protection." + key);
+          if (state === absent || state === false)
+            invalid.push("Supply protection." + key);
+          else if (state !== true) pending.push(key);
+        }
+        for (const key of ["tenant", "account", "cutover"]) {
+          const val = value("protection." + key);
+          if (val === unknown) pending.push(key);
+          else if (typeof val !== "string" || !val.trim())
+            invalid.push("Supply protection." + key);
+        }
+        client("protection.ledger", true);
+      }
+      if (value("claimStore") !== absent && value("claimStore") !== unknown)
+        invalid.push("Quarantine the old claimStore");
+      if (
+        call.name === "createPushLifecycle" &&
+        call.factory("claimStore") !== absent &&
+        call.factory("claimStore") !== unknown
+      )
+        invalid.push("Remove legacy claimStore");
+    }
+  }
   if (empty || call.invalidOptions) invalid.push("Supply an options object");
   else if (call.name === "createPushLifecycle") {
     client("store", true);
     client("claimStore", false);
-    if (prod && value("claimStore") === absent)
+    if (!protectedVersion && prod && value("claimStore") === absent)
       review.push("Use a durable claimStore for deduplication of keyed fanout");
     for (const key of [
       "adapterFor",
@@ -143,7 +196,10 @@ export function dispatchHost(
       if (v === unknown) pending.push(key);
       else if (
         v !== absent &&
-        (typeof v !== "number" || !Number.isSafeInteger(v) || v < 1)
+        (typeof v !== "number" ||
+          !Number.isSafeInteger(v) ||
+          v < 1 ||
+          (protectedVersion && key === "maxAttempts" && v > 100))
       )
         invalid.push("Use a positive integer for " + key);
     }
@@ -183,7 +239,7 @@ export function dispatchHost(
         else if (typeof scope !== "string" || !scope.trim())
           invalid.push("Provide a stable idempotency scope");
         client(id + ".store", true);
-      } else if (prod)
+      } else if (!protectedVersion && prod)
         review.push(
           "Keyed failover requires shared idempotency storage and a stable scope",
         );

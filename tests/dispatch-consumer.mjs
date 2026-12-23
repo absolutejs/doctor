@@ -3,19 +3,19 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  apns: "0.2.4",
-  "aws-end-user-messaging": "0.2.0",
-  fcm: "0.2.4",
-  infobip: "0.2.0",
-  postmark: "0.1.4",
-  "push-postgres": "0.3.0",
-  resend: "0.8.2",
-  sinch: "0.4.0",
-  smsboosting: "0.2.0",
-  telnyx: "0.4.0",
-  twilio: "0.7.5",
-  vonage: "0.3.0",
-  "whatsapp-cloud": "0.1.3",
+  apns: "0.3.0",
+  "aws-end-user-messaging": "0.3.0",
+  fcm: "0.3.0",
+  infobip: "0.3.0",
+  postmark: "0.2.0",
+  "push-postgres": "0.4.0",
+  resend: "0.9.0",
+  sinch: "0.5.0",
+  smsboosting: "0.3.0",
+  telnyx: "0.5.0",
+  twilio: "0.8.0",
+  vonage: "0.4.0",
+  "whatsapp-cloud": "0.2.0",
 };
 const names = {
   apns: ["createApnsAdapter"],
@@ -66,7 +66,7 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.10.0"),
+    "@absolutejs/dispatch": spec("dispatch", "0.11.0"),
   },
   ({ root, check, run }) => {
     const prefix =
@@ -93,11 +93,13 @@ withConsumer(
             (n) =>
               n +
               "(" +
-              (n.includes("Effect")
-                ? "()=>client"
-                : d === "push-postgres"
-                  ? "runner"
-                  : opts) +
+              (n === "createResendEffectAdapterDriver"
+                ? "protection,()=>client"
+                : n.includes("Effect")
+                  ? "()=>client"
+                  : d === "push-postgres"
+                    ? "runner"
+                    : opts) +
               ")",
           )
           .join(";"),
@@ -135,20 +137,32 @@ withConsumer(
         text + JSON.stringify(invalid),
       );
     assert(
-      scan("createDispatcher({email:createResendAdapter({client:custom})})")
-        .length,
+      scan(
+        "createDispatcher({protection, email:createResendAdapter({client:custom})})",
+      ).length,
     );
     assert(
       scan(
         "createPushLifecycle({adapterFor:()=>a,store:memoryPushSubscriptionStore()})",
-        0,
+        1,
         ["--dispatch", "--production"],
-      ).some((c) => c.status === "warn" && c.detail.includes("claimStore")),
+      ).some((c) => c.status === "fail" && c.detail.includes("protection")),
     );
     assert(scan("createDispatcher(settings)").some((c) => c.status === "skip"));
     assert.equal(
       scan("createDispatcher({})", 0, ["--dispatch", "--metadata-only"]).length,
       0,
+    );
+    assert(
+      scan("createDispatcher({email:adapter,synthetic:true})", 1, [
+        "--dispatch",
+        "--production",
+      ]).some((c) => c.detail.includes("Synthetic")),
+    );
+    assert(
+      scan("createDispatcher({email:adapter,protection:{}})", 1).some((c) =>
+        c.detail.includes("verifyAcceptance"),
+      ),
     );
     const inbox = (body, exit = 0) =>
       check(
@@ -234,6 +248,7 @@ withConsumer(
     assert(!JSON.stringify(packed).includes("PRIVATE_MARKER"));
     evidence(packed, "fail", "signed callbacks");
     evidence({}, "ok", "accepted");
+    evidence({ accepted: 2, delivered: 0 }, "ok", "accepted");
     evidence({ pending: 1 }, "warn", "pending");
     evidence({ failures: 1, webhookFailures: 1 }, "fail", "signed callbacks");
     evidence({ indeterminate: 1, delivered: 1 }, "fail", "Reconcile");
