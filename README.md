@@ -618,3 +618,12 @@ guide before enabling writers. Source checks cannot establish whether an
 external index durably rejects delayed writes after erasure.
 
 Doctor 0.72 checks Inbox 0.5 and Agent 0.49 delivery configuration. See the [Agent review guide](docs/agent-review.md) for offline migration requirements.
+
+## Sync 4.5 and RAG 0.40
+
+Run `absolute-doctor --sync --production` and `absolute-doctor --rag --production`
+from the consuming project. Remove polling startSeq, configure durable checkpoints
+and move file snapshot managers to offline migration or synthetic tests. Doctor
+checks literal factory wiring, protection callbacks, retry limits and receiver
+settings. Dynamic values require review. Verify live permission, evidence,
+atomic storage and receiver deduplication in the host's own recovery drills.

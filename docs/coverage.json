@@ -2409,8 +2409,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.87.0",
-    "integrity": "sha512-q6CeGl9254u8R/JCYmHHZSRHrCOKakr4HELSUh+dPgimnm5kGPQ7okwdNVtqI2J5zvBeCBfBq7LcosMHRFFBcg==",
+    "version": "0.88.0",
+    "integrity": "sha512-2cRzY+B7Usas/lYQtLxpdvobYGBhZVRvG6ZGoDvhAtCwoyhZayWY4htjY56xE+kuLVVBQNqoM6Mp2qhSt2XTOQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3454,8 +3454,8 @@
   },
   {
     "name": "@absolutejs/rag",
-    "version": "0.39.0",
-    "integrity": "sha512-rk11nmitlsO2hQUmJk/9YvUgvIsM/7cT6ITmK1UInA6tOiwM0CDC7fGVUwSpKUDk+UVvKR4tZW+TLiowlwbhZQ==",
+    "version": "0.40.0",
+    "integrity": "sha512-NtE5ERYSdr0WFiCu80dHIO0L49bi+knW0B9Hcxk5Cgv5a4U5r/TMiTeTyw18K8bHAbu8x6iOD0mD65Dxr3FmpQ==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -3471,6 +3471,7 @@
     "implementations": 8,
     "provider": null,
     "source": [
+      "adoptRAGSyncSource()",
       "anthropicOCR()",
       "createCohereRAGReranker()",
       "createHeuristicRAGReranker()",
@@ -3491,6 +3492,7 @@
       "createRAGMediaFileExtractor()",
       "createRAGPDFOCRExtractor()",
       "createRAGPagedPDFExtractor()",
+      "createRAGSyncManager()",
       "createVoyageRAGReranker()",
       "geminiEmbeddings()",
       "geminiOCR()",
@@ -4165,8 +4167,8 @@
   },
   {
     "name": "@absolutejs/sync",
-    "version": "4.3.3",
-    "integrity": "sha512-Ptk4QBt9OmUb7cSX0E0WnmwOkZf4uBV0hiTNZOqc6VV4CWgMSleV4Poe4DXjlzvoxan1pn6egZbWp0kfpbMhYA==",
+    "version": "4.5.0",
+    "integrity": "sha512-OXMS7RK7GVWrrIC6WJnb1cjecJV4wDkhOIOGCIwZwTjweHvP4I2a+eBJ6gpOCKMD/EoxoOh1C6/N6wVPOgBQ9w==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4185,8 +4187,12 @@
       "connectCluster.clusterBus",
       "createInMemoryClusterBus.clusterBus",
       "createPlatformSyncRuntime.clusterBus",
+      "createPollingChangeSource()",
+      "createPostgresCheckpointStore()",
       "createPostgresClusterBus.clusterBus",
       "createRedisClusterBus.clusterBus",
+      "createSyncCheckpoint()",
+      "createSyntheticCheckpointStore()",
       "registerCrdt.crdt",
       "rgaText"
     ]

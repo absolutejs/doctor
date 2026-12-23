@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Check production polling, protected checkpoint stores, reviewed migration and managed RAG sync wiring",
+					"symbols": [
+						"diagnose"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.88.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review scoped linked account leases, migration risks and transactional credential stores",
 					"symbols": [
 						"diagnose"

@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.87.0 | manifest | — | — |
+| doctor | 0.88.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -181,7 +181,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | queue-postgres | 0.3.1 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.1.1 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
-| rag | 0.39.0 | peers 9, env 5, slots 3, factories 8 | anthropicOCR(), createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createManagedRAGMediaExtractor(), createManagedRAGPDFExtractor(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createRAGGmailEmailSyncClient(), createRAGGraphEmailSyncClient(), createRAGIMAPEmailSyncClient(), createRAGImageOCRExtractor(), createRAGLinkedConnectorSyncSource(), createRAGLinkedGmailEmailSyncClient(), createRAGLinkedGmailEmailSyncSource(), createRAGMediaFileExtractor(), createRAGPDFOCRExtractor(), createRAGPagedPDFExtractor(), createVoyageRAGReranker(), geminiEmbeddings(), geminiOCR(), ollamaEmbeddings(), ollamaOCR(), ollamaTranscriber(), openaiCompatibleOCR(), openaiCompatibleTranscriber(), openaiEmbeddings(), openaiOCR(), openaiTranscriber() | — |
+| rag | 0.40.0 | peers 9, env 5, slots 3, factories 8 | adoptRAGSyncSource(), anthropicOCR(), createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createManagedRAGMediaExtractor(), createManagedRAGPDFExtractor(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createRAGGmailEmailSyncClient(), createRAGGraphEmailSyncClient(), createRAGIMAPEmailSyncClient(), createRAGImageOCRExtractor(), createRAGLinkedConnectorSyncSource(), createRAGLinkedGmailEmailSyncClient(), createRAGLinkedGmailEmailSyncSource(), createRAGMediaFileExtractor(), createRAGPDFOCRExtractor(), createRAGPagedPDFExtractor(), createRAGSyncManager(), createVoyageRAGReranker(), geminiEmbeddings(), geminiOCR(), ollamaEmbeddings(), ollamaOCR(), ollamaTranscriber(), openaiCompatibleOCR(), openaiCompatibleTranscriber(), openaiEmbeddings(), openaiOCR(), openaiTranscriber() | — |
 | rag-pinecone | 0.1.1 | peers 3, env 1, services 1, factories 1 | createPineconeStore() | — |
 | rag-postgres | 0.1.1 | peers 1, env 1, services 1, factories 1 | createPostgresRAGStore() | — |
 | rag-sqlite | 0.0.15 | peers 1, factories 1 | createSQLiteRAGStore() | — |
@@ -217,7 +217,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | stock-images-unsplash | 0.1.2 | manifest | — | — |
 | support | 0.2.0-beta.7 | peers 2 | — | — |
 | svg-parts | 0.1.0-beta.4 | peers 1 | — | — |
-| sync | 4.3.3 | peers 11, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, registerCrdt.crdt, rgaText | — |
+| sync | 4.5.0 | peers 11, slots 2, factories 1, values 1 | connectCluster.clusterBus, createInMemoryClusterBus.clusterBus, createPlatformSyncRuntime.clusterBus, createPollingChangeSource(), createPostgresCheckpointStore(), createPostgresClusterBus.clusterBus, createRedisClusterBus.clusterBus, createSyncCheckpoint(), createSyntheticCheckpointStore(), registerCrdt.crdt, rgaText | — |
 | sync-automerge | 0.0.7 | peers 1, values 1 | automergeText | — |
 | sync-bus-pg | 0.2.8 | peers 2, env 1, services 2, factories 2 | createPostgresChannelBus(), createPostgresClusterBus() | — |
 | sync-bus-redis | 0.1.6 | peers 1, env 1, services 2, factories 2 | createRedisChannelBus(), createRedisClusterBus() | — |

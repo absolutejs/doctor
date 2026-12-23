@@ -1,3 +1,4 @@
+import { checkpointApis } from "./checkpoints.js";
 import { linkedApis } from "./linked.js";
 import { emailApis } from "./email.js";
 import { networkApis } from "./network.js";
@@ -13,6 +14,7 @@ export function reviewApis(pkg: string) {
     ...networkApis(pkg),
     ...emailApis(pkg),
     ...linkedApis(pkg),
+    ...checkpointApis(pkg),
     ...egressApis(pkg),
     ...secretApis(pkg),
     ...paymentApis(pkg),
