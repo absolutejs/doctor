@@ -340,6 +340,8 @@ export function inspectBinding(
         production,
         Number(entry.info.version.split(".")[1]) >= 11 ||
           Number(entry.info.version.split(".")[0]) > 0,
+        Number(entry.info.version.split(".")[1]) >= 12 ||
+          Number(entry.info.version.split(".")[0]) > 0,
       ),
     );
   if (

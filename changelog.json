@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review native push routes, production transports, registration checks and device acknowledgement evidence."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.96.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Inspect protected Dispatch intake, Twilio cutover and independently verified sends."
 				}
 			],

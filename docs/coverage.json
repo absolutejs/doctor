@@ -1853,8 +1853,8 @@
   },
   {
     "name": "@absolutejs/compliance",
-    "version": "0.13.1",
-    "integrity": "sha512-TSELKkr6be4at2uAdsr9XClGU6Qkypw6iOnybkZHw0ckPDKMla6oi1lr2ItLOCxO7arEIjGe8A/GnnJFCwo0bA==",
+    "version": "0.13.2",
+    "integrity": "sha512-hEW7lsM6GjpGOU8XsolL1PGZqpyWPY7ejd2wk/OddjOzmAbiSVUdC3ueN9b7gm15oS/iZnqYKRtP2aXtmY9etA==",
     "category": "compliance",
     "contract": 2,
     "bun": false,
@@ -2131,8 +2131,8 @@
   },
   {
     "name": "@absolutejs/dispatch",
-    "version": "0.11.1",
-    "integrity": "sha512-PKB3MtqWeaTHr0MZ9jsIXnYq+Bf1DiHBnw4qcySlw87EzGZgzU4NtQaZgARdwlNmIagO2ThEja5coIXzsxMVLg==",
+    "version": "0.12.0",
+    "integrity": "sha512-NpuPaxw40DMHlQ6u/P/KEh0koTjyMVL38CMJZvyM0wPha5sS30VBjA8CKNUAXrCn93P0lkKtIoU6AYab/IM4qw==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2160,6 +2160,7 @@
       "createInfobipAdapter.messaging",
       "createPostgresDispatchCapture()",
       "createPostgresDispatchInbox()",
+      "createPostgresPushAcknowledgements()",
       "createPostmarkAdapter.email",
       "createPushLifecycle()",
       "createPushLifecycle.email",
@@ -2172,13 +2173,14 @@
       "createTelnyxAdapter.messaging",
       "createTwilioAdapter.messaging",
       "createVonageAdapter.messaging",
-      "createWhatsAppCloudAdapter.messaging"
+      "createWhatsAppCloudAdapter.messaging",
+      "recoverNativePush()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-apns",
-    "version": "0.3.0",
-    "integrity": "sha512-1X5FEnyD1IcY7ffiT2S9nx4IqybFRJPrurHTQlLttzLsuGcZWI2iS0D5LIQv1xjYBcdm+eAJ6wGSSzE2I13svA==",
+    "version": "0.4.0",
+    "integrity": "sha512-OEwONbbEnSQIG8xK5WEkPoSee08smH//f0msK5pL8F39ackFv31t87b1vc/5sS5xpITUsUU7Q4en7+As/Z8lIA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2195,8 +2197,8 @@
   },
   {
     "name": "@absolutejs/dispatch-aws-end-user-messaging",
-    "version": "0.4.0",
-    "integrity": "sha512-c8hIM/mbA2f5t4Ozom5S+h/YUIRbog+8kiSXBGuepj91NhSLPnKPOcM/5Jk0f0Hl+zdQOjGzUYMJ7yCno/6WUQ==",
+    "version": "0.4.1",
+    "integrity": "sha512-kNKAYtmq/4OmmESmhh+xJkWWVaDMFPIQOn2SGSmHRg6SYtt6HJKqsLrCUxD+A4knb/72Pyxfjc+eiGk6/FWwTQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2215,8 +2217,8 @@
   },
   {
     "name": "@absolutejs/dispatch-fcm",
-    "version": "0.3.0",
-    "integrity": "sha512-WqYD/Dz9pAaNHwiy66hYAAjLg6H+iNq2H0NdXo6bFJS+yOuM0In8anI2xJtd1EASKtjp9ZWPwtRLbCOprXWbFw==",
+    "version": "0.4.0",
+    "integrity": "sha512-fWZ7RPTAsXsaBi9RpeUY/bb0I1OwaqlyG1de2oeY3ktUKavdHo5zbJ0RlOMP0S68wc4YVYDkkPRLQCpUUSFYkg==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2228,13 +2230,14 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createFcmAdapter()"
+      "createFcmAdapter()",
+      "validateFcmMessage()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-infobip",
-    "version": "0.4.0",
-    "integrity": "sha512-YlF45fOQFSJN27YQe0EVNqA4xWos6mgfYhW4xsUqSPDFXIxSwC2blIE3U91INyIh8/L0L6gX0rUYyrtNfEkvdQ==",
+    "version": "0.4.1",
+    "integrity": "sha512-wqDiqsXjDmTteyPwapqCMWMCtHhjOfVfd+++oWQbqWgf5CyDMHJMHrx4Qn5J0bzok46cMUAx1CCfjnk9BAHu+w==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2253,8 +2256,8 @@
   },
   {
     "name": "@absolutejs/dispatch-postmark",
-    "version": "0.2.0",
-    "integrity": "sha512-OrEOpya01vK45GMd80C1FZLzdWL9/B7BCSnXlwteC7wwxBXuRCpNsRPW4zCF74XQPcRRIacq3QFwl9HZzsH+tQ==",
+    "version": "0.2.1",
+    "integrity": "sha512-nOIZwKqdodNasnspip+SAbjuQU2ZmUfh6M+gbcua3AYVmmc0wTwhv21bxP3Fy9qdnlY0a8gn6Nt24sw/fBKYgQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2271,8 +2274,8 @@
   },
   {
     "name": "@absolutejs/dispatch-push-postgres",
-    "version": "0.4.0",
-    "integrity": "sha512-KRYYMrOlEAAQ9oLyL9vBvDMnYCH2JhnT/0J35clNWBln5lfsjPmIODpl8FatiOPyYZckZbD+w4AcUeTVv1fG/A==",
+    "version": "0.5.0",
+    "integrity": "sha512-Nz72QcwSHlOS51QWfMU8KnWLIlhe3PrnIroumW+BTx/plcU8mHBG/zM696rfWvSTMyUNMnZzpV2VIIXm7jcumA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2290,8 +2293,8 @@
   },
   {
     "name": "@absolutejs/dispatch-resend",
-    "version": "0.9.1",
-    "integrity": "sha512-pwmP4nrbN2M+/Ogy/TKgWG8DrAnvvIbaAHdBZUrGIJrMMg91aRkbUkolpA4pTJo+pGPkFuQQSgcYOyKfjItRrA==",
+    "version": "0.9.2",
+    "integrity": "sha512-gEf2oSu8UuBh2TTZlcpkEOtsYjnF7twPNN323WxZ13B+ejH7ockZvbsH8j9FGUkYLQj57PfQtl0vOgxJqUDarQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2311,8 +2314,8 @@
   },
   {
     "name": "@absolutejs/dispatch-sinch",
-    "version": "0.6.0",
-    "integrity": "sha512-efd62epvo6dNCBTnQbm+j2t0C8FcXoHwR0beIsO4skDeRA4lSWHuirnLok+6Ipt9qzUNbYWyZMLNYiT57fkZKA==",
+    "version": "0.6.1",
+    "integrity": "sha512-1gTDRq2yt3y8lLkXsZfO7G3E1LUsmle76zGPKz7QOlIgY9j88AX9s/2f1pAJ5g73kAdDTayvfYaBt4tdfAsCaQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2332,8 +2335,8 @@
   },
   {
     "name": "@absolutejs/dispatch-smsboosting",
-    "version": "0.4.0",
-    "integrity": "sha512-llY+lo4LKa106YOya+Tow7h1k5X8IcM7Y1jRN/oo9m5ktfDQ7Lz/xFSaS7CDR5fw7bKfKvVlvVGQTFK9nvFDTg==",
+    "version": "0.4.1",
+    "integrity": "sha512-vSzhebWx47lqIW2Lr+NqEMVn2lvKNXGuTdHw0OcfqdT9+JL3s+bUiER/hXlAMnbWcOap567cA8bfTy7Wl5AUyQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2352,8 +2355,8 @@
   },
   {
     "name": "@absolutejs/dispatch-telnyx",
-    "version": "0.6.0",
-    "integrity": "sha512-I+/1EtVAukQCGMEz83SXpB65FSTMTYUWaYfTSHP6PoqShYxrGqmEhRZHqVSpvz+hIZ96WK3uM6MrNnI50+fVoA==",
+    "version": "0.6.1",
+    "integrity": "sha512-gqGkKibtg5omup5g+QNLuy03cEOPv9WkygIvKNYl5C4l7UN6KypjkDIDrQM9aOupSoVVQj8nI4aCWqW0rFvSqQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2373,8 +2376,8 @@
   },
   {
     "name": "@absolutejs/dispatch-twilio",
-    "version": "0.9.0",
-    "integrity": "sha512-6mqIxUCqkVL2L15G0eBFyA86q/y/qgaKjodrfeKp2382/dBmu09/UY1Mvmng6qaH2xt0tPm19krYbSLhBXMG5Q==",
+    "version": "0.9.1",
+    "integrity": "sha512-De+BqZqCMZ+UMha3kI2uAVjBXqv/XvqRenyqDeyRBM7lJt1TgUumC6IaHzQY8axyl9lXaxNbKXK377a/rlNHtQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2399,8 +2402,8 @@
   },
   {
     "name": "@absolutejs/dispatch-vonage",
-    "version": "0.5.0",
-    "integrity": "sha512-hxEPJQnVjbUGR0p4KUbQX5XtcbWGcIqcke2rVaeuqCduxXOe6p7kWKnSNPDk4gUMhxPvhP58BlpHDn2qWN5/cQ==",
+    "version": "0.5.1",
+    "integrity": "sha512-LDt5Nw6ewsVrHeYikc3/t3IRbAGgXBD8sRnhZr+AM5u9rhK4AYxdCPwAmZKuKuDNq5Bdaz21oK3y0VWqiE7U0A==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2420,8 +2423,8 @@
   },
   {
     "name": "@absolutejs/dispatch-whatsapp-cloud",
-    "version": "0.2.0",
-    "integrity": "sha512-2GMSyI9gNfjc8/PNJ+uGYIhuZ61FMnupoCSc0ktEw6JGUUPH0Iu666Mrj7cGk5XymNOotaXtiAdObg03QMOWGQ==",
+    "version": "0.2.1",
+    "integrity": "sha512-mgz7ENE78EBfqAk6IcL+WUOlPQQaAdPboySF2I2Zpn9Sd4JlpvgrEcVNAa9YTuISvusOXlQsOjDOWalfFgaa0g==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2438,8 +2441,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.95.0",
-    "integrity": "sha512-VGRslHLkJTNeCyX6CG2pvKtPbBeWI9HbFXLixRmEQByzngz9GMfyjXRNop8vArmtaBNgLlN6j3GDhfKBB0XihQ==",
+    "version": "0.96.0",
+    "integrity": "sha512-QbobEvwbSge1y208MzHFou1hfZ6g7oXkzDfcbaX4otq/a+k9p13huXgeg5ZVZHxsNQA/jxp3JvIdlEHJGaEyKA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

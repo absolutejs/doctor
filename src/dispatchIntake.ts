@@ -9,7 +9,12 @@ const base = "@absolutejs/dispatch";
 const rules = new Map<string, [number, string[]]>();
 rules.set(base, [
   11,
-  ["createPostgresDispatchInbox", "createPostgresDispatchCapture"],
+  [
+    "createPostgresDispatchInbox",
+    "createPostgresDispatchCapture",
+    "createPostgresPushAcknowledgements",
+    "recoverNativePush",
+  ],
 ]);
 for (const [vendor, minor] of [
   ["Sinch", 6],
@@ -51,6 +56,8 @@ rules.set(base + "-smsboosting", [
   ["createSmsBoostingReportHandler", "drainSmsBoostingReports"],
 ]);
 rules.set(base + "-resend", [9, ["createVerifiedResendAdapter"]]);
+rules.set(base + "-apns", [4, ["createApnsAdapter"]]);
+rules.set(base + "-fcm", [4, ["createFcmAdapter", "validateFcmMessage"]]);
 export function intakeApis(pkg: string): [string, string[]][] {
   const r = rules.get(pkg);
   return r ? [[pkg, r[1]]] : [];
@@ -83,7 +90,46 @@ export function inspectIntake(
     finish,
     limit,
   } = factoryReview(call, loc, pkg, production, "dispatch-intake");
-  if (api === "createPostgresDispatchCapture") {
+  if (api === "createPostgresPushAcknowledgements") {
+    object("runner");
+    object("protection");
+    callback("verifyDevice");
+  } else if (api === "recoverNativePush") {
+    for (const [i, key] of ["protection", "attempt", "store"].entries()) {
+      if (call.argumentLiteral?.(i) !== unknown)
+        errors.add("Supply verified " + key);
+      else pending.add(key);
+    }
+  } else if (api === "validateFcmMessage") {
+    text("to");
+    if (
+      get("metadata.validateOnly") !== absent &&
+      get("metadata.validateOnly") !== unknown
+    )
+      errors.add("Remove validateOnly and call offline validation separately");
+  } else if (api === "createApnsAdapter" || api === "createFcmAdapter") {
+    const apple = api === "createApnsAdapter";
+    for (const k of apple
+      ? ["teamId", "bundleId", "privateKey", "keyId"]
+      : ["projectId"])
+      text(k);
+    const fixture = get("synthetic") === true;
+    if (fixture && prod)
+      errors.add("Do not enable synthetic push in production");
+    for (const key of apple ? ["transport", "clock"] : ["fetch", "origin"]) {
+      if (get(key) === unknown && !call.objectLiteral?.("$self"))
+        pending.add(key);
+      else if (!fixture && get(key) !== absent)
+        errors.add("Use built-in native push transport without " + key);
+    }
+    if (
+      apple &&
+      ![absent, unknown, "production", "sandbox"].includes(
+        get("environment") as never,
+      )
+    )
+      errors.add("Invalid APNs environment");
+  } else if (api === "createPostgresDispatchCapture") {
     for (const [i, key] of ["runner", "codec"].entries()) {
       if (call.argumentLiteral?.(i) !== unknown)
         errors.add("Supply protected capture " + key);

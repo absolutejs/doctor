@@ -107,6 +107,7 @@ export function dispatchHost(
   loc: SourceLocation,
   production: boolean,
   protectedVersion = false,
+  nativeVersion = false,
 ): Check {
   const invalid: string[] = [],
     review: string[] = [],
@@ -140,6 +141,38 @@ export function dispatchHost(
       if (protection !== absent) invalid.push("Choose one Dispatch mode");
     } else {
       if (synthetic === unknown) pending.push("synthetic");
+      if (nativeVersion) {
+        const push = call.factory("push");
+        const lifecycle = call.name === "createPushLifecycle";
+        const direct =
+          push !== absent &&
+          push !== unknown &&
+          ["createApnsAdapter", "createFcmAdapter"].includes(push.name);
+        if (direct || lifecycle || value("protection.native") !== absent) {
+          const native = value("protection.native");
+          if (native === absent && !direct) {
+            if (lifecycle)
+              review.push(
+                "Verify that this lifecycle is Web Push only or configure native registration and capture",
+              );
+          } else if (native !== unknown)
+            invalid.push("Supply native push protection");
+          else {
+            const capture = value("protection.native.capture");
+            if (capture !== unknown)
+              invalid.push("Supply protected native capture");
+            else if (!call.objectLiteral?.("protection.native"))
+              pending.push("native capture");
+            if (lifecycle) {
+              const verify = call.callback?.(
+                "protection.native.verifyRegistration",
+              );
+              if (verify === false || verify === absent)
+                invalid.push("Verify native registration ownership and route");
+            }
+          }
+        }
+      }
       if (protection !== unknown || call.isArray?.("protection"))
         invalid.push(
           "Require Dispatch protection with a reviewed cutover and durable grants",

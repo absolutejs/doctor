@@ -3,19 +3,19 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  apns: "0.3.0",
-  "aws-end-user-messaging": "0.4.0",
-  fcm: "0.3.0",
-  infobip: "0.4.0",
-  postmark: "0.2.0",
-  "push-postgres": "0.4.0",
-  resend: "0.9.1",
-  sinch: "0.6.0",
-  smsboosting: "0.4.0",
-  telnyx: "0.6.0",
-  twilio: "0.9.0",
-  vonage: "0.5.0",
-  "whatsapp-cloud": "0.2.0",
+  apns: "0.4.0",
+  "aws-end-user-messaging": "0.4.1",
+  fcm: "0.4.0",
+  infobip: "0.4.1",
+  postmark: "0.2.1",
+  "push-postgres": "0.5.0",
+  resend: "0.9.2",
+  sinch: "0.6.1",
+  smsboosting: "0.4.1",
+  telnyx: "0.6.1",
+  twilio: "0.9.1",
+  vonage: "0.5.1",
+  "whatsapp-cloud": "0.2.1",
 };
 const names = {
   apns: ["createApnsAdapter"],
@@ -66,7 +66,7 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.11.1"),
+    "@absolutejs/dispatch": spec("dispatch", "0.12.0"),
   },
   ({ root, check, run }) => {
     const prefix =
@@ -86,6 +86,26 @@ withConsumer(
     for (const [vendor, api, argument] of [
       ["", "createPostgresDispatchInbox", "{scope:{tenant:'',account:'x'}}"],
       ["", "createPostgresDispatchCapture", "runner"],
+      [
+        "",
+        "createPostgresPushAcknowledgements",
+        "{runner,protection,verifyDevice:false}",
+      ],
+      [
+        "-apns",
+        "createApnsAdapter",
+        "{bundleId:'app',teamId:'team',keyId:'key',privateKey:'fixture',transport:custom}",
+      ],
+      [
+        "-fcm",
+        "createFcmAdapter",
+        "{projectId:'test',synthetic:true,fetch:offline}",
+      ],
+      [
+        "-fcm",
+        "createFcmAdapter",
+        "{projectId:'test',origin:'https://example.invalid'}",
+      ],
       ["-twilio", "drainTwilioWebhookInbox", "{synthetic:true}"],
       ["-twilio", "importTwilioPending", "{review:{stoppedWriters:false}}"],
       ["-twilio", "createVerifiedTwilioAdapter", "{account:'x'}"],
