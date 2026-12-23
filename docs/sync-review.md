@@ -145,3 +145,9 @@ For a two-process integration test, set `SYNC_BUS_PG_TEST_URL` and
 simultaneous spill table creation. The fixture creates and drops uniquely named tables for its own rows, forces a rollback and drops forwarded changes to verify failure reporting. The test launches two Bun processes per
 transport and checks both directions through the CLI. Set `ABSOLUTE_SPEC`
 to a framework version to exercise the embedded command.
+
+## Managed servers in Sync 4.8
+
+Run the production check before bringing writers back online. Doctor detects missing session callbacks, incomplete transaction hooks, unsupported versions and invalid recheck intervals. A dynamic setting needs host review. Static inspection cannot verify a database lock or an operator decision.
+
+Stop old writers and review every prior receipt with independent evidence. Confirm that the server rechecks live permission on each operation and ends idle sessions on every replica. Exercise revocation during a write against the same database used by the transaction fence. Verify that a lost acknowledgement replays one authorized result, and that a revoked session receives none.

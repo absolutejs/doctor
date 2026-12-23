@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed Sync 4.8 server authorization, PostgreSQL session fences and offline receipt migration."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.104.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check protected Sync sessions, offline recovery and mobile background workers in production."
 				}
 			],

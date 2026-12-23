@@ -1,7 +1,12 @@
 import { expect, test } from "bun:test";
 import { visitCalls } from "../src/source.js";
 import { inspectCheckpoint } from "../src/checkpoints.js";
-function check(api: string, args: string, pkg = "@absolutejs/sync/engine") {
+function check(
+  api: string,
+  args: string,
+  pkg = "@absolutejs/sync/engine",
+  version = "4.6.0",
+) {
   const results: ReturnType<typeof inspectCheckpoint>[] = [];
   visitCalls(
     "index.ts",
@@ -19,7 +24,7 @@ function check(api: string, args: string, pkg = "@absolutejs/sync/engine") {
           },
           pkg.split("/").slice(0, 2).join("/"),
           true,
-          pkg.endsWith("rag") ? "0.40.1" : "4.6.0",
+          pkg.endsWith("rag") ? "0.40.1" : version,
         ),
       ),
   );
@@ -133,6 +138,29 @@ test("durable clients require scoped sessions and protected mobile stores", () =
       "configureCapacitorBackgroundSync",
       "{}",
       "@absolutejs/sync-capacitor",
+    ),
+  ).toBe("fail");
+});
+
+test("managed servers require live checks and fenced transactions", () => {
+  const api = "createSyncEngine";
+  const ready =
+    "{sessionKey(){},authorizeSession(){},durableMutations:{scope(){},run(){},fence(){}}}";
+  expect(check(api, ready)).toBe("fail");
+  expect(check(api, ready, undefined, "4.8.0")).toBe("skip");
+  for (const part of ["sessionKey(){},", "authorizeSession(){},", "fence(){}"])
+    expect(check(api, ready.replace(part, ""), undefined, "4.8.0")).toBe(
+      "fail",
+    );
+  expect(
+    check(api, "{sessionKey(){},authorizeSession(){}}", undefined, "4.8.0"),
+  ).toBe("warn");
+  expect(
+    check(
+      "createPostgresSessionFence",
+      "{query(){}}",
+      "@absolutejs/sync/postgres",
+      "4.8.0",
     ),
   ).toBe("fail");
 });

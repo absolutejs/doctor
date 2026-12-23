@@ -57,6 +57,14 @@ const rules = new Map<string, string[]>([
     ["createExpoSyncBridgeHost", "createExpoManagedSyncBridge"],
   ],
   [sync + "-expo/client", ["createExpoSyncBridgeLocalStore"]],
+  [
+    sync + "/postgres",
+    [
+      "createPostgresSessionFence",
+      "createPostgresMutationRunner",
+      "reviewPostgresReceipt",
+    ],
+  ],
   [sync + "/scheduled", ["scheduled"]],
   [sync + "/mysql", [poll]],
   [sync + "/sqlite", [poll]],
@@ -208,6 +216,47 @@ export function inspectCheckpoint(
     }
     return finish();
   }
+  if (call.from === sync + "/postgres") {
+    if (api === "reviewPostgresReceipt") {
+      if (prod)
+        warnings.add(
+          "Review every historical receipt offline with stopped writers and independent evidence. Permanently fence unverifiable inputs",
+        );
+    } else {
+      callback("transaction");
+      callback("query");
+      pending.add(
+        "verify the same transaction holds the current grant lock through commit and replay",
+      );
+    }
+    return finish();
+  }
+  if (
+    api === "createSyncEngine" &&
+    (get("sessionKey") !== absent || get("authorizeSession") !== absent)
+  ) {
+    if (version && !Bun.semver.satisfies(version, ">=4.8.0"))
+      errors.add(
+        "Upgrade managed servers to Sync 4.8 after offline receipt review",
+      );
+    callback("sessionKey");
+    callback("authorizeSession");
+    if (get("durableMutations") !== absent) {
+      if (object("durableMutations")) {
+        for (const k of ["scope", "run", "fence"])
+          callback("durableMutations." + k);
+      }
+      pending.add(
+        "verify transaction locks, replay verification and completed offline receipt review",
+      );
+    } else
+      warnings.add(
+        "Read-only managed engine. Writes require durableMutations with scope, run and fence",
+      );
+    pending.add(
+      "verify current identity, room and resource permission, idle checks and invalidation across replicas",
+    );
+  }
   if (api === "createSyncEngine" || api === "defineReactiveQuery") {
     if (version && /^([0-3]\.|4\.[0-5]\.)/.test(version)) {
       if (prod)
@@ -217,16 +266,6 @@ export function inspectCheckpoint(
       return finish();
     }
     if (api === "createSyncEngine") {
-      if (get("sessionKey") !== absent) {
-        callback("sessionKey");
-        if (object("durableMutations")) {
-          callback("durableMutations.scope");
-          callback("durableMutations.run");
-        }
-        pending.add(
-          "verify that both callbacks independently resolve the authenticated session scope",
-        );
-      }
       limit("reactiveRecheckMs", 10);
       const interval = get("reactiveRecheckMs");
       if (typeof interval === "number" && interval > 60000)

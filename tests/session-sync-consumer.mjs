@@ -18,7 +18,7 @@ const packages = {
   "react-native": "0.86.3",
 };
 for (const [name, v] of Object.entries({
-  sync: "4.7.1",
+  sync: "4.8.0",
   "sync-expo": "0.1.0",
   "sync-capacitor": "0.10.0",
 })) {
@@ -41,6 +41,12 @@ withConsumer("--sync", packages, ({ run, check, root }) => {
       "session",
     ],
     ["sync/client/headless", "runHeadlessSync", "{store,namespace}", "session"],
+    [
+      "sync/engine",
+      "createSyncEngine",
+      "{sessionKey(){},authorizeSession(){},durableMutations:{run(){},scope(){}}}",
+      "durableMutations.fence",
+    ],
     ["sync/client", "syncStore", "{storage:{}}", "legacy"],
     [
       "sync/client",
@@ -52,7 +58,7 @@ withConsumer("--sync", packages, ({ run, check, root }) => {
       "sync/engine",
       "createSyncEngine",
       "{sessionKey:()=>id}",
-      "durableMutations",
+      "authorizeSession",
     ],
     [
       "sync-expo/bridge",
