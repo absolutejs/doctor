@@ -20,9 +20,19 @@ const core = [
 ];
 const messaging = "@absolutejs/secure-messaging";
 const rules = new Map<string, string[]>([
-  [messaging, ["createSecureMessagingClient"]],
+  [
+    messaging,
+    [
+      "createSecureMessagingClient",
+      "createMessagingDirectory",
+      "createSyntheticEnrollmentStore",
+    ],
+  ],
   [messaging + "/health", ["createSecureMessagingHealthChecks"]],
-  [messaging + "-postgres", ["createPostgresSecureMessagingStore"]],
+  [
+    messaging + "-postgres",
+    ["createPostgresSecureMessagingStore", "createPostgresEnrollmentStore"],
+  ],
   [messaging + "-postgres/ledger", ["createPostgresMessagingLedger"]],
   [messaging + "-redis", ["createRedisSecureMessagingStore"]],
   [
@@ -573,10 +583,78 @@ export function inspectExchange(
     else if (value !== true) invalid(key);
   }
   switch (api) {
-    case "createSecureMessagingClient":
-      if (!since("0.9.0"))
+    case "createSyntheticEnrollmentStore":
+      if (prod)
         errors.add(
-          "Migrate to Secure Messaging 0.9 and review pending frames offline",
+          "Synthetic enrollment storage cannot authorize production devices",
+        );
+      break;
+    case "createPostgresEnrollmentStore": {
+      if (!since("0.5.0"))
+        errors.add(
+          "Install the PostgreSQL enrollment migration and adapter 0.5 or later",
+        );
+      adapter("client", "transaction");
+      const d = get("durability");
+      if (d === unknown) pending.add("durability");
+      else if (d !== "local-wal" && d !== "synchronous-replica")
+        invalid("durability");
+      break;
+    }
+    case "createMessagingDirectory": {
+      if (!since("0.10.0"))
+        errors.add("Upgrade Secure Messaging for verified enrollment");
+      text("tenantId");
+      if (object("actor")) {
+        text("actor.deviceId");
+        text("actor.identityId");
+        required("actor.revision");
+        limit("actor.revision");
+      }
+      adapter(
+        "authority",
+        "authorize",
+        "approve",
+        "verifyEnrollment",
+        "verifyPackage",
+      );
+      if (
+        prod &&
+        (get("synthetic") === true || get("store.durability") === "synthetic")
+      )
+        errors.add("Remove synthetic enrollment from production");
+      const factory = call.factory("store");
+      if (
+        typeof factory === "object" &&
+        factory.name === "createSyntheticEnrollmentStore" &&
+        prod
+      )
+        errors.add("Use a durable enrollment store");
+      if (
+        typeof factory !== "object" ||
+        factory.name !== "createPostgresEnrollmentStore"
+      ) {
+        if (object("store")) {
+          callback("store.transaction");
+          const d = get("store.durability");
+          if (d === unknown) pending.add("store.durability");
+          else if (
+            d !== "durable" &&
+            !(d === "synthetic" && get("synthetic") === true && !prod)
+          )
+            invalid("store.durability");
+        }
+      }
+      break;
+    }
+    case "createSecureMessagingClient":
+      required("enrollmentRevision");
+      limit("enrollmentRevision");
+      if (prod && get("syntheticDirectory") === true)
+        errors.add("Remove syntheticDirectory in production");
+      if (!since("0.10.0"))
+        errors.add(
+          "Migrate to Secure Messaging 0.10 and review pending frames offline",
         );
       adapter("lifecycle", "authorize", "verifyRejoin", "review");
       if (object("deliveryGuard")) {
@@ -593,6 +671,32 @@ export function inspectExchange(
       adapter("membershipPolicy", "authorize", "reviewInvitation");
       required("deviceCredential");
       required("keyPackageDirectory");
+      {
+        const factory = call.factory("keyPackageDirectory");
+        if (
+          typeof factory !== "object" ||
+          factory.name !== "createMessagingDirectory"
+        ) {
+          if (object("keyPackageDirectory")) {
+            for (const m of [
+              "lookup",
+              "claim",
+              "check",
+              "finish",
+              "recheck",
+              "publish",
+              "dispatch",
+            ])
+              callback("keyPackageDirectory." + m);
+            if (
+              prod &&
+              get("keyPackageDirectory.durability") !== "durable" &&
+              get("keyPackageDirectory.durability") !== unknown
+            )
+              invalid("keyPackageDirectory.durability");
+          }
+        }
+      }
       required("policy");
       break;
     case "createSecureMessagingHealthChecks":

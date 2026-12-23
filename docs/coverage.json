@@ -640,8 +640,8 @@
   },
   {
     "name": "@absolutejs/agent-exchange-secure-messaging",
-    "version": "0.4.1",
-    "integrity": "sha512-I9z5f+WmDf5AARHLuVOq1j8LXR1kPY0tdLqECFkXhTxoDpZJrKNOfVqoFR7jNJYHpI12nXC7S2iv8hc1WRg0Pg==",
+    "version": "0.4.2",
+    "integrity": "sha512-oSRx5BLKoiWplP1/9wxPUUmuuvlqf5txxAerFvgdzC+GcF5YuixoHOLlbOWGZaA4QW5Wv7QL/9RG/hZqQWkUmA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2399,8 +2399,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.80.0",
-    "integrity": "sha512-00YPelFDjrvjyjZEEW8mcoAmWcQYGNdENiJ10LruV65V/sN1Q9hXI4ZmyXgTC5QWjCLvPwFui3uxcrbWQ6/4iQ==",
+    "version": "0.81.0",
+    "integrity": "sha512-+/c9FLexwX3iBGtbOdxfABTPDROlF6j+Do0HSc1G4p2PQgcOYLhanLwDje0TQG+m/SZQxb2PtWo2A6ctj7HKZA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3772,8 +3772,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging",
-    "version": "0.9.0",
-    "integrity": "sha512-0N9pPrZlLwcN0QB7nifoccksNoWPo/7Up+2h+KYC8IbwZ4tCv0vfSlghD64DvxexbSNB5WrPg1NQ9jOAK/CgiQ==",
+    "version": "0.10.0",
+    "integrity": "sha512-lkh7oN3y1eMXyq+imub78efu6ZCryDXLW7vkeWk+X8NYv1on43TFvjunPbkj+S7DgCPIvJ6wPLsKNES0x7aiCw==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -3785,8 +3785,10 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createMessagingDirectory()",
       "createSecureMessagingClient()",
-      "createSecureMessagingHealthChecks()"
+      "createSecureMessagingHealthChecks()",
+      "createSyntheticEnrollmentStore()"
     ]
   },
   {
@@ -3811,8 +3813,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging-federation-delivery",
-    "version": "0.2.1",
-    "integrity": "sha512-3ZvisFTmrRg3dgnubeMV/XRMSABdZLqT3IgpP1F/rMeDnkCqM1B1fEQGPs/MKkSdrTklNIJFlV0tzq8BK5dOGQ==",
+    "version": "0.2.2",
+    "integrity": "sha512-MOVmXFzdc7EfbhSJdQziekDw2nmuNotjNvUaD9yqNouRayC2xPOijUU3pOkI3tzXZCf8jIuCK5QbLH1rSPsP1A==",
     "category": "security",
     "contract": 2,
     "bun": false,
@@ -3885,8 +3887,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging-postgres",
-    "version": "0.4.2",
-    "integrity": "sha512-XNPwqYJyNuwBH4xq22PR81erYuvT+33xOWflRO8sR1Am9AZqFvf32UQ4AnloVGPjyvN3yydfwWLNZHnqj7rUaA==",
+    "version": "0.5.0",
+    "integrity": "sha512-UVlO6IQx3GrsoPRe9bt1iyBvkGmBR5Q+jx7Yygl+gc6uFIHeO8867KbXEDsuKMFvSw8PogC8vtf3E2Jauef1Dg==",
     "category": "storage",
     "contract": 2,
     "bun": false,
@@ -3898,14 +3900,15 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createPostgresEnrollmentStore()",
       "createPostgresMessagingLedger()",
       "createPostgresSecureMessagingStore()"
     ]
   },
   {
     "name": "@absolutejs/secure-messaging-redis",
-    "version": "0.6.1",
-    "integrity": "sha512-TO2Iszb+Bxp/m9kKO/OqRODgPmMQYkpl/lMWGinnTmLJHTC/JjJS3fZ0tTZVZg+ag3MijqIZ0Plxogsiy6tS9g==",
+    "version": "0.6.2",
+    "integrity": "sha512-wElREk0/UhwDYFPBBQohDOM78vAgXoA7CRosqEHxUn83IvWUyIc2wFSf31slH2FUS5L2Icinsatr0dARBEKfDQ==",
     "category": "storage",
     "contract": 2,
     "bun": false,
@@ -3922,8 +3925,8 @@
   },
   {
     "name": "@absolutejs/secure-messaging-store-conformance",
-    "version": "0.3.1",
-    "integrity": "sha512-snQ90tAbRuxea7Z0ktHbIkyeJoCwMPj3yCSu4ZVaAvU7oDC5qrEei+1s346LfmMjdrqby5jaqrgvF+8N8udBqg==",
+    "version": "0.3.2",
+    "integrity": "sha512-1IRNlXL2hOHCOcjDbXh9KUC7CQQ9Z3KftMDJJMlkY5kikyhUR/DQQ0j5AI/VXoc/68FRNbsTkN6BNqsucsEjDw==",
     "category": "testing",
     "contract": 2,
     "bun": false,
