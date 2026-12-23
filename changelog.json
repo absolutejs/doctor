@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check independent recovery configuration and conversation continuity in Secure Messaging 0.11."
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.84.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Secure Transfer tenant and user capacity, reviewed cutover and writer recovery."
 				}
 			],

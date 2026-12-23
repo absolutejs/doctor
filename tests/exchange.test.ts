@@ -362,7 +362,7 @@ test("checks PostgreSQL operations and key configuration without loading authori
 test("messaging distinguishes dynamic guards, missing grants and unsafe storage", () => {
   const root = "@absolutejs/secure-messaging";
   const check = (suffix: string, api: string, args: string) =>
-    scan(root + suffix, api, args, true, "0.10.0");
+    scan(root + suffix, api, args, true, "0.11.0");
   expect(check("", "createSecureMessagingClient", "settings").status).toBe(
     "skip",
   );
@@ -375,7 +375,7 @@ test("messaging distinguishes dynamic guards, missing grants and unsafe storage"
   expect(client.detail).toContain("deliveryGuard");
   expect(client.detail).toContain("lifecycle");
   const live =
-    "{deliveryGuard:{tenantId:'t',authorize(){},review(){}},delivery:{durableDeduplication:true,send(){},receive(){},acknowledge(){}},store:{getDispatch(){},changeDispatch(){},commit(){},listOutbox(){}},membershipPolicy:{authorize(){},reviewInvitation(){}},deviceCredential:{},enrollmentRevision:1,keyPackageDirectory:{durability:'durable',lookup(){},claim(){},check(){},finish(){},recheck(){},publish(){},dispatch(){}},policy:{},lifecycle:{authorize(){},verifyRejoin(){},review(){}}}";
+    "{deliveryGuard:{tenantId:'t',authorize(){},review(){}},delivery:{durableDeduplication:true,send(){},receive(){},acknowledge(){}},store:{getDispatch(){},changeDispatch(){},commit(){},listOutbox(){}},membershipPolicy:{authorize(){},reviewInvitation(){}},deviceCredential:{},enrollmentRevision:1,keyPackageDirectory:{continuity:{read(){},change(){},consumeInvitation(){}},durability:'durable',lookup(){},claim(){},check(){},finish(){},recheck(){},publish(){},dispatch(){}},policy:{},lifecycle:{authorize(){},verifyRejoin(){},review(){}}}";
   expect(check("", "createSecureMessagingClient", live).status).toBe("ok");
   expect(
     check(
@@ -469,11 +469,13 @@ test("Federation flags stale imports, mismatched device scopes and incomplete au
 test("messaging enrollment requires verified authority and durable storage", () => {
   const root = "@absolutejs/secure-messaging";
   const check = (args: string) =>
-    scan(root, "createMessagingDirectory", args, true, "0.10.0");
+    scan(root, "createMessagingDirectory", args, true, "0.11.0");
   const valid =
-    "{tenantId:'tenant',actor:{deviceId:'d',identityId:'u',revision:1},store:{transaction(){},durability:'durable'},authority:{authorize(){},approve(){},verifyEnrollment(){},verifyPackage(){}}}";
+    "{recovery:{independent:true,verifyContinuity(){}},tenantId:'tenant',actor:{deviceId:'d',identityId:'u',revision:1},store:{transaction(){},durability:'durable'},authority:{authorize(){},approve(){},verifyEnrollment(){},verifyPackage(){}}}";
   expect(check(valid).status).toBe("ok");
   for (const bad of [
+    valid.replace("independent:true", "independent:false"),
+    valid.replace("verifyContinuity(){}", "other(){}"),
     valid.replace("verifyEnrollment(){},", ""),
     valid.replace("revision:1", "revision:0"),
     valid.replace("durable", "synthetic"),

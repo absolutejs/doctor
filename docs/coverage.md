@@ -35,7 +35,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-exchange-permissions | 0.3.3 | peers 1 | createAgentExchangePermissionManager(), createPostgresAgentExchangePermissionStore() | — |
 | agent-exchange-postgres | 0.4.0 | peers 2 | createPostgresAgentExchangeStores(), createPostgresExchangeOperations(), createWebCryptoExchangeCodec() | — |
 | agent-exchange-provider-conformance | 0.4.4 | peers 1 | assertAgentExchangeA2aConformance(), assertPhishingResistantOAuthProvider(), evaluateAgentExchangeA2aConformance(), evaluateOAuthProviderConformance(), inspectOAuthConformance(), inspectSandboxA2aConformance() | — |
-| agent-exchange-secure-messaging | 0.4.2 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
+| agent-exchange-secure-messaging | 0.4.3 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
 | agent-exchange-secure-messaging-stores | 0.3.0 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
 | agent-exchange-webauthn | 0.7.3 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
 | agent-inbox | 0.5.0 | peers 2 | createAgentInbox() | — |
@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.83.0 | manifest | — | — |
+| doctor | 0.84.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -198,15 +198,15 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | scoped-state | 0.3.2 | peers 1 | — | — |
 | search | 0.7.0 | peers 2, env 1 | — | — |
 | secrets | 0.13.0 | peers 2, env 1, slots 1, factories 3 | compositeAdapter(), createCredentialOperationBroker(), createMemoryCredentialGrantStore(), createPostgresCredentialGrantStore(), createSecretBroker(), createSecretBroker.adapter, credentialSecretPath(), defineSecretOverlapRotation(), encryptedFileAdapter(), envAdapter(), inMemoryAdapter(), rotateMasterKey() | — |
-| secure-messaging | 0.10.2 | peers 1 | createMessagingDirectory(), createSecureMessagingClient(), createSecureMessagingHealthChecks(), createSyntheticEnrollmentStore() | — |
+| secure-messaging | 0.11.0 | peers 1 | createMessagingDirectory(), createSecureMessagingClient(), createSecureMessagingHealthChecks(), createSyntheticEnrollmentStore() | — |
 | secure-messaging-federation | 0.2.0 | peers 1 | authenticateFederationEnvelope(), createPostgresFederationStore(), verifyFederationEnvelope() | — |
-| secure-messaging-federation-delivery | 0.2.2 | peers 2 | createFederatedDeliveryService() | — |
+| secure-messaging-federation-delivery | 0.2.3 | peers 2 | createFederatedDeliveryService() | — |
 | secure-messaging-federation-https | 0.1.0 | peers 1 | acceptFederationHttpsRequest(), createFederationHttpsPeerDirectory(), createHttpsFederationTransportAdapter() | — |
 | secure-messaging-federation-mimi | 0.0.3 | peers 1 | createMimiDraftProfile() | — |
 | secure-messaging-federation-webcrypto | 0.0.4 | peers 1 | createWebCryptoFederationSignatureProvider() | — |
-| secure-messaging-postgres | 0.5.0 | peers 1 | createPostgresEnrollmentStore(), createPostgresMessagingLedger(), createPostgresSecureMessagingStore() | — |
-| secure-messaging-redis | 0.6.2 | peers 1 | createRedisSecureMessagingStore() | — |
-| secure-messaging-store-conformance | 0.3.2 | peers 1 | runSecureMessagingDurabilityUncertaintyConformance(), runSecureMessagingStoreConformance() | — |
+| secure-messaging-postgres | 0.5.1 | peers 1 | createPostgresEnrollmentStore(), createPostgresMessagingLedger(), createPostgresSecureMessagingStore() | — |
+| secure-messaging-redis | 0.6.3 | peers 1 | createRedisSecureMessagingStore() | — |
+| secure-messaging-store-conformance | 0.3.3 | peers 1 | runSecureMessagingDurabilityUncertaintyConformance(), runSecureMessagingStoreConformance() | — |
 | secure-transfer | 0.5.0 | peers 1 | createPostgresAttachmentStore(), createSecureTransferClient(), createSyntheticAttachmentStore(), initializeTransferCapacity() | — |
 | secure-transfer-local | 0.4.0 | peers 1 | localProtectedReceiptStore(), localSecureTransferRevocationStore(), localSecureTransferStore() | — |
 | secure-transfer-s3 | 0.4.0 | peers 2 | s3ProtectedReceiptStore(), s3SecureTransferRevocationStore(), s3SecureTransferStore() | — |

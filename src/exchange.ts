@@ -751,8 +751,12 @@ export function inspectExchange(
       break;
     }
     case "createMessagingDirectory": {
-      if (!since("0.10.0"))
-        errors.add("Upgrade Secure Messaging for verified enrollment");
+      if (!since("0.11.0"))
+        errors.add("Upgrade Secure Messaging for independent recovery");
+      if (object("recovery")) {
+        insist("recovery.independent");
+        callback("recovery.verifyContinuity");
+      }
       text("tenantId");
       if (object("actor")) {
         text("actor.deviceId");
@@ -801,9 +805,9 @@ export function inspectExchange(
       limit("enrollmentRevision");
       if (prod && get("syntheticDirectory") === true)
         errors.add("Remove syntheticDirectory in production");
-      if (!since("0.10.0"))
+      if (!since("0.11.0"))
         errors.add(
-          "Migrate to Secure Messaging 0.10 and review pending frames offline",
+          "Migrate to Secure Messaging 0.11 and review pending frames offline",
         );
       adapter("lifecycle", "authorize", "verifyRejoin", "review");
       if (object("deliveryGuard")) {
@@ -827,6 +831,12 @@ export function inspectExchange(
           factory.name !== "createMessagingDirectory"
         ) {
           if (object("keyPackageDirectory")) {
+            adapter(
+              "keyPackageDirectory.continuity",
+              "read",
+              "change",
+              "consumeInvitation",
+            );
             for (const m of [
               "lookup",
               "claim",

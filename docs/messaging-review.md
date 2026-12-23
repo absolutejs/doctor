@@ -38,3 +38,7 @@ Stop old writers before installing the attachment ledger. Review and adopt verif
 ## Secure Transfer 0.5 capacity
 
 Doctor checks the current writer recovery callback, explicit offline review, positive tenant and user limits, inactivity timeout and cleanup lease. It rejects user limits above tenant limits and obsolete production storage adapters. Check the mounted volume or conditional deletion behavior independently. Doctor cannot certify a live backend, reconcile inventory or confirm that a worker stopped. Schedule cleanup per tenant and storage namespace, review outstanding writers and monitor both usage counters. See the [cutover procedure](https://github.com/absolutejs/secure-transfer/blob/1f39ef609f5592ec7bf51592c0af9cc4b4e94203/README.md#migration-to-05).
+
+## Secure Messaging 0.11
+
+Doctor checks literal recovery settings and the continuity API. Verify database separation, tenant isolation and the live external continuity check operationally. Stop writers and reconcile revocations, consumed IDs and each active record before offline adoption. After authority loss, block access until independent evidence establishes continuity. Missing history requires fresh enrollment and invitations in a clean scope.
