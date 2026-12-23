@@ -844,8 +844,8 @@
   },
   {
     "name": "@absolutejs/ai",
-    "version": "0.15.2",
-    "integrity": "sha512-MgbKmRQShlWVUKBd1z86TajA706sANmp1FbSbQt2jxRI9nKqGPTvCtUYNyzS+RPjbXMUlhITuFCzp/7k0VayfA==",
+    "version": "0.15.3",
+    "integrity": "sha512-rLuz3Gwf+Pm8qhulLdQQ5pez7G7gYkTJv52UlSAQh1CtkvWrUoQeHmp+XqN5U22s1LFk7GgBGRqRMvdt8UsXMg==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -1134,8 +1134,8 @@
   },
   {
     "name": "@absolutejs/auth",
-    "version": "0.117.2",
-    "integrity": "sha512-D6YWWyYpOV59bc719KPsw77FPcRF20QGfq3qayuF1Kn8M/jvysOccieBYYeDchxL+4MfJI8zrAE8tgD2BFAVzw==",
+    "version": "0.118.0",
+    "integrity": "sha512-CFi/X8k/T2T/aJNheIiQQDf/wUm/vNNGSyw2LrLSCUDViMTT4AMxm94H7uIc5m7G51qIPPlMdbmsK3PcLEBo1g==",
     "category": "auth",
     "contract": 2,
     "bun": false,
@@ -1154,10 +1154,18 @@
       "auth.verificationProvider",
       "createAuthApplications.sessionStore",
       "createAuthApplications.verificationProvider",
+      "createCoordinatedOAuthLinkedProviderCredentialResolver()",
       "createInMemoryAuthSessionStore()",
+      "createLinkedProviderCredentialResolver()",
       "createNeonAuthSessionStore()",
+      "createNeonLinkedAccountStore()",
+      "createNeonOAuthLinkedProviderCredentialResolver()",
+      "createOAuthAccountLinkedProviderCredentialResolver()",
+      "createOAuthLinkedProviderCredentialResolver()",
       "createPostgresAuthSessionStore()",
-      "createRedisAuthSessionStore()"
+      "createPostgresLinkedAccountStore()",
+      "createRedisAuthSessionStore()",
+      "createScopedLinkedResolver()"
     ]
   },
   {
@@ -1409,8 +1417,8 @@
   },
   {
     "name": "@absolutejs/chat-slack",
-    "version": "0.1.3",
-    "integrity": "sha512-5JNoi7njuS9xS9Ju8DhFZ0zaeBpNGdioGOgqIHrSIM2KabXZuQ2GsOYlffEoTcymPQ/8pikGqbgM3adcHL5yqA==",
+    "version": "0.2.0",
+    "integrity": "sha512-pizh3jYTxy3+sGR1VA5jLiVahlK7JJGCtSScv7fU1v4wCyrRN2ypVedH0iP3EKGyjWXjyhcLPRb0Qe82jvwqiw==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -1421,7 +1429,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createSlackChatAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/cli",
@@ -2399,8 +2409,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.86.0",
-    "integrity": "sha512-Jc94x/2nIeBLe46jU908W5not2aBYZQZtWVFueRiyAICsSiIDjxaYoL1XPM7L83qiQpGnwYkY5iFO9+lu8Fumg==",
+    "version": "0.87.0",
+    "integrity": "sha512-q6CeGl9254u8R/JCYmHHZSRHrCOKakr4HELSUh+dPgimnm5kGPQ7okwdNVtqI2J5zvBeCBfBq7LcosMHRFFBcg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2668,8 +2678,8 @@
   },
   {
     "name": "@absolutejs/esign",
-    "version": "0.0.5",
-    "integrity": "sha512-TDycn+i6RF3vZNSiz9VvnoDwvdn79vFloEZf+TOkf0yFt6N5VJtuT1BcudYRtku1unSPJkl8UNesWkYaWT0oLA==",
+    "version": "0.1.0",
+    "integrity": "sha512-7pg6JGi5X8NIjH3EkZQUo/tqklswRduIogrmkeN8PtD+O1Y6ab9MLXOOeUIftCbgrytpTuzU+WzS6R0iitCnEQ==",
     "category": "esign",
     "contract": 2,
     "bun": false,
@@ -2680,7 +2690,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "linkedESignProvider()"
+    ]
   },
   {
     "name": "@absolutejs/esign-docusign",
@@ -2746,19 +2758,25 @@
   },
   {
     "name": "@absolutejs/git",
-    "version": "0.30.3",
-    "integrity": "sha512-gxctX64g0OdbBJZc2NJamyI2Y9KHJXgLrm/owke1TSa0enst65mosMqUh3o5h6rjERqP4bL3J9FTsb8UOLqYBg==",
+    "version": "0.32.0",
+    "integrity": "sha512-0CDFRziGkkpC255Ffvl+08zVtWkvZkT1HdAKOXMmHUyyKVxynQ5DYno04d0tIAb/yXh9Q0R2GI39AP1vk1AxXQ==",
     "category": "infrastructure",
     "contract": 1,
     "bun": false,
-    "peers": 0,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAzureDevOpsUserClient()",
+      "createBitbucketUserClient()",
+      "createGitHubAppUserClient()",
+      "createGitLabUserClient()",
+      "createGiteaUserClient()"
+    ]
   },
   {
     "name": "@absolutejs/handoff",
@@ -2947,8 +2965,8 @@
   },
   {
     "name": "@absolutejs/linked-providers",
-    "version": "0.0.12",
-    "integrity": "sha512-v9vkdQy0G5f9l3kAJORyFxd+HiF19iDeJx3FPHdFaENWmPXC8S5ELp1JF32g1EhvuqFlNx60xYi/GuuGdT/LkA==",
+    "version": "0.1.0",
+    "integrity": "sha512-2LdrJbbIqtTljsESW8QawGSiZVubVrfgnrOi5G1ekSUwK29DzDSugz8j3IjyyOYprnJ2U+0RT6zzsAFOg4zB5A==",
     "category": "integrations",
     "contract": 2,
     "bun": false,
@@ -2959,7 +2977,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createScopedLinkedResolver()"
+    ]
   },
   {
     "name": "@absolutejs/logs",
@@ -3434,8 +3454,8 @@
   },
   {
     "name": "@absolutejs/rag",
-    "version": "0.38.0",
-    "integrity": "sha512-CZIx5+3ne0Ss9uWP21X2Us39cGGm8fVMtaiV+PXrhk+wQecn1k6PxPT2c1FPfh8eG6pdGS1D8V8DBB6AZCMfrg==",
+    "version": "0.39.0",
+    "integrity": "sha512-rk11nmitlsO2hQUmJk/9YvUgvIsM/7cT6ITmK1UInA6tOiwM0CDC7fGVUwSpKUDk+UVvKR4tZW+TLiowlwbhZQ==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -3465,6 +3485,7 @@
       "createRAGGraphEmailSyncClient()",
       "createRAGIMAPEmailSyncClient()",
       "createRAGImageOCRExtractor()",
+      "createRAGLinkedConnectorSyncSource()",
       "createRAGLinkedGmailEmailSyncClient()",
       "createRAGLinkedGmailEmailSyncSource()",
       "createRAGMediaFileExtractor()",

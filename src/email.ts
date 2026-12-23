@@ -84,6 +84,10 @@ export function inspectEmail(
     return finish();
   }
   if (api.includes("LinkedGmail")) {
+    if (!version || !Bun.semver.satisfies(version, ">=0.39.0"))
+      errors.add("Upgrade RAG for scoped linked accounts");
+    if (prod && get("resolver.mode") === "synthetic")
+      errors.add("Remove synthetic credentials");
     text("ownerRef");
     text("tenant");
     callback("authorize");

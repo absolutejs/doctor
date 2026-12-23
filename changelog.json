@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Review scoped linked account leases, migration risks and transactional credential stores",
+					"symbols": [
+						"diagnose"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.87.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Review Email delivery, authenticated ingestion, mailbox leases and scoped checkpoint configuration."
 				}

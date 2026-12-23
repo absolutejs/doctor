@@ -1,3 +1,4 @@
+import { linkedApis } from "./linked.js";
 import { emailApis } from "./email.js";
 import { networkApis } from "./network.js";
 import { egressApis } from "./egress.js";
@@ -11,6 +12,7 @@ export function reviewApis(pkg: string) {
   return [
     ...networkApis(pkg),
     ...emailApis(pkg),
+    ...linkedApis(pkg),
     ...egressApis(pkg),
     ...secretApis(pkg),
     ...paymentApis(pkg),
