@@ -2445,8 +2445,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.99.0",
-    "integrity": "sha512-o0P48EYyVFmgpjM+SWpeBleOo3au0aDO1jKcghhmpxw2OXs+38fdwIW5FmBwCUMo5dWZF9uwfQX+gsZB0swAng==",
+    "version": "0.100.0",
+    "integrity": "sha512-aVDDA0X10SrdzR0Vny9eP8mh0XuUOTac1ma6i5Y5NHl9gx/LvOPl+fFQHsEUja44E1F3cerwZ5Rg0DKqwHgXHg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -4355,8 +4355,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-chat",
-    "version": "0.1.2",
-    "integrity": "sha512-oLNDE8skySFdjKLkx/X5u1VMvvzaL+e7XRvovCbZcrmu3scExamueo2wIh/h2ivjEw4dtOJiex2YBe53Zx77Gg==",
+    "version": "0.3.0",
+    "integrity": "sha512-4mUchj2+NuEAF9dWufmhcXq5mGbSKJOSx/K+VzoQwURfOHTk3Qc/IFFkjFKJAGDpPjOb/qNhe+CFyjNOrSGndA==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4367,12 +4367,18 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createChatPack()",
+      "createManagedChat()",
+      "createManagedChatPack()",
+      "ingestChatPage()",
+      "refreshChatHistory()"
+    ]
   },
   {
     "name": "@absolutejs/sync-pack-comments",
-    "version": "0.7.4",
-    "integrity": "sha512-zS2lnsD0RnYXc0RuObqdaRQ1z9MhZJ1Iic560Rk2dVn2nX7Hs0UaIAs0EdWbaianK5UzSZCmqqFheX33iqMPwg==",
+    "version": "0.9.0",
+    "integrity": "sha512-R2YH/MovEl/bDwnvVBYIZGW8bNpXxAympz96NC+pOvaOqtBnwA/p9xfNKOkvP4pa7pfqxy8eF1BpOszxAI7Sfg==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4386,7 +4392,12 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createCommentsPack.bodyCrdt"
+      "createCommentsPack()",
+      "createCommentsPack.bodyCrdt",
+      "createInMemoryCommentsStore()",
+      "createManagedComments()",
+      "createPersistentCommentsPack()",
+      "postgresCommentsStore()"
     ]
   },
   {
@@ -4463,8 +4474,8 @@
   },
   {
     "name": "@absolutejs/sync-pack-notifications",
-    "version": "0.7.0",
-    "integrity": "sha512-3KByWnEBbTIIt2/1rPEtW81AkUnfi/pbrcoV6Fc/K8yJVjOLG50hnccMCLQKFujlqiBqJFGj7cw8xMOXRbp2CQ==",
+    "version": "0.7.1",
+    "integrity": "sha512-9MqC/P3qyrcxBoOuhgEHvIzHiGzJzxmOCZDIzVMadFjUm/s1H6pN9oAtZYpmQE8zLtt3mwhpbDSgSCV0Wmzo2A==",
     "category": "sync",
     "contract": 2,
     "bun": false,

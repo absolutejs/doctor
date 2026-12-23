@@ -2,6 +2,32 @@ import { factoryReview } from "./factoryReview.js";
 import { absent, type ImportedCall, type SourceLocation } from "./source.js";
 const packs = new Map<string, [number, string[]]>([
   [
+    "@absolutejs/sync-pack-chat",
+    [
+      3,
+      [
+        "createManagedChat",
+        "createManagedChatPack",
+        "createChatPack",
+        "refreshChatHistory",
+        "ingestChatPage",
+      ],
+    ],
+  ],
+  [
+    "@absolutejs/sync-pack-comments",
+    [
+      9,
+      [
+        "createManagedComments",
+        "createCommentsPack",
+        "createInMemoryCommentsStore",
+        "createPersistentCommentsPack",
+        "postgresCommentsStore",
+      ],
+    ],
+  ],
+  [
     "@absolutejs/sync-pack-digest",
     [
       5,
@@ -56,7 +82,51 @@ export function inspectAlerts(
     return;
   const { api, text, get, object, callback, errors, prod, finish } =
     factoryReview(call, loc, pkg, production, "sync-alerts");
-  if (api === "createManagedDigest") {
+  if (api === "createManagedComments" || api === "createManagedChat") {
+    object("store");
+    if (get("store.durable") === false) errors.add("Use a durable store");
+    if (object("codec")) {
+      callback("codec.seal");
+      callback("codec.open");
+    }
+    callback("authorize");
+    if (api === "createManagedComments") {
+      for (const name of [
+        "identify",
+        "inbox",
+        "verifyAdoption",
+        "resolveMention",
+      ])
+        callback(name);
+      callback("joinAuthor", true);
+      callback("email", true);
+      const k = get("topK");
+      if (
+        typeof k === "number" &&
+        (!Number.isSafeInteger(k) || k < 1 || k > 100)
+      )
+        errors.add("Use topK from 1 to 100");
+    } else {
+      if (object("scope"))
+        for (const name of [
+          "tenant",
+          "actor",
+          "provider",
+          "connectionId",
+          "revision",
+        ])
+          text("scope." + name);
+      callback("verifyAdapter");
+      callback("verifyReview");
+    }
+  } else if (api === "createManagedChatPack") callback("resolve");
+  else if (api === "postgresCommentsStore") callback("transaction");
+  else if (api === "refreshChatHistory" || api === "ingestChatPage") {
+    if (prod)
+      errors.add(
+        "Use managed Chat. Legacy page functions are offline fixtures",
+      );
+  } else if (api === "createManagedDigest") {
     text("kind");
     object("inbox");
     object("store");
@@ -82,6 +152,7 @@ export function inspectAlerts(
     text("actor");
     object("store");
     callback("permission");
+    callback("visibleMention", true);
     callback("verify");
     if (object("codec")) {
       callback("codec.seal");

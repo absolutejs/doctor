@@ -113,3 +113,12 @@ For Digest 0.5, Notifications 0.7 and Mentions 0.5 inspect Queue authority,
 verified source hooks, protected storage and Dispatch preferences. Keep
 synthetic factories outside production. Verify scope, evidence, disabled
 periods and crash recovery in the deployment. Static checks only inspect wiring.
+
+## Managed collaboration
+
+Comments 0.9 checks cover actor identity, authorization, reviewed adoption,
+mention resolution, protected storage and bounded search. Chat pack 0.3
+checks cover account revisions, verified adapters, recovery and authorization.
+Production checks reject the old fixture factories. Verify that every
+comment.mention inbox binds visibleMention on the server. Static inspection
+cannot establish the live result of a permission or storage callback.
