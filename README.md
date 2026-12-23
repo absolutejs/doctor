@@ -637,3 +637,23 @@ plugin and RAG local timers or enqueue-only schedules. Managed tasks need
 tenant, id and configuration, a verified lookup for Sync, and live job
 authorization for separate RAG workers. Exercise cancellation, lost replies
 and replica contention with real stores before cutover.
+
+## Strict scheduling in 0.90
+
+For critical work run `absolute-doctor --queue --require-managed-schedules`.
+The flag implies production review. It also works with `--all`. For the JS API
+pass `requireManagedSchedules: true` to runDiagnostics with Queue selected.
+Ordinary checks keep local scheduling warnings.
+
+Strict review fails on local Queue wakes, synthetic stores, Sync timers,
+legacy RAG triggers and RAG's separate handoff. Put enqueue on the Queue
+scheduler and call scheduler.processJob from the consumer. Require a direct
+Queue dependency at 0.15 or newer and at least one visible managed scheduler.
+Use createPostgresScheduleStore, explicit agency with durable set to true,
+client, tenant, actor, executor and effects, a task and visible authorization
+and review functions. createSchedulePolicy can supply authorization.
+
+This gate checks visible source wiring. It cannot validate runtime values,
+prove that an Agency journal survives restart or follow arbitrary wrappers.
+Custom stores and unresolved factories need independent review and do not
+satisfy the strict gate. Check receipts, policies and checkpoints separately.

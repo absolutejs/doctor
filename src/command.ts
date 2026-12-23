@@ -63,6 +63,7 @@ const common = [
   "--all",
   "--metadata-only",
   "--production",
+  "--require-managed-schedules",
 ];
 const framework = ["--framework-only", "--install", "--types"];
 const reserved = [...framework, "--help", "--install", "--dry-run"];
@@ -166,7 +167,15 @@ export function parseDoctorArgs(
       "Choose --fix without --types, --build, --list or --metadata-only.",
     );
   const build = flags.has("--build");
-  const production = flags.has("--production");
+  const strict = flags.has("--require-managed-schedules");
+  if (
+    strict &&
+    (fix || frameworkOnly || (!all && !packages.includes("@absolutejs/queue")))
+  )
+    throw new DoctorError(
+      "Use --require-managed-schedules with --queue or --all for a read-only scan.",
+    );
+  const production = strict || flags.has("--production");
   if (
     production &&
     (!(focused || all || frameworkOnly) ||
@@ -214,6 +223,7 @@ export function parseDoctorArgs(
     ...(evidence ? { evidence } : {}),
     build,
     ...(production ? { production: true } : {}),
+    ...(strict ? { requireManagedSchedules: true } : {}),
     json,
     list,
     metadataOnly,

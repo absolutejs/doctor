@@ -2409,8 +2409,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.89.0",
-    "integrity": "sha512-Z1ue6MCZXUC90yxBOe2PVuDuK8k4U4nl72JCPuLacJKwVgOA7gEyZAJ2E/Znxt95OR9stGjlR2p/ZMycBeSDew==",
+    "version": "0.90.0",
+    "integrity": "sha512-0lMuyz6i2GG+MC146C+6wusIac561qq41tOsSJsbWwbFZZI5YYZlbCLFoXIQWm4W9c3SvFD0vgG6TC5g2/ZQFA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3383,8 +3383,8 @@
   },
   {
     "name": "@absolutejs/queue",
-    "version": "0.14.1",
-    "integrity": "sha512-nmRe2YXFHU0/vw2mMliIcGgjsOFNXCpFzdc+a4mryBUb/YeZRCJFFBqIZGSpDH4BOBj4GU8Z09MWDqx+F6jy0g==",
+    "version": "0.15.0",
+    "integrity": "sha512-jHTaF3RkByii4pmOZllbkqZWpEMSjwODs0g8NSu6d6QTHOQZjCVNPjSl24VukrP+8K/3d+keRqkTgRgeg+yfow==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3401,8 +3401,8 @@
   },
   {
     "name": "@absolutejs/queue-postgres",
-    "version": "0.3.2",
-    "integrity": "sha512-d6Yh9+nndY+H9+xovCRO3y5eP9iPv9QbX28omUjR2KQsnjlm/yxgVoj3w07dQCc1beQtPrEx2ZbO49Z70904jg==",
+    "version": "0.3.3",
+    "integrity": "sha512-MZQhn8h8rtN14UbM7HZJpBmKzj6DPYCDSaXxXsrN7mpptks3tYjxgZpfujDlvlOiU64oxcl8++KyCpYSDVR7Kw==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3420,8 +3420,8 @@
   },
   {
     "name": "@absolutejs/queue-redis",
-    "version": "0.2.0",
-    "integrity": "sha512-lfAiahW+eb8bk4qHQSope+WTmghVXhCwLnl4GTwHlzylr3aEvMcehIKCuSV/bXYAcfPEPLzWB1u7v1BLEq/VEQ==",
+    "version": "0.2.1",
+    "integrity": "sha512-Udsdx+zSwahiw7feGO2T1LWrWhQbnUipLv+RopAtyNHlltTfNl8jKnVLpZd5TQEdlP+Qdj2DHURL4mY2sDv32g==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,

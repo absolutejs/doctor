@@ -6,6 +6,22 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Add strict managed scheduling checks for Queue, Sync and RAG with --require-managed-schedules",
+					"symbols": [
+						"diagnose",
+						"RunOptions",
+						"runDiagnostics",
+						"parseDoctorArgs"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.90.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Review local and managed Sync and RAG scheduling, including durable handoff authorization",
 					"symbols": [
 						"diagnose"

@@ -7,12 +7,13 @@ import {
   formatList,
   parseDoctorArgs,
 } from "./index.js";
-const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--evidence <file>] [--build] [--fix [--dry-run] [--track-aliases]]
+const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--require-managed-schedules] [--evidence <file>] [--build] [--fix [--dry-run] [--track-aliases]]
 
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors. Use --observability --production for managed browser and relay checks.
 --agent-sandbox --host probes signed Linux tools and runs a disposable identity check. Add --gvisor or --kernel /path --sha256 digest for KVM. Use --fix --dry-run to preview offline provisioning.
 --evidence reads a recent local report with --agent-conformance, --agent-exchange-provider-conformance, --agent, --deploy, --dispatch, --voice, --ai, --wallet, --wallet-stripe, --billing, --commerce, --queue, --compute or --sync.
+--require-managed-schedules requires --queue or --all and rejects local or unverified scheduling.
 --production reviews ephemeral stores and development flags with a package or --all.
 NODE_ENV=production enables the same review. Production requires live mode for Stripe settlement reports.
 --list and --metadata-only skip executable providers.

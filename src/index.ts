@@ -1,3 +1,4 @@
+import { reviewSchedules } from "./schedules.js";
 import { reviewApis } from "./reviewApis.js";
 import { selfRules, factoryKey } from "./self.js";
 import type { DriftPlan } from "./drift.js";
@@ -435,6 +436,7 @@ export function diagnose(options: Options = {}): Report {
 export type RunOptions = Options & {
   /** Review production-sensitive calls. Defaults to NODE_ENV === "production". */
   production?: boolean;
+  requireManagedSchedules?: boolean;
   /** Explicit, local runtime report for a single selected package. */
   evidence?: string;
   fix?: boolean;
@@ -564,6 +566,20 @@ async function inspectProject(
       ),
     );
   }
+  if (options.requireManagedSchedules) {
+    const queue = entries.find((e) => e.info.name === "@absolutejs/queue");
+    if (!queue)
+      throw new DoctorError(
+        "Strict scheduling requires a direct Queue dependency.",
+      );
+    checks.push(
+      ...reviewSchedules(
+        options.root ?? process.cwd(),
+        queue.info.version,
+        options.signal,
+      ),
+    );
+  }
   return report(entries, checks);
 }
 export { format, formatList, parseDoctorArgs } from "./command.js";
@@ -571,6 +587,19 @@ export { format, formatList, parseDoctorArgs } from "./command.js";
 export async function runDiagnostics(
   options: RunOptions = {},
 ): Promise<Report> {
+  if (
+    options.requireManagedSchedules &&
+    (options.sandboxHost ||
+      options.metadataOnly ||
+      options.build ||
+      options.fix ||
+      (!options.all && !options.packages?.includes("@absolutejs/queue")))
+  )
+    throw new DoctorError(
+      "Use --require-managed-schedules with a read-only --queue or --all source scan.",
+    );
+  if (options.requireManagedSchedules)
+    options = { ...options, production: true };
   if (
     options.evidence !== undefined &&
     (!options.evidence ||

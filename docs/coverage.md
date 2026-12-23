@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.7.6 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
 | dispatch-vonage | 0.3.1 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
 | dispatch-whatsapp-cloud | 0.1.4 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.89.0 | manifest | — | — |
+| doctor | 0.90.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -177,9 +177,9 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.7 | peers 1 | — | — |
 | pwa | 0.18.7 | env 2 | — | — |
-| queue | 0.14.1 | peers 2, slots 1, factories 1 | — | v1 |
-| queue-postgres | 0.3.2 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
-| queue-redis | 0.2.0 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
+| queue | 0.15.0 | peers 2, slots 1, factories 1 | — | v1 |
+| queue-postgres | 0.3.3 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
+| queue-redis | 0.2.1 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |
 | quickbooks | 0.2.1 | manifest | — | — |
 | rag | 0.40.1 | peers 9, env 5, slots 3, factories 8 | adoptRAGSyncSource(), anthropicOCR(), createCohereRAGReranker(), createHeuristicRAGReranker(), createInMemoryRAGStore(), createJinaRAGReranker(), createManagedRAGMediaExtractor(), createManagedRAGPDFExtractor(), createManagedRAGTask(), createRAGCollection.embedding, createRAGCollection.rerank, createRAGCollection.store, createRAGGmailEmailSyncClient(), createRAGGraphEmailSyncClient(), createRAGIMAPEmailSyncClient(), createRAGImageOCRExtractor(), createRAGLinkedConnectorSyncSource(), createRAGLinkedGmailEmailSyncClient(), createRAGLinkedGmailEmailSyncSource(), createRAGMediaFileExtractor(), createRAGPDFOCRExtractor(), createRAGPagedPDFExtractor(), createRAGSourceSchedule(), createRAGSyncManager(), createRAGSyncScheduler(), createVoyageRAGReranker(), geminiEmbeddings(), geminiOCR(), ollamaEmbeddings(), ollamaOCR(), ollamaTranscriber(), openaiCompatibleOCR(), openaiCompatibleTranscriber(), openaiEmbeddings(), openaiOCR(), openaiTranscriber() | — |
 | rag-pinecone | 0.1.1 | peers 3, env 1, services 1, factories 1 | createPineconeStore() | — |
