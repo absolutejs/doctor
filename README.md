@@ -627,3 +627,13 @@ and move file snapshot managers to offline migration or synthetic tests. Doctor
 checks literal factory wiring, protection callbacks, retry limits and receiver
 settings. Dynamic values require review. Verify live permission, evidence,
 atomic storage and receiver deduplication in the host's own recovery drills.
+
+## Schedule review in 0.89
+
+Run `absolute-doctor --queue --sync --rag --production` with the packages
+installed in your project. Queue 0.14.1 includes its own provider for wake
+schedulers and managed claims. Production review also warns on the Sync cron
+plugin and RAG local timers or enqueue-only schedules. Managed tasks need
+tenant, id and configuration, a verified lookup for Sync, and live job
+authorization for separate RAG workers. Exercise cancellation, lost replies
+and replica contention with real stores before cutover.

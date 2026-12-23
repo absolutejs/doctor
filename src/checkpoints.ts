@@ -13,14 +13,25 @@ const rules = new Map<string, string[]>([
     sync + "/engine",
     [
       poll,
+      "createManagedSyncTask",
       "createSyncCheckpoint",
       "createPostgresCheckpointStore",
       "createSyntheticCheckpointStore",
     ],
   ],
+  [sync + "/scheduled", ["scheduled"]],
   [sync + "/mysql", [poll]],
   [sync + "/sqlite", [poll]],
-  ["@absolutejs/rag", ["createRAGSyncManager", "adoptRAGSyncSource"]],
+  [
+    "@absolutejs/rag",
+    [
+      "createRAGSyncManager",
+      "adoptRAGSyncSource",
+      "createManagedRAGTask",
+      "createRAGSourceSchedule",
+      "createRAGSyncScheduler",
+    ],
+  ],
 ]);
 export const checkpointApis = (pkg: string) =>
   [...rules].filter(([from]) => from === pkg || from.startsWith(pkg + "/"));
@@ -36,6 +47,7 @@ export function inspectCheckpoint(
     api,
     prod,
     errors,
+    warnings,
     pending,
     finish,
     callback,
@@ -45,6 +57,47 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  if (
+    ["scheduled", "createRAGSourceSchedule", "createRAGSyncScheduler"].includes(
+      api,
+    )
+  ) {
+    if (prod)
+      warnings.add(
+        "Local triggers can overlap across replicas. Use Queue managed schedules for durable ownership and verify occurrence recovery",
+      );
+    if (api === "createRAGSyncScheduler") {
+      required("manager");
+      required("schedules");
+    }
+    if (api === "scheduled") required("engine");
+    if (api === "createRAGSourceSchedule") {
+      text("sourceId");
+      callback("enqueue");
+    }
+    return finish();
+  }
+  if (api === "createManagedSyncTask" || api === "createManagedRAGTask") {
+    if (
+      !version ||
+      !Bun.semver.satisfies(version, pkg === sync ? ">=4.5.1 <5" : ">=0.40.1")
+    )
+      errors.add("Upgrade for managed scheduling");
+    for (const key of ["tenant", "id", "configuration"]) text(key);
+    if (api === "createManagedSyncTask") {
+      object("engine");
+      callback("run");
+      callback("lookup");
+    } else {
+      object("manager");
+      text("sourceId");
+      if (get("handoff") !== absent && object("handoff")) {
+        callback("handoff.enqueue");
+        callback("handoff.authorizeJob");
+      }
+    }
+    return finish();
+  }
   if (
     !version ||
     !Bun.semver.satisfies(version, pkg === sync ? ">=4.5.0 <5" : ">=0.40.0")

@@ -19,7 +19,7 @@ function check(api: string, args: string, pkg = "@absolutejs/sync/engine") {
           },
           pkg.split("/").slice(0, 2).join("/"),
           true,
-          pkg.endsWith("rag") ? "0.40.0" : "4.5.0",
+          pkg.endsWith("rag") ? "0.40.1" : "4.5.1",
         ),
       ),
   );
@@ -66,4 +66,34 @@ test("scope, review, protected storage and live manager", () => {
       "@absolutejs/rag",
     ),
   ).toBe("ok");
+});
+test("production flags local triggers and missing managed schedule proof", () => {
+  const common = "tenant:'t',id:'PRIVATE_MARKER',configuration:'v1'";
+  const rag = "@absolutejs/rag";
+  expect(check("scheduled", "{engine:e}", "@absolutejs/sync/scheduled")).toBe(
+    "warn",
+  );
+  expect(check("createRAGSyncScheduler", "{manager:m,schedules:[]}", rag)).toBe(
+    "warn",
+  );
+  expect(
+    check("createRAGSourceSchedule", "{sourceId:'s',enqueue(){}}", rag),
+  ).toBe("warn");
+  expect(
+    check("createManagedSyncTask", "{" + common + ",engine:{},run(){}}"),
+  ).toBe("fail");
+  expect(
+    check(
+      "createManagedSyncTask",
+      "{" + common + ",engine:{},run(){},lookup(){}}",
+    ),
+  ).toBe("ok");
+  const task =
+    "{" +
+    common +
+    ",sourceId:'s',manager:{},handoff:{enqueue(){},authorizeJob(){}}}";
+  expect(check("createManagedRAGTask", task, rag)).toBe("ok");
+  expect(
+    check("createManagedRAGTask", task.replace("authorizeJob(){}", ""), rag),
+  ).toBe("fail");
 });

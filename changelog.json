@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Review local and managed Sync and RAG scheduling, including durable handoff authorization",
+					"symbols": [
+						"diagnose"
+					]
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.89.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Check production polling, protected checkpoint stores, reviewed migration and managed RAG sync wiring",
 					"symbols": [
 						"diagnose"

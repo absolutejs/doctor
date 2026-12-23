@@ -2409,8 +2409,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.88.0",
-    "integrity": "sha512-2cRzY+B7Usas/lYQtLxpdvobYGBhZVRvG6ZGoDvhAtCwoyhZayWY4htjY56xE+kuLVVBQNqoM6Mp2qhSt2XTOQ==",
+    "version": "0.89.0",
+    "integrity": "sha512-Z1ue6MCZXUC90yxBOe2PVuDuK8k4U4nl72JCPuLacJKwVgOA7gEyZAJ2E/Znxt95OR9stGjlR2p/ZMycBeSDew==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -3383,8 +3383,8 @@
   },
   {
     "name": "@absolutejs/queue",
-    "version": "0.13.2",
-    "integrity": "sha512-KcpttyijTj3wchLKHkJTrqAQz7ZxfwwY4N0bw8mEPkbCcN4CaYAtRpNcNa5jL9IknuhERZhPBZ8j6npWvC6g2w==",
+    "version": "0.14.1",
+    "integrity": "sha512-nmRe2YXFHU0/vw2mMliIcGgjsOFNXCpFzdc+a4mryBUb/YeZRCJFFBqIZGSpDH4BOBj4GU8Z09MWDqx+F6jy0g==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3401,8 +3401,8 @@
   },
   {
     "name": "@absolutejs/queue-postgres",
-    "version": "0.3.1",
-    "integrity": "sha512-Wr2YcSd+V3ARIKeJWeSvyBbu/CMAbrQFfGHAGHUSqrlrbMvVIUFIzLUWk5Kvi11msNO9NSOl0OyUA8N5RMYBzg==",
+    "version": "0.3.2",
+    "integrity": "sha512-d6Yh9+nndY+H9+xovCRO3y5eP9iPv9QbX28omUjR2KQsnjlm/yxgVoj3w07dQCc1beQtPrEx2ZbO49Z70904jg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3420,8 +3420,8 @@
   },
   {
     "name": "@absolutejs/queue-redis",
-    "version": "0.1.1",
-    "integrity": "sha512-Cq9CL8kcZR+APyfOCv2Dba2A1H5af6F2ONpHl0xMUhKs+tP+8mJAVa8Y5hzGFRCImx66cAVscuQ1oNjagapGGA==",
+    "version": "0.2.0",
+    "integrity": "sha512-lfAiahW+eb8bk4qHQSope+WTmghVXhCwLnl4GTwHlzylr3aEvMcehIKCuSV/bXYAcfPEPLzWB1u7v1BLEq/VEQ==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
@@ -3454,8 +3454,8 @@
   },
   {
     "name": "@absolutejs/rag",
-    "version": "0.40.0",
-    "integrity": "sha512-NtE5ERYSdr0WFiCu80dHIO0L49bi+knW0B9Hcxk5Cgv5a4U5r/TMiTeTyw18K8bHAbu8x6iOD0mD65Dxr3FmpQ==",
+    "version": "0.40.1",
+    "integrity": "sha512-wFTULF4DoCuGRROJLCq2RJg9MU1h9wJPak1J3GnRV4F8aJpqnRm6tqjbQRLG5l0+usqo6Y5+eTCjo5yFoZRHsg==",
     "category": "ai",
     "contract": 2,
     "bun": false,
@@ -3479,6 +3479,7 @@
       "createJinaRAGReranker()",
       "createManagedRAGMediaExtractor()",
       "createManagedRAGPDFExtractor()",
+      "createManagedRAGTask()",
       "createRAGCollection.embedding",
       "createRAGCollection.rerank",
       "createRAGCollection.store",
@@ -3492,7 +3493,9 @@
       "createRAGMediaFileExtractor()",
       "createRAGPDFOCRExtractor()",
       "createRAGPagedPDFExtractor()",
+      "createRAGSourceSchedule()",
       "createRAGSyncManager()",
+      "createRAGSyncScheduler()",
       "createVoyageRAGReranker()",
       "geminiEmbeddings()",
       "geminiOCR()",
@@ -4167,8 +4170,8 @@
   },
   {
     "name": "@absolutejs/sync",
-    "version": "4.5.0",
-    "integrity": "sha512-OXMS7RK7GVWrrIC6WJnb1cjecJV4wDkhOIOGCIwZwTjweHvP4I2a+eBJ6gpOCKMD/EoxoOh1C6/N6wVPOgBQ9w==",
+    "version": "4.5.1",
+    "integrity": "sha512-JjI9YAcahf1yH2wjifYF9S7xT2GfPCl+Bk3o8tCgLTJShUCKso2XybnAOKXeIIAPFjaftqOVpnqhfDGadVkqCg==",
     "category": "sync",
     "contract": 2,
     "bun": false,
@@ -4186,6 +4189,7 @@
     "source": [
       "connectCluster.clusterBus",
       "createInMemoryClusterBus.clusterBus",
+      "createManagedSyncTask()",
       "createPlatformSyncRuntime.clusterBus",
       "createPollingChangeSource()",
       "createPostgresCheckpointStore()",
@@ -4194,7 +4198,8 @@
       "createSyncCheckpoint()",
       "createSyntheticCheckpointStore()",
       "registerCrdt.crdt",
-      "rgaText"
+      "rgaText",
+      "scheduled()"
     ]
   },
   {
