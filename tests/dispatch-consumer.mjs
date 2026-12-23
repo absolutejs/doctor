@@ -4,17 +4,17 @@ import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
   apns: "0.3.0",
-  "aws-end-user-messaging": "0.3.0",
+  "aws-end-user-messaging": "0.4.0",
   fcm: "0.3.0",
-  infobip: "0.3.0",
+  infobip: "0.4.0",
   postmark: "0.2.0",
   "push-postgres": "0.4.0",
-  resend: "0.9.0",
-  sinch: "0.5.0",
-  smsboosting: "0.3.0",
-  telnyx: "0.5.0",
-  twilio: "0.8.0",
-  vonage: "0.4.0",
+  resend: "0.9.1",
+  sinch: "0.6.0",
+  smsboosting: "0.4.0",
+  telnyx: "0.6.0",
+  twilio: "0.9.0",
+  vonage: "0.5.0",
   "whatsapp-cloud": "0.2.0",
 };
 const names = {
@@ -66,7 +66,7 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.11.0"),
+    "@absolutejs/dispatch": spec("dispatch", "0.11.1"),
   },
   ({ root, check, run }) => {
     const prefix =
@@ -83,6 +83,33 @@ withConsumer(
         .join("\n");
     const scan = (body, exit = 0, flags = ["--dispatch"]) =>
       check(prefix + "\n" + body, flags, exit).filter((c) => c.source);
+    for (const [vendor, api, argument] of [
+      ["", "createPostgresDispatchInbox", "{scope:{tenant:'',account:'x'}}"],
+      ["", "createPostgresDispatchCapture", "runner"],
+      ["-twilio", "drainTwilioWebhookInbox", "{synthetic:true}"],
+      ["-twilio", "importTwilioPending", "{review:{stoppedWriters:false}}"],
+      ["-twilio", "createVerifiedTwilioAdapter", "{account:'x'}"],
+      ["-resend", "createVerifiedResendAdapter", "{fixture:{}}"],
+      ["-infobip", "createInfobipWebhookHandler", "{inbox:memory}"],
+    ]) {
+      const findings = check(
+        "import {" +
+          api +
+          "} from '@absolutejs/dispatch" +
+          vendor +
+          "';" +
+          api +
+          "(" +
+          argument +
+          ")",
+        ["--dispatch" + vendor, "--production"],
+        1,
+      );
+      assert(
+        findings.some((c) => c.source?.api === api && c.status === "fail"),
+        api,
+      );
+    }
     const opts =
       "{bundleId:'x',keyId:'k',privateKey:'PRIVATE_MARKER',teamId:'a',projectId:'p',appId:'x',apiKey:'PRIVATE_MARKER',baseUrl:'https://example.invalid',client:custom,account:'x',password:'PRIVATE_MARKER',accountId:'x',messagingProfileId:'p',webhookUrl:'https://example.invalid',accountSid:'x',messagingServiceSid:'y',statusCallbackUrl:'https://example.invalid',accessToken:'PRIVATE_MARKER',phoneNumberId:'1234',graphVersion:'v22.0'}";
     for (const [d, apis] of Object.entries(names)) {

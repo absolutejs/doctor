@@ -83,3 +83,7 @@ preferences before sending. The Sync pack itself sends no external messages.
 Regression coverage lives in `tests/dispatch-consumer.mjs`, Dispatch's
 readiness and fanout tests, the PostgreSQL adapter contention suites and the
 notification pack's actor-isolation and preference tests.
+
+## Doctor 0.95
+
+Use the production selector for each installed adapter. Review the scope, runner, codec, authorization and recovery callbacks for createPostgresDispatchInbox. Migrate old workers before enabling managed intake. Synthetic workers and provider fixtures are for offline tests only. Doctor checks the visible configuration of the Twilio pending importer and the verified Twilio and Resend routes. Dynamic values require runtime review. The CLI cannot establish account ownership, validate consent, authenticate provider receipts or prove stopped writers.

@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Inspect protected Dispatch intake, Twilio cutover and independently verified sends."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.95.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Dispatch 0.11 protection, synthetic configuration and separate provider acceptance counts."
 				}
 			],

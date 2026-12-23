@@ -111,21 +111,21 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | devices-expo | 0.0.14 | peers 14 | — | — |
 | diagnostics | 0.6.3 | peers 2 | createBrowserDiagnostics(), createSupportModeController(), diagnosticsPlugin() | — |
 | discover | 0.3.4 | slots 1 | discoverContacts.sources, discoverContactsWithEvidence.sources | — |
-| dispatch | 0.11.0 | peers 2, slots 4 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.protection, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.protection, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging | — |
+| dispatch | 0.11.1 | peers 2, slots 4 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.protection, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostgresDispatchCapture(), createPostgresDispatchInbox(), createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.protection, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging | — |
 | dispatch-apns | 0.3.0 | peers 1, env 4, factories 1 | createApnsAdapter() | — |
-| dispatch-aws-end-user-messaging | 0.3.0 | peers 1, env 2, factories 1 | createAwsEndUserMessagingAdapter() | — |
+| dispatch-aws-end-user-messaging | 0.4.0 | peers 1, env 2, factories 1 | createAwsEndUserMessagingAdapter(), createAwsEndUserMessagingEventHandler(), drainAwsEndUserMessagingEventInbox() | — |
 | dispatch-fcm | 0.3.0 | peers 2, env 1, factories 1 | createFcmAdapter() | — |
-| dispatch-infobip | 0.3.0 | peers 1, env 2, factories 1 | createInfobipAdapter() | — |
+| dispatch-infobip | 0.4.0 | peers 1, env 2, factories 1 | createInfobipAdapter(), createInfobipWebhookHandler(), drainInfobipWebhookInbox() | — |
 | dispatch-postmark | 0.2.0 | peers 2, env 1, factories 1 | createPostmarkAdapter() | — |
 | dispatch-push-postgres | 0.4.0 | peers 1, env 1, factories 2 | createPostgresPushFanoutClaimStore(), createPostgresPushSubscriptionStore() | — |
-| dispatch-resend | 0.9.0 | peers 8, env 1, factories 3 | createResendAdapter(), createResendEffectAdapterDriver(), createResendEffectQueryDriver() | — |
-| dispatch-sinch | 0.5.0 | peers 4, env 4, factories 1 | createSinchAdapter() | — |
-| dispatch-smsboosting | 0.3.0 | peers 1, env 3, factories 1 | createSmsBoostingAdapter() | — |
-| dispatch-telnyx | 0.5.0 | peers 4, env 2, factories 1 | createTelnyxAdapter() | — |
-| dispatch-twilio | 0.8.0 | peers 4, env 2, factories 1 | createTwilioAdapter() | — |
-| dispatch-vonage | 0.4.0 | peers 4, env 3, factories 1 | createVonageAdapter() | — |
+| dispatch-resend | 0.9.1 | peers 8, env 1, factories 3 | createResendAdapter(), createResendEffectAdapterDriver(), createResendEffectQueryDriver(), createVerifiedResendAdapter() | — |
+| dispatch-sinch | 0.6.0 | peers 4, env 4, factories 1 | createSinchAdapter(), createSinchWebhookHandler(), createSinchWebhookIntake(), drainSinchWebhookInbox() | — |
+| dispatch-smsboosting | 0.4.0 | peers 1, env 3, factories 1 | createSmsBoostingAdapter(), createSmsBoostingReportHandler(), drainSmsBoostingReports() | — |
+| dispatch-telnyx | 0.6.0 | peers 4, env 2, factories 1 | createTelnyxAdapter(), createTelnyxWebhookHandler(), createTelnyxWebhookProcessor(), drainTelnyxWebhookInbox() | — |
+| dispatch-twilio | 0.9.0 | peers 4, env 2, factories 1 | createTwilioAdapter(), createTwilioEventStreamHandler(), createTwilioEventStreamProcessor(), createTwilioWebhookHandler(), createTwilioWebhookProcessor(), createVerifiedTwilioAdapter(), drainTwilioEventStreamInbox(), drainTwilioWebhookInbox(), importTwilioPending() | — |
+| dispatch-vonage | 0.5.0 | peers 4, env 3, factories 1 | createVonageAdapter(), createVonageWebhookHandler(), createVonageWebhookProcessor(), drainVonageWebhookInbox() | — |
 | dispatch-whatsapp-cloud | 0.2.0 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.94.0 | manifest | — | — |
+| doctor | 0.95.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |

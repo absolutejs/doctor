@@ -2131,8 +2131,8 @@
   },
   {
     "name": "@absolutejs/dispatch",
-    "version": "0.11.0",
-    "integrity": "sha512-ChyHQrExykLqz+GM0W1b8KqK3WN9H0XByE0eFOpjjrQohA4ozY7KjD7zgyR021rtA4iuR8wZbY2euTP/M9G7Eg==",
+    "version": "0.11.1",
+    "integrity": "sha512-PKB3MtqWeaTHr0MZ9jsIXnYq+Bf1DiHBnw4qcySlw87EzGZgzU4NtQaZgARdwlNmIagO2ThEja5coIXzsxMVLg==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2158,6 +2158,8 @@
       "createDispatcher.push",
       "createFcmAdapter.push",
       "createInfobipAdapter.messaging",
+      "createPostgresDispatchCapture()",
+      "createPostgresDispatchInbox()",
       "createPostmarkAdapter.email",
       "createPushLifecycle()",
       "createPushLifecycle.email",
@@ -2193,8 +2195,8 @@
   },
   {
     "name": "@absolutejs/dispatch-aws-end-user-messaging",
-    "version": "0.3.0",
-    "integrity": "sha512-Htm8WNuFwr6tug5Gokugybhj4YFm3WIrH3nlfwYGrSklxFPdxhj5sDb1I0v1E0AEw87R4GnKVq/njhh8/mWp6Q==",
+    "version": "0.4.0",
+    "integrity": "sha512-c8hIM/mbA2f5t4Ozom5S+h/YUIRbog+8kiSXBGuepj91NhSLPnKPOcM/5Jk0f0Hl+zdQOjGzUYMJ7yCno/6WUQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2206,7 +2208,9 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createAwsEndUserMessagingAdapter()"
+      "createAwsEndUserMessagingAdapter()",
+      "createAwsEndUserMessagingEventHandler()",
+      "drainAwsEndUserMessagingEventInbox()"
     ]
   },
   {
@@ -2229,8 +2233,8 @@
   },
   {
     "name": "@absolutejs/dispatch-infobip",
-    "version": "0.3.0",
-    "integrity": "sha512-Nx+unVjF0tDHWVbsKKn4t7cwbT2LLG/vYnjQuEWnY7lmJ1K6Ar5+hdVoH8B4oXqgAXN5CuIuSZ+JEQTC9FAiRg==",
+    "version": "0.4.0",
+    "integrity": "sha512-YlF45fOQFSJN27YQe0EVNqA4xWos6mgfYhW4xsUqSPDFXIxSwC2blIE3U91INyIh8/L0L6gX0rUYyrtNfEkvdQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2242,7 +2246,9 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createInfobipAdapter()"
+      "createInfobipAdapter()",
+      "createInfobipWebhookHandler()",
+      "drainInfobipWebhookInbox()"
     ]
   },
   {
@@ -2284,8 +2290,8 @@
   },
   {
     "name": "@absolutejs/dispatch-resend",
-    "version": "0.9.0",
-    "integrity": "sha512-n8Ei7IC8RaArOhqfd56yLFvCyVFnmeGodiA6/qWIQGougccW5vNL6bXiGMU8PX6so5iJYgaigaCJy6Q5CCyiiQ==",
+    "version": "0.9.1",
+    "integrity": "sha512-pwmP4nrbN2M+/Ogy/TKgWG8DrAnvvIbaAHdBZUrGIJrMMg91aRkbUkolpA4pTJo+pGPkFuQQSgcYOyKfjItRrA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2299,13 +2305,14 @@
     "source": [
       "createResendAdapter()",
       "createResendEffectAdapterDriver()",
-      "createResendEffectQueryDriver()"
+      "createResendEffectQueryDriver()",
+      "createVerifiedResendAdapter()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-sinch",
-    "version": "0.5.0",
-    "integrity": "sha512-6n0h44lGY/ESRpcrUL45wuOJ/QSgYTlAlIki3fAbZJPDsif6gqrKG39S2lEk/y7QsEgZ3DS+K8vsg9wxM7cjJw==",
+    "version": "0.6.0",
+    "integrity": "sha512-efd62epvo6dNCBTnQbm+j2t0C8FcXoHwR0beIsO4skDeRA4lSWHuirnLok+6Ipt9qzUNbYWyZMLNYiT57fkZKA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2317,13 +2324,16 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createSinchAdapter()"
+      "createSinchAdapter()",
+      "createSinchWebhookHandler()",
+      "createSinchWebhookIntake()",
+      "drainSinchWebhookInbox()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-smsboosting",
-    "version": "0.3.0",
-    "integrity": "sha512-Ud6VlQA/VsSScofUsQawF0TNYkv3Bskt0yXF/e6kQNh9GevImxY7PRkikLEM3DBVauswe6jY5JRfHHcqibyMDA==",
+    "version": "0.4.0",
+    "integrity": "sha512-llY+lo4LKa106YOya+Tow7h1k5X8IcM7Y1jRN/oo9m5ktfDQ7Lz/xFSaS7CDR5fw7bKfKvVlvVGQTFK9nvFDTg==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2335,13 +2345,15 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createSmsBoostingAdapter()"
+      "createSmsBoostingAdapter()",
+      "createSmsBoostingReportHandler()",
+      "drainSmsBoostingReports()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-telnyx",
-    "version": "0.5.0",
-    "integrity": "sha512-+ro3QNKiOY+zPNmvEqtiIUk0fLGtkJai5n46NpQYz2mK5u/WgxgHGy5UWDViu9g2L3zQ99D/mlUusMcrgWOotw==",
+    "version": "0.6.0",
+    "integrity": "sha512-I+/1EtVAukQCGMEz83SXpB65FSTMTYUWaYfTSHP6PoqShYxrGqmEhRZHqVSpvz+hIZ96WK3uM6MrNnI50+fVoA==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2353,13 +2365,16 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createTelnyxAdapter()"
+      "createTelnyxAdapter()",
+      "createTelnyxWebhookHandler()",
+      "createTelnyxWebhookProcessor()",
+      "drainTelnyxWebhookInbox()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-twilio",
-    "version": "0.8.0",
-    "integrity": "sha512-3AJcNAHeOCr6JsBXEbOU+qQunIVuQi6bMs7ZvPTrVxHw1nrIOIVkPuuA4FD3lAVRCAr7mx+rak3lDa8Isa0OYA==",
+    "version": "0.9.0",
+    "integrity": "sha512-6mqIxUCqkVL2L15G0eBFyA86q/y/qgaKjodrfeKp2382/dBmu09/UY1Mvmng6qaH2xt0tPm19krYbSLhBXMG5Q==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2371,13 +2386,21 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createTwilioAdapter()"
+      "createTwilioAdapter()",
+      "createTwilioEventStreamHandler()",
+      "createTwilioEventStreamProcessor()",
+      "createTwilioWebhookHandler()",
+      "createTwilioWebhookProcessor()",
+      "createVerifiedTwilioAdapter()",
+      "drainTwilioEventStreamInbox()",
+      "drainTwilioWebhookInbox()",
+      "importTwilioPending()"
     ]
   },
   {
     "name": "@absolutejs/dispatch-vonage",
-    "version": "0.4.0",
-    "integrity": "sha512-gx3Df2ZTP9yiGOu9dSvi7z8K7s0Sio4CPv34fkwIitBKXU7kiEswhC7AAbI4/8b+bVetHCPjxEQfBt+F3l/VUQ==",
+    "version": "0.5.0",
+    "integrity": "sha512-hxEPJQnVjbUGR0p4KUbQX5XtcbWGcIqcke2rVaeuqCduxXOe6p7kWKnSNPDk4gUMhxPvhP58BlpHDn2qWN5/cQ==",
     "category": "messaging",
     "contract": 2,
     "bun": false,
@@ -2389,7 +2412,10 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createVonageAdapter()"
+      "createVonageAdapter()",
+      "createVonageWebhookHandler()",
+      "createVonageWebhookProcessor()",
+      "drainVonageWebhookInbox()"
     ]
   },
   {
@@ -2412,8 +2438,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.94.0",
-    "integrity": "sha512-UnEN3s86UbI2XkgRAxzQAfc5G5L1Oh+t4yOmWOTIQQpTCVG0c/0P1FQbEYDPMVE6ZdhsbCmgII9ziZCitxgaXg==",
+    "version": "0.95.0",
+    "integrity": "sha512-VGRslHLkJTNeCyX6CG2pvKtPbBeWI9HbFXLixRmEQByzngz9GMfyjXRNop8vArmtaBNgLlN6j3GDhfKBB0XihQ==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

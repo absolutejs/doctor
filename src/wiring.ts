@@ -1,3 +1,4 @@
+import { inspectIntake } from "./dispatchIntake.js";
 import { inspectCheckpoint } from "./checkpoints.js";
 import { inspectLinked } from "./linked.js";
 import { inspectEmail } from "./email.js";
@@ -456,7 +457,14 @@ export function wiring(
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??
           reviews.inspect(call, loc, owner, versions.get(owner)) ??
           inspectPayments(call, loc, owner, production, versions.get(owner)) ??
-          inspectCheckpoint(call, loc, owner, production, versions.get(owner)) ??
+          inspectIntake(call, loc, owner, production, versions.get(owner)) ??
+          inspectCheckpoint(
+            call,
+            loc,
+            owner,
+            production,
+            versions.get(owner),
+          ) ??
           inspectLinked(call, loc, owner, production, versions.get(owner)) ??
           inspectEmail(call, loc, owner, production, versions.get(owner)) ??
           inspectAgent(call, loc, owner, production, versions.get(owner)) ??

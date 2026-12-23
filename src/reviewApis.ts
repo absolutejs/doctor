@@ -1,3 +1,4 @@
+import { intakeApis } from "./dispatchIntake.js";
 import { checkpointApis } from "./checkpoints.js";
 import { linkedApis } from "./linked.js";
 import { emailApis } from "./email.js";
@@ -11,6 +12,7 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...intakeApis(pkg),
     ...networkApis(pkg),
     ...emailApis(pkg),
     ...linkedApis(pkg),
