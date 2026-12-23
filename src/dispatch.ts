@@ -29,6 +29,13 @@ export function dispatchReport(
   )
     return;
   const accepted = data.accepted ?? 0;
+  const suppressed = data.suppressed ?? 0;
+  if (
+    typeof suppressed !== "number" ||
+    !Number.isSafeInteger(suppressed) ||
+    suppressed < 0
+  )
+    return;
   if (
     typeof accepted !== "number" ||
     !Number.isSafeInteger(accepted) ||
@@ -54,7 +61,13 @@ export function dispatchReport(
     providers > checks ||
     failures > checks - pending ||
     webhookFailures > failures ||
-    accepted + delivered + failed + indeterminate + skipped + retired !==
+    suppressed +
+      accepted +
+      delivered +
+      failed +
+      indeterminate +
+      skipped +
+      retired !==
       targeted ||
     (retries > 0 && targeted === skipped)
   )
@@ -72,6 +85,11 @@ export function dispatchReport(
       targeted +
       " targeted pushes accepted. Acceptance does not confirm device delivery.",
   ];
+  if (suppressed)
+    details.push(
+      count(suppressed, "suppressed push target") +
+        ". Require fresh approval and a new operation.",
+    );
   if (!checks) details.push("No provider checks supplied.");
   if (failures) details.push(count(failures, "provider check") + " failed.");
   if (webhookFailures)
@@ -95,7 +113,7 @@ export function dispatchReport(
     status:
       failures || failed || indeterminate
         ? "fail"
-        : pending || !checks || retired || skipped || retries
+        : pending || suppressed || !checks || retired || skipped || retries
           ? "warn"
           : "ok",
     detail: details.join(" "),
@@ -109,6 +127,7 @@ export function dispatchHost(
   protectedVersion = false,
   nativeVersion = false,
   webVersion = false,
+  preferenceVersion = false,
 ): Check {
   const invalid: string[] = [],
     review: string[] = [],
@@ -197,6 +216,7 @@ export function dispatchHost(
           "authorize",
           "verifyAcceptance",
           "retriesDisabled",
+          ...(preferenceVersion ? ["preferences.verify"] : []),
         ]) {
           const state = call.callback?.("protection." + key);
           if (state === absent || state === false)

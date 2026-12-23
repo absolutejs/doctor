@@ -344,6 +344,8 @@ export function inspectBinding(
           Number(entry.info.version.split(".")[0]) > 0,
         Number(entry.info.version.split(".")[1]) >= 13 ||
           Number(entry.info.version.split(".")[0]) > 0,
+        Number(entry.info.version.split(".")[1]) >= 14 ||
+          Number(entry.info.version.split(".")[0]) > 0,
       ),
     );
   if (

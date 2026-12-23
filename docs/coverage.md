@@ -96,7 +96,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | commerce-stores | 0.4.0-beta.5 | peers 1 | — | — |
 | commerce-stripe | 0.25.1-beta.26 | peers 2, env 2, factories 1 | createStripePayment(), createStripeWebhookEndpointManager(), verifyStripeWebhookSigningSecret() | — |
 | commerce-wishes | 0.2.0-beta.2 | peers 1 | — | — |
-| compliance | 0.13.3 | peers 1 | — | v1 |
+| compliance | 0.14.0 | peers 1 | — | v1 |
 | compute | 0.13.1 | Bun, peers 1 | — | v1 |
 | consent | 0.3.1 | peers 1 | — | v1 |
 | crm | 0.0.10-alpha.14 | peers 8, env 3, services 4, slots 3, factories 6 | createCRMRuntime.localEntityStore, createCRMRuntime.syncQueue, createCRMRuntime.tokenStore, createInMemoryCRMLocalEntityStore(), createInMemoryCRMSyncQueue(), createInMemoryCRMTokenStore(), createPostgresCRMLocalEntityStore(), createPostgresCRMSyncQueue(), createPostgresCRMTokenStore() | — |
@@ -111,21 +111,21 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | devices-expo | 0.0.15 | peers 14 | createExpoPushNotificationsCapability() | — |
 | diagnostics | 0.6.3 | peers 2 | createBrowserDiagnostics(), createSupportModeController(), diagnosticsPlugin() | — |
 | discover | 0.3.4 | slots 1 | discoverContacts.sources, discoverContactsWithEvidence.sources | — |
-| dispatch | 0.13.0 | peers 2, slots 4 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.protection, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostgresDispatchCapture(), createPostgresDispatchInbox(), createPostgresPushAcknowledgements(), createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.protection, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging, recoverNativePush() | — |
-| dispatch-apns | 0.4.1 | peers 1, env 4, factories 1 | createApnsAdapter() | — |
-| dispatch-aws-end-user-messaging | 0.4.2 | peers 1, env 2, factories 1 | createAwsEndUserMessagingAdapter(), createAwsEndUserMessagingEventHandler(), drainAwsEndUserMessagingEventInbox() | — |
-| dispatch-fcm | 0.4.1 | peers 2, env 1, factories 1 | createFcmAdapter(), validateFcmMessage() | — |
-| dispatch-infobip | 0.4.2 | peers 1, env 2, factories 1 | createInfobipAdapter(), createInfobipWebhookHandler(), drainInfobipWebhookInbox() | — |
-| dispatch-postmark | 0.2.2 | peers 2, env 1, factories 1 | createPostmarkAdapter() | — |
-| dispatch-push-postgres | 0.6.0 | peers 1, env 1, factories 2 | createPostgresPushFanoutClaimStore(), createPostgresPushSubscriptionStore() | — |
-| dispatch-resend | 0.9.3 | peers 8, env 1, factories 3 | createResendAdapter(), createResendEffectAdapterDriver(), createResendEffectQueryDriver(), createVerifiedResendAdapter() | — |
-| dispatch-sinch | 0.6.2 | peers 4, env 4, factories 1 | createSinchAdapter(), createSinchWebhookHandler(), createSinchWebhookIntake(), drainSinchWebhookInbox() | — |
-| dispatch-smsboosting | 0.4.2 | peers 1, env 3, factories 1 | createSmsBoostingAdapter(), createSmsBoostingReportHandler(), drainSmsBoostingReports() | — |
-| dispatch-telnyx | 0.6.2 | peers 4, env 2, factories 1 | createTelnyxAdapter(), createTelnyxWebhookHandler(), createTelnyxWebhookProcessor(), drainTelnyxWebhookInbox() | — |
-| dispatch-twilio | 0.9.2 | peers 4, env 2, factories 1 | createTwilioAdapter(), createTwilioEventStreamHandler(), createTwilioEventStreamProcessor(), createTwilioWebhookHandler(), createTwilioWebhookProcessor(), createVerifiedTwilioAdapter(), drainTwilioEventStreamInbox(), drainTwilioWebhookInbox(), importTwilioPending() | — |
-| dispatch-vonage | 0.5.2 | peers 4, env 3, factories 1 | createVonageAdapter(), createVonageWebhookHandler(), createVonageWebhookProcessor(), drainVonageWebhookInbox() | — |
-| dispatch-whatsapp-cloud | 0.2.2 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.97.0 | manifest | — | — |
+| dispatch | 0.14.0 | peers 2, slots 4 | createApnsAdapter.push, createAwsEndUserMessagingAdapter.messaging, createDispatcher(), createDispatcher.email, createDispatcher.messaging, createDispatcher.protection, createDispatcher.push, createFcmAdapter.push, createInfobipAdapter.messaging, createPostgresDispatchCapture(), createPostgresDispatchInbox(), createPostgresPushAcknowledgements(), createPostmarkAdapter.email, createPushLifecycle(), createPushLifecycle.email, createPushLifecycle.messaging, createPushLifecycle.protection, createPushLifecycle.push, createResendAdapter.email, createSinchAdapter.messaging, createSmsBoostingAdapter.messaging, createTelnyxAdapter.messaging, createTwilioAdapter.messaging, createVonageAdapter.messaging, createWhatsAppCloudAdapter.messaging, recoverNativePush() | — |
+| dispatch-apns | 0.5.0 | peers 1, env 4, factories 1 | createApnsAdapter() | — |
+| dispatch-aws-end-user-messaging | 0.5.0 | peers 1, env 2, factories 1 | createAwsEndUserMessagingAdapter(), createAwsEndUserMessagingEventHandler(), drainAwsEndUserMessagingEventInbox() | — |
+| dispatch-fcm | 0.5.0 | peers 2, env 1, factories 1 | createFcmAdapter(), validateFcmMessage() | — |
+| dispatch-infobip | 0.5.0 | peers 1, env 2, factories 1 | createInfobipAdapter(), createInfobipWebhookHandler(), drainInfobipWebhookInbox() | — |
+| dispatch-postmark | 0.3.0 | peers 2, env 1, factories 1 | createPostmarkAdapter() | — |
+| dispatch-push-postgres | 0.7.0 | peers 1, env 1, factories 2 | createPostgresPushFanoutClaimStore(), createPostgresPushSubscriptionStore() | — |
+| dispatch-resend | 0.10.0 | peers 8, env 1, factories 3 | createResendAdapter(), createResendEffectAdapterDriver(), createResendEffectQueryDriver(), createVerifiedResendAdapter() | — |
+| dispatch-sinch | 0.7.0 | peers 4, env 4, factories 1 | createSinchAdapter(), createSinchWebhookHandler(), createSinchWebhookIntake(), drainSinchWebhookInbox() | — |
+| dispatch-smsboosting | 0.5.0 | peers 1, env 3, factories 1 | createSmsBoostingAdapter(), createSmsBoostingReportHandler(), drainSmsBoostingReports() | — |
+| dispatch-telnyx | 0.7.0 | peers 4, env 2, factories 1 | createTelnyxAdapter(), createTelnyxWebhookHandler(), createTelnyxWebhookProcessor(), drainTelnyxWebhookInbox() | — |
+| dispatch-twilio | 0.10.0 | peers 4, env 2, factories 1 | createTwilioAdapter(), createTwilioEventStreamHandler(), createTwilioEventStreamProcessor(), createTwilioWebhookHandler(), createTwilioWebhookProcessor(), createVerifiedTwilioAdapter(), drainTwilioEventStreamInbox(), drainTwilioWebhookInbox(), importTwilioPending() | — |
+| dispatch-vonage | 0.6.0 | peers 4, env 3, factories 1 | createVonageAdapter(), createVonageWebhookHandler(), createVonageWebhookProcessor(), drainVonageWebhookInbox() | — |
+| dispatch-whatsapp-cloud | 0.3.0 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
+| doctor | 0.98.0 | manifest | — | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | — | — |
 | e2ee-mls | 0.6.0 | peers 1 | — | — |
@@ -176,7 +176,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | policy | 0.6.0 | peers 2, services 2, slots 1, factories 3 | createDrizzlePolicyStore.store, createMemoryPolicyStore.store, createPolicyEngine(), createPolicyEngine.store, createPostgresPolicyStore.store | — |
 | procore | 0.2.1 | manifest | — | — |
 | product-analytics | 0.6.7 | peers 1 | — | — |
-| pwa | 0.20.0 | env 2 | configurePwaPush(), createWebPush(), pushServiceWorker(), recoverPushInstallation(), subscribeToPush(), unsubscribeFromPush() | — |
+| pwa | 0.21.0 | env 2 | configurePwaPush(), createWebPush(), pushServiceWorker(), recoverPushInstallation(), subscribeToPush(), unsubscribeFromPush() | — |
 | queue | 0.16.2 | peers 2, slots 1, factories 1 | — | v1 |
 | queue-postgres | 0.3.4 | peers 8, env 2, services 2, factories 2 | createNeonJobStore(), createPostgresJobStore() | — |
 | queue-redis | 0.2.2 | peers 2, env 1, services 1, factories 1 | createRedisJobStore() | — |

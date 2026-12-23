@@ -1,3 +1,8 @@
+import {
+  createNotificationPreferences,
+  postgresNotificationStore,
+  NOTIFICATION_SCHEMA_SQL,
+} from "@absolutejs/compliance";
 // Run only in the installed consumer on a disposable PostgreSQL database.
 import { SQL } from "bun";
 import { createECDH, randomBytes } from "node:crypto";
@@ -47,6 +52,16 @@ const ledger = d.createPostgresDispatchLedger({
   },
   verifyReview: async () => false,
 });
+const preferences = createNotificationPreferences({
+  store: postgresNotificationStore(runner),
+  verifyEvidence: async (e) => e.evidence === "proof",
+  resolve: async (r, t) => ({
+    owner: userId,
+    canonical: t.destination,
+    revision: "verified",
+    allowed: true,
+  }),
+});
 const p = {
   account: "account",
   tenant,
@@ -61,6 +76,7 @@ const p = {
     authorizationId: crypto.randomUUID(),
     expiresAt: Date.now() + 30000,
   }),
+  preferences,
   retriesDisabled: async () => true,
   verifyAcceptance: async (a, r) =>
     JSON.stringify(await capture.load(a)) === JSON.stringify(r),
@@ -112,11 +128,48 @@ try {
   await assert.rejects(
     lifecycle.registerInstallation({ ...input, userId: "other" }),
   );
+  await db.unsafe(NOTIFICATION_SCHEMA_SQL);
+  const at = Date.now() - 1000;
+  const base = {
+    tenant,
+    at,
+    destination: input.subscription.endpoint,
+    channel: "push",
+    owner: userId,
+    purpose: "updates",
+    evidence: "proof",
+  };
+  await preferences.record({ ...base, kind: "grant", id: "first" });
+  const prepare = (key) =>
+    preferences.prepare(
+      d.notificationRequest(
+        p.account,
+        "push",
+        d.fanoutMessage(
+          { body: "offline", idempotencyKey: "push:" + key },
+          first.subscription,
+        ),
+        first.subscription,
+      ),
+      { essential: false, purpose: base.purpose, evidence: "approval" },
+    );
   const send = (key) =>
     sender.send(options, target, {
       body: "offline",
       idempotencyKey: "push:" + key,
     });
+  await prepare("stale");
+  await preferences.record({
+    ...base,
+    at: at + 1,
+    kind: "deny",
+    id: "withdrawn",
+  });
+  await preferences.record({ ...base, at: at + 2, kind: "grant", id: "again" });
+  assert.equal((await send("stale")).suppressed, 1);
+  assert.equal(count, 0);
+  await prepare("once");
+  await prepare("gone");
   assert.equal((await send("once")).accepted, 1);
   const acceptance = await capture.load(attempt);
   assert.equal((await send("once")).accepted, 1);

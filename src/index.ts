@@ -481,7 +481,7 @@ async function inspectProject(
     !options.signal?.aborted &&
     entries.some(
       (e) =>
-        !e.providerPath &&
+        (!e.providerPath || e.info.name === "@absolutejs/compliance") &&
         ((e.manifest && reviewApis(e.info.name).length > 0) ||
           e.manifest?.slots ||
           e.manifest?.implements?.length ||

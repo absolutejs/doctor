@@ -3,19 +3,19 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  apns: "0.4.1",
-  fcm: "0.4.1",
-  "push-postgres": "0.6.0",
-  "aws-end-user-messaging": "0.4.2",
-  infobip: "0.4.2",
-  postmark: "0.2.2",
-  resend: "0.9.3",
-  sinch: "0.6.2",
-  smsboosting: "0.4.2",
-  telnyx: "0.6.2",
-  twilio: "0.9.2",
-  vonage: "0.5.2",
-  "whatsapp-cloud": "0.2.2",
+  apns: "0.5.0",
+  fcm: "0.5.0",
+  "push-postgres": "0.7.0",
+  "aws-end-user-messaging": "0.5.0",
+  infobip: "0.5.0",
+  postmark: "0.3.0",
+  resend: "0.10.0",
+  sinch: "0.7.0",
+  smsboosting: "0.5.0",
+  telnyx: "0.7.0",
+  twilio: "0.10.0",
+  vonage: "0.6.0",
+  "whatsapp-cloud": "0.3.0",
 };
 const names = {
   apns: ["createApnsAdapter"],
@@ -59,7 +59,7 @@ withConsumer(
     "@absolutejs/devices": spec("devices", "0.7.4"),
     "@absolutejs/auth": spec("auth", "0.119.0"),
     elysia: "2.0.0-rc.1",
-    "@absolutejs/pwa": spec("pwa", "0.20.0"),
+    "@absolutejs/pwa": spec("pwa", "0.21.0"),
     "@absolutejs/sync": "4.0.0",
     "@absolutejs/sync-pack-notifications": spec(
       "sync-pack-notifications",
@@ -73,9 +73,16 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.13.0"),
+    "@absolutejs/dispatch": spec("dispatch", "0.14.0"),
+    "@absolutejs/compliance": spec("compliance", "0.14.0"),
   },
   ({ root, check, run }) => {
+    const missing = check(
+      'import {createNotificationPreferences} from "@absolutejs/compliance";createNotificationPreferences({store,verifyEvidence:false})',
+      ["--package", "@absolutejs/compliance", "--production"],
+      1,
+    );
+    assert(missing.some((c) => c.detail.includes("verifyEvidence")));
     const findings = check(
       "import {createWebPush,pushServiceWorker} from '@absolutejs/pwa';createWebPush({subject:'s',privateKey:'private-fixture',publicKey:'pub',origins:['https://bad.example/path']});pushServiceWorker({resubscribe:{}})",
       ["--package", "@absolutejs/pwa"],
@@ -169,6 +176,12 @@ withConsumer(
       ["-resend", "createVerifiedResendAdapter", "{fixture:{}}"],
       ["-infobip", "createInfobipWebhookHandler", "{inbox:memory}"],
     ]) {
+      const missing = check(
+        'import {createNotificationPreferences} from "@absolutejs/compliance";createNotificationPreferences({store,verifyEvidence:false})',
+        ["--package", "@absolutejs/compliance", "--production"],
+        1,
+      );
+      assert(missing.some((c) => c.detail.includes("verifyEvidence")));
       const findings = check(
         "import {" +
           api +
@@ -337,6 +350,12 @@ withConsumer(
       assert.equal(c?.status, status);
       assert(c.detail.includes(detail), c.detail);
     }
+    evidence({ delivered: 1, suppressed: 1 }, "warn", "suppressed");
+    assert(
+      scan("createDispatcher({email:adapter,protection:{}})", 1).some((c) =>
+        c.detail.includes("preferences.verify"),
+      ),
+    );
     const packed = JSON.parse(
       run(root, [
         "-e",

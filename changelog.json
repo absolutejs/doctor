@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check recipient permission wiring, signed STOP handling and suppressed push outcomes."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.98.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check protected Web Push routes, installation revisions, account removal and foreground registration."
 				}
 			],

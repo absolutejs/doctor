@@ -99,3 +99,10 @@ Review Dispatch 0.13 and PWA 0.20 together. Run `doctor --package @absolutejs/pw
 Before enabling writes, stop old writers and run the push-postgres 0.6 history migration. Preserve fingerprint history and quarantine unbound subscriptions. Require reviewed removal, local unsubscribe and verified fresh registration. Confirm that the server selects the route, authorizes the current principal and compares installation revisions during both updates and deletes.
 
 Test a stale device and a lost response. Require protected capture and matching 201 acceptance evidence. Verify the device acknowledgement separately. Reject redirects, ambiguous replies and unapproved origins. Only retire on captured 404 or 410 for the same revision. Disable while offline and test account switching before and after confirmed removal. Clicks must target host-configured routes that independently approve the current user, registration revision, receipt and action.
+
+Dispatch 0.14 requires protection.preferences.verify on live routes. Verify every
+destination at enqueue and before network activity, including copies, fallback
+providers and fanout. Confirm recordStop commits before acknowledgment and START
+requires reviewed clearance. Inspect suppressed totals separately from failures.
+Doctor can inspect visible wiring. Verify host evidence and transaction isolation
+in integration tests.

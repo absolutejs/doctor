@@ -192,7 +192,11 @@ export function wiring(
     argumentValues = new Set<string>();
   for (const entry of selected) {
     const pkg = entry.info.name;
-    if (!entry.manifest || entry.providerPath || !reviewApis(pkg).length)
+    if (
+      !entry.manifest ||
+      (entry.providerPath && pkg !== "@absolutejs/compliance") ||
+      !reviewApis(pkg).length
+    )
       continue;
     reviewed.add(pkg);
     if (pkg === "@absolutejs/secrets")

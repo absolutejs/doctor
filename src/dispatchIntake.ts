@@ -7,6 +7,10 @@ import {
 } from "./source.js";
 const base = "@absolutejs/dispatch";
 const rules = new Map<string, [number, string[]]>();
+rules.set("@absolutejs/compliance", [
+  14,
+  ["createNotificationPreferences", "postgresNotificationStore"],
+]);
 rules.set(base, [
   11,
   [
@@ -90,7 +94,13 @@ export function inspectIntake(
     finish,
     limit,
   } = factoryReview(call, loc, pkg, production, "dispatch-intake");
-  if (api === "createPostgresPushAcknowledgements") {
+  if (api === "createNotificationPreferences") {
+    object("store");
+    callback("resolve");
+    callback("verifyEvidence");
+  } else if (api === "postgresNotificationStore") {
+    callback("transaction");
+  } else if (api === "createPostgresPushAcknowledgements") {
     object("runner");
     object("protection");
     callback("verifyDevice");
@@ -143,6 +153,13 @@ export function inspectIntake(
     object("codec");
     callback("authorize");
     callback("verifyReview");
+    if (
+      Number(version?.split(".")[1]) >= 14 &&
+      ["sinch", "twilio", "telnyx", "vonage"].includes(
+        String(get("scope.provider")),
+      )
+    )
+      callback("recordStop");
   } else if (api.startsWith("createVerified")) {
     text("account");
     object("capture");
