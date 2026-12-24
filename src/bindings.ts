@@ -556,6 +556,19 @@ export function inspectSelf(
     else if (v !== absent && (typeof v !== "string" || !v.trim()))
       invalid.push(key + " needs a nonblank string");
   }
+  if (owner === "@absolutejs/blob") {
+    if (rule.choices.has("access")) {
+      if (value("access") === absent) invalid.push("Specify raw Blob access");
+      if (production && value("access") === "fixture")
+        invalid.push("Fixture storage cannot run in production");
+    }
+    if (call.name === "managedBlobStore")
+      for (const key of ["identity", "authorize", "verify"]) {
+        const state = call.callback?.(key);
+        if (state === unknown) unresolved.push(key);
+        else if (state !== true) invalid.push("Supply the " + key + " callback");
+      }
+  }
   const ignored = new Set<string>();
   const warnings: string[] = [];
   if (!empty) {
