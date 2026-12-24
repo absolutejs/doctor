@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Diagnose legacy CDC wiring, missing transaction and schema checks, revision feeds and live HTTP consumer permissions."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.107.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed cluster wiring, tenant journals, protected batch consumers and synthetic bus settings."
 				}
 			],

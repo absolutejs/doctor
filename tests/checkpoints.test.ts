@@ -222,3 +222,32 @@ test("live journals require scoped access, durable checkpoints and bounded polli
     ),
   ).toBe("fail");
 });
+
+test("CDC rejects legacy row feeds and verifies revision, schema and wakeup requirements", () => {
+  const run = (api: string, args: string, adapter = "engine") =>
+    check(api, args, "@absolutejs/sync/" + adapter, "4.11.0");
+  for (const [api, sub] of [
+    ["postgresChangeSource", "postgres"],
+    ["mysqlBinlogChangeSource", "mysql"],
+    ["sqliteChangelogSchema", "sqlite"],
+    ["syncCdc", "engine"],
+  ] as const)
+    expect(run(api, "{}", sub)).toBe("fail");
+  expect(
+    run("createCdcHandler", "{resolve(){},recheck(){},intervalMs:30001}"),
+  ).toBe("fail");
+  expect(run("createCdcHandler", "{resolve(){},recheck(){}}")).toBe("skip");
+  expect(
+    run(
+      "createTransactionalCdc",
+      "{journal,schemaRevision:'v1',keys:{},verifySchema(){}}",
+    ),
+  ).toBe("skip");
+  expect(
+    run(
+      "createTableRevisionSource",
+      "{scope,read(){},tables:['t'],store,authorize(){},verifyReview(){}}",
+    ),
+  ).toBe("skip");
+  expect(run("createSyncEngine", "{revisions}")).toBe("fail");
+});

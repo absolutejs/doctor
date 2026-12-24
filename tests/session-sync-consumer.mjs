@@ -19,7 +19,7 @@ const packages = {
   "react-native": "0.86.3",
 };
 for (const [name, v] of Object.entries({
-  sync: "4.10.0",
+  sync: "4.11.0",
   "sync-bus-pg": "0.4.0",
   "sync-bus-redis": "0.3.0",
   "sync-expo": "0.1.0",
@@ -31,6 +31,26 @@ for (const [name, v] of Object.entries({
 }
 withConsumer("--sync", packages, ({ run, check, root }) => {
   for (const [from, api, args, detail] of [
+    ["sync/engine", "createCdcHandler", "{resolve(){}}", "recheck"],
+    [
+      "sync/engine",
+      "createTransactionalCdc",
+      "{journal,keys:{}}",
+      "verifySchema",
+    ],
+    [
+      "sync/postgres",
+      "createPostgresTableRevisionSource",
+      "{read(){},reconcileMs:false}",
+      "journalPollMs",
+    ],
+    [
+      "sync/mysql",
+      "createMysqlChangeJournal",
+      "db,{tenant:'t',stream:'s',codec:{seal(){}}}",
+      "codec.open",
+    ],
+    ["sync/sqlite", "sqliteChangelogSchema", "{}", "Legacy"],
     [
       "sync-bus-pg",
       "createPostgresClusterBus",

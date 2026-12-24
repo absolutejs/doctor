@@ -157,3 +157,11 @@ to a framework version to exercise the embedded command.
 Run the production check before bringing writers back online. Doctor detects missing session callbacks, incomplete transaction hooks, unsupported versions and invalid recheck intervals. A dynamic setting needs host review. Static inspection cannot verify a database lock or an operator decision.
 
 Stop old writers and review every prior receipt with independent evidence. Confirm that the server rechecks live permission on each operation and ends idle sessions on every replica. Exercise revocation during a write against the same database used by the transaction fence. Verify that a lost acknowledgement replays one authorized result, and that a revoked session receives none.
+
+## Database change capture in Sync 4.11
+
+Run `bunx @absolutejs/doctor@0.107.0 --sync --production` during cutover. Review legacy row helpers, fixture-only feeds, missing schema checks and unguarded HTTP routes. Doctor checks source wiring. Test the actual database locks and host authorization separately.
+
+* For exact replay, commit the protected journal entry with the business change and acknowledge only complete batches. Interrupt a consumer before acknowledgement and verify that reviewed recovery checks downstream evidence.
+* For external writes, inspect trigger definitions and key columns under a reviewed schema revision. Adopt consistent baselines offline per replica. Disconnect the listener, update a key and verify that bounded polling refreshes the authorized view. Confirm schema drift blocks progress until reviewed resync.
+* Verify SSE emits empty wakeups only and closes on revoked access. Bind claim and acknowledgement to the same authenticated consumer. Reject partial acknowledgements and cross-tenant attempts.

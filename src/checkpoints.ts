@@ -9,12 +9,17 @@ import {
 const sync = "@absolutejs/sync";
 const poll = "createPollingChangeSource";
 const rules = new Map<string, string[]>([
+  [sync, ["syncCdc"]],
   [sync + "/platform", ["createPlatformSyncRuntime"]],
   [sync + "-bus-pg", ["createPostgresClusterBus"]],
   [sync + "-bus-redis", ["createRedisClusterBus"]],
   [
     sync + "/engine",
     [
+      "createTransactionalCdc",
+      "createCdcHandler",
+      "syncCdc",
+      "createTableRevisionSource",
       "createJournalConsumer",
       "defineDocument",
       "defineReactiveQuery",
@@ -66,6 +71,10 @@ const rules = new Map<string, string[]>([
   [
     sync + "/postgres",
     [
+      "postgresChangeSource",
+      "postgresNotifyTrigger",
+      "parseNotification",
+      "createPostgresTableRevisionSource",
       "createPostgresChangeJournal",
       "createPostgresDocumentStore",
       "createPostgresSessionFence",
@@ -74,8 +83,26 @@ const rules = new Map<string, string[]>([
     ],
   ],
   [sync + "/scheduled", ["scheduled"]],
-  [sync + "/mysql", [poll]],
-  [sync + "/sqlite", [poll]],
+  [
+    sync + "/mysql",
+    [
+      poll,
+      "mysqlBinlogChangeSource",
+      "normalizeBinlogEvent",
+      "mysqlChangelogSchema",
+      "createTableRevisionSource",
+      "createMysqlChangeJournal",
+    ],
+  ],
+  [
+    sync + "/sqlite",
+    [
+      poll,
+      "sqliteChangelogSchema",
+      "createTableRevisionSource",
+      "createSqliteChangeJournal",
+    ],
+  ],
   [
     "@absolutejs/rag",
     [
@@ -116,6 +143,80 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  const modern = version && Bun.semver.satisfies(version, ">=4.11.0");
+  if (
+    [
+      "postgresChangeSource",
+      "postgresNotifyTrigger",
+      "parseNotification",
+      "mysqlBinlogChangeSource",
+      "normalizeBinlogEvent",
+      "mysqlChangelogSchema",
+      "sqliteChangelogSchema",
+      "syncCdc",
+    ].includes(api)
+  ) {
+    if (api === "syncCdc" && !prod && get("synthetic") === true)
+      return finish();
+    const message =
+      "Use transactional CDC or reviewed table revisions and createCdcHandler. Legacy row delivery cannot establish complete commits";
+    if (modern || prod) errors.add(message);
+    else warnings.add(message);
+    return finish();
+  }
+  if (
+    api === "createTransactionalCdc" ||
+    api === "createCdcHandler" ||
+    api === "createTableRevisionSource" ||
+    api === "createPostgresTableRevisionSource"
+  ) {
+    if (!modern && version)
+      errors.add("Upgrade to Sync 4.11 with a verified baseline");
+    if (api === "createTransactionalCdc") {
+      required("journal");
+      text("schemaRevision");
+      callback("verifySchema");
+      object("keys");
+      pending.add(
+        "verify exact before and after images and one append in the source transaction",
+      );
+    } else if (api === "createCdcHandler") {
+      callback("resolve");
+      callback("recheck");
+      limit("intervalMs", 100);
+      const n = get("intervalMs");
+      if (typeof n === "number" && n > 30000)
+        errors.add("Keep intervalMs at or below 30000");
+      pending.add(
+        "verify whole-stream access, CSRF checks and exact consumer binding",
+      );
+    } else {
+      if (get("reconcileMs") !== absent)
+        errors.add("Use bounded journalPollMs on the managed engine");
+      for (const k of ["read", "authorize", "verifyReview"]) callback(k);
+      required("store");
+      required("tables");
+      if (get("store.durable") === false)
+        errors.add("Require durable revision checkpoints");
+      if (object("scope"))
+        for (const k of [
+          "account",
+          "source",
+          "configuration",
+          "target",
+          "tenant",
+        ])
+          text("scope." + k);
+      pending.add(
+        "verify schema checks, complete revision snapshots and offline adoption per replica",
+      );
+    }
+    return finish();
+  }
+  if (api === "createSyncEngine" && get("revisions") !== absent) {
+    if (!modern && version) errors.add("Upgrade for managed table revisions");
+    required("journal");
+  }
   if (connects || api === "createPlatformSyncRuntime") {
     if (
       !version ||
@@ -186,12 +287,21 @@ export function inspectCheckpoint(
     }
   }
   if (
+    api === "createMysqlChangeJournal" ||
+    api === "createSqliteChangeJournal" ||
     api === "createPostgresChangeJournal" ||
     api === "createJournalConsumer"
   ) {
     if (version && !Bun.semver.satisfies(version, ">=4.10.0"))
       errors.add("Upgrade to Sync 4.10 and verify a fresh journal baseline");
-    const pg = api === "createPostgresChangeJournal";
+    if (
+      (api === "createMysqlChangeJournal" ||
+        api === "createSqliteChangeJournal") &&
+      version &&
+      !modern
+    )
+      errors.add("Upgrade for transactional journals");
+    const pg = api !== "createJournalConsumer";
     if (pg) {
       callback("transaction");
       callback("query");
