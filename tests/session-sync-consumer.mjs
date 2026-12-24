@@ -2,6 +2,7 @@ import { withConsumer } from "./consumer.mjs";
 import assert from "node:assert/strict";
 import { join } from "node:path";
 const packages = {
+  postgres: "3.4.9",
   elysia: "2.0.0-rc.1",
   "@absolutejs/health": "0.7.0",
   "@absolutejs/queue": "0.16.2",
@@ -18,7 +19,9 @@ const packages = {
   "react-native": "0.86.3",
 };
 for (const [name, v] of Object.entries({
-  sync: "4.9.0",
+  sync: "4.10.0",
+  "sync-bus-pg": "0.4.0",
+  "sync-bus-redis": "0.3.0",
   "sync-expo": "0.1.0",
   "sync-capacitor": "0.10.0",
 })) {
@@ -28,6 +31,42 @@ for (const [name, v] of Object.entries({
 }
 withConsumer("--sync", packages, ({ run, check, root }) => {
   for (const [from, api, args, detail] of [
+    [
+      "sync-bus-pg",
+      "createPostgresClusterBus",
+      "{sql,syntheticCluster:true}",
+      "Synthetic",
+    ],
+    [
+      "sync-bus-redis",
+      "createRedisClusterBus",
+      "{publisher,subscriber,syntheticCluster:true}",
+      "Synthetic",
+    ],
+    [
+      "sync/platform",
+      "createPlatformSyncRuntime",
+      "{clusterBus:bus,engineOptions:{}}",
+      "journal",
+    ],
+    [
+      "sync/engine",
+      "createSyncEngine",
+      "{journal,sessionKey(){},authorizeSession(){}}",
+      "journalTenant",
+    ],
+    [
+      "sync/engine",
+      "createJournalConsumer",
+      "journal,{consumer:'c',account:'a',configuration:'v',store,authorize(){}}",
+      "verifyReview",
+    ],
+    [
+      "sync/postgres",
+      "createPostgresChangeJournal",
+      "db,{tenant:'t',stream:'s',codec:{seal(){}}}",
+      "codec.open",
+    ],
     [
       "sync/client",
       "createCollaborativeText",
@@ -109,6 +148,15 @@ withConsumer("--sync", packages, ({ run, check, root }) => {
       JSON.stringify(checks).slice(-1000),
     );
   }
+  const cluster = check(
+    "import {createSyncEngine} from '@absolutejs/sync/engine'; const e=createSyncEngine({});e.connectCluster(bus)",
+    ["--sync", "--production"],
+    1,
+  );
+  assert(
+    cluster.some((c) => c.status === "fail" && c.detail.includes("journal")),
+    JSON.stringify(cluster).slice(-800),
+  );
   run(root, [
     "-e",
     `import {openSyncSession,createMemorySyncLocalStore} from '@absolutejs/sync/client'

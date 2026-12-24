@@ -4,6 +4,12 @@ Run `absolute doctor --sync --production` or `absolute-doctor --sync --productio
 Use `--metadata-only` to skip source inspection. A bare engine with no cluster
 bus is valid for a single process. Doctor makes no assumptions about replica count.
 
+## Sync 4.10 cutover
+
+Stop old replicas, establish an independently verified baseline and start a fresh journal stream per tenant. Configure journal, journalTenant, sessionKey and authorizeSession before connecting. Check both direct engines and platform engineOptions. Postgres bus 0.4 and Redis bus 0.3 carry only empty wakeups and probes. Keep syntheticCluster off in production.
+
+Verify the journal and business change roll back together. Change a permission and append the affected session keys in that same transaction. Disconnect the bus, confirm polling catches the last commit and verify idle sessions close. Test retention loss, an interrupted consumer and reviewed adoption with a protected checkpoint. Confirm complete batches before acknowledgement. Doctor cannot prove database isolation, codec protection or live authorization from source.
+
 ## Reading the report
 
 - Sync 4.0.2 declares the bus passed to `engine.connectCluster(bus)` and the optional
@@ -19,7 +25,7 @@ bus is valid for a single process. Doctor makes no assumptions about replica cou
 - Sync Bus PG 0.2.7 requires a SQL client. Check the spill mode and positive
   listener probe intervals and timeouts. Neither transport assumes that the
   client was created from a particular environment variable.
-- Pass exported adapters directly, as in
+- In synthetic fixtures, pass exported adapters directly, as in
   `engine.registerCrdt("notes", { body: rgaText })`. The same applies to
   `yjsText`, `loroText` and `automergeText`. The report identifies the slot
   and position without including application table names, field names or values.

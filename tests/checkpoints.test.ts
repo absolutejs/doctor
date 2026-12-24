@@ -189,3 +189,36 @@ test("managed documents require locked storage, authorization, and protected edi
     check("createSyncEngine", "{syntheticCollaboration:true}", engine, "4.9.0"),
   ).toBe("fail");
 });
+
+test("live journals require scoped access, durable checkpoints and bounded polling", () => {
+  const engine = "@absolutejs/sync/engine";
+  const run = (args: string) =>
+    check("createSyncEngine", args, engine, "4.10.0");
+  for (const args of [
+    "{syntheticCluster:true}",
+    "{journal}",
+    "{journal,sessionKey(){},authorizeSession(){},journalTenant(){},journalPollMs:30001}",
+  ])
+    expect(run(args)).toBe("fail");
+  expect(
+    run(
+      "{journal,sessionKey(){},authorizeSession(){},journalTenant(){},durableMutations}",
+    ),
+  ).toBe("skip");
+  expect(
+    check(
+      "createJournalConsumer",
+      "journal,{consumer:'c',account:'a',configuration:'v',store:{durable:false},authorize(){},verifyReview(){}}",
+      engine,
+      "4.10.0",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "createPostgresChangeJournal",
+      "db,{tenant:'t',stream:'s',codec:{seal(){}}}",
+      "@absolutejs/sync/postgres",
+      "4.10.0",
+    ),
+  ).toBe("fail");
+});

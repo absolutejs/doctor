@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed cluster wiring, tenant journals, protected batch consumers and synthetic bus settings."
+				}
+			],
+			"date": "2026-12-23",
+			"version": "0.106.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Sync 4.9 collaborative editors, transaction locks, protected sessions and reviewed adoption."
 				}
 			],

@@ -9,9 +9,13 @@ import {
 const sync = "@absolutejs/sync";
 const poll = "createPollingChangeSource";
 const rules = new Map<string, string[]>([
+  [sync + "/platform", ["createPlatformSyncRuntime"]],
+  [sync + "-bus-pg", ["createPostgresClusterBus"]],
+  [sync + "-bus-redis", ["createRedisClusterBus"]],
   [
     sync + "/engine",
     [
+      "createJournalConsumer",
       "defineDocument",
       "defineReactiveQuery",
       "createSyncEngine",
@@ -62,6 +66,7 @@ const rules = new Map<string, string[]>([
   [
     sync + "/postgres",
     [
+      "createPostgresChangeJournal",
       "createPostgresDocumentStore",
       "createPostgresSessionFence",
       "createPostgresMutationRunner",
@@ -91,7 +96,12 @@ export function inspectCheckpoint(
   production: boolean,
   version?: string,
 ) {
-  if (call.method || !rules.get(call.from)?.includes(call.name)) return;
+  const connects =
+    call.method === "connectCluster" &&
+    call.name === "createSyncEngine" &&
+    call.from === sync + "/engine";
+  if ((call.method && !connects) || !rules.get(call.from)?.includes(call.name))
+    return;
   const {
     api,
     prod,
@@ -106,6 +116,118 @@ export function inspectCheckpoint(
     object,
     limit,
   } = factoryReview(call, loc, pkg, production, "checkpoint");
+  if (connects || api === "createPlatformSyncRuntime") {
+    if (
+      !version ||
+      !Bun.semver.satisfies(version, ">=4.10.0") ||
+      (!connects && get("clusterBus") === absent)
+    )
+      return;
+    const value = (k: string) =>
+      connects ? call.receiverLiteral?.(k) : get("engineOptions." + k);
+    if (value("syntheticCluster") === true) {
+      if (prod) errors.add("Direct cluster rows are for offline fixtures only");
+    } else
+      for (const k of [
+        "journal",
+        "sessionKey",
+        "authorizeSession",
+        "journalTenant",
+      ]) {
+        const v = value(k);
+        if (v === absent || v === null || v === false)
+          errors.add("Live replicas require " + k);
+      }
+    pending.add(
+      "verify the journal shares a transaction with all writes and permission changes",
+    );
+    return finish();
+  }
+  if (api === "createPostgresClusterBus" || api === "createRedisClusterBus") {
+    if (get("syntheticCluster") === true && prod)
+      errors.add("Synthetic cluster transport is restricted to fixtures");
+    else if (
+      api === "createPostgresClusterBus" &&
+      get("spill") === "always" &&
+      version &&
+      Bun.semver.satisfies(version, ">=0.4.0")
+    )
+      warnings.add(
+        "Live clusters ignore spill settings and use journal wakeups",
+      );
+    else return;
+    return finish();
+  }
+  if (api === "createSyncEngine") {
+    if (prod && get("syntheticCluster") === true)
+      errors.add("Direct cluster rows are for offline fixtures only");
+    if (
+      get("journal") !== absent ||
+      get("journalTenant") !== absent ||
+      get("journalPollMs") !== absent
+    ) {
+      if (version && !Bun.semver.satisfies(version, ">=4.10.0"))
+        errors.add("Upgrade to Sync 4.10 before connecting live replicas");
+      if (object("journal")) {
+        for (const method of ["append", "bounds", "next"])
+          callback("journal." + method);
+        if (get("journal.durable") !== true)
+          errors.add("A durable journal is required");
+      }
+      for (const k of ["journalTenant", "sessionKey", "authorizeSession"])
+        callback(k);
+      limit("journalPollMs", 10);
+      const interval = get("journalPollMs");
+      if (typeof interval === "number" && interval > 30000)
+        errors.add("Keep journalPollMs at or below 30000");
+      pending.add(
+        "verify tenant isolation, transaction-bound grant invalidation and fresh scoped reads on every replica",
+      );
+    }
+  }
+  if (
+    api === "createPostgresChangeJournal" ||
+    api === "createJournalConsumer"
+  ) {
+    if (version && !Bun.semver.satisfies(version, ">=4.10.0"))
+      errors.add("Upgrade to Sync 4.10 and verify a fresh journal baseline");
+    const pg = api === "createPostgresChangeJournal";
+    if (pg) {
+      callback("transaction");
+      callback("query");
+    } else {
+      required("tenant");
+      required("stream");
+      if (get("durable") === false) errors.add("Require a durable journal");
+    }
+    for (const key of pg
+      ? ["tenant", "stream", "codec", "codec.seal", "codec.open"]
+      : [
+          "consumer",
+          "account",
+          "configuration",
+          "store",
+          "authorize",
+          "verifyReview",
+        ]) {
+      const v = call.argumentLiteral?.(1, key);
+      if (
+        v === absent ||
+        v === null ||
+        v === false ||
+        (typeof v === "string" && !v.trim())
+      )
+        errors.add("Provide " + key);
+    }
+    if (call.argumentLiteral?.(1, "store.durable") === false)
+      errors.add("Use protected durable checkpoints");
+    pending.add(
+      pg
+        ? "verify authenticated encryption and journal writes in the business transaction"
+        : "verify whole-stream authorization, reviewed baseline, complete batch acknowledgement and gap recovery",
+    );
+    return finish();
+  }
   if (
     api === "createSyncEngine" &&
     get("syntheticCollaboration") === true &&
