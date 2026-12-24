@@ -1,7 +1,7 @@
 import { controlReport, suitePackage } from "./control.js";
 import { exchangeReport, conformance } from "./exchange.js";
 import { agentReport } from "./agent.js";
-import { deploymentReport } from "./deploy.js";
+import { deploymentReport, protectionReport } from "./deploy.js";
 import { dispatchReport } from "./dispatch.js";
 import { voiceReport } from "./voice.js";
 import { aiReport } from "./aiEvidence.js";
@@ -85,6 +85,8 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const protection =
+    pkg === "@absolutejs/recovery" && kind === "recovery-readiness";
   const deployment =
     pkg === "@absolutejs/deploy" && kind === "deployment-readiness";
   const dispatch =
@@ -109,10 +111,10 @@ export function evidence(
     fleet = false,
     recovery = false;
   let extra:
-    | "stripe-wallet-reconciliation"
-    | "wallet-funding-policy"
-    | undefined;
+    "stripe-wallet-reconciliation" | "wallet-funding-policy" | undefined;
   const description = (): [string, string] => {
+    if (protection)
+      return ["recovery-readiness", "Backup and restore verification"];
     if (deployment) return ["deployment-readiness", "Deployment readiness"];
     if (dispatch)
       return ["dispatch-readiness", "Dispatch readiness and push delivery"];
@@ -162,7 +164,8 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!deployment &&
+    (!protection &&
+      !deployment &&
       !dispatch &&
       !voice &&
       !control &&
@@ -278,6 +281,13 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (protection)
+    return protectionReport(data)
+      ? check("ok", "Reported backup and isolated restore drill are current.")
+      : check(
+          "fail",
+          "Check current backup, drill, scope and enrollment evidence.",
+        );
   if (renewal) {
     const { stalled, incomplete, reviews, windows, expired, overdue } = data;
     const valid = (v: unknown): v is number =>

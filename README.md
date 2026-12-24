@@ -693,3 +693,7 @@ valid if separate read access confirms it. Reviewed erasure is historical
 and reports a warning. Never resubmit to recreate missing evidence.
 
 For Deploy 0.39 use --deploy --production --evidence with a fresh private deployment-readiness report. Declared migrations need verified backup, restore, reconciliation, revision and both canary results. A report is diagnostic only. Deploy rechecks protected authority at activation.
+
+## Recovery evidence
+
+Run the installed CLI with --recovery --evidence report.json on a report from createRecoveryAuthority(...).inspect(target) or projectRecovery(...).inspect(target) within one minute. Missing, expired or invalid evidence fails. With --deploy --evidence readiness.json, unhealthy enrolled recovery warns for an explicit no-migration deployment and blocks a migration. Reports are host diagnostics. Always recheck signed receipts through the live authority for release decisions.

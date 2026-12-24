@@ -50,6 +50,15 @@ export function deploymentReport(
         "Require current restore, reconciliation, revision fence and read/write canary evidence.",
       );
   }
+  if (
+    "protection" in data &&
+    !protectionReport(data.protection) &&
+    !issues.length
+  )
+    return {
+      status: data.migration === "not-required" ? "warn" : "fail",
+      detail: "Backup or restore evidence is missing, invalid or overdue.",
+    };
   if (issues.length) return { status: "fail", detail: issues.join(" ") };
   return {
     status: "ok",
@@ -338,4 +347,28 @@ export function deploymentHost(
           : []),
       ].join(". ") || "Static deployment options checked. No target contacted.",
   };
+}
+
+export function protectionReport(input: unknown) {
+  if (!input || typeof input !== "object") return false;
+  const { healthy, scope, backupAt, drillAt, expiresAt, observedAt } =
+    input as Record<string, unknown>;
+  const now = Date.now();
+  return (
+    healthy === true &&
+    typeof scope === "string" &&
+    /^[a-f0-9]{64}$/.test(scope) &&
+    typeof backupAt === "number" &&
+    typeof drillAt === "number" &&
+    typeof expiresAt === "number" &&
+    typeof observedAt === "number" &&
+    [backupAt, drillAt, expiresAt, observedAt].every(
+      (n) => Number.isSafeInteger(n) && n > 0,
+    ) &&
+    Math.max(backupAt, drillAt) <= observedAt &&
+    observedAt <= now &&
+    now - observedAt <= 60000 &&
+    expiresAt > now &&
+    expiresAt === Math.min(backupAt + 93600000, drillAt + 691200000)
+  );
 }

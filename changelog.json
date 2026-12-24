@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check recovery readiness and diagnose overdue backups and restore drills."
+				}
+			],
+			"date": "2026-12-24",
+			"version": "0.109.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check migration authority wiring and reject incomplete or expired migration evidence."
 				}
 			],
