@@ -691,3 +691,5 @@ without sending request content to Doctor. Expiration and revocation block
 new dispatch. Unresolved attempts need review. A verified completion remains
 valid if separate read access confirms it. Reviewed erasure is historical
 and reports a warning. Never resubmit to recreate missing evidence.
+
+For Deploy 0.39 use --deploy --production --evidence with a fresh private deployment-readiness report. Declared migrations need verified backup, restore, reconciliation, revision and both canary results. A report is diagnostic only. Deploy rechecks protected authority at activation.

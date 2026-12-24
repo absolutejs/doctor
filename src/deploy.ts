@@ -29,6 +29,27 @@ export function deploymentReport(
     );
   else if (data.migration !== "ready" && data.migration !== "not-required")
     return;
+  if (data.migration === "ready") {
+    const proof = data.migrationSafety as Record<string, unknown> | undefined;
+    if (
+      !proof ||
+      typeof proof.attempt !== "string" ||
+      !proof.attempt.trim() ||
+      !["backup", "restored", "reconciled", "read", "write", "revision"].every(
+        (key) => proof[key] === true,
+      ) ||
+      typeof proof.checkedAt !== "number" ||
+      !Number.isSafeInteger(proof.checkedAt) ||
+      proof.checkedAt <= 0 ||
+      proof.checkedAt > Date.now() ||
+      typeof proof.expiresAt !== "number" ||
+      !Number.isSafeInteger(proof.expiresAt) ||
+      proof.expiresAt <= Date.now()
+    )
+      issues.push(
+        "Require current restore, reconciliation, revision fence and read/write canary evidence.",
+      );
+  }
   if (issues.length) return { status: "fail", detail: issues.join(" ") };
   return {
     status: "ok",
@@ -121,6 +142,13 @@ export function deploymentHost(
         for (const key of ["steps", "source", "resumeReleaseId"])
           if (get(key) !== absent && get(key) !== unknown)
             errors.push("Remove " + key + " from verified mode");
+        if (get("migrationAuthority") !== absent) {
+          for (const method of ["current", "verify", "holdAndVerifyRecovery"])
+            client("migrationAuthority." + method);
+        } else
+          pending.add(
+            "explicit no-migration declaration or a live migration authority",
+          );
         pending.add(
           "both receipts, target runtime, diagnostics, migrations and live release ID at activation",
         );

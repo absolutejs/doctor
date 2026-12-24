@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check migration authority wiring and reject incomplete or expired migration evidence."
+				}
+			],
+			"date": "2026-12-24",
+			"version": "0.108.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Diagnose legacy CDC wiring, missing transaction and schema checks, revision feeds and live HTTP consumer permissions."
 				}
 			],

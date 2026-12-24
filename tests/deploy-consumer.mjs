@@ -6,7 +6,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--deploy",
   {
-    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.37.0",
+    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.39.0",
     "@absolutejs/attest": "0.3.0",
     "@absolutejs/compliance": "0.13.0",
   },
@@ -148,7 +148,26 @@ withConsumer(
       );
       assert(c?.detail.includes(detail), JSON.stringify(c));
     }
-    evidence({}, 0, "signed build");
+    evidence({}, 1, "migrations");
+    evidence({ migration: "ready" }, 1, "canary");
+    evidence(
+      {
+        migration: "ready",
+        migrationSafety: {
+          backup: true,
+          restored: true,
+          reconciled: true,
+          read: true,
+          write: true,
+          revision: true,
+          checkedAt: Date.now(),
+          expiresAt: Date.now() + 60000,
+          attempt: "fixture",
+        },
+      },
+      0,
+      "signed build",
+    );
     for (const [key, msg] of Object.entries({
       signature: "signature",
       artifact: "artifact",
