@@ -3,23 +3,23 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  assemblyai: "0.1.8",
-  azure: "0.1.8",
-  cartesia: "0.1.8",
-  deepgram: "0.1.8",
-  elevenlabs: "0.1.8",
-  gemini: "0.1.8",
-  gladia: "0.1.8",
-  "google-speech": "0.1.8",
-  lmnt: "0.1.8",
-  neets: "0.1.8",
-  openai: "0.2.8",
-  "openai-whisper": "0.2.8",
-  playht: "0.1.8",
-  rime: "0.1.8",
-  smallest: "0.1.8",
-  soniox: "0.1.8",
-  speechmatics: "0.1.8",
+  assemblyai: "0.2.0",
+  azure: "0.2.0",
+  cartesia: "0.2.0",
+  deepgram: "0.2.0",
+  elevenlabs: "0.2.0",
+  gemini: "0.2.0",
+  gladia: "0.2.0",
+  "google-speech": "0.2.0",
+  lmnt: "0.2.0",
+  neets: "0.2.0",
+  openai: "0.3.0",
+  "openai-whisper": "0.3.0",
+  playht: "0.2.0",
+  rime: "0.2.0",
+  smallest: "0.2.0",
+  soniox: "0.2.0",
+  speechmatics: "0.2.0",
 };
 const spec = (name, v) =>
   process.env.VOICE_PACKS
@@ -35,7 +35,7 @@ withConsumer(
   "--voice",
   {
     ...adapters,
-    "@absolutejs/voice": spec("voice", "0.8.0"),
+    "@absolutejs/voice": spec("voice", "0.9.0"),
     elysia: "2.0.0-rc.1",
     "@absolutejs/ai": "0.13.0",
     "@absolutejs/sync": "4.0.0",
@@ -113,6 +113,16 @@ withConsumer(
         );
       }
     }
+    const restricted = scan(
+      "gladia({apiKey:'test'});neets({apiKey:'test',voiceId:'v',baseUrl:'https://fixture.invalid'})",
+      true,
+      ["--voice", "--production"],
+    );
+    for (const api of ["neets", "gladia"])
+      assert(
+        restricted.some((c) => c.source.api === api && c.status === "fail"),
+        JSON.stringify(restricted),
+      );
     const valid = scan(`
  azureSTT({token:'PRIVATE_MARKER',baseUrl:'wss://example.invalid'});
  azureTTS({token:'PRIVATE_MARKER',voice:'v',region:'eastus'});

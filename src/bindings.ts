@@ -734,6 +734,34 @@ export function inspectSelf(
     )
   )
     invalid.push("Use distinct clients for " + rule.clients.join(" and "));
+
+  if (
+    production &&
+    !call.outsideProduction &&
+    pkg === "@absolutejs/voice" &&
+    owner.startsWith("@absolutejs/voice-")
+  ) {
+    if (["lmnt", "gladia", "openaiWhisper"].includes(call.name))
+      invalid.push("Fixture-only Voice provider route");
+    for (const k of [
+      "fetch",
+      "webSocket",
+      "baseUrl",
+      "path",
+      "authority",
+      "endpointPath",
+      "sessionPath",
+      "getAccessToken",
+      "flushOnClose",
+    ]) {
+      if (value(k) !== absent && value(k) !== unknown)
+        invalid.push("Remove live override " + k);
+      else if (value(k) === unknown) unresolved.push(k);
+    }
+    if (call.name === "googleSpeechStream" && value("transport") !== absent)
+      invalid.push("Use the built-in gRPC transport");
+    unresolved.push("verify managedVoiceProviders.bind and Voice 0.9");
+  }
   if (
     pkg === "@absolutejs/voice" &&
     owner === "@absolutejs/voice-openai-whisper"

@@ -166,6 +166,14 @@ const packs = new Map<string, [number, string[]]>([
   ],
 ]);
 export function alertApis(pkg: string): [string, string[]][] {
+  if (pkg === "@absolutejs/voice")
+    return [
+      [pkg, packs.get(pkg)![1]],
+      [
+        pkg + "/spend",
+        ["managedVoiceProviders", "installVoiceProviderFixtures"],
+      ],
+    ];
   if (pkg === "@absolutejs/artifacts")
     return [
       [pkg, packs.get(pkg)![1]],
@@ -299,6 +307,24 @@ export function inspectAlerts(
     } else if (api !== "createVoiceSession") {
       if (prod || get("browser") !== absent) object("browser");
       pending.add("single-use cookie grants and independent permission checks");
+    }
+    return finish();
+  }
+
+  if (call.from === "@absolutejs/voice/spend") {
+    if (api === "installVoiceProviderFixtures") {
+      if (prod) errors.add("Provider fixtures are test-only");
+    } else {
+      if (version && Bun.semver.satisfies(version, "<0.9.0"))
+        errors.add("Require Voice 0.9");
+      if (object("ledger")) {
+        callback("ledger.transaction");
+        callback("ledger.budget");
+      }
+      for (const k of ["authorize", "live", "statement", "review"]) callback(k);
+      pending.add(
+        "independent statement, exact provider binding and all-in enforcement",
+      );
     }
     return finish();
   }

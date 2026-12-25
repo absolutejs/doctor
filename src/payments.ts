@@ -1100,6 +1100,8 @@ export function inspectPayments(
     call.name === "createManagedRAGMediaExtractor"
   ) {
     const live = call.name === "openaiWhisper";
+    if (live && prod && version && Bun.semver.satisfies(version, ">=0.3.0"))
+      errors.add("Voice Whisper is restricted to offline fixtures");
     if (version && Bun.semver.satisfies(version, live ? "<0.2.0" : "<0.36.0"))
       errors.add("Upgrade for managed transcription");
     storeMethods("gateway", ["transcribe"]);
