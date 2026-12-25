@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.12.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.13.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -11,6 +11,14 @@ withConsumer(
     for (const [name, from] of [
       ["managedVoiceRouting", "/spend"],
       ["managedVoiceMemory", ""],
+      ["managedVoiceWorkflows", ""],
+      ["managedVoiceWorkflowConsole", ""],
+      ["managedVoiceWorkflowWebhook", ""],
+      ["voiceWorkflowVendor", ""],
+      ["createVoiceOpsTaskWorker", ""],
+      ["createVoiceLinearIssueSink", ""],
+      ["recordVoiceRuntimeOps", ""],
+      ["installVoiceWorkflowFixtures", ""],
       ["managedVoiceDiagnostics", ""],
       ["managedVoiceDiagnosticRoutes", ""],
       ["createVoiceDiagnosticsRoutes", ""],

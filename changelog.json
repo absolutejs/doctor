@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voice 0.13 workflow protection and integration evidence."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.127.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.12 diagnostics, retention and deletion evidence."
 				}
 			],

@@ -1,3 +1,41 @@
+const legacyWorkflows = [
+  "deliverVoiceIntegrationEvent",
+  "createVoiceIntegrationSinkWorker",
+  "createVoiceIntegrationSinkWorkerLoop",
+  "createVoiceOpsTaskProcessorWorker",
+  "createVoiceOpsTaskProcessorWorkerLoop",
+  "createVoiceOpsTaskWorker",
+  "createVoiceWebhookDeliveryWorker",
+  "createVoiceWebhookDeliveryWorkerLoop",
+  "createVoiceOpsRuntime",
+  "createVoiceCRMActivitySink",
+  "createVoiceHelpdeskTicketSink",
+  "createVoiceHubSpotTaskSink",
+  "createVoiceHubSpotTaskSyncSinks",
+  "createVoiceHubSpotTaskUpdateSink",
+  "createVoiceIntegrationHTTPSink",
+  "createVoiceLinearIssueSink",
+  "createVoiceLinearIssueSyncSinks",
+  "createVoiceLinearIssueUpdateSink",
+  "createVoiceZendeskTicketSink",
+  "createVoiceZendeskTicketSyncSinks",
+  "createVoiceZendeskTicketUpdateSink",
+  "deliverVoiceIntegrationEventToSinks",
+  "recordVoiceRuntimeOps",
+  "buildVoicePostCallAnalysisReport",
+  "createVoiceOpsWebhookReceiverRoutes",
+  "createVoiceOpsWebhookSink",
+  "createVoiceOpsRecoveryRoutes",
+  "createVoiceOpsConsoleRoutes",
+  "createVoiceOpsStatusRoutes",
+  "buildVoiceOperationsRecord",
+  "createVoiceOperationsRecordRoutes",
+  "createVoiceLiveOpsController",
+  "createVoicePostCallSurvey",
+  "installVoiceWorkflowFixtures",
+  "syntheticWorkflowVendor",
+  "createVoiceMemoryLiveOpsControlStore",
+];
 const legacyDiagnostics = [
   "createVoiceLiveOpsRoutes",
   "createVoiceIncidentTimelineRoutes",
@@ -126,6 +164,11 @@ const packs = new Map<string, [number, string[]]>([
         ...fixtureRoutes,
         ...memoryFixtures,
         ...legacyDiagnostics,
+        ...legacyWorkflows,
+        "managedVoiceWorkflows",
+        "managedVoiceWorkflowConsole",
+        "managedVoiceWorkflowWebhook",
+        "voiceWorkflowVendor",
         "managedVoiceDiagnostics",
         "managedVoiceDiagnosticRoutes",
         "managedVoiceMemory",
@@ -415,6 +458,58 @@ export function inspectAlerts(
     return finish();
   }
 
+  if (pkg === "@absolutejs/voice" && legacyWorkflows.includes(api)) {
+    if (prod)
+      errors.add(
+        "Replace legacy post-call workers, consoles and integrations with managedVoiceWorkflows",
+      );
+    return finish();
+  }
+  if (
+    pkg === "@absolutejs/voice" &&
+    [
+      "managedVoiceWorkflows",
+      "managedVoiceWorkflowConsole",
+      "managedVoiceWorkflowWebhook",
+      "voiceWorkflowVendor",
+    ].includes(api)
+  ) {
+    if (version && Bun.semver.satisfies(version, "<0.13.0"))
+      errors.add("Require Voice 0.13");
+    if (prod && get("synthetic") === true)
+      errors.add("Remove workflow fixtures");
+    if (api === "voiceWorkflowVendor") {
+      text("account");
+      text("route");
+      object("destination");
+      callback("credential");
+      for (const k of ["fetch", "transport", "url", "retries"])
+        if (get(k) !== absent) errors.add("Remove custom " + k);
+      pending.add(
+        "verify immutable route, credential account and exact provider evidence",
+      );
+    } else {
+      object("ledger");
+      object("codec");
+      for (const k of [
+        "authorize",
+        "review",
+        "grant",
+        "submit",
+        "lookup",
+        "stopped",
+      ])
+        callback(k);
+      pending.add(
+        "verify exact session, transactional grants, protected migration, stopped-worker evidence and retention receipts",
+      );
+      if (api === "managedVoiceWorkflowConsole")
+        pending.add("verify HTTPS origin and operator permissions");
+      if (api === "managedVoiceWorkflowWebhook")
+        pending.add("verify scoped signature keys and raw body limits");
+    }
+    return finish();
+  }
   if (pkg === "@absolutejs/voice" && legacyDiagnostics.includes(api)) {
     if (prod)
       errors.add(
