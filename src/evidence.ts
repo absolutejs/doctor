@@ -85,6 +85,8 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const artifact =
+    pkg === "@absolutejs/artifacts" && kind === "artifact-readiness";
   const protection =
     pkg === "@absolutejs/recovery" && kind === "recovery-readiness";
   const deployment =
@@ -117,6 +119,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (artifact) return ["artifact-readiness", "Protected artifact catalog"];
     if (cutover) return ["recovery-cutover", "Recovery return to service"];
     if (workerFleet) return ["recovery-fleet", "Recovery worker rollout"];
     if (protection)
@@ -170,7 +173,8 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!protection &&
+    (!artifact &&
+      !protection &&
       !deployment &&
       !dispatch &&
       !voice &&
@@ -291,6 +295,24 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (artifact) {
+    if (
+      Object.keys(data).length !== 8 ||
+      typeof data.scope !== "string" ||
+      !/^[a-f0-9]{64}$/.test(data.scope) ||
+      data.protected !== true ||
+      data.pending !== 0 ||
+      data.cleanup !== 0
+    )
+      return check(
+        "fail",
+        "Verify protected workspace status and reconcile all outstanding operations and pin releases.",
+      );
+    return check(
+      "ok",
+      "Workspace reports protected state and no outstanding operations or releases.",
+    );
+  }
   if (cutover) {
     const {
       operation,

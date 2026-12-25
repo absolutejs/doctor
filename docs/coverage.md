@@ -50,7 +50,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | analytics | 0.1.3 | manifest | — | — |
 | angular-check | 0.1.3 | Bun, peers 2 | — | — |
 | arazzo | 0.1.7 | peers 1 | — | — |
-| artifacts | 0.7.2 | peers 5, services 1, slots 1, factories 2 | createArtifactService.store, createDrizzleArtifactStore(), createMemoryArtifactStore() | — |
+| artifacts | 0.8.0 | peers 5, slots 1, factories 2 | artifactToRAGUploads(), createArtifactGeneratorRegistry(), createArtifactRAGIndexCoordinator(), createArtifactService(), createArtifactTools(), createDrizzleArtifactStore(), createMemoryArtifactAssetStore(), createMemoryArtifactStore(), drizzleArtifactCatalog(), managedArtifacts(), postgresArtifactCatalog() | — |
 | attach | 0.1.0-beta.2 | manifest | — | — |
 | attest | 0.3.1 | peers 2 | — | v1 |
 | attribution | 0.3.5 | peers 1 | — | — |
@@ -66,7 +66,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | autoscaler | 0.4.0 | peers 1 | createAutoscaler(), createMemoryFleetStore(), createPolicy(), createSqliteFleetStore(), ratioSignal() | — |
 | beacon | 0.7.0-beta.60 | peers 1 | createBeacon(), initBeacon() | — |
 | billing | 0.27.0 | peers 2, env 2 | checkoutHandoffUrl(), checkoutSameOrigin(), computeInvoice(), createCreditAccountLedger(), createCreditReconciliation(), createHttpsInvoiceDestination(), createInvoiceLedger(), createPaidWorkPolicy(), createPlan(), createPostgresCheckoutHandoffs(), createPostgresCreditAccountStore(), createPostgresCreditWork(), createProviderBudget(), createUsageLedger(), inspectCreditReceipt(), installSyntheticSpendForTests(), paidTool(), reviewSpendRun(), withSpendRun(), withZeroCostSpend() | — |
-| blob | 0.10.0 | peers 5, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, managedBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
+| blob | 0.10.1 | peers 5, env 3, slots 1, factories 3 | awsS3BlobStore.store, localBlobStore.store, managedBlobStore.store, s3BlobStore.store, uploadThingBlobStore.store | — |
 | blog | 0.2.2 | peers 2 | — | — |
 | browser-session | 0.2.5 | peers 1 | — | — |
 | bvm | 0.1.7 | manifest | — | — |

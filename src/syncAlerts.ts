@@ -6,6 +6,20 @@ import {
   type SourceLocation,
 } from "./source.js";
 const packs = new Map<string, [number, string[]]>([
+  [
+    "@absolutejs/artifacts",
+    [
+      8,
+      [
+        "managedArtifacts",
+        "createArtifactService",
+        "createArtifactTools",
+        "createMemoryArtifactStore",
+        "createMemoryArtifactAssetStore",
+        "createArtifactGeneratorRegistry",
+      ],
+    ],
+  ],
   ["@absolutejs/sync-pack-counters", [3, ["createCountersPack"]]],
   [
     "@absolutejs/sync-pack-presence",
@@ -102,6 +116,15 @@ const packs = new Map<string, [number, string[]]>([
   ],
 ]);
 export function alertApis(pkg: string): [string, string[]][] {
+  if (pkg === "@absolutejs/artifacts")
+    return [
+      [pkg, packs.get(pkg)![1]],
+      [pkg + "/drizzle", ["createDrizzleArtifactStore"]],
+      [
+        pkg + "/rag",
+        ["artifactToRAGUploads", "createArtifactRAGIndexCoordinator"],
+      ],
+    ];
   const p = packs.get(pkg);
   return p ? [[pkg, p[1]]] : [];
 }
@@ -116,8 +139,9 @@ export function inspectAlerts(
   if (
     !p ||
     call.method ||
-    call.from !== pkg ||
-    !p[1].includes(call.name) ||
+    !alertApis(pkg).some(
+      ([from, names]) => call.from === from && names.includes(call.name),
+    ) ||
     (version?.startsWith("0.") && Number(version.split(".")[1]) < p[0])
   )
     return;
@@ -133,7 +157,31 @@ export function inspectAlerts(
     finish,
     required,
     limit,
-  } = factoryReview(call, loc, pkg, production, "sync-alerts");
+  } = factoryReview(
+    call,
+    loc,
+    pkg,
+    production,
+    pkg === "@absolutejs/artifacts" ? "artifacts" : "sync-alerts",
+  );
+  if (api === "managedArtifacts") {
+    object("store");
+    object("registry");
+    object("blob");
+    for (const k of [
+      "identity",
+      "authorize",
+      "share",
+      "asset",
+      "grant",
+      "review",
+    ])
+      callback(k);
+    if (get("adapter") !== absent && object("adapter"))
+      for (const k of ["submit", "lookup", "verify"]) callback("adapter." + k);
+    callback("billing", true);
+    return finish();
+  }
   if (api === "createCountersPack") {
     if (get("synthetic") === true) {
       if (prod) errors.add("Synthetic counters are offline fixtures only");
