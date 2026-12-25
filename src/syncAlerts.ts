@@ -1,3 +1,72 @@
+const legacyDiagnostics = [
+  "createVoiceLiveOpsRoutes",
+  "createVoiceIncidentTimelineRoutes",
+  "createVoiceSessionListRoutes",
+  "createVoiceSessionsHTMLHandler",
+  "createVoiceSessionsJSONHandler",
+  "createVoiceCostDashboardHTMXRoute",
+  "createVoiceHTMXDashboardRoutes",
+  "createVoiceHTMXDashboardRoutesFromStores",
+  "createVoiceLiveCallViewerHTMXRoute",
+  "createVoiceReplayTimelineHTMXRoute",
+  "createVoiceIncidentBundleRoutes",
+  "createVoicePostCallAnalysisRoutes",
+  "createVoiceAuditTrailRoutes",
+  "createVoiceAuditHTTPSink",
+  "createVoiceAuditS3Sink",
+  "createVoiceAuditSinkDeliveryWorker",
+  "createVoiceAuditSinkDeliveryWorkerLoop",
+  "createVoiceAuditSinkStore",
+  "deliverVoiceAuditEventsToSinks",
+  "createVoiceAuditDeliveryHTMLHandler",
+  "createVoiceAuditDeliveryJSONHandler",
+  "createVoiceAuditDeliveryRoutes",
+  "createVoiceDiagnosticsRoutes",
+  "createVoiceDeliverySinkPair",
+  "createVoiceDeliverySinkRoutes",
+  "createVoiceFileDeliverySink",
+  "createVoicePostgresDeliverySink",
+  "createVoiceS3DeliverySink",
+  "createVoiceSQLiteDeliverySink",
+  "createVoiceWebhookDeliverySink",
+  "createVoiceOpsActionAuditRoutes",
+  "createVoiceSessionSnapshotRoutes",
+  "createVoiceCallDebuggerRoutes",
+  "createVoiceProviderDecisionTraceRoutes",
+  "createVoiceDeliveryRuntime",
+  "createVoiceDeliveryRuntimeRoutes",
+  "createVoiceDataControlRoutes",
+  "createVoiceSessionReplayHTMLHandler",
+  "createVoiceSessionReplayJSONHandler",
+  "createVoiceSessionReplayRoutes",
+  "createVoiceOTELHTTPExporter",
+  "createVoiceSessionObservabilityRoutes",
+  "createVoiceObservabilityExportRoutes",
+  "createVoiceObservabilityExportReplayRoutes",
+  "deliverVoiceObservabilityExport",
+  "createVoiceTraceHTTPSink",
+  "createVoiceTraceS3Sink",
+  "createVoiceTraceSinkStore",
+  "deliverVoiceTraceEventsToSinks",
+  "createVoiceTraceDeliveryHTMLHandler",
+  "createVoiceTraceDeliveryJSONHandler",
+  "createVoiceTraceDeliveryRoutes",
+  "createVoiceTraceTimelineRoutes",
+  "createVoiceTraceSinkDeliveryWorker",
+  "createVoiceTraceSinkDeliveryWorkerLoop",
+  "createVoiceDeliveryRuntimePresetConfig",
+  "applyVoiceDataRetentionPolicy",
+  "purgeVoiceRetentionStore",
+  "pruneVoiceTraceEvents",
+  "createVoiceZeroRetentionPolicy",
+  "createVoiceMemoryTraceEventStore",
+  "createVoiceFileTraceEventStore",
+  "createVoiceMemoryAuditEventStore",
+  "createVoiceFileAuditEventStore",
+  "createVoiceScopedTraceEventStore",
+  "createVoiceScopedAuditEventStore",
+  "createVoiceProofTraceStore",
+];
 const memoryFixtures = [
   "createVoiceMemoryAssistantMemoryStore",
   "createVoiceFileAssistantMemoryStore",
@@ -56,6 +125,9 @@ const packs = new Map<string, [number, string[]]>([
       [
         ...fixtureRoutes,
         ...memoryFixtures,
+        ...legacyDiagnostics,
+        "managedVoiceDiagnostics",
+        "managedVoiceDiagnosticRoutes",
         "managedVoiceMemory",
         "createVoiceAgent",
         "createVoiceAssistant",
@@ -343,6 +415,56 @@ export function inspectAlerts(
     return finish();
   }
 
+  if (pkg === "@absolutejs/voice" && legacyDiagnostics.includes(api)) {
+    if (prod)
+      errors.add(
+        "Migrate legacy diagnostics and retention to managedVoiceDiagnostics before production",
+      );
+    return finish();
+  }
+  if (
+    pkg === "@absolutejs/voice" &&
+    ["managedVoiceDiagnostics", "managedVoiceDiagnosticRoutes"].includes(api)
+  ) {
+    if (version && Bun.semver.satisfies(version, "<0.12.0"))
+      errors.add("Require Voice 0.12");
+    if (prod && get("synthetic") === true)
+      errors.add("Remove synthetic diagnostics");
+    object("ledger");
+    object("codec");
+    required("sinks");
+    if (get("strict") === unknown) pending.add("strict mode");
+    else if (typeof get("strict") !== "boolean")
+      errors.add("Choose strict retention explicitly");
+    for (const k of [
+      "authorize",
+      "review",
+      "inventory",
+      "send",
+      "acceptance",
+      "stopped",
+      "erase",
+      "deletion",
+    ])
+      callback(k);
+    if (get("strict") === true)
+      for (const k of [
+        "retain",
+        "recordings",
+        "metadata",
+        "transcripts",
+        "raw",
+        "payload",
+      ])
+        if (get(k) !== absent)
+          errors.add("Remove " + k + " from strict diagnostics");
+    pending.add(
+      "verify session permission locks, protected ledger, offline cutover, exact review and independent deletion receipts",
+    );
+    if (api === "managedVoiceDiagnosticRoutes")
+      pending.add("verify authenticated request scope");
+    return finish();
+  }
   if (pkg === "@absolutejs/voice" && memoryFixtures.includes(api)) {
     if (prod)
       errors.add(

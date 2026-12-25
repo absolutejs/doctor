@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voice 0.12 diagnostics, retention and deletion evidence."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.126.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.11 memory, consent and source verification."
 				}
 			],
