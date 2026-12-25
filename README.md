@@ -701,3 +701,7 @@ Run the installed CLI with --recovery --evidence report.json on a report from cr
 ### Recovery 0.3
 
 Use `--recovery --evidence report.json` on a fresh managedProject inspection. Doctor validates contract 2 timestamps for the latest daily restore, retention scan, weekly exercise and offline key review. Obtain reports directly from a trusted controller. Doctor does not authenticate arbitrary JSON or contact the vault. Migrate legacy archives and establish a new baseline before rollout.
+
+### Private Recovery fleet checks
+
+Pass the fresh JSON output of Recovery 0.4 operator_fleet.py inspect to Doctor with --recovery --evidence report.json. A recovery-fleet report must identify three distinct private workers with encrypted disks, isolated restore verification and recent independent challenge confirmation. Doctor validates the submitted report offline. Obtain it through your trusted operator channel. Keep the separate recovery-readiness evidence check for backup protection and migration admission.

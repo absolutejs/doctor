@@ -108,6 +108,7 @@ export function evidence(
     giftCards = false,
     fulfillment = false,
     delivery = false,
+    workerFleet = false,
     fleet = false,
     recovery = false;
   let extra:
@@ -115,6 +116,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (workerFleet) return ["recovery-fleet", "Recovery worker rollout"];
     if (protection)
       return ["recovery-readiness", "Backup and restore verification"];
     if (deployment) return ["deployment-readiness", "Deployment readiness"];
@@ -235,6 +237,7 @@ export function evidence(
     record(data) &&
     data.kind === "fulfillment-reconciliation" &&
     w.fulfillmentEvidence === data.kind;
+  workerFleet = protection && record(data) && data.kind === "recovery-fleet";
   fleet = worker && record(data) && data.kind === "worker-fleet";
   recovery =
     pkg === "@absolutejs/queue" &&
@@ -258,10 +261,11 @@ export function evidence(
       !fulfillment &&
       !extra &&
       !delivery &&
+      !workerFleet &&
       !fleet &&
       !recovery &&
       data.kind !== w.evidence) ||
-    data.contract !== (protection ? 2 : 1)
+    data.contract !== (protection && !workerFleet ? 2 : 1)
   )
     return invalid();
   const {
@@ -283,6 +287,36 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (workerFleet) {
+    const { workers, confirmedAt } = data;
+    if (
+      Object.keys(data).length !== 11 ||
+      !record(workers) ||
+      Object.keys(workers).sort().join(",") !== "backup,reconcile,restore" ||
+      new Set(Object.values(workers)).size !== 3 ||
+      !Object.values(workers).every(
+        (x) => typeof x === "string" && /^i-[a-f0-9]{17}$/.test(x),
+      ) ||
+      ![data.fleet, data.challenge].every(
+        (x) => typeof x === "string" && /^[a-f0-9]{64}$/.test(x),
+      ) ||
+      typeof confirmedAt !== "number" ||
+      !Number.isSafeInteger(confirmedAt) ||
+      confirmedAt > observedAt ||
+      Date.now() - confirmedAt > 1800000 ||
+      data.private !== true ||
+      data.encrypted !== true ||
+      data.isolatedRestore !== true
+    )
+      return check(
+        "fail",
+        "Verify private recovery workers, isolated restore and independent alarm confirmation.",
+      );
+    return check(
+      "ok",
+      "Fleet report records three private encrypted workers and a confirmed alarm. Check backup health separately.",
+    );
+  }
   if (protection)
     return protectionReport(data)
       ? check(

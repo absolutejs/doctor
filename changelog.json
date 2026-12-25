@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Recovery fleet activation evidence separately from daily backup and restore readiness."
+				}
+			],
+			"date": "2026-12-24",
+			"version": "0.112.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Validate full daily restore, weekly exercise, retention and offline key evidence for managed recovery."
 				}
 			],
