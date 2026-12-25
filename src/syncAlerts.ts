@@ -179,7 +179,23 @@ export function inspectAlerts(
       callback(k);
     if (get("adapter") !== absent && object("adapter"))
       for (const k of ["submit", "lookup", "verify"]) callback("adapter." + k);
-    callback("billing", true);
+    if (version?.startsWith("0.8.")) callback("billing", true);
+    else {
+      callback("maintenance");
+      if (object("authority")) {
+        object("authority.agency");
+        text("authority.agentId");
+        text("authority.executor");
+        required("authority.scopes");
+        if (get("authority.durable") !== true)
+          errors.add("Require durable Agency execution");
+      }
+      if (get("billing") !== absent && object("billing")) {
+        callback("billing.policy");
+        callback("billing.reconcile");
+        callback("billing.prepare", true);
+      }
+    }
     return finish();
   }
   if (api === "createCountersPack") {

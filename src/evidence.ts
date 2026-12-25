@@ -87,6 +87,7 @@ export function evidence(
   const kind = record(w) && w.evidence;
   const artifact =
     pkg === "@absolutejs/artifacts" && kind === "artifact-readiness";
+  const managedArtifacts = artifact && !entry.info.version.startsWith("0.8.");
   const protection =
     pkg === "@absolutejs/recovery" && kind === "recovery-readiness";
   const deployment =
@@ -273,7 +274,8 @@ export function evidence(
       !fleet &&
       !recovery &&
       data.kind !== w.evidence) ||
-    data.contract !== (protection && !cutover && !workerFleet ? 2 : 1)
+    data.contract !==
+      (managedArtifacts || (protection && !cutover && !workerFleet) ? 2 : 1)
   )
     return invalid();
   const {
@@ -297,7 +299,8 @@ export function evidence(
     );
   if (artifact) {
     if (
-      Object.keys(data).length !== 8 ||
+      Object.keys(data).length !== (managedArtifacts ? 9 : 8) ||
+      (managedArtifacts && data.agency !== true) ||
       typeof data.scope !== "string" ||
       !/^[a-f0-9]{64}$/.test(data.scope) ||
       data.protected !== true ||
