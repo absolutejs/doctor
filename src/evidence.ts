@@ -85,6 +85,8 @@ export function evidence(
   const meta = entry.metadata.absolutejs,
     w = record(meta) && meta.doctorWiring;
   const kind = record(w) && w.evidence;
+  const stock =
+    pkg === "@absolutejs/stock-images" && kind === "stock-readiness";
   const artifact =
     pkg === "@absolutejs/artifacts" && kind === "artifact-readiness";
   const managedArtifacts = artifact && !entry.info.version.startsWith("0.8.");
@@ -120,6 +122,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (stock) return ["stock-readiness", "Protected stock placements"];
     if (artifact) return ["artifact-readiness", "Protected artifact catalog"];
     if (cutover) return ["recovery-cutover", "Recovery return to service"];
     if (workerFleet) return ["recovery-fleet", "Recovery worker rollout"];
@@ -174,7 +177,8 @@ export function evidence(
   if (
     !record(w) ||
     w.contract !== 1 ||
-    (!artifact &&
+    (!stock &&
+      !artifact &&
       !protection &&
       !deployment &&
       !dispatch &&
@@ -297,6 +301,24 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (stock) {
+    if (
+      Object.keys(data).length !== 8 ||
+      typeof data.scope !== "string" ||
+      !/^[a-f0-9]{64}$/.test(data.scope) ||
+      data.protected !== true ||
+      data.pending !== 0 ||
+      data.quarantine !== 0
+    )
+      return check(
+        "fail",
+        "Verify protected stock storage and review pending or quarantined placements.",
+      );
+    return check(
+      "ok",
+      "Project reports protected storage and no unresolved placements.",
+    );
+  }
   if (artifact) {
     if (
       Object.keys(data).length !== (managedArtifacts ? 9 : 8) ||

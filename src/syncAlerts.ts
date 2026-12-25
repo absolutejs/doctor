@@ -7,6 +7,12 @@ import {
 } from "./source.js";
 const packs = new Map<string, [number, string[]]>([
   [
+    "@absolutejs/stock-images",
+    [3, ["managedStockImages", "createStockImages", "createProviderHttp"]],
+  ],
+  ["@absolutejs/stock-images-pexels", [2, ["createPexelsProvider"]]],
+  ["@absolutejs/stock-images-unsplash", [2, ["createUnsplashProvider"]]],
+  [
     "@absolutejs/artifacts",
     [
       8,
@@ -162,8 +168,56 @@ export function inspectAlerts(
     loc,
     pkg,
     production,
-    pkg === "@absolutejs/artifacts" ? "artifacts" : "sync-alerts",
+    pkg.startsWith("@absolutejs/stock-images")
+      ? "stock-images"
+      : pkg === "@absolutejs/artifacts"
+        ? "artifacts"
+        : "sync-alerts",
   );
+  if (pkg.startsWith("@absolutejs/stock-images")) {
+    if (api === "managedStockImages") {
+      text("route");
+      required("providers");
+      if (object("ledger")) {
+        if (get("ledger.protected") !== true)
+          errors.add("Require protected placement storage");
+        callback("ledger.transaction");
+      }
+      for (const k of [
+        "identity",
+        "authorize",
+        "approve",
+        "review",
+        "insert",
+        "lookup",
+      ])
+        callback(k);
+      if (get("media") !== absent && object("media")) {
+        if (get("media.singleAttempt") !== true)
+          errors.add("Disable media retries");
+        callback("media.transport");
+        callback("media.validate");
+        object("media.blob");
+      }
+    } else if (
+      api === "createStockImages" ||
+      api === "createProviderHttp" ||
+      get("synthetic") === true
+    ) {
+      if (prod)
+        errors.add(
+          "Use managed stock selection in production. Reserve raw calls for fixtures.",
+        );
+    } else {
+      if (get("singleAttempt") === unknown) pending.add("singleAttempt");
+      else if (get("singleAttempt") !== true)
+        errors.add("Disable provider retries");
+      if (get("synthetic") === unknown) pending.add("synthetic");
+      callback("transport");
+      if (api === "createUnsplashProvider") text("appName");
+    }
+    return finish();
+  }
   if (api === "managedArtifacts") {
     object("store");
     object("registry");

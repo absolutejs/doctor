@@ -4158,24 +4158,28 @@
   },
   {
     "name": "@absolutejs/stock-images",
-    "version": "0.1.3",
-    "integrity": "sha512-OzHSGQMIHRDFdFV9ovLfM1POGQwUodRrhdRd6OMKo3vZaycasKzOlBEYogNnhcIayn8HJ2bWDqVWA2LZ27GDIQ==",
+    "version": "0.3.0",
+    "integrity": "sha512-0FWXngbIS5nc0wsgyyZITHhzgyCsYZ9vg/qKIcN8nsD44X1KxPYdaUO0xZKbuDFYojQxdn2Dcx+MQNQDEjDPoQ==",
     "category": "content",
     "contract": 2,
     "bun": false,
-    "peers": 0,
+    "peers": 1,
     "env": 0,
     "conditional": 0,
     "services": 0,
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createProviderHttp()",
+      "createStockImages()",
+      "managedStockImages()"
+    ]
   },
   {
     "name": "@absolutejs/stock-images-pexels",
-    "version": "0.1.2",
-    "integrity": "sha512-bnSIwP3KaTKqLESS1GM+lzQamGzwudLM4dcIJqTGno0/lqBOCrhTTaGcGoWonKr2vQtXs4O2pFQDWkbTy6ZhMQ==",
+    "version": "0.2.0",
+    "integrity": "sha512-aJhIa3gcrmH9v1FRHHaxuvPti8CK/uie9dqSpKhemfGpF8iuj6amp71lRj1NslnCr0aF1b/Nr/26Ewg5ZtakRg==",
     "category": "content",
     "contract": 2,
     "bun": false,
@@ -4186,12 +4190,14 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createPexelsProvider()"
+    ]
   },
   {
     "name": "@absolutejs/stock-images-unsplash",
-    "version": "0.1.2",
-    "integrity": "sha512-/QuY3am1sSs1lGsAfoY3DPq1tobLV/BEU+XrXx+IQmg6GYwqu3+2fOT/OcKwIjdOiIA1c/1N7kIMD2Y/5pMtKg==",
+    "version": "0.2.0",
+    "integrity": "sha512-1nNZx0r5aujcNIWg5WqO6GaYnL3C/kcdF4ItEvqe2lFNL64NvpUpuDdqprwtTvfdwdfuLzQCenc9ecRdLddZJg==",
     "category": "content",
     "contract": 2,
     "bun": false,
@@ -4202,7 +4208,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createUnsplashProvider()"
+    ]
   },
   {
     "name": "@absolutejs/support",
