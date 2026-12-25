@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Diagnose unguarded Voice webhooks and media admission."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.120.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Diagnose missing Voice campaign operations, carrier statement lookups and webhook configuration."
 				}
 			],

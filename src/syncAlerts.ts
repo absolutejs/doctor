@@ -1,3 +1,15 @@
+const inbound = [
+  "managedVoiceInbound",
+  "createVoicePhoneAgent",
+  "createTwilioVoiceRoutes",
+  "createTelnyxVoiceRoutes",
+  "createPlivoVoiceRoutes",
+  "createVoiceTelephonyWebhookRoutes",
+  "createVoiceTelephonyWebhookHandler",
+  "createTelnyxMediaStreamBridge",
+  "createPlivoMediaStreamBridge",
+  "createTwilioMediaStreamBridge",
+];
 const campaigns = [
   "createVoiceCampaign",
   "createVoiceCampaignRoutes",
@@ -24,6 +36,7 @@ const packs = new Map<string, [number, string[]]>([
       3,
       [
         ...campaigns,
+        ...inbound,
         "managedVoiceRecordings",
         "createVoiceSession",
         "createVoiceFileRecordingStore",
@@ -31,7 +44,6 @@ const packs = new Map<string, [number, string[]]>([
         "createVoiceS3RecordingStore",
         "redactVoiceRecording",
         "deriveVoiceRecordingRedactionRanges",
-        "createTwilioMediaStreamBridge",
         "voice",
       ],
     ],
@@ -183,6 +195,7 @@ export function inspectAlerts(
       !(pkg === "@absolutejs/voice" && campaigns.includes(call.name)))
   )
     return;
+  const admission = pkg === "@absolutejs/voice" && inbound.includes(call.name);
   const campaign = pkg === "@absolutejs/voice" && campaigns.includes(call.name);
   const recording = pkg === "@absolutejs/voice" || pkg === "@absolutejs/media";
   if (
@@ -209,16 +222,83 @@ export function inspectAlerts(
     loc,
     pkg,
     production,
-    campaign
-      ? "campaigns"
-      : recording
-        ? "recordings"
-        : pkg.startsWith("@absolutejs/stock-images")
-          ? "stock-images"
-          : pkg === "@absolutejs/artifacts"
-            ? "artifacts"
-            : "sync-alerts",
+    admission && !call.name.endsWith("StreamBridge")
+      ? "inbound"
+      : campaign
+        ? "campaigns"
+        : recording
+          ? "recordings"
+          : pkg.startsWith("@absolutejs/stock-images")
+            ? "stock-images"
+            : pkg === "@absolutejs/artifacts"
+              ? "artifacts"
+              : "sync-alerts",
   );
+  if (admission) {
+    if (prod && version && Bun.semver.satisfies(version, "<0.6.0"))
+      errors.add("Upgrade to Voice 0.6 for verified inbound admission");
+    const bridge = api.endsWith("StreamBridge");
+    if (
+      prod &&
+      (get("synthetic") === true ||
+        (bridge && call.argumentLiteral?.(1, "synthetic") === true))
+    )
+      errors.add("Remove fixture mode from live Voice routes");
+    if (api === "managedVoiceInbound") {
+      for (const k of [
+        "tenant",
+        "account",
+        "provider",
+        "secret",
+        "webhookURL",
+        "answerURL",
+        "streamURL",
+      ])
+        text(k);
+      for (const k of [
+        "authorize",
+        "resolve",
+        "approve",
+        "apply",
+        "verifyResult",
+        "review",
+        "verifyUpgrade",
+        "verifySpend",
+        "live",
+        "open",
+        "terminate",
+        "settlement",
+      ])
+        callback(k);
+      if (object("ledger")) callback("ledger.transaction");
+      for (const k of ["webhookURL", "answerURL", "streamURL"]) {
+        const value = get(k);
+        if (
+          typeof value === "string" &&
+          !value.startsWith(k === "streamURL" ? "wss://" : "https://")
+        )
+          errors.add("Require secure " + k);
+      }
+      if (get("queue.protectedJobs.durable") === false)
+        errors.add("Use protected durable Queue jobs");
+      pending.add(
+        "Review legacy fences, protected ledger, single-use admission, spend limits and independent supervision",
+      );
+    } else if (bridge) {
+      pending.add(
+        "Verify guarded socket and session cancellation in the managed open callback",
+      );
+      if (
+        api !== "createTwilioMediaStreamBridge" ||
+        get("recording") === absent
+      )
+        return finish();
+    } else if (prod || get("synthetic") !== true) {
+      required("inbound");
+      pending.add("Confirm verified authority and carrier-specific admission");
+    }
+    if (!bridge) return finish();
+  }
   if (campaign) {
     if (version && Bun.semver.satisfies(version, "<0.5.0") && prod)
       errors.add("Upgrade to Voice 0.5 for managed campaigns");

@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.5.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.6.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -30,6 +30,29 @@ withConsumer(
           (c) => c.id.includes("/campaigns/" + name) && c.status === "fail",
         ),
         name,
+      );
+    }
+    for (const api of [
+      "managedVoiceInbound",
+      "createVoicePhoneAgent",
+      "createVoiceTelephonyWebhookRoutes",
+      "createVoiceTelephonyWebhookHandler",
+      "createTwilioVoiceRoutes",
+      "createTelnyxVoiceRoutes",
+      "createPlivoVoiceRoutes",
+    ]) {
+      const results = check(
+        "import {" +
+          api +
+          " as f} from '@absolutejs/voice';f({synthetic:true})",
+        ["--voice", "--production"],
+        1,
+      );
+      assert(
+        results.some(
+          (c) => c.id.includes("/inbound/" + api) && c.status === "fail",
+        ),
+        api,
       );
     }
     const campaign = check(
