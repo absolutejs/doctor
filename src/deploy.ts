@@ -351,8 +351,19 @@ export function deploymentHost(
 
 export function protectionReport(input: unknown) {
   if (!input || typeof input !== "object") return false;
-  const { healthy, scope, backupAt, drillAt, expiresAt, observedAt } =
-    input as Record<string, unknown>;
+  const {
+    contract,
+    exerciseAt,
+    offlineAt,
+    offlineDue,
+    retentionAt,
+    healthy,
+    scope,
+    backupAt,
+    drillAt,
+    expiresAt,
+    observedAt,
+  } = input as Record<string, unknown>;
   const now = Date.now();
   return (
     healthy === true &&
@@ -369,6 +380,26 @@ export function protectionReport(input: unknown) {
     observedAt <= now &&
     now - observedAt <= 60000 &&
     expiresAt > now &&
-    expiresAt === Math.min(backupAt + 93600000, drillAt + 691200000)
+    contract === 2 &&
+    typeof exerciseAt === "number" &&
+    typeof offlineAt === "number" &&
+    typeof offlineDue === "number" &&
+    typeof retentionAt === "number" &&
+    [exerciseAt, offlineAt, offlineDue, retentionAt].every(
+      (t) => Number.isSafeInteger(t) && t > 0,
+    ) &&
+    backupAt <= drillAt &&
+    Math.max(drillAt, exerciseAt) <= retentionAt &&
+    retentionAt <= observedAt &&
+    offlineAt <= observedAt &&
+    offlineDue > offlineAt &&
+    offlineDue - offlineAt <= 90 * 86400000 &&
+    expiresAt ===
+      Math.min(
+        backupAt + 93600000,
+        exerciseAt + 691200000,
+        offlineDue,
+        retentionAt + 60000,
+      )
   );
 }

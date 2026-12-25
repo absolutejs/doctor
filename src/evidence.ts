@@ -111,7 +111,9 @@ export function evidence(
     fleet = false,
     recovery = false;
   let extra:
-    "stripe-wallet-reconciliation" | "wallet-funding-policy" | undefined;
+    | "stripe-wallet-reconciliation"
+    | "wallet-funding-policy"
+    | undefined;
   const description = (): [string, string] => {
     if (protection)
       return ["recovery-readiness", "Backup and restore verification"];
@@ -259,7 +261,7 @@ export function evidence(
       !fleet &&
       !recovery &&
       data.kind !== w.evidence) ||
-    data.contract !== 1
+    data.contract !== (protection ? 2 : 1)
   )
     return invalid();
   const {
@@ -283,10 +285,13 @@ export function evidence(
     );
   if (protection)
     return protectionReport(data)
-      ? check("ok", "Reported backup and isolated restore drill are current.")
+      ? check(
+          "ok",
+          "Current daily restore, retention, weekly exercise and offline key review.",
+        )
       : check(
           "fail",
-          "Check current backup, drill, scope and enrollment evidence.",
+          "Check the latest full restore, version retention, weekly exercise and offline key review.",
         );
   if (renewal) {
     const { stalled, incomplete, reviews, windows, expired, overdue } = data;

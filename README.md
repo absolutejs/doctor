@@ -697,3 +697,7 @@ For Deploy 0.39 use --deploy --production --evidence with a fresh private deploy
 ## Recovery evidence
 
 Run the installed CLI with --recovery --evidence report.json on a report from createRecoveryAuthority(...).inspect(target) or projectRecovery(...).inspect(target) within one minute. Missing, expired or invalid evidence fails. With --deploy --evidence readiness.json, unhealthy enrolled recovery warns for an explicit no-migration deployment and blocks a migration. Reports are host diagnostics. Always recheck signed receipts through the live authority for release decisions.
+
+### Recovery 0.3
+
+Use `--recovery --evidence report.json` on a fresh managedProject inspection. Doctor validates contract 2 timestamps for the latest daily restore, retention scan, weekly exercise and offline key review. Obtain reports directly from a trusted controller. Doctor does not authenticate arbitrary JSON or contact the vault. Migrate legacy archives and establish a new baseline before rollout.
