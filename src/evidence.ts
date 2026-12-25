@@ -108,6 +108,7 @@ export function evidence(
     giftCards = false,
     fulfillment = false,
     delivery = false,
+    cutover = false,
     workerFleet = false,
     fleet = false,
     recovery = false;
@@ -116,6 +117,7 @@ export function evidence(
     | "wallet-funding-policy"
     | undefined;
   const description = (): [string, string] => {
+    if (cutover) return ["recovery-cutover", "Recovery return to service"];
     if (workerFleet) return ["recovery-fleet", "Recovery worker rollout"];
     if (protection)
       return ["recovery-readiness", "Backup and restore verification"];
@@ -237,6 +239,7 @@ export function evidence(
     record(data) &&
     data.kind === "fulfillment-reconciliation" &&
     w.fulfillmentEvidence === data.kind;
+  cutover = protection && record(data) && data.kind === "recovery-cutover";
   workerFleet = protection && record(data) && data.kind === "recovery-fleet";
   fleet = worker && record(data) && data.kind === "worker-fleet";
   recovery =
@@ -261,11 +264,12 @@ export function evidence(
       !fulfillment &&
       !extra &&
       !delivery &&
+      !cutover &&
       !workerFleet &&
       !fleet &&
       !recovery &&
       data.kind !== w.evidence) ||
-    data.contract !== (protection && !workerFleet ? 2 : 1)
+    data.contract !== (protection && !cutover && !workerFleet ? 2 : 1)
   )
     return invalid();
   const {
@@ -287,6 +291,53 @@ export function evidence(
       "fail",
       "Report expired or dated in the future. Check clocks and rerun the probe within one minute.",
     );
+  if (cutover) {
+    const {
+      operation,
+      scope,
+      comparison,
+      incident,
+      backupAt,
+      restoredAt,
+      recoveryMs,
+      backupAgeMs,
+      revision,
+      direction,
+    } = data;
+    const positive = (x: unknown): x is number =>
+      typeof x === "number" && Number.isSafeInteger(x) && x > 0;
+    if (
+      Object.keys(data).length !== 15 ||
+      ![scope, operation, comparison].every(
+        (x) => typeof x === "string" && /^[0-9a-f]{64}$/.test(x),
+      ) ||
+      !positive(revision) ||
+      !positive(backupAt) ||
+      !positive(incident) ||
+      !positive(restoredAt) ||
+      backupAt > incident ||
+      incident > restoredAt ||
+      restoredAt > observedAt ||
+      restoredAt - incident !== recoveryMs ||
+      incident - backupAt !== backupAgeMs ||
+      data.singleWriter !== true ||
+      (direction !== "forward" && direction !== "rollback")
+    )
+      return check(
+        "fail",
+        "Confirm the cutover revision, reconciled inventory, single writer and recovery times.",
+      );
+    return check(
+      "ok",
+      "Verified report for " +
+        direction +
+        " recovery in " +
+        recoveryMs +
+        " ms. Backup age at incident was " +
+        backupAgeMs +
+        " ms.",
+    );
+  }
   if (workerFleet) {
     const { workers, confirmedAt } = data;
     if (

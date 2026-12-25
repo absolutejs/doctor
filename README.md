@@ -705,3 +705,7 @@ Use `--recovery --evidence report.json` on a fresh managedProject inspection. Do
 ### Private Recovery fleet checks
 
 Pass the fresh JSON output of Recovery 0.4 operator_fleet.py inspect to Doctor with --recovery --evidence report.json. A recovery-fleet report must identify three distinct private workers with encrypted disks, isolated restore verification and recent independent challenge confirmation. Doctor validates the submitted report offline. Obtain it through your trusted operator channel. Keep the separate recovery-readiness evidence check for backup protection and migration admission.
+
+### Return to service
+
+Use --recovery --evidence report.json with a fresh recovery-cutover report from the Recovery 0.5 controller. Doctor checks the reported scope, operation, revision, comparison, single writer and chronology. The duration measures time to verified write service and the snapshot interval measures backup age at incident. Obtain the report from an authenticated controller. Neither duration proves how many rows were lost. Continue to check recovery-readiness independently.

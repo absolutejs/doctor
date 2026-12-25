@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 withConsumer(
   "--recovery",
-  { "@absolutejs/recovery": process.env.RECOVERY_SPEC ?? "0.4.0" },
+  { "@absolutejs/recovery": process.env.RECOVERY_SPEC ?? "0.5.0" },
   ({ root, check }) => {
     const now = Date.now();
     const data = {
@@ -41,6 +41,45 @@ withConsumer(
         ["--recovery", "--evidence", "report.json"],
         exit,
       ).find((c) => c.id.endsWith("/evidence/recovery-readiness"));
+      assert.equal(item?.status, exit ? "fail" : "ok");
+    }
+    const cutover = {
+      package: data.package,
+      kind: "recovery-cutover",
+      contract: 1,
+      observedAt: now,
+      operation: data.scope,
+      scope: data.scope,
+      comparison: data.scope,
+      revision: 7,
+      direction: "forward",
+      incident: now - 1000,
+      backupAt: now - 4000,
+      restoredAt: now - 100,
+      recoveryMs: 900,
+      backupAgeMs: 3000,
+      singleWriter: true,
+    };
+    for (const [extra, exit] of [
+      [{}, 0],
+      [{ direction: "rollback" }, 0],
+      [{ singleWriter: false }, 1],
+      [{ recoveryMs: 0 }, 1],
+      [{ direction: "pending" }, 1],
+      [{ revision: 0 }, 1],
+      [{ comparison: null }, 1],
+      [{ backupAt: now }, 1],
+      [{ observedAt: now - 61000 }, 1],
+    ]) {
+      writeFileSync(
+        join(root, "report.json"),
+        JSON.stringify({ ...cutover, ...extra }),
+      );
+      const item = check(
+        "",
+        ["--recovery", "--evidence", "report.json"],
+        exit,
+      ).find((c) => c.id.endsWith("/evidence/recovery-cutover"));
       assert.equal(item?.status, exit ? "fail" : "ok");
     }
     const workers = {

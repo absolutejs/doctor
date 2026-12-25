@@ -1282,8 +1282,8 @@
   },
   {
     "name": "@absolutejs/blob",
-    "version": "0.9.1",
-    "integrity": "sha512-v3tNVtcUlMnST8PsgYIF0nItgu62X8bHl7GDdxjbf53HXp+HIDHY7HTG7fydVJRWizfd5WwcC7XP+WfrK40auA==",
+    "version": "0.10.0",
+    "integrity": "sha512-6EeDHkrfkDuCR84jnY9wOgPuQbsOPgPOrnlCvmxHyIH1yfBOKnFfDMfPZpO+myuHKVZq63a2TdwdkYE6zYC9HQ==",
     "category": "storage",
     "contract": 2,
     "bun": false,
@@ -1299,6 +1299,7 @@
     "source": [
       "awsS3BlobStore.store",
       "localBlobStore.store",
+      "managedBlobStore.store",
       "s3BlobStore.store",
       "uploadThingBlobStore.store"
     ]
@@ -2017,12 +2018,12 @@
   },
   {
     "name": "@absolutejs/deploy",
-    "version": "0.37.0",
-    "integrity": "sha512-eYQI7TwPQozectI75uktvGewnFymQtfYA/gt6Ce4uG6Ws6+9yzh+CXT9+nFzZW8gTwISUaV6nQplc286P+y05Q==",
+    "version": "0.40.1",
+    "integrity": "sha512-WgU//dWtk7FHaYrk6LmauSk3JbIMCRvLFqB463PzYDdpo73KsUpqLCFYM0nxARuuK8KOckNbkuj99AYrvRpllg==",
     "category": "infrastructure",
     "contract": 2,
     "bun": false,
-    "peers": 2,
+    "peers": 3,
     "env": 0,
     "conditional": 0,
     "services": 0,
@@ -3653,6 +3654,22 @@
       "sqlStore()",
       "tokenBucket()"
     ]
+  },
+  {
+    "name": "@absolutejs/recovery",
+    "version": "0.5.0",
+    "integrity": "sha512-BTjG4s3vIQSgyCOJT6s8VnQ+mLXchx2ipKDsvv8TUy8DV5EQUNg6TjXXvIEZcGcEh+r/22AojCSU7OUjwwKKcQ==",
+    "category": "infrastructure",
+    "contract": 2,
+    "bun": false,
+    "peers": 1,
+    "env": 0,
+    "conditional": 0,
+    "services": 0,
+    "slots": [],
+    "implementations": 0,
+    "provider": null,
+    "source": []
   },
   {
     "name": "@absolutejs/reliability",

@@ -6,7 +6,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--deploy",
   {
-    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.39.0",
+    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.40.1",
     "@absolutejs/attest": "0.3.0",
     "@absolutejs/compliance": "0.13.0",
   },
