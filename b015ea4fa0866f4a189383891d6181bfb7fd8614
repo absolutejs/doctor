@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/doctor@0.122.0 commit b015ea4fa0866f4a189383891d6181bfb7fd8614 tree 87bdde4165a436e0bf44f3fe8517dec38206f021 signed build b015ea4fa0866f4a189383891d6181bfb7fd8614\nnpm integrity sha512-rvCmr/GCqItpbaZ8YKsQIvrx7GQk5TfAtuoNKh+H4E2Dvw1Q0Ec1bJcL/92etZQb/kKVCWpvhbIlIAWJDrKllw==\naad95c8b59a61f4cb319d000a0838599b8bfb7384087356c9fb0bb4d3ca3dab7  doctor.tgz\n4a33bd146bb744aa7abd40630cbf12a54105e1bba3f1333604102983da676343  proof.json\n9a1a22beb9b9cada3d9fe5fe6dd33808e54007febdfb0ed63567e0a17a6d753e  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\ndoctor.tgz WCAT/5tcoO7G8VC12Zaq4MaqxYCmFDBSgivh9fDZPbpWGyYsHe7AyLcCoHQv8mBPkMuKil42Eg4S1p6FGoRKCg==\n",
+  "signature": "xIY02Xxy2ZGeQXrxoxlozo/rvwRnnD+LjxpaQRTDbST4yyRLJvZLLUBtbPF4xG5ppf4tiwxSTcasQZkX3ucPDw=="
+}
