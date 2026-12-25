@@ -235,8 +235,8 @@ export function inspectAlerts(
               : "sync-alerts",
   );
   if (admission) {
-    if (prod && version && Bun.semver.satisfies(version, "<0.6.0"))
-      errors.add("Upgrade to Voice 0.6 for verified inbound admission");
+    if (prod && version && Bun.semver.satisfies(version, "<0.7.0"))
+      errors.add("Upgrade to Voice 0.7 for supervised carrier admission");
     const bridge = api.endsWith("StreamBridge");
     if (
       prod &&
@@ -262,15 +262,41 @@ export function inspectAlerts(
         "apply",
         "verifyResult",
         "review",
-        "verifyUpgrade",
-        "verifySpend",
         "live",
         "open",
-        "terminate",
-        "settlement",
       ])
         callback(k);
       if (object("ledger")) callback("ledger.transaction");
+      if (prod || get("synthetic") !== true) {
+        if (prod && get("transport") !== absent)
+          errors.add("Do not inject live carrier transports");
+        if (object("operations")) {
+          text("operations.credential");
+          for (const k of [
+            "contract",
+            "current",
+            "statement",
+            "alert",
+            "budget",
+          ])
+            callback("operations." + k);
+        }
+        const carrier = get("provider");
+        if (
+          typeof carrier === "string" &&
+          !["twilio", "telnyx", "plivo"].includes(carrier)
+        )
+          errors.add("Use a verified carrier");
+        if (
+          carrier === "plivo" &&
+          get("campaigns") !== absent &&
+          get("campaigns") !== unknown
+        )
+          callback("verifyPlivoMapping");
+        pending.add(
+          "Check reviewed activation, the whole-call contract, transactional Billing, independent statements, worker liveness and audited hangup recovery",
+        );
+      }
       for (const k of ["webhookURL", "answerURL", "streamURL"]) {
         const value = get(k);
         if (

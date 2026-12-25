@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.6.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.7.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -55,6 +55,40 @@ withConsumer(
         api,
       );
     }
+    const live =
+      "import {managedVoiceInbound as service} from '@absolutejs/voice';service({tenant:'t',account:'a',provider:'twilio',secret:secret,answerURL:'https://voice.test/a',webhookURL:'https://voice.test/h',streamURL:'wss://voice.test/s',ledger:db,authorize:async()=>true,resolve:async()=>{},approve:async()=>{},apply:async()=>{},verifyResult:async()=>true,review:async()=>true,open:async()=>{},live:()=>true,";
+    const operations =
+      "operations:{credential:token,contract:async()=>{},current:async()=>true,budget:tx=>billing(tx),alert:async()=>{},statement:async()=>{}}";
+    for (const config of [
+      "verifySpend:async()=>true",
+      operations.replace("statement:async()=>{}", ""),
+      operations.replace("budget:tx=>billing(tx),", ""),
+      operations + ",transport:fetch",
+    ]) {
+      const result = check(
+        live + config + "})",
+        ["--voice", "--production"],
+        1,
+      );
+      assert(
+        result.some(
+          (c) =>
+            c.id.includes("/inbound/managedVoiceInbound") &&
+            c.status === "fail",
+        ),
+        config,
+      );
+    }
+    const readyInbound = check(live + operations + "})", [
+      "--voice",
+      "--production",
+    ]);
+    assert(
+      readyInbound.some(
+        (c) =>
+          c.id.includes("/inbound/managedVoiceInbound") && c.status === "skip",
+      ),
+    );
     const campaign = check(
       "import {managedVoiceCampaigns as calls} from '@absolutejs/voice'; calls({ledger:db,gateway:carrier,identity:async()=>{},authorize:async()=>{},permission:async()=>{},review:async()=>{},operations:{alert:async()=>{},overdueMs:60000},maxConcurrent:3,maxStartsPerMinute:5})",
       ["--voice", "--production"],
