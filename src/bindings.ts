@@ -760,7 +760,7 @@ export function inspectSelf(
     }
     if (call.name === "googleSpeechStream" && value("transport") !== absent)
       invalid.push("Use the built-in gRPC transport");
-    unresolved.push("verify managedVoiceProviders.bind and Voice 0.9");
+    unresolved.push("verify managedVoiceProviders.bind and Voice 0.10");
   }
   if (
     pkg === "@absolutejs/voice" &&

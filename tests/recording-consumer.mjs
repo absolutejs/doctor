@@ -3,11 +3,32 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.9.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.10.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
   ({ check }) => {
+    for (const [name, from] of [
+      ["managedVoiceRouting", "/spend"],
+      ["createCachedTTS", ""],
+      ["createOpenAIVoiceAssistantModel", ""],
+      ["createVoiceProviderRouter", ""],
+    ]) {
+      const checks = check(
+        "import {" +
+          name +
+          " as route} from '@absolutejs/voice" +
+          from +
+          "';route({synthetic:true})",
+        ["--voice", "--production"],
+        1,
+      );
+      assert(
+        checks.some(
+          (c) => c.id.includes("/" + name + "/") && c.status === "fail",
+        ),
+      );
+    }
     const providers = check(
       "import {managedVoiceProviders} from '@absolutejs/voice/spend';managedVoiceProviders({ledger:{}})",
       ["--voice", "--production"],

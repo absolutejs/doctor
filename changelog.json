@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voice 0.10 routing and cache authorization, transactional budgets and independent settlement."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.124.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.9 provider authority, transactional budgets and independent settlement."
 				}
 			],

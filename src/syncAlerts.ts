@@ -1,3 +1,14 @@
+const fixtureRoutes = [
+  "createVoiceProviderRouter",
+  "createOpenAIVoiceAssistantModel",
+  "createGeminiVoiceAssistantModel",
+  "createAnthropicVoiceAssistantModel",
+  "createJSONVoiceAssistantModel",
+  "createVoiceTTSProviderRouter",
+  "createVoiceSTTProviderRouter",
+  "createCachedTTS",
+  "createAIVoiceModel",
+];
 const inbound = [
   "managedVoiceInbound",
   "createVoicePhoneAgent",
@@ -35,6 +46,7 @@ const packs = new Map<string, [number, string[]]>([
     [
       3,
       [
+        ...fixtureRoutes,
         ...campaigns,
         ...inbound,
         "managedVoiceRecordings",
@@ -171,7 +183,11 @@ export function alertApis(pkg: string): [string, string[]][] {
       [pkg, packs.get(pkg)![1]],
       [
         pkg + "/spend",
-        ["managedVoiceProviders", "installVoiceProviderFixtures"],
+        [
+          "managedVoiceRouting",
+          "managedVoiceProviders",
+          "installVoiceProviderFixtures",
+        ],
       ],
     ];
   if (pkg === "@absolutejs/artifacts")
@@ -311,6 +327,33 @@ export function inspectAlerts(
     return finish();
   }
 
+  if (pkg === "@absolutejs/voice" && fixtureRoutes.includes(api)) {
+    if (prod)
+      errors.add(
+        "Offline Voice fixtures cannot route live traffic. Use managedVoiceRouting",
+      );
+    return finish();
+  }
+  if (
+    call.from === "@absolutejs/voice/spend" &&
+    api === "managedVoiceRouting"
+  ) {
+    if (version && Bun.semver.satisfies(version, "<0.10.0"))
+      errors.add("Require Voice 0.10");
+    if (object("store")) callback("store.transaction");
+    if (object("codec")) {
+      callback("codec.seal");
+      callback("codec.open");
+    }
+    if (object("providers"))
+      for (const method of ["bind", "inspect", "reconcile"])
+        callback("providers." + method);
+    for (const k of ["authorize", "live", "verify", "review"]) callback(k);
+    pending.add(
+      "check exact route approval, protected storage, prompt sharing, expiry purge and independent Billing evidence",
+    );
+    return finish();
+  }
   if (call.from === "@absolutejs/voice/spend") {
     if (api === "installVoiceProviderFixtures") {
       if (prod) errors.add("Provider fixtures are test-only");
