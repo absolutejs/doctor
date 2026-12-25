@@ -3,23 +3,23 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  assemblyai: "0.1.0",
-  azure: "0.1.0",
-  cartesia: "0.1.0",
-  deepgram: "0.1.0",
-  elevenlabs: "0.1.0",
-  gemini: "0.1.0",
-  gladia: "0.1.0",
-  "google-speech": "0.1.0",
-  lmnt: "0.1.0",
-  neets: "0.1.0",
-  openai: "0.1.0",
-  "openai-whisper": "0.1.0",
-  playht: "0.1.0",
-  rime: "0.1.0",
-  smallest: "0.1.0",
-  soniox: "0.1.0",
-  speechmatics: "0.1.0",
+  assemblyai: "0.1.3",
+  azure: "0.1.3",
+  cartesia: "0.1.3",
+  deepgram: "0.1.3",
+  elevenlabs: "0.1.3",
+  gemini: "0.1.3",
+  gladia: "0.1.3",
+  "google-speech": "0.1.3",
+  lmnt: "0.1.3",
+  neets: "0.1.3",
+  openai: "0.2.3",
+  "openai-whisper": "0.2.3",
+  playht: "0.1.3",
+  rime: "0.1.3",
+  smallest: "0.1.3",
+  soniox: "0.1.3",
+  speechmatics: "0.1.3",
 };
 const spec = (name, v) =>
   process.env.VOICE_PACKS
@@ -35,7 +35,7 @@ withConsumer(
   "--voice",
   {
     ...adapters,
-    "@absolutejs/voice": spec("voice", "0.1.0"),
+    "@absolutejs/voice": spec("voice", "0.3.0"),
     elysia: "2.0.0-rc.1",
     "@absolutejs/ai": "0.13.0",
     "@absolutejs/sync": "4.0.0",
@@ -89,7 +89,19 @@ withConsumer(
     }
     for (const bad of [false, true]) {
       const checks = scan(
-        names.map((n) => n + "({" + (bad ? "" : opts) + "})").join(";"),
+        names
+          .map(
+            (n) =>
+              n +
+              "({" +
+              (bad
+                ? ""
+                : n === "openaiWhisper"
+                  ? "gateway:{mode:'turn',transcribe:async()=>{}},authorize:async()=>{}"
+                  : opts) +
+              "})",
+          )
+          .join(";"),
         bad,
       );
       for (const name of names) {

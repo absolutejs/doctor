@@ -6,6 +6,24 @@ import {
   type SourceLocation,
 } from "./source.js";
 const packs = new Map<string, [number, string[]]>([
+  ["@absolutejs/media", [0, ["createFFmpegNoiseSuppressor"]]],
+  [
+    "@absolutejs/voice",
+    [
+      3,
+      [
+        "managedVoiceRecordings",
+        "createVoiceSession",
+        "createVoiceFileRecordingStore",
+        "createVoiceMemoryRecordingStore",
+        "createVoiceS3RecordingStore",
+        "redactVoiceRecording",
+        "deriveVoiceRecordingRedactionRanges",
+        "createTwilioMediaStreamBridge",
+        "voice",
+      ],
+    ],
+  ],
   [
     "@absolutejs/stock-images",
     [3, ["managedStockImages", "createStockImages", "createProviderHttp"]],
@@ -151,6 +169,14 @@ export function inspectAlerts(
     (version?.startsWith("0.") && Number(version.split(".")[1]) < p[0])
   )
     return;
+  const recording = pkg === "@absolutejs/voice" || pkg === "@absolutejs/media";
+  if (
+    pkg === "@absolutejs/media" &&
+    version &&
+    /^0\.0\.1-beta\.[0-9]+$/.test(version) &&
+    Number(version.split(".").at(-1)) < 30
+  )
+    return;
   const {
     api,
     text,
@@ -168,12 +194,78 @@ export function inspectAlerts(
     loc,
     pkg,
     production,
-    pkg.startsWith("@absolutejs/stock-images")
-      ? "stock-images"
-      : pkg === "@absolutejs/artifacts"
-        ? "artifacts"
-        : "sync-alerts",
+    recording
+      ? "recordings"
+      : pkg.startsWith("@absolutejs/stock-images")
+        ? "stock-images"
+        : pkg === "@absolutejs/artifacts"
+          ? "artifacts"
+          : "sync-alerts",
   );
+  if (recording) {
+    if (api === "createFFmpegNoiseSuppressor") {
+      limit("timeoutMs", 1);
+      limit("maxBytes", 2);
+      for (const [k, max] of [
+        ["timeoutMs", 60000],
+        ["maxBytes", 16777216],
+      ] as const) {
+        const v = get(k);
+        if (typeof v === "number" && v > max)
+          errors.add("Reduce " + k + " to at most " + max);
+      }
+      if (get("spawn") !== absent) pending.add("killable custom process");
+    } else if (api === "managedVoiceRecordings") {
+      object("db");
+      limit("maxRetentionMs", 1);
+      const ms = get("maxRetentionMs");
+      if (
+        required("maxRetentionMs") &&
+        typeof ms === "number" &&
+        ms > 31536000000
+      )
+        errors.add("Limit retention to 365 days or less");
+      if (object("codec")) {
+        callback("codec.open");
+        callback("codec.seal");
+      }
+      for (const name of [
+        "identity",
+        "authorize",
+        "review",
+        "verifyCoverage",
+        "captureAllowed",
+      ])
+        callback(name);
+    } else if (
+      ["voice", "createVoiceSession", "createTwilioMediaStreamBridge"].includes(
+        api,
+      )
+    ) {
+      if (get("recording") === absent) return;
+      if (call.callback?.("recording") === true)
+        pending.add("per-session recording grant");
+      else if (object("recording")) {
+        if (
+          prod &&
+          (get("recording.synthetic") === true ||
+            get("recording.store") !== absent)
+        )
+          errors.add(
+            "Use a managed per-session recording permit in production",
+          );
+        if (get("recording.synthetic") !== true) required("recording.permit");
+        const cap = get("recording.maxBytesPerChannel");
+        limit("recording.maxBytesPerChannel", 2);
+        if (typeof cap === "number" && cap > 52428800)
+          errors.add("Limit recording capacity to 50 MiB per channel");
+      }
+    } else if (prod)
+      errors.add(
+        "Reserve raw recording helpers for offline fixtures. Use managedVoiceRecordings for production.",
+      );
+    return finish();
+  }
   if (pkg.startsWith("@absolutejs/stock-images")) {
     if (api === "managedStockImages") {
       text("route");

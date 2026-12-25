@@ -1,3 +1,4 @@
+import { inspectPayments } from "./payments.js";
 import { deploymentHost } from "./deploy.js";
 import { notificationHost, dispatchHost, dispatchOptions } from "./dispatch.js";
 import { voiceHost, streamOptions } from "./voice.js";
@@ -566,7 +567,8 @@ export function inspectSelf(
       for (const key of ["identity", "authorize", "verify"]) {
         const state = call.callback?.(key);
         if (state === unknown) unresolved.push(key);
-        else if (state !== true) invalid.push("Supply the " + key + " callback");
+        else if (state !== true)
+          invalid.push("Supply the " + key + " callback");
       }
   }
   const ignored = new Set<string>();
@@ -731,6 +733,15 @@ export function inspectSelf(
     )
   )
     invalid.push("Use distinct clients for " + rule.clients.join(" and "));
+  if (
+    pkg === "@absolutejs/voice" &&
+    owner === "@absolutejs/voice-openai-whisper"
+  ) {
+    const turn = inspectPayments(call, loc, owner, production);
+    if (turn?.status === "fail") invalid.push(turn.detail);
+    else if (turn?.status === "skip") unresolved.push(turn.detail);
+    else if (turn?.status === "warn") warnings.push(turn.detail);
+  }
   const review =
     production &&
     (rule.ephemeral ||

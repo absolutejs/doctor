@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed Voice recording configuration and Media processing limits. Validate the managed Whisper gateway and per-turn authorization in Voice scans."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.117.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed stock placements, adapter transport safeguards and scoped recovery evidence."
 				}
 			],
