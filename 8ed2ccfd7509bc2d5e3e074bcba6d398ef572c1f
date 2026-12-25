@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/doctor@0.121.0 commit 8ed2ccfd7509bc2d5e3e074bcba6d398ef572c1f tree b982a5a30cc5b7ffe228cc27ba8e32b1554c1fe3 signed build 8ed2ccfd7509bc2d5e3e074bcba6d398ef572c1f\nnpm integrity sha512-xi6mVfWzQCZpvuek0b8myFwu2x/sjJ6UBhKAmJurXZ28UxQnsCJCZb9sWaqnHmcG+iyFwgl4aNhpc3DobI5uQQ==\n7988f5373d59163d96fef052d91a39f33b17079ecb8b838423079279bcd9d65f  doctor.tgz\n896334e912db160bb0188b722c21282ad3ee3be7c799795e1a73b2579721c440  proof.json\n1fced19945dd16adec9b66cfb97ec8e99de8e1496f888de4e4aebb6f9abf4b41  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\ndoctor.tgz KsBx10948UgeVcT6qpmoZD/7vQJgnKnuPV8c0BxbpUmVVRSCaiQa4mC5LpjM6b4+v2bEvbDtTkEl6JSIcj0yAg==\n",
+  "signature": "I+gVAc2wx7WgpTRwKbJXfDLMwA4ezKROuUuYnRftLfMTdH6BO+qt/fv1+Zl4U+snfGYGKtK2PTSz/29WqqIVBw=="
+}
