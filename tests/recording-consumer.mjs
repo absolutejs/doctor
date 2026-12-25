@@ -3,11 +3,42 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.7.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.8.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
   ({ check }) => {
+    for (const name of [
+      "voice",
+      "managedBrowserVoice",
+      "createVoiceSession",
+      "createVoiceLiveMonitorRoutes",
+    ]) {
+      const checks = check(
+        "import {" +
+          name +
+          " as f} from '@absolutejs/voice';f({synthetic:true})",
+        ["--voice", "--production"],
+        1,
+      );
+      assert(
+        checks.some(
+          (c) => c.id.includes("/recordings/" + name) && c.status === "fail",
+        ),
+        name,
+      );
+    }
+    const managed = check(
+      "import {voice} from '@absolutejs/voice';voice({browser:authority})",
+      ["--voice", "--production"],
+      0,
+    );
+    assert(
+      managed.some(
+        (c) => c.id.includes("/recordings/voice") && c.status === "skip",
+      ),
+    );
+
     for (const name of [
       "createVoiceCampaign",
       "createVoiceCampaignRoutes",

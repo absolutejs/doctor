@@ -39,6 +39,8 @@ const packs = new Map<string, [number, string[]]>([
         ...inbound,
         "managedVoiceRecordings",
         "createVoiceSession",
+        "managedBrowserVoice",
+        "createVoiceLiveMonitorRoutes",
         "createVoiceFileRecordingStore",
         "createVoiceMemoryRecordingStore",
         "createVoiceS3RecordingStore",
@@ -234,6 +236,72 @@ export function inspectAlerts(
               ? "artifacts"
               : "sync-alerts",
   );
+
+  if (
+    pkg === "@absolutejs/voice" &&
+    [
+      "managedBrowserVoice",
+      "voice",
+      "createVoiceSession",
+      "createVoiceLiveMonitorRoutes",
+    ].includes(api)
+  ) {
+    if (
+      !prod &&
+      api !== "managedBrowserVoice" &&
+      get("browser") === absent &&
+      get("recording") === absent
+    )
+      return;
+    if (prod && version && Bun.semver.satisfies(version, "<0.8.0"))
+      errors.add("Upgrade to Voice 0.8 for managed browser sessions");
+    if (prod && (api === "createVoiceSession" || get("synthetic") === true))
+      errors.add("Use managed browser sessions in production");
+    if (api === "managedBrowserVoice") {
+      text("origin");
+      text("path");
+      const origin = get("origin"),
+        path = get("path");
+      if (typeof origin === "string")
+        try {
+          const url = new URL(origin);
+          if (url.protocol !== "https:" || url.origin !== origin)
+            errors.add("Use an exact HTTPS origin");
+        } catch {
+          errors.add("Invalid browser origin");
+        }
+      if (
+        typeof path === "string" &&
+        (!/^\/[\w/-]+$/.test(path) || path.includes("//") || path.endsWith("/"))
+      )
+        errors.add("Invalid browser path");
+      if (object("ledger")) {
+        callback("ledger.transaction");
+        callback("ledger.budget");
+      }
+      for (const k of [
+        "identify",
+        "authorize",
+        "approve",
+        "live",
+        "providers",
+        "turnKey",
+        "turn",
+        "verify",
+        "stopped",
+        "statement",
+        "review",
+      ])
+        callback(k);
+      pending.add(
+        "protected receipts, all-in spending enforcement and stopped-worker evidence",
+      );
+    } else if (api !== "createVoiceSession") {
+      if (prod || get("browser") !== absent) object("browser");
+      pending.add("single-use cookie grants and independent permission checks");
+    }
+    return finish();
+  }
   if (admission) {
     if (prod && version && Bun.semver.satisfies(version, "<0.7.0"))
       errors.add("Upgrade to Voice 0.7 for supervised carrier admission");

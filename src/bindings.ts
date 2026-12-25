@@ -357,7 +357,8 @@ export function inspectBinding(
   )
     checks.push(notificationHost(call, loc, production));
   if (name === "@absolutejs/voice" && call.name === "voice")
-    checks.push(voiceHost(call, loc, production));
+    if (call.literal("browser") === absent)
+      checks.push(voiceHost(call, loc, production));
   if (binding.pipeline)
     checks.unshift(inspectPipeline(binding.pipeline, name, call, loc, version));
   if (production && binding.productionFlags.length && !call.outsideProduction)
