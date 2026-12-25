@@ -1,3 +1,13 @@
+const campaigns = [
+  "createVoiceCampaign",
+  "createVoiceCampaignRoutes",
+  "createVoiceCampaignWorker",
+  "createVoiceTwilioCampaignDialer",
+  "createVoiceTelnyxCampaignDialer",
+  "createVoicePlivoCampaignDialer",
+  "managedVoiceCampaigns",
+  "voiceCarrierGateway",
+];
 import { factoryReview } from "./factoryReview.js";
 import {
   absent,
@@ -12,6 +22,7 @@ const packs = new Map<string, [number, string[]]>([
     [
       3,
       [
+        ...campaigns,
         "managedVoiceRecordings",
         "createVoiceSession",
         "createVoiceFileRecordingStore",
@@ -166,9 +177,12 @@ export function inspectAlerts(
     !alertApis(pkg).some(
       ([from, names]) => call.from === from && names.includes(call.name),
     ) ||
-    (version?.startsWith("0.") && Number(version.split(".")[1]) < p[0])
+    (version?.startsWith("0.") &&
+      Number(version.split(".")[1]) < p[0] &&
+      !(pkg === "@absolutejs/voice" && campaigns.includes(call.name)))
   )
     return;
+  const campaign = pkg === "@absolutejs/voice" && campaigns.includes(call.name);
   const recording = pkg === "@absolutejs/voice" || pkg === "@absolutejs/media";
   if (
     pkg === "@absolutejs/media" &&
@@ -194,14 +208,59 @@ export function inspectAlerts(
     loc,
     pkg,
     production,
-    recording
-      ? "recordings"
-      : pkg.startsWith("@absolutejs/stock-images")
-        ? "stock-images"
-        : pkg === "@absolutejs/artifacts"
-          ? "artifacts"
-          : "sync-alerts",
+    campaign
+      ? "campaigns"
+      : recording
+        ? "recordings"
+        : pkg.startsWith("@absolutejs/stock-images")
+          ? "stock-images"
+          : pkg === "@absolutejs/artifacts"
+            ? "artifacts"
+            : "sync-alerts",
   );
+  if (campaign) {
+    if (version && Bun.semver.satisfies(version, "<0.4.0") && prod)
+      errors.add("Upgrade to Voice 0.4 for managed campaigns");
+    if (api === "managedVoiceCampaigns") {
+      for (const k of ["identity", "authorize", "permission", "review"])
+        callback(k);
+      if (object("ledger")) callback("ledger.transaction");
+      if (object("gateway"))
+        for (const k of ["submit", "lookup"]) callback("gateway." + k);
+      for (const k of ["maxConcurrent", "maxStartsPerMinute"])
+        if (required(k)) limit(k, 1);
+      pending.add(
+        "protected ledger, suppression, single-use grants and Billing policies",
+      );
+    } else if (api === "voiceCarrierGateway") {
+      if (prod && (get("synthetic") === true || get("transport") !== absent))
+        errors.add("Reserve mock transports for fixtures");
+      for (const k of [
+        "account",
+        "from",
+        "tenant",
+        "terms",
+        "instructions",
+        "credential",
+      ])
+        text(k);
+      for (const k of ["evidence", "active"]) callback(k);
+      for (const k of ["maximumMicros", "maximumSeconds", "expires"])
+        if (required(k)) limit(k, 1);
+      const duration = get("maximumSeconds");
+      if (typeof duration === "number" && duration > 3600)
+        errors.add("Maximum duration is one hour");
+      if (get("bindingAllInCeiling") !== true)
+        errors.add("Verify binding account terms");
+      if (!["telnyx", "twilio", "plivo"].includes(String(get("carrier"))))
+        errors.add("Select an approved carrier");
+      pending.add("independent final charge and current carrier terms");
+    } else if (prod || get("synthetic") !== true)
+      errors.add(
+        "Use managedVoiceCampaigns for live calls. Legacy campaign helpers are offline fixtures.",
+      );
+    return finish();
+  }
   if (recording) {
     if (api === "createFFmpegNoiseSuppressor") {
       limit("timeoutMs", 1);

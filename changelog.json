@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Diagnose legacy campaign dialing and missing managed call permissions and carrier evidence."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.118.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed Voice recording configuration and Media processing limits. Validate the managed Whisper gateway and per-turn authorization in Voice scans."
 				}
 			],
