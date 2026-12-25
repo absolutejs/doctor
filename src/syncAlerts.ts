@@ -1,3 +1,19 @@
+const legacyHandoffs = [
+  "createVoiceWebhookHandoffAdapter",
+  "deliverVoiceHandoff",
+  "deliverVoiceHandoffDelivery",
+  "createVoiceTwilioRedirectHandoffAdapter",
+  "createVoiceHandoffDeliveryWorker",
+  "createVoiceHandoffDeliveryWorkerLoop",
+  "createVoiceTransferCallTool",
+  "createVoiceHandoffHealthHTMLHandler",
+  "createVoiceHandoffHealthJSONHandler",
+  "createVoiceHandoffHealthRoutes",
+  "applyVoiceTelephonyOutcome",
+  "createVoiceMonitorSession",
+  "syntheticTwilioHandoff",
+  "syntheticHandoffNotifications",
+];
 const legacyWorkflows = [
   "deliverVoiceIntegrationEvent",
   "createVoiceIntegrationSinkWorker",
@@ -165,6 +181,10 @@ const packs = new Map<string, [number, string[]]>([
         ...memoryFixtures,
         ...legacyDiagnostics,
         ...legacyWorkflows,
+        ...legacyHandoffs,
+        "managedVoiceHandoffs",
+        "voiceHandoffReceiver",
+        "twilioHandoffControl",
         "managedVoiceWorkflows",
         "managedVoiceWorkflowConsole",
         "managedVoiceWorkflowWebhook",
@@ -458,6 +478,61 @@ export function inspectAlerts(
     return finish();
   }
 
+  if (pkg === "@absolutejs/voice" && legacyHandoffs.includes(api)) {
+    if (prod)
+      errors.add(
+        "Replace legacy transfers and handoff workers with managedVoiceHandoffs",
+      );
+    return finish();
+  }
+  if (
+    pkg === "@absolutejs/voice" &&
+    [
+      "managedVoiceHandoffs",
+      "voiceHandoffReceiver",
+      "twilioHandoffControl",
+    ].includes(api)
+  ) {
+    if (version && Bun.semver.satisfies(version, "<0.14.0"))
+      errors.add("Require Voice 0.14");
+    if (prod && get("synthetic") === true)
+      errors.add("Remove handoff fixtures");
+    if (api === "twilioHandoffControl") {
+      text("accountSid");
+      callback("credential");
+      callback("bridge");
+      for (const k of ["fetch", "transport", "url", "retries"])
+        if (get(k) !== absent) errors.add("Remove custom " + k);
+      pending.add(
+        "verify Twilio account, approved destination and independent bridge and participant evidence",
+      );
+    } else {
+      object("ledger");
+      object("codec");
+      callback("authorize");
+      if (api === "voiceHandoffReceiver") {
+        callback("enqueue");
+        callback("registration");
+        pending.add(
+          "verify signed registration and atomic durable receipt with enqueue",
+        );
+      } else {
+        for (const k of ["control", "termination", "notification"]) object(k);
+        for (const k of [
+          "coverage",
+          "review",
+          "stopped",
+          "grant",
+          "settlement",
+        ])
+          callback(k);
+        pending.add(
+          "verify handoff migration, consent, all-leg reservation, independent notification receipts and supervised termination",
+        );
+      }
+    }
+    return finish();
+  }
   if (pkg === "@absolutejs/voice" && legacyWorkflows.includes(api)) {
     if (prod)
       errors.add(
