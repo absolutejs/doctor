@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest 189834ae5e77204523aab4d5ced9636790ebef39 tree 605eb7ff515d88115ac80702ede4c2fb46fe47fe 1.4.2+744846f84\nabf84a5866220feea0f1488a9f5307b57e1b58e542864366f830a25255c564a1  doctor.tgz\n7a01be177542be6a65fcc9aa00347fcbbb4d1ca5262e644bfa95095bccf42663  proof.json\n526315e106d3aaa514c3d771002d90785403f7439377e0362254017db553d488  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\ndoctor.tgz 1GLWj36omujsx1sRzfZyHmfeMHtqTSrX3OW0VIJ5ZZu+x3TYx/p8+Fpnb97cOsbuglqw57f/uZNk8jopWlb1Cg==\n",
+  "signature": "tM30Nu09KzvMeDkeHZe8IiFy9X23Q1Z+GfjmNY1IhGB0h17aib2im+87kNE+4a1ne5gOXxHM6gzkmHC5mlDmDA=="
+}
