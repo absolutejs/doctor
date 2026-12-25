@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Diagnose missing Voice campaign operations, carrier statement lookups and webhook configuration."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.119.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Diagnose legacy campaign dialing and missing managed call permissions and carrier evidence."
 				}
 			],

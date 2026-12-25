@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.4.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.5.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -16,6 +16,7 @@ withConsumer(
       "createVoicePlivoCampaignDialer",
       "managedVoiceCampaigns",
       "voiceCarrierGateway",
+      "syntheticCampaignGateway",
     ]) {
       const checks = check(
         "import {" +
@@ -32,7 +33,7 @@ withConsumer(
       );
     }
     const campaign = check(
-      "import {managedVoiceCampaigns as calls} from '@absolutejs/voice'; calls({ledger:db,gateway:carrier,identity:async()=>{},authorize:async()=>{},permission:async()=>{},review:async()=>{},maxConcurrent:3,maxStartsPerMinute:5})",
+      "import {managedVoiceCampaigns as calls} from '@absolutejs/voice'; calls({ledger:db,gateway:carrier,identity:async()=>{},authorize:async()=>{},permission:async()=>{},review:async()=>{},operations:{alert:async()=>{},overdueMs:60000},maxConcurrent:3,maxStartsPerMinute:5})",
       ["--voice", "--production"],
     );
     assert(
@@ -42,6 +43,26 @@ withConsumer(
           c.status === "skip",
       ),
     );
+    const carrier =
+      "import {voiceCarrierGateway as gateway} from '@absolutejs/voice';gateway({account:'example',from:'number',tenant:'t',terms:'terms',instructions:'endpoint',credential:token,carrier:'plivo',maximumMicros:100,maximumSeconds:60,expires:2000000000000,bindingAllInCeiling:true,";
+    for (const bad of [
+      "webhookURL:'http://example.invalid/',statement:async()=>{},plivoMapping:async()=>{}",
+      "webhookURL:'https://example.invalid/',statement:async()=>{}",
+      "webhookURL:'https://example.invalid/',plivoMapping:async()=>{}",
+    ]) {
+      const failures = check(
+        carrier + bad + "})",
+        ["--voice", "--production"],
+        1,
+      );
+      assert(
+        failures.some(
+          (c) =>
+            c.id.includes("/campaigns/voiceCarrierGateway") &&
+            c.status === "fail",
+        ),
+      );
+    }
     const valid = check(
       "import {createFFmpegNoiseSuppressor as create} from '@absolutejs/media';create({timeoutMs:8000,maxBytes:65536})",
       ["--media", "--production"],

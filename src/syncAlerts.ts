@@ -7,6 +7,7 @@ const campaigns = [
   "createVoicePlivoCampaignDialer",
   "managedVoiceCampaigns",
   "voiceCarrierGateway",
+  "syntheticCampaignGateway",
 ];
 import { factoryReview } from "./factoryReview.js";
 import {
@@ -219,9 +220,16 @@ export function inspectAlerts(
             : "sync-alerts",
   );
   if (campaign) {
-    if (version && Bun.semver.satisfies(version, "<0.4.0") && prod)
-      errors.add("Upgrade to Voice 0.4 for managed campaigns");
+    if (version && Bun.semver.satisfies(version, "<0.5.0") && prod)
+      errors.add("Upgrade to Voice 0.5 for managed campaigns");
     if (api === "managedVoiceCampaigns") {
+      if (object("operations")) {
+        callback("operations.alert");
+        if (required("operations.overdueMs")) limit("operations.overdueMs", 1);
+        const ms = get("operations.overdueMs");
+        if (typeof ms === "number" && ms > 86400000)
+          errors.add("Limit the overdue threshold to one day");
+      }
       for (const k of ["identity", "authorize", "permission", "review"])
         callback(k);
       if (object("ledger")) callback("ledger.transaction");
@@ -244,7 +252,29 @@ export function inspectAlerts(
         "credential",
       ])
         text(k);
-      for (const k of ["evidence", "active"]) callback(k);
+      callback("statement");
+      text("webhookURL");
+      const hook = get("webhookURL");
+      if (typeof hook === "string") {
+        try {
+          const endpoint = new URL(hook);
+          if (
+            endpoint.protocol !== "https:" ||
+            endpoint.username ||
+            endpoint.password ||
+            endpoint.search ||
+            endpoint.hash ||
+            endpoint.href !== hook
+          )
+            throw Error();
+        } catch {
+          errors.add(
+            "Use an exact HTTPS callback URL without credentials, query or fragment",
+          );
+        }
+      }
+      if (get("carrier") === "telnyx") text("publicKey");
+      if (get("carrier") === "plivo") callback("plivoMapping");
       for (const k of ["maximumMicros", "maximumSeconds", "expires"])
         if (required(k)) limit(k, 1);
       const duration = get("maximumSeconds");
