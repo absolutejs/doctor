@@ -240,24 +240,24 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | telemetry | 0.5.0 | peers 2 | createOtlpTracerProvider() | — |
 | theme | 0.1.2 | peers 1 | — | — |
 | tour | 0.3.0-beta.11 | peers 2 | — | — |
-| voice | 0.10.0 | peers 7, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createAIVoiceModel(), createAnthropicVoiceAssistantModel(), createCachedTTS(), createGeminiVoiceAssistantModel(), createJSONVoiceAssistantModel(), createOpenAIVoiceAssistantModel(), createPlivoMediaStreamBridge(), createPlivoVoiceRoutes(), createTelnyxMediaStreamBridge(), createTelnyxVoiceRoutes(), createTwilioMediaStreamBridge(), createTwilioVoiceRoutes(), createVoiceAgent(), createVoiceAgentTool(), createVoiceApiRequestTool(), createVoiceCampaign(), createVoiceCampaignRoutes(), createVoiceCampaignWorker(), createVoiceDTMFTool(), createVoiceEndCallTool(), createVoiceFileRecordingStore(), createVoiceFileSessionStore(), createVoiceMCPToolset(), createVoiceMemoryRecordingStore(), createVoiceMemoryStore(), createVoicePhoneAgent(), createVoicePlivoCampaignDialer(), createVoicePostgresSessionStore(), createVoiceProviderRouter(), createVoiceS3RecordingStore(), createVoiceSQLiteSessionStore(), createVoiceSTTProviderRouter(), createVoiceTTSProviderRouter(), createVoiceTelephonyWebhookHandler(), createVoiceTelephonyWebhookRoutes(), createVoiceTelnyxCampaignDialer(), createVoiceToolRuntime(), createVoiceTransferCallTool(), createVoiceTwilioCampaignDialer(), createVoiceVoicemailDetectionTool(), deepgram.stt, deriveVoiceRecordingRedactionRanges(), elevenlabs.tts, fromVapiAssistantConfig(), gemini.realtime, gladia.stt, googleSpeech.stt, googleSpeechStream.stt, installVoiceProviderFixtures(), lmnt.tts, managedBrowserVoice(), managedVoiceCampaigns(), managedVoiceInbound(), managedVoiceProviders(), managedVoiceRecordings(), managedVoiceRouting(), neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, redactVoiceRecording(), rime.tts, smallest.tts, soniox.stt, speechmatics.stt, syntheticCampaignGateway(), voice(), voice.realtime, voice.session, voice.stt, voice.tts, voiceCarrierGateway() | — |
-| voice-assemblyai | 0.2.1 | peers 1, env 1, factories 1 | assemblyai() | — |
-| voice-azure | 0.2.1 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
-| voice-cartesia | 0.2.1 | peers 1, env 1, factories 1 | cartesia() | — |
-| voice-deepgram | 0.2.1 | peers 1, env 1, factories 1 | deepgram() | — |
-| voice-elevenlabs | 0.2.1 | peers 1, env 1, factories 1 | elevenlabs() | — |
-| voice-gemini | 0.2.1 | peers 1, env 1, factories 1 | gemini() | — |
-| voice-gladia | 0.2.1 | peers 1, env 1, factories 1 | gladia() | — |
-| voice-google-speech | 0.2.1 | peers 1, env 2, factories 2 | googleSpeech(), googleSpeechStream() | — |
-| voice-lmnt | 0.2.1 | peers 1, env 1, factories 1 | lmnt() | — |
-| voice-neets | 0.2.1 | peers 1, env 1, factories 1 | neets() | — |
-| voice-openai | 0.3.1 | peers 1, env 1, factories 1 | openai() | — |
-| voice-openai-whisper | 0.3.1 | peers 1, factories 1 | openaiWhisper() | — |
-| voice-playht | 0.2.1 | peers 1, env 2, factories 1 | playht() | — |
-| voice-rime | 0.2.1 | peers 1, env 1, factories 1 | rime() | — |
-| voice-smallest | 0.2.1 | peers 1, env 1, factories 1 | smallest() | — |
-| voice-soniox | 0.2.1 | peers 1, env 1, factories 1 | soniox() | — |
-| voice-speechmatics | 0.2.1 | peers 1, env 1, factories 1 | speechmatics() | — |
+| voice | 0.11.0 | peers 7, env 1, services 1, slots 4, factories 4 | assemblyai.stt, azureSTT.stt, azureTTS.tts, cartesia.tts, createAIVoiceModel(), createAnthropicVoiceAssistantModel(), createCachedTTS(), createGeminiVoiceAssistantModel(), createJSONVoiceAssistantModel(), createOpenAIVoiceAssistantModel(), createPlivoMediaStreamBridge(), createPlivoVoiceRoutes(), createTelnyxMediaStreamBridge(), createTelnyxVoiceRoutes(), createTwilioMediaStreamBridge(), createTwilioVoiceRoutes(), createVoiceAgent(), createVoiceAgentTool(), createVoiceApiRequestTool(), createVoiceAssistant(), createVoiceAssistantMemoryHandle(), createVoiceCampaign(), createVoiceCampaignRoutes(), createVoiceCampaignWorker(), createVoiceDTMFTool(), createVoiceDrizzleAssistantMemoryStore(), createVoiceEndCallTool(), createVoiceFileAssistantMemoryStore(), createVoiceFileRecordingStore(), createVoiceFileSessionStore(), createVoiceMCPToolset(), createVoiceMemoryAssistantMemoryStore(), createVoiceMemoryRecordingStore(), createVoiceMemoryStore(), createVoicePhoneAgent(), createVoicePlivoCampaignDialer(), createVoicePostgresSessionStore(), createVoiceProviderRouter(), createVoiceRAGTool(), createVoiceS3RecordingStore(), createVoiceSQLiteSessionStore(), createVoiceSTTProviderRouter(), createVoiceTTSProviderRouter(), createVoiceTelephonyWebhookHandler(), createVoiceTelephonyWebhookRoutes(), createVoiceTelnyxCampaignDialer(), createVoiceToolRuntime(), createVoiceTransferCallTool(), createVoiceTwilioCampaignDialer(), createVoiceVoicemailDetectionTool(), deepgram.stt, deriveVoiceRecordingRedactionRanges(), elevenlabs.tts, fromVapiAssistantConfig(), gemini.realtime, gladia.stt, googleSpeech.stt, googleSpeechStream.stt, installVoiceProviderFixtures(), lmnt.tts, managedBrowserVoice(), managedVoiceCampaigns(), managedVoiceInbound(), managedVoiceMemory(), managedVoiceProviders(), managedVoiceRecordings(), managedVoiceRouting(), neets.tts, openai.realtime, openaiWhisper.stt, playht.tts, redactVoiceRecording(), rime.tts, smallest.tts, soniox.stt, speechmatics.stt, summarizeVoiceCallerTranscript(), syntheticCampaignGateway(), voice(), voice.realtime, voice.session, voice.stt, voice.tts, voiceCarrierGateway() | — |
+| voice-assemblyai | 0.2.2 | peers 1, env 1, factories 1 | assemblyai() | — |
+| voice-azure | 0.2.2 | peers 1, env 2, factories 2 | azureSTT(), azureTTS() | — |
+| voice-cartesia | 0.2.2 | peers 1, env 1, factories 1 | cartesia() | — |
+| voice-deepgram | 0.2.2 | peers 1, env 1, factories 1 | deepgram() | — |
+| voice-elevenlabs | 0.2.2 | peers 1, env 1, factories 1 | elevenlabs() | — |
+| voice-gemini | 0.2.2 | peers 1, env 1, factories 1 | gemini() | — |
+| voice-gladia | 0.2.2 | peers 1, env 1, factories 1 | gladia() | — |
+| voice-google-speech | 0.2.2 | peers 1, env 2, factories 2 | googleSpeech(), googleSpeechStream() | — |
+| voice-lmnt | 0.2.2 | peers 1, env 1, factories 1 | lmnt() | — |
+| voice-neets | 0.2.2 | peers 1, env 1, factories 1 | neets() | — |
+| voice-openai | 0.3.2 | peers 1, env 1, factories 1 | openai() | — |
+| voice-openai-whisper | 0.3.2 | peers 1, factories 1 | openaiWhisper() | — |
+| voice-playht | 0.2.2 | peers 1, env 2, factories 1 | playht() | — |
+| voice-rime | 0.2.2 | peers 1, env 1, factories 1 | rime() | — |
+| voice-smallest | 0.2.2 | peers 1, env 1, factories 1 | smallest() | — |
+| voice-soniox | 0.2.2 | peers 1, env 1, factories 1 | soniox() | — |
+| voice-speechmatics | 0.2.2 | peers 1, env 1, factories 1 | speechmatics() | — |
 | voice-tester | 0.0.4-beta.8 | Bun, peers 5 | — | — |
 | vue-check | 0.4.1 | Bun, peers 1 | — | — |
 | vue-composables | 0.4.2 | peers 1 | — | — |

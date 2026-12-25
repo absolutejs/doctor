@@ -1,3 +1,11 @@
+const memoryFixtures = [
+  "createVoiceMemoryAssistantMemoryStore",
+  "createVoiceFileAssistantMemoryStore",
+  "createVoiceDrizzleAssistantMemoryStore",
+  "createVoiceAssistantMemoryHandle",
+  "summarizeVoiceCallerTranscript",
+  "createVoiceRAGTool",
+];
 const fixtureRoutes = [
   "createVoiceProviderRouter",
   "createOpenAIVoiceAssistantModel",
@@ -47,6 +55,10 @@ const packs = new Map<string, [number, string[]]>([
       3,
       [
         ...fixtureRoutes,
+        ...memoryFixtures,
+        "managedVoiceMemory",
+        "createVoiceAgent",
+        "createVoiceAssistant",
         ...campaigns,
         ...inbound,
         "managedVoiceRecordings",
@@ -181,6 +193,7 @@ export function alertApis(pkg: string): [string, string[]][] {
   if (pkg === "@absolutejs/voice")
     return [
       [pkg, packs.get(pkg)![1]],
+      [pkg + "/drizzle", ["createVoiceDrizzleAssistantMemoryStore"]],
       [
         pkg + "/spend",
         [
@@ -282,6 +295,9 @@ export function inspectAlerts(
     if (prod && (api === "createVoiceSession" || get("synthetic") === true))
       errors.add("Use managed browser sessions in production");
     if (api === "managedBrowserVoice") {
+      callback("history");
+      if (prod && version && Bun.semver.satisfies(version, "<0.11.0"))
+        errors.add("Require Voice 0.11 browser history cutover");
       text("origin");
       text("path");
       const origin = get("origin"),
@@ -327,6 +343,46 @@ export function inspectAlerts(
     return finish();
   }
 
+  if (pkg === "@absolutejs/voice" && memoryFixtures.includes(api)) {
+    if (prod)
+      errors.add(
+        "Legacy memory and retrieval require isolated fixtures. Use managedVoiceMemory",
+      );
+    return finish();
+  }
+  if (
+    pkg === "@absolutejs/voice" &&
+    ["createVoiceAgent", "createVoiceAssistant"].includes(api)
+  ) {
+    if (prod && (get("syntheticHistory") === true || get("memory") !== absent))
+      errors.add("Remove raw caller history and memory bindings");
+    if (get("contextAccess") !== absent) {
+      callback("contextAccess");
+      pending.add("check scoped history and attachment approval for each turn");
+    }
+    if (prod && version && Bun.semver.satisfies(version, "<0.11.0"))
+      errors.add("Use Voice 0.11 for verified history");
+    return finish();
+  }
+  if (pkg === "@absolutejs/voice" && api === "managedVoiceMemory") {
+    if (version && Bun.semver.satisfies(version, "<0.11.0"))
+      errors.add("Require Voice 0.11");
+    if (object("ledger")) callback("ledger.transaction");
+    if (object("codec")) {
+      callback("codec.seal");
+      callback("codec.open");
+    }
+    for (const k of ["authorize", "live", "review", "search", "source"])
+      callback(k);
+    if (required("maxAgeMs")) limit("maxAgeMs", 1);
+    const age = get("maxAgeMs");
+    if (typeof age === "number" && age > 365 * 86400000)
+      errors.add("Limit voice memory retention to one year");
+    pending.add(
+      "verify subject, current consent, transactional permission checks, independent source lookup and scheduled purge",
+    );
+    return finish();
+  }
   if (pkg === "@absolutejs/voice" && fixtureRoutes.includes(api)) {
     if (prod)
       errors.add(

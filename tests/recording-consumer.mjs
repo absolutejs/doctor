@@ -3,13 +3,17 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.10.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.11.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
   ({ check }) => {
     for (const [name, from] of [
       ["managedVoiceRouting", "/spend"],
+      ["managedVoiceMemory", ""],
+      ["createVoiceRAGTool", ""],
+      ["createVoiceAssistantMemoryHandle", ""],
+      ["createVoiceDrizzleAssistantMemoryStore", "/drizzle"],
       ["createCachedTTS", ""],
       ["createOpenAIVoiceAssistantModel", ""],
       ["createVoiceProviderRouter", ""],
