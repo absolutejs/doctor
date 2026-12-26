@@ -40,11 +40,11 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-exchange-webauthn | 0.7.3 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
 | agent-inbox | 0.5.0 | peers 2 | createAgentInbox(), createAgentInboxWebhookHandler() | — |
 | agent-memory | 0.3.0 | peers 2 | createAgentMemory() | — |
-| agent-reputation | 0.5.0 | peers 2, services 2, slots 1, factories 3 | createAgentReputation(), createAgentReputation.store, createDrizzleAgentReputationStore.store, createMemoryAgentReputationStore.store, createPostgresAgentReputationStore.store, createReputationGate() | — |
+| agent-reputation | 0.5.0 | peers 2, services 2, slots 1, factories 3 | createAgentReputation(), createAgentReputation.store, createDrizzleAgentReputationStore.store, createMemoryAgentReputationStore.store, createPostgresAgentReputationStore.store, createReputationGate(), validateAssessment() | — |
 | agent-runtime | 0.4.0 | peers 2 | createAgentRuntime(), createAgentRuntimeWorker() | — |
 | agent-sandbox | 0.4.0 | peers 1 | authorizeAgentSandboxAction(), createAgentSandbox(), createFetchAgentSandboxAdapter(), createLinuxProcessAdapter(), createLinuxWorkspaceAdapter(), createManagedSandboxRuntime(), createPostgresAgentSandboxOperationStore() | — |
 | agent-trust | 0.3.0 | peers 1 | compileAgentContext(), compileGuardedAgentContext(), deriveAgentValue(), enforceAgentTrustPolicy(), sanitizeAgentValue(), trustAgentValue() | — |
-| agents-mcp | 0.3.0 | manifest | createAgentsMcpServer(), serveAgentsMcpStdio() | — |
+| agents-mcp | 0.3.0 | manifest | createAgentsMcpServer(), parsePackageRegistryIndex(), parseRegistryIndex(), serveAgentsMcpStdio() | — |
 | ai | 0.15.3 | peers 8, slots 2 | alibaba.provider, anthropic.provider, codeModeTool(), createOAuth2ClientCredentialsTokenSource.credentials, createOpenRouterClient.credentials, createOpenRouterSDK.credentials, createPostgresToolLedger(), deepseek.provider, gemini.provider, generateAIWithTools(), google.provider, hardenUntrustedTool(), hardenUntrustedTools(), meta.provider, mistralai.provider, moonshot.provider, ollama.provider, openai.provider, openaiCompatible.provider, openaiResponses.provider, openrouter.provider, openrouterMessages.provider, openrouterResponses.provider, streamAIWithTools(), xai.provider | — |
 | ai-gateway | 0.7.0 | manifest | createAIGateway(), createEmbeddingGateway(), createMediaGateway(), createOCRGateway(), createReplicateMediaGateway(), createRerankGateway(), createTranscriptionGateway() | — |
 | analytics | 0.1.3 | manifest | defineAnalyticsSchema(), quantile() | — |
@@ -160,7 +160,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | machines-bridge | 0.2.0-beta.3 | Bun | connectBridge(), runBridge(), runBridgeHttpPoll() | — |
 | manifest | 0.10.2 | peers 1 | — | v1 |
 | marketplace | 0.1.12 | peers 1 | assertIdempotencyKey() | — |
-| mcp | 0.38.0 | peers 3 | createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
+| mcp | 0.38.0 | peers 3 | budgetedMcpTool(), createBillingManagementTool(), createBillingReportTools(), createCheckoutHandoffTool(), createLocalMcpAuthorization(), createMcpAuthorizationRequest(), createMcpClient(), createMcpHandler(), createMcpOAuthProvider(), createPostgresMcpSessionStore(), createPostgresMcpTaskStore(), createPurchaseStatusTool(), discoverMcpAuthorization(), mcpServer(), serveMcpStdio(), verifyBearer() | — |
 | media | 0.0.1-beta.30 | peers 1, services 1 | createFFmpegNoiseSuppressor() | — |
 | meeting | 0.0.1-beta.18 | peers 2, slots 2, factories 1 | createBufferMeetingSourceFactory(), createMeetingManager.source, createMeetingManager.stt | — |
 | meeting-discord | 0.0.1-beta.19 | peers 4, env 1, factories 1 | createDiscordMeetingSourceFactory() | — |
@@ -173,7 +173,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | outcomes | 0.4.1 | peers 1, services 1, slots 1, factories 2 | createDrizzleOutcomeStore.store, createMemoryOutcomeStore.store | — |
 | partnership | 0.32.1 | peers 1 | createCandidateLedger() | — |
 | performance | 0.1.1-beta.6 | peers 1 | createRouteTimingCollector(), routeShape(), startPerformanceRollup(), startResourceTiming() | — |
-| policy | 0.6.0 | peers 2, services 2, slots 1, factories 3 | createDrizzlePolicyStore.store, createMemoryPolicyStore.store, createPolicyEngine(), createPolicyEngine.store, createPostgresPolicyStore.store | — |
+| policy | 0.6.0 | peers 2, services 2, slots 1, factories 3 | createAarpClient(), createCoazRequest(), createDrizzlePolicyStore.store, createMemoryPolicyStore.store, createPolicyEngine(), createPolicyEngine.store, createPostgresPolicyStore.store, validateCoazTool() | — |
 | procore | 0.2.1 | manifest | createProcoreClient(), deliveryLogPayload() | — |
 | product-analytics | 0.6.7 | peers 1 | createProductAnalyticsHealthChecks(), defineTrackingCatalog(), startProductAnalytics(), startWorkflowTracking(), validateTrackingEvent() | — |
 | pwa | 0.21.0 | env 2 | configurePwaPush(), createWebPush(), pushServiceWorker(), recoverPushInstallation(), subscribeToPush(), unsubscribeFromPush() | — |
@@ -272,4 +272,4 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | vulnerabilities-worker | 0.3.0 | peers 2, services 1, factories 1 | createVulnerabilityIntelligenceWorker() | — |
 | wallet | 0.14.0 | peers 3, slots 2 | createAgentWallet(), createDrizzleWalletStore.store, createHmacSpendMandateSigner(), createMemoryWalletStore.store, createPostgresWalletStore.store, createStripeWalletAdapter.funding, createWallet(), inspectWalletFunding(), inspectWalletFundingPolicy() | — |
 | wallet-stripe | 0.7.1 | peers 4, env 2, factories 1 | createPostgresStripeWalletReceipts(), createStripeWalletAdapter(), createStripeWalletReconciler(), probeStripeWalletWebhook(), toWalletFundingEvent() | — |
-| webmcp | 0.5.0 | peers 4 | bootstrapWebMcpHttpActions(), createWebMcpActionServer(), createWebMcpHttpActionTools(), createWebMcpRegistry(), tryCreateWebMcpRegistry(), validateWebMcpOrigins() | — |
+| webmcp | 0.5.0 | peers 4 | bootstrapWebMcpHttpActions(), createWebMcpActionServer(), createWebMcpEffectCatalog(), createWebMcpHttpActionTools(), createWebMcpRegistry(), tryCreateWebMcpRegistry(), validateWebMcpOrigins(), validateWebMcpTool() | — |

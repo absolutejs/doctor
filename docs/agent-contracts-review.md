@@ -13,7 +13,7 @@ Run `absolute-doctor --all --production` in the consumer project. These six revi
 
 ## Reproduction
 
-Run `bun test tests/agentExecution.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. Use `DOCTOR_SPEC=0.140.0` to test the public package. The shared fixture includes the [earlier eight audits](agent-execution-review.md). It scans valid, invalid and unresolved calls and checks that private markers stay out of diagnostics.
+Run `bun test tests/agentExecution.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. Use the 0.140.0 release commit with `DOCTOR_SPEC=0.140.0` to reproduce the historical fixture. The current fixture also covers the [protocol audits](protocol-contracts-review.md). The shared fixture includes the [earlier eight audits](agent-execution-review.md). It scans valid, invalid and unresolved calls and checks that private markers stay out of diagnostics.
 
 The six new fixtures exercise the installed packages locally. Memory denies a cross-tenant read and an old request epoch. Inbox accepts a bounded POST and rejects an oversized one. A fake registry confirms a matching ID and fails a mismatched one. Exchange rejects excess lifetime and repeated use. Trust rejects sensitive context and a web instruction. Conformance checks a complete synthetic suite and rejects inconsistent totals. These exercises use no external services.
 

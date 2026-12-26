@@ -43,6 +43,73 @@ for (const row of inventory) {
         expect(scan(bad)).toBe("fail");
         expect(scan("dynamic,dynamic,dynamic")).toBe("skip");
         expect(scan(bad, "0.0.1")).toBeUndefined();
+        if (api === "createA2aClient") {
+          expect(scan(good.replace("2147483647", "2147483648"))).toBe("fail");
+          expect(
+            scan(
+              good.replace(
+                'callerId:"c"',
+                'callerId:"' + "x".repeat(513) + '"',
+              ),
+            ),
+          ).toBe("fail");
+        }
+        if (api === "createMcpClient") {
+          const policy = (value: string) =>
+            scan('{url:"https://a.test",authorizeTool:()=>(' + value + ")}");
+          const side =
+            '{execution:"side-effect",approval:{expiresAt:4102444800000},ledger:{durable:true,execute(){}}}';
+          expect(policy(side)).toBe("ok");
+          expect(policy(side.replace("true", "false"))).toBe("fail");
+          expect(policy(side.replace("4102444800000", "1"))).toBe("fail");
+          expect(policy("true")).toBe("fail");
+          expect(policy("dynamic")).toBe("skip");
+        }
+        if (api === "createMcpClient.callToolAsTask")
+          expect(scan('"read",{},{ttl:-1}')).toBe("fail");
+        if (api === "validateAssessment")
+          for (const patch of [
+            { confidence: 1.1 },
+            { issuerCount: 3 },
+            { generatedAt: "2020" },
+            { descriptorDigest: "PRIVATE_MARKER" },
+          ])
+            expect(
+              scan(JSON.stringify({ ...JSON.parse(good), ...patch })),
+            ).toBe("fail");
+        if (api === "parseRegistryIndex") {
+          const snapshot = JSON.parse(good);
+          for (const patch of [
+            { verified: true },
+            { signatures: [] },
+            {
+              verification: {
+                kind: "snapshot",
+                checkedAt: "1990-01-01T00:00:00.000Z",
+              },
+            },
+          ])
+            expect(
+              scan(
+                JSON.stringify({
+                  ...snapshot,
+                  agents: [{ ...snapshot.agents[0], ...patch }],
+                }),
+              ),
+            ).toBe("fail");
+        }
+        if (api === "validateCoazTool") {
+          const tool = JSON.parse(good);
+          const mapping = tool.inputSchema["x-coaz-mapping"];
+          mapping.resource = [{}, {}];
+          expect(scan(JSON.stringify(tool))).toBe("ok");
+          mapping.context = [{}, {}, {}];
+          expect(scan(JSON.stringify(tool))).toBe("fail");
+        }
+        if (api === "createWebMcpEffectCatalog.check")
+          expect(scan('{name:"missing"}')).toBe("fail");
+        if (api === "createAarpClient.submit")
+          expect(scan(good.replace('"key"', '""'))).toBe("fail");
         if (api === "compileGuardedAgentContext")
           for (const value of [
             '{purpose:"credential",taints:[],value:"PRIVATE_MARKER"}',
@@ -125,3 +192,32 @@ for (const row of inventory) {
       });
     }
 }
+
+test("receiver policy, tenant override and method ownership", () => {
+  const statuses: string[] = [];
+  const factory = cases.createA2aClient![0];
+  visitCalls(
+    "app.ts",
+    `
+ import {createA2aClient} from "@absolutejs/a2a";
+ import {createMcpClient,budgetedMcpTool} from "@absolutejs/mcp";
+ const a=createA2aClient(${factory});
+ a.getTask({id:"id",tenant:"other"});
+ const client=createMcpClient({url:"https://a.test"});
+ client.callTool("read",{});
+ budgetedMcpTool(config).callTool("read",{});`,
+    (c) => {
+      if (!c.method) return;
+      const check = inspectAction(
+        c,
+        loc,
+        c.from,
+        false,
+        c.from.endsWith("/a2a") ? "0.6.0" : "0.38.0",
+      );
+      if (check) statuses.push(check.status);
+    },
+    { methods: new Set(["getTask", "callTool"]) },
+  );
+  expect(statuses).toEqual(["warn", "fail"]);
+});

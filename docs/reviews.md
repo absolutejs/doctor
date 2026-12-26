@@ -66,11 +66,11 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agent-exchange-webauthn | 0.7.3 | Source (3) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-inbox | 0.5.0 | Source (2) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-memory | 0.3.0 | Source (1) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
-| agent-reputation | 0.5.0 | Source (6) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
+| agent-reputation | 0.5.0 | Source (7) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | agent-runtime | 0.4.0 | Source (2) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-sandbox | 0.4.0 | Source (7) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-trust | 0.3.0 | Source (6) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
-| agents-mcp | 0.3.0 | Source (2) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
+| agents-mcp | 0.3.0 | Source (4) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | ai | 0.15.3 | Source (25) | [Guide](ai-review.md) · [Test](../tests/ai-consumer.mjs) |
 | ai-gateway | 0.7.0 | Source (7) | [Guide](payments-review.md) · [Test](../tests/gateway-consumer.mjs) |
 | analytics | 0.1.3 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
@@ -186,7 +186,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | machines-bridge | 0.2.0-beta.3 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | manifest | 0.10.2 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | marketplace | 0.1.12 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
-| mcp | 0.38.0 | Source (15) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
+| mcp | 0.38.0 | Source (16) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | media | 0.0.1-beta.30 | Source (1) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
 | meeting | 0.0.1-beta.18 | Source (3) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | meeting-discord | 0.0.1-beta.19 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
@@ -199,7 +199,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | outcomes | 0.4.1 | Source (2) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | partnership | 0.32.1 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | performance | 0.1.1-beta.6 | Source (4) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| policy | 0.6.0 | Source (5) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
+| policy | 0.6.0 | Source (8) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | procore | 0.2.1 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | product-analytics | 0.6.7 | Source (5) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | pwa | 0.21.0 | Source (6) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
@@ -298,7 +298,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | vulnerabilities-worker | 0.3.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | wallet | 0.14.0 | Source (9) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
 | wallet-stripe | 0.7.1 | Source (5) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
-| webmcp | 0.5.0 | Source (6) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
+| webmcp | 0.5.0 | Source (8) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 
 ## Intentionally generic
 

@@ -371,7 +371,8 @@ export function inspectControl(
       component("store", "put", "update", "get", "list");
       gate("authorize");
       gate("verifyEvidence");
-      if (get("allowUnverified") !== absent)
+      if (get("allowUnverified") === unknown) pending.add("allowUnverified");
+      else if (get("allowUnverified") !== absent)
         errors.add("Remove legacy allowUnverified");
       for (const key of ["halfLifeMs", "maxEvidencePerIssuer"]) limit(key);
       upper("maxEvidencePerIssuer", 1000);

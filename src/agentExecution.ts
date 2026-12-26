@@ -1,3 +1,4 @@
+import { protocolContracts } from "./protocolContracts.js";
 import { extensionRules } from "./exchangeExtensions.js";
 import {
   memory,
@@ -19,11 +20,12 @@ type Review = ReturnType<typeof factoryReview>;
 type Rule = {
   version: string;
   names: string[];
-  methods?: string[];
+  methods?: string[] | Record<string, string[]>;
   inspect: (r: Review, c: ImportedCall) => void;
 };
 const rules: Record<string, Rule> = {
   ...extensionRules,
+  ...protocolContracts,
   "agent-memory": {
     version: "0.3.0",
     names: ["createAgentMemory"],
@@ -107,10 +109,13 @@ export function actionApis(pkg: string): [string, string[]][] {
   const row = rule(pkg);
   return row ? [[pkg, row.names]] : [];
 }
+function methodsFor(row: Rule, name: string) {
+  return Array.isArray(row.methods) ? row.methods : (row.methods?.[name] ?? []);
+}
 export function actionMethods(pkg: string) {
   const row = rule(pkg);
   return (
-    row?.names.flatMap((n) => row.methods?.map((m) => n + "." + m) ?? []) ?? []
+    row?.names.flatMap((n) => methodsFor(row, n).map((m) => n + "." + m)) ?? []
   );
 }
 export function inspectAction(
@@ -126,7 +131,7 @@ export function inspectAction(
     row.version !== version ||
     c.from !== pkg ||
     !row.names.includes(c.name) ||
-    (c.method && !row.methods?.includes(c.method))
+    (c.method && !methodsFor(row, c.name).includes(c.method))
   )
     return;
   const r = factoryReview(c, loc, pkg, prod, "agent-execution");

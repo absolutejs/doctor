@@ -763,7 +763,8 @@
       "createDrizzleAgentReputationStore.store",
       "createMemoryAgentReputationStore.store",
       "createPostgresAgentReputationStore.store",
-      "createReputationGate()"
+      "createReputationGate()",
+      "validateAssessment()"
     ]
   },
   {
@@ -848,6 +849,8 @@
     "provider": null,
     "source": [
       "createAgentsMcpServer()",
+      "parsePackageRegistryIndex()",
+      "parseRegistryIndex()",
       "serveAgentsMcpStdio()"
     ]
   },
@@ -3259,6 +3262,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "budgetedMcpTool()",
       "createBillingManagementTool()",
       "createBillingReportTools()",
       "createCheckoutHandoffTool()",
@@ -3532,11 +3536,14 @@
     "implementations": 3,
     "provider": null,
     "source": [
+      "createAarpClient()",
+      "createCoazRequest()",
       "createDrizzlePolicyStore.store",
       "createMemoryPolicyStore.store",
       "createPolicyEngine()",
       "createPolicyEngine.store",
-      "createPostgresPolicyStore.store"
+      "createPostgresPolicyStore.store",
+      "validateCoazTool()"
     ]
   },
   {
@@ -5787,10 +5794,12 @@
     "source": [
       "bootstrapWebMcpHttpActions()",
       "createWebMcpActionServer()",
+      "createWebMcpEffectCatalog()",
       "createWebMcpHttpActionTools()",
       "createWebMcpRegistry()",
       "tryCreateWebMcpRegistry()",
-      "validateWebMcpOrigins()"
+      "validateWebMcpOrigins()",
+      "validateWebMcpTool()"
     ]
   }
 ]

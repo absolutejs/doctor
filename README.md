@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Agent protocols in Doctor 0.142
+
+The [protocol review](docs/protocol-contracts-review.md) covers A2A, Agent Reputation, Agents MCP, MCP, Policy and WebMCP, including how Doctor handles conflicting task tenants and tool permissions.
+
 ## Agent Exchange extensions in Doctor 0.141
 
 See the [extension review](docs/exchange-extensions-review.md) for 21 package audits, the PostgreSQL permission store correction and Gmail and Graph eligibility findings.

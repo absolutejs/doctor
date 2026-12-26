@@ -411,6 +411,7 @@ export type ImportedCall = Reference & {
   method?: string;
 
   receiverMembers?(key: string): SourceMember[] | undefined;
+  receiverCallback?(key: string): ReturnType<typeof callable>;
   receiverLiteral?(key: string): ReturnType<typeof literal>;
   globalFetch?(key: string): boolean;
   reserialized?(key: string): boolean;
@@ -687,6 +688,9 @@ function calls(
         },
         receiverMembers(key) {
           return members(receiverValue(key), "list", graph);
+        },
+        receiverCallback(key) {
+          return callable(receiverValue(key));
         },
         receiverLiteral(key) {
           return literal(receiverValue(key));

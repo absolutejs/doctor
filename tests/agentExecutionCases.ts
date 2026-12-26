@@ -86,12 +86,151 @@ export const report = {
 };
 const args = (...values: unknown[]) =>
   values.map((v) => JSON.stringify(v)).join(",");
+const a2aClient =
+  '{agentCard:{name:"agent",version:"1",description:"test",skills:[],defaultInputModes:["text"],defaultOutputModes:["text"],capabilities:{},supportedInterfaces:[{url:"https://a.test/rpc",protocolBinding:"JSONRPC",protocolVersion:"1.0",tenant:"t"}]},scope:{tenantId:"t",callerId:"c"},execution:{classify:()=>"read-only"},allowedOrigins:["https://a.test"],timeoutMs:2147483647}';
+const rep =
+  '{tenantId:"t",maxAgeMs:60000,store:{get(){},put(){},list(){},update(){}},verifyEvidence(){},authorize(){},priorStrength:0.1,issuerWeights:{sample:1}}';
+const generatedAt = "2020-01-01T00:00:00.000Z";
+const assessment = {
+  tenantId: "tenant",
+  subject: "user",
+  version: "1",
+  scope: "local",
+  descriptorDigest: "sha256:" + "a".repeat(64),
+  generatedAt,
+  score: 99,
+  confidence: 1,
+  negativeWeight: 0,
+  positiveWeight: 1,
+  issuerCount: 1,
+  evidenceCount: 2,
+  observations: 2,
+};
+const record = {
+  agent: {
+    id: "https://a.test/id",
+    name: "agent",
+    description: "test",
+    version: "1",
+    url: "https://a.test",
+    capabilities: [{ id: "c" }],
+    interfaces: [{ type: "a2a", url: "https://a.test/rpc" }],
+  },
+  verification: { kind: "snapshot", checkedAt: generatedAt },
+  signatures: ["PRIVATE_MARKER"],
+};
+const snapshot = {
+  schema:
+    "https://absolutejs.github.io/agents/schemas/agent-registry-index/v2.json",
+  generatedAt,
+  count: 1,
+  agents: [record],
+};
+const packages = {
+  schema: "v1",
+  generatedAt,
+  count: 1,
+  packages: [
+    {
+      name: "@absolutejs/example",
+      category: "agent",
+      version: "1.0.0",
+      description: "test",
+      npm: "https://registry.test",
+      repository: "https://repo.test",
+      standards: ["mcp"],
+    },
+  ],
+};
+const mcpClient =
+  '{url:"https://mcp.test",timeoutMs:2147483647,authorizeTool:()=>({execution:"read-only"})}';
+const budget =
+  '{tool:{name:"example",description:"test",execution:"read-only",handler(){},inputSchema:{type:"object"},taskSupport:"forbidden"},budgetPolicy:"explicit",execute(){}}';
+const mapping = {
+  subject: [{ id: "token.sub" }],
+  resource: [{ id: "params.name" }],
+  context: [{ id: "params.name" }],
+};
+const coaz = {
+  name: "example",
+  coaz: true,
+  inputSchema: { "x-coaz-mapping": mapping },
+};
+const requestCoaz = `{tool:${args(coaz)},arguments:{},token:{},verifyToken:()=>false,evaluate(){}}`;
+const aarp = '{trustedOrigins:["https://policy.test"]}';
+const catalog = [
+  { transportName: "lookup", risk: "R0", authorization: { effects: ["read"] } },
+  {
+    transportName: "update",
+    risk: "R1",
+    authorization: { effects: ["write"] },
+  },
+];
+const webTool =
+  '{name:"example",description:"lookup",inputSchema:{type:"object"},execute(){}},{maxDescriptionLength:6}';
+export const protocolSamples = {
+  assessment,
+  snapshot,
+  packages,
+  coaz,
+  catalog,
+};
 export const receivers: Record<string, string> = {
+  createA2aClient: a2aClient.replace(',tenant:"t"', ""),
+  createMcpClient: mcpClient,
+  createAarpClient: aarp,
+  createWebMcpEffectCatalog: args(catalog),
   defineAgentStack: components,
   createAgentMemory: memory,
   createAgentDelegationAuthority: '{audience:"local"}',
 };
 export const cases: Record<string, [string, string]> = {
+  createA2aClient: [
+    a2aClient,
+    a2aClient.replace('tenant:"t"', 'tenant:"other"'),
+  ],
+  "createA2aClient.getTask": [
+    '{id:"id",tenant:"t",historyLength:0}',
+    '{id:"id",tenant:"other"}',
+  ],
+  "createA2aClient.cancelTask": ['{id:"id"}', '{id:""}'],
+  createAgentReputation: [rep, rep.replace("sample:1", "sample:2")],
+  validateAssessment: [
+    args(assessment),
+    args({ ...assessment, evidenceCount: 3 }),
+  ],
+  parseRegistryIndex: [
+    args(snapshot),
+    args({ ...snapshot, count: 2, agents: [record, record] }),
+  ],
+  parsePackageRegistryIndex: [
+    args(packages),
+    args(packages).replace("@absolutejs/", "@outside/"),
+  ],
+  createMcpClient: [mcpClient, mcpClient.replace("3647", "3648")],
+  "createMcpClient.callTool": ['"read",{}', '"read",[]'],
+  "createMcpClient.callToolAsTask": ['"read",{}', '" ",{}'],
+  budgetedMcpTool: [budget, budget.replace("forbidden", "required")],
+  validateCoazTool: [args(coaz), args(coaz).replace("token.sub", "")],
+  createCoazRequest: [requestCoaz, requestCoaz.replace("()=>false", "false")],
+  createAarpClient: [aarp, aarp.replace("policy.test", "policy.test/path")],
+  "createAarpClient.submit": [
+    '{endpoint:"https://policy.test/request"},{},"key"',
+    '{endpoint:"https://other.test/request"},{},"key"',
+  ],
+  "createAarpClient.status": [
+    '{status_endpoint:"https://policy.test/status"}',
+    '{status_endpoint:"http://policy.test/status"}',
+  ],
+  createWebMcpEffectCatalog: [
+    args(catalog),
+    args(catalog).replace("update", "lookup"),
+  ],
+  "createWebMcpEffectCatalog.check": [
+    '{name:"lookup",annotations:{readOnlyHint:true}}',
+    '{name:"update",annotations:{readOnlyHint:true}}',
+  ],
+  validateWebMcpTool: [webTool, webTool.replace("Length:6", "Length:5")],
   createAgentMemory: [memory, memory.replace("()=>1700000000000", "false")],
   "createAgentMemory.put": [
     args(write),

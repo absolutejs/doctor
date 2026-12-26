@@ -346,6 +346,248 @@ assert.equal(typeof ai.streamAIWithTools, "function");
   );
 }
 
+{
+  const {
+    protocolSamples: { assessment, snapshot, packages, coaz, catalog },
+  } = JSON.parse(readFileSync("contracts.json", "utf8"));
+  let unexpected = 0;
+  const external = () => {
+    unexpected++;
+    throw Error("Unexpected external operation");
+  };
+  const { createA2aClient } = await import("@absolutejs/a2a");
+  const scope = { tenantId: "t", callerId: "c" };
+  const endpoint = {
+    url: "https://a.test/rpc",
+    protocolBinding: "JSONRPC",
+    protocolVersion: "1.0",
+    tenant: "t",
+  };
+  const agentCard = {
+    name: "local",
+    version: "1",
+    description: "test",
+    skills: [],
+    defaultInputModes: ["text"],
+    defaultOutputModes: ["text"],
+    capabilities: {},
+    supportedInterfaces: [endpoint],
+  };
+  const clientConfig = {
+    agentCard,
+    scope,
+    execution: { classify: () => "read-only" },
+    allowedOrigins: ["https://a.test"],
+    fetch: external,
+  };
+  assert.throws(
+    () =>
+      createA2aClient({
+        ...clientConfig,
+        agentCard: {
+          ...agentCard,
+          supportedInterfaces: [{ ...endpoint, tenant: "other" }, endpoint],
+        },
+      }),
+    /Tenant mismatch/,
+  );
+  const client = createA2aClient({
+    ...clientConfig,
+    agentCard: {
+      ...agentCard,
+      supportedInterfaces: [{ ...endpoint, tenant: undefined }],
+    },
+  });
+  const bound = createA2aClient({
+    ...clientConfig,
+    fetch: async (_, init) => {
+      const { id, params } = JSON.parse(init.body);
+      return Response.json({
+        id,
+        jsonrpc: "2.0",
+        result: { tenant: params.tenant },
+      });
+    },
+  });
+  assert.equal(
+    (await bound.getTask({ id: "id", tenant: "other" })).tenant,
+    "t",
+  );
+  await assert.rejects(
+    client.getTask({ id: "id", tenant: "other" }),
+    /Tenant mismatch/,
+  );
+  const { createAgentReputation, validateAssessment } = await import(
+    "@absolutejs/agent-reputation"
+  );
+  validateAssessment(assessment);
+  assert.throws(
+    () => validateAssessment({ ...assessment, issuerCount: 3 }),
+    /reputation evidence/,
+  );
+  const reputation = {
+    tenantId: "t",
+    maxAgeMs: 60000,
+    authorize: () => false,
+    verifyEvidence: () => false,
+    store: {},
+  };
+  assert(
+    createAgentReputation({ ...reputation, issuerWeights: { sample: 1 } }),
+  );
+  assert.throws(
+    () =>
+      createAgentReputation({ ...reputation, issuerWeights: { sample: 2 } }),
+    /reputation evidence/,
+  );
+  const { parseRegistryIndex, parsePackageRegistryIndex } = await import(
+    "@absolutejs/agents-mcp"
+  );
+  assert.equal(parseRegistryIndex(snapshot).count, 1);
+  assert.equal(parsePackageRegistryIndex(packages).count, 1);
+  assert.throws(
+    () =>
+      parseRegistryIndex({
+        ...snapshot,
+        count: 2,
+        agents: [...snapshot.agents, ...snapshot.agents],
+      }),
+    /Duplicate agent/,
+  );
+  assert.throws(
+    () => parsePackageRegistryIndex({ ...packages, count: 0 }),
+    /count/,
+  );
+  const { createMcpClient, budgetedMcpTool } = await import("@absolutejs/mcp");
+  const mcp = createMcpClient({ url: "https://mcp.test", request: external });
+  await assert.rejects(mcp.callTool("read", {}), /Host tool policy/);
+  await assert.rejects(mcp.callToolAsTask("read", {}), /Host tool policy/);
+  assert.throws(
+    () => createMcpClient({ url: "https://mcp.test", timeoutMs: 2147483648 }),
+    /client limits/,
+  );
+  const tool = {
+    name: "test",
+    execution: "read-only",
+    description: "local",
+    inputSchema: { type: "object" },
+    handler: async () => ({ content: [] }),
+  };
+  assert.throws(
+    () =>
+      budgetedMcpTool({
+        tool: { ...tool, taskSupport: "required" },
+        execute: external,
+      }),
+    /Budget wrapping/,
+  );
+  const wrapped = budgetedMcpTool({
+    tool,
+    budgetPolicy: "explicit",
+    execute: async (_, run) => run(),
+  });
+  await assert.rejects(
+    wrapped.handler({ requestId: "id", input: {} }, {}),
+    /explicit credit/,
+  );
+  assert.deepEqual(
+    await wrapped.handler({ requestId: "id", input: {}, maxCredits: 1 }, {}),
+    { content: [] },
+  );
+  const { validateCoazTool, createCoazRequest, createAarpClient } =
+    await import("@absolutejs/policy");
+  const mapping = validateCoazTool(coaz);
+  assert.throws(
+    () =>
+      validateCoazTool({
+        ...coaz,
+        inputSchema: {
+          "x-coaz-mapping": {
+            ...mapping,
+            subject: [{}, {}],
+            context: [{}, {}, {}],
+          },
+        },
+      }),
+    /mismatched/,
+  );
+  await assert.rejects(
+    createCoazRequest({
+      tool: coaz,
+      arguments: {},
+      token: {},
+      verifyToken: () => false,
+      evaluate: external,
+    }),
+    /verification failed/,
+  );
+  let calls = 0;
+  const policy = createAarpClient({
+    trustedOrigins: ["https://policy.test"],
+    fetch: async (url, init) => {
+      calls++;
+      assert.equal(init.redirect, "manual");
+      assert.equal(url.origin, "https://policy.test");
+      return Response.json({
+        task: { id: "id", status_endpoint: "https://policy.test/status" },
+      });
+    },
+  });
+  const result = await policy.submit(
+    { endpoint: "https://policy.test/request" },
+    {},
+    "key",
+  );
+  assert.equal((await policy.status(result.task)).task.id, "id");
+  await assert.rejects(
+    policy.status({ status_endpoint: "https://other.test/status" }),
+    /Untrusted/,
+  );
+  assert.equal(calls, 2);
+  const { createWebMcpEffectCatalog, validateWebMcpTool } = await import(
+    "@absolutejs/webmcp"
+  );
+  const actions = createWebMcpEffectCatalog(catalog);
+  assert.equal(
+    actions.check({ name: "lookup", annotations: { readOnlyHint: true } })
+      .requiresApproval,
+    false,
+  );
+  assert.throws(
+    () =>
+      actions.check({ name: "update", annotations: { readOnlyHint: true } }),
+    /conflicts/,
+  );
+  assert.throws(
+    () =>
+      validateWebMcpTool(
+        {
+          name: "example",
+          description: "lookup",
+          inputSchema: {},
+          execute: external,
+        },
+        { maxDescriptionLength: 5 },
+      ),
+    /too long/,
+  );
+  assert.equal(unexpected, 0);
+  writeFileSync(
+    "app.ts",
+    'import {createMcpClient} from "@absolutejs/mcp";const client=createMcpClient({url:"https://mcp.test"});client.callTool("read",{});',
+  );
+  const diagnostics = await runDiagnostics({
+    packages: ["@absolutejs/mcp"],
+    envKeys: [],
+  });
+  assert.equal(
+    diagnostics.checks.find(
+      (row) => row.source?.api === "createMcpClient.callTool",
+    )?.status,
+    "fail",
+  );
+}
+
 console.log(
   scans.length + " packed API cases plus local runtime guards passed",
 );

@@ -2,6 +2,7 @@ import { withConsumer } from "./consumer.mjs";
 import { actionApis, actionMethods } from "../src/agentExecution.ts";
 import {
   cases,
+  protocolSamples,
   receivers,
   exchange,
   options,
@@ -35,7 +36,13 @@ for (const row of inventory) {
 withConsumer("--agent", pins, ({ root, run }) => {
   writeFileSync(
     join(root, "contracts.json"),
-    JSON.stringify({ input: exchange, options, request, report }),
+    JSON.stringify({
+      input: exchange,
+      options,
+      request,
+      report,
+      protocolSamples,
+    }),
   );
   writeFileSync(join(root, "cases.json"), JSON.stringify({ scans, receivers }));
   copyFileSync(

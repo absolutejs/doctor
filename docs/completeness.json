@@ -1786,5 +1786,96 @@
     "exercise": "exchange-extensions-consumer.mjs",
     "imports": ["agent-exchange-microsoft#createMicrosoftGraphOAuthProvider"],
     "methods": []
+  },
+  {
+    "pin": "a2a@0.6.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Client scope and timeout, first matching JSON-RPC interface tenant, getTask and cancelTask identity and tenant handling",
+    "compatibility": "Root imports at 0.6.0 tested with packed Doctor",
+    "limits": "Verify authenticated ownership and task access with the remote service.",
+    "functionName": "a2a",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["a2a#createA2aClient"],
+    "methods": ["createA2aClient.getTask", "createA2aClient.cancelTask"]
+  },
+  {
+    "pin": "agent-reputation@0.5.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Prior strength, issuer weights, assessment target and digest format, UTC timestamp, scores and evidence counts",
+    "compatibility": "Root imports at 0.5.0 tested with packed Doctor",
+    "limits": "Authenticate the evidence and check assessment freshness against the actual gate.",
+    "functionName": "reputation",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "agent-reputation#createAgentReputation",
+      "agent-reputation#validateAssessment"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agents-mcp@0.3.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Agent registry v2 snapshot time, evidence, signatures list, identities, HTTPS URLs, package scope and counts",
+    "compatibility": "Root imports at 0.3.0 tested with packed Doctor",
+    "limits": "Verify signatures and publisher identity before trusting a registry.",
+    "functionName": "registries",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "agents-mcp#parsePackageRegistryIndex",
+      "agents-mcp#parseRegistryIndex"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "mcp@0.38.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Tool and task call authorization, argument shape, visible callback decisions, side-effect ledger and approval expiry, budget wrapper compatibility",
+    "compatibility": "Root imports at 0.38.0 tested with packed Doctor",
+    "limits": "Exercise actual authorization, spending limits and durable execution against the service.",
+    "functionName": "mcp",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["mcp#budgetedMcpTool", "mcp#createMcpClient"],
+    "methods": ["createMcpClient.callTool", "createMcpClient.callToolAsTask"]
+  },
+  {
+    "pin": "policy@0.6.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "COAZ mapping lengths and expressions, evaluator and verification hooks, AARP trusted origins and submit and status endpoints",
+    "compatibility": "Root imports at 0.6.0 tested with packed Doctor",
+    "limits": "Verify tokens and authorization decisions with the configured issuer and decision point.",
+    "functionName": "policy",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "policy#createAarpClient",
+      "policy#createCoazRequest",
+      "policy#validateCoazTool"
+    ],
+    "methods": ["createAarpClient.submit", "createAarpClient.status"]
+  },
+  {
+    "pin": "webmcp@0.5.0",
+    "handler": "protocolContracts.ts",
+    "guide": "protocol-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Effect catalog names, risk and effects, tool membership and read-only hints, tool schema shape and description limits",
+    "compatibility": "Root imports at 0.5.0 tested with packed Doctor",
+    "limits": "Check browser registration, schema serialization and the actual effects of each tool.",
+    "functionName": "web",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "webmcp#createWebMcpEffectCatalog",
+      "webmcp#validateWebMcpTool"
+    ],
+    "methods": ["createWebMcpEffectCatalog.check"]
   }
 ]
