@@ -161,7 +161,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dispatch-twilio | 0.10.0 | 9 source entries | — | — | Inventory configuration, dependencies and host checks |
 | dispatch-vonage | 0.6.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
 | dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| doctor | 0.133.0 | Metadata | — | — | Inventory configuration, dependencies and host checks |
+| doctor | 0.134.0 | Metadata | — | — | Inventory configuration, dependencies and host checks |
 | documents | 0.3.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
 | eden | 0.3.3 | Metadata | — | — | Inventory configuration, dependencies and host checks |
 | egress | 0.4.2 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |

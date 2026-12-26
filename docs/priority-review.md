@@ -164,3 +164,20 @@ calls. The [additional rules](../src/integrationCalls.ts) cover positional
 arguments and client methods alongside the setup functions linked in the tracker.
 The [published export inventory](integration-exports.json) also includes pure
 helpers, constructors and paths needing separate host review.
+
+## Release verification for 0.134.0
+
+The [release commit](https://github.com/absolutejs/doctor/commit/4b54a5bfa366bc7bac6f712aeef306e8b40a97b2)
+passed 364 local tests and [Linux, macOS and Windows CI](https://github.com/absolutejs/doctor/actions/runs/51892457445).
+The [publish workflow](https://github.com/absolutejs/doctor/actions/runs/51892457455)
+rebuilt the package and published with [signed provenance](https://search.sigstore.dev/?logIndex=4591141339).
+The local build, CI artifact and [npm tarball](https://www.npmjs.com/package/@absolutejs/doctor/v/0.134.0)
+matched byte for byte. The Doctor entry in [coverage.json](coverage.json)
+records the verified SHA-512 integrity value.
+
+With `DOCTOR_SPEC=0.134.0`, the consumer tests verified 115 import pairs,
+14 client method pairs and 61 manifests. The offline exercises passed for
+the 15 packages here and the earlier six. Doctor also reported all 294
+expected peer outcomes across 42 packages. The local registration test
+resolved all 45 methods across the 21 audited packages. Its scope is
+separate from the 14 paired behavior checks in the installed consumer.
