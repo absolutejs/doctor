@@ -84,8 +84,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | audience-audiense | 0.0.4 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | audit | 0.3.1 | Provider v1 | [Guide](audit-review.md) · [Test](../tests/audit-consumer.mjs) |
 | audit-elysia | 0.3.4 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| audit-postgres | 0.4.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
-| audit-s3 | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| audit-postgres | 0.4.0 | Source (5) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| audit-s3 | 0.2.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | auth | 0.119.0 | Source (22) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
 | auth-expo | 0.0.10 | Source (2) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
 | auth-twilio | 0.4.2 | Source (1) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |

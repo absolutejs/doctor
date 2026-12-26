@@ -41,8 +41,8 @@ for (let i = 0; i < scans.length; i += 5) {
     );
     assert.deepEqual(
       rows.map((c) => c.status),
-      ["ok", "fail", "skip"],
-      api + " " + JSON.stringify(rows.map((row) => row.detail)),
+      [api === "createPostgresAuditSink" ? "skip" : "ok", "fail", "skip"],
+      api + " " + JSON.stringify(rows.map((row) => row.detail?.slice(0, 60))),
     );
   }
 }

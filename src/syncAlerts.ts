@@ -1075,7 +1075,9 @@ export function inspectAlerts(
         text("authority.agentId");
         text("authority.executor");
         required("authority.scopes");
-        if (get("authority.durable") !== true)
+        if (get("authority.durable") === unknown)
+          pending.add("authority.durable");
+        else if (get("authority.durable") !== true)
           errors.add("Require durable Agency execution");
       }
       if (get("billing") !== absent && object("billing")) {
@@ -1248,7 +1250,13 @@ export function inspectAlerts(
   } else if (api === "createDigestPack" && get("dryRun") === true) {
     callback("buildDigest");
     callback("listActors");
-  } else if (prod || get("synthetic") !== true)
+  } else if (
+    !prod &&
+    pkg === "@absolutejs/artifacts" &&
+    get("synthetic") === unknown
+  )
+    pending.add("synthetic");
+  else if (prod || get("synthetic") !== true)
     errors.add(
       "Use the managed factory for live delivery. Restrict synthetic callbacks to offline fixtures",
     );

@@ -184,7 +184,124 @@ export const receivers: Record<string, string> = {
   createAgentMemory: memory,
   createAgentDelegationAuthority: '{audience:"local"}',
 };
+const fixture = "{synthetic:true}";
+const workflow = {
+  issuer: "https://token.actions.githubusercontent.com",
+  repository: "org/app",
+  sha: "a".repeat(40),
+  ref: "refs/heads/main",
+  workflowPath: ".github/workflows/build.yml",
+};
+const blob = { identity: workflow, artifactPath: "dist/app" };
+const imageInput = {
+  identity: workflow,
+  imageReference: "ghcr.io/org/app@sha256:" + "b".repeat(64),
+  provenancePath: "prov.json",
+  sbomPath: "sbom.json",
+};
+const predicate = {
+  identity: workflow,
+  invocationUrl: "https://github.com/org/app/actions/runs/1",
+};
+const managed =
+  '{registry:{},authority:{agentId:"a",executor:"worker",scopes:[],durable:true,agency:{execute(){}}},store:{protected:true,transaction(){}},blob:{pinExact(){},inspectExactPin(){},read(){},release(){}},maintenance(){},identity(){},authorize(){},share(){},asset(){},grant(){},review(){}}';
+const listPair: [string, string] = ["{limit:1000}", "{limit:1001}"];
+const drizzlePair: [string, string] = [
+  "{db:{select(){},insert(){},delete(){}}}",
+  "{db:{select(){}}}",
+];
+const sqlPair: [string, string] = [
+  '{table:"' + "a".repeat(53) + '"}',
+  '{table:"' + "a".repeat(54) + '"}',
+];
+const auditCases: Record<string, [string, string]> = {
+  managedArtifacts: [
+    managed,
+    managed.replace("protected:true", "protected:false"),
+  ],
+  createArtifactService: [
+    fixture + ",{store:{},registry:{}}",
+    fixture + ",{store:{}}",
+  ],
+  createArtifactTools: [
+    fixture + ',{ownerId:"u",createdBy:"a",service:{}}',
+    fixture + ',{ownerId:"u",service:{}}',
+  ],
+  createMemoryArtifactAssetStore: [fixture, "{}"],
+  createMemoryArtifactStore: [fixture, "{synthetic:false}"],
+  createArtifactGeneratorRegistry: [fixture, "{synthetic:false}"],
+  defineGithubWorkflowIdentity: [
+    JSON.stringify(workflow),
+    JSON.stringify({ ...workflow, ref: "main" }),
+  ],
+  githubCertificateIdentity: [
+    JSON.stringify(workflow),
+    JSON.stringify({ ...workflow, issuer: "PRIVATE_MARKER" }),
+  ],
+  createBlobSigningCommands: [
+    JSON.stringify(blob),
+    JSON.stringify({ ...blob, artifactPath: " -flag" }),
+  ],
+  createBlobVerificationCommand: [
+    JSON.stringify(blob),
+    JSON.stringify({ ...blob, artifactPath: "dist/" }),
+  ],
+  createImagePublicationCommands: [
+    JSON.stringify(imageInput),
+    JSON.stringify({ ...imageInput, sbomPath: "" }),
+  ],
+  createImageVerificationCommands: [
+    JSON.stringify(imageInput),
+    JSON.stringify({ ...imageInput, imageReference: "ghcr.io/org/app:latest" }),
+  ],
+  createSlsaProvenancePredicate: [
+    JSON.stringify(predicate),
+    JSON.stringify({
+      ...predicate,
+      invocationUrl: predicate.invocationUrl.replace("org", "someone"),
+    }),
+  ],
+  createAudit: [
+    "{sinks:[{append(){},flush(){}}],maxPending:1}",
+    "{sinks:[{append:3}]}",
+  ],
+  "createAudit.append": ['{kind:"x",metadata:{}}', '{kind:"x",metadata:[]}'],
+  memorySink: ["{max:1}", "{max:0}"],
+  "memorySink.append": ['{at:0,kind:"x"}', '{kind:"x"}'],
+  "memorySink.list": ["{since:0,limit:1}", "{until:-1}"],
+  consoleSink: ['{stream:"error"}', '{stream:"warn"}'],
+  bestEffort: ["{append(){}}", "{append(){},close:false}"],
+  auditSinkDelivery: ["{append(){}}", "{append(){},bestEffort:true}"],
+  createPostgresAuditSink: [
+    '{sql:Object.assign(()=>[],{unsafe(){}}),table:"events"}',
+    '{sql:3,table:"bad.table"}',
+  ],
+  "createPostgresAuditSink.list": ["{limit:10000}", "{limit:10001}"],
+  createDrizzleAuditSink: drizzlePair,
+  createBunSqlDrizzleAuditSink: drizzlePair,
+  "createDrizzleAuditSink.list": listPair,
+  "createBunSqlDrizzleAuditSink.list": listPair,
+  getAuditPostgresSchemaSql: sqlPair,
+  auditPostgresMigrationPlan: sqlPair,
+  createS3AuditSink: [
+    "{put(){},flushIntervalMs:2147483647}",
+    "{put(){},flushIntervalMs:2147483648}",
+  ],
+  "createS3AuditSink.append": [
+    '{at:8640000000000000,kind:"x"}',
+    '{at:8640000000000001,kind:"x"}',
+  ],
+  "createS3AuditSink.resolve": [
+    '{reviewId:"i",actor:"a",reason:"ok",decision:"retry"}',
+    '{reviewId:"i",actor:"a",reason:"ok",decision:"ignore"}',
+  ],
+  auditObjectKey: [
+    '{tenant:"t",destination:"d",eventId:"e"}',
+    JSON.stringify({ tenant: "t", destination: "d", eventId: "é".repeat(170) }),
+  ],
+};
 export const cases: Record<string, [string, string]> = {
+  ...auditCases,
   createA2aClient: [
     a2aClient,
     a2aClient.replace('tenant:"t"', 'tenant:"other"'),

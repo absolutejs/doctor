@@ -1,3 +1,4 @@
+import { auditProvider } from "../src/auditContracts.js";
 import { completeness, renderCompleteness } from "./completeness";
 import { renderReviews, tracker } from "./reviews";
 import { reviewApis } from "../src/reviewApis.js";
@@ -21,7 +22,11 @@ const encode = (x: unknown) => JSON.stringify(x, null, 2) + "\n";
 // source finding even though the argument is deliberately unresolved.
 function probe(root: string, all: Entry[], entry: Entry) {
   const { info, manifest } = entry;
-  if (!manifest || entry.providerPath) return [];
+  if (
+    !manifest ||
+    (entry.providerPath && !auditProvider(info.name, info.version))
+  )
+    return [];
   const imports = new Map<string, [string, string]>();
   const add = (from: string, name: string) => {
     if (

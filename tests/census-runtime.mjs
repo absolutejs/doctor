@@ -12,6 +12,13 @@ const check = async (name) => {
     envKeys: [],
   });
   assert(!JSON.stringify(result).includes("PRIVATE_MARKER"));
+  if (name === "audit" || name === "attest")
+    assert(
+      result.checks.some(
+        (c) => c.source?.from === pkg(name) && c.status === "fail",
+      ),
+      name + " source check missing",
+    );
   const rows = result.checks.filter((c) =>
     c.id.startsWith(pkg(name) + "/provider/"),
   );

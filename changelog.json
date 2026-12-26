@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed and synthetic artifacts, GitHub attestation inputs, audit sinks and events, Postgres query limits and S3 delivery and recovery across five pinned packages."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.143.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check A2A task tenants, reputation evidence, registry snapshots, MCP tool authorization, Policy mappings and WebMCP effect catalogs across six pinned packages. Add optional receiverCallback to ImportedCall for checking factory callbacks.",
 					"symbols": [
 						"ImportedCall"

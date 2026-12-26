@@ -1,3 +1,4 @@
+import { auditProvider } from "./auditContracts.js";
 import { actionMethods, inspectAction } from "./agentExecution.js";
 import { authMethods, inspectAuth } from "./auth.js";
 import { inspectDeclared } from "./declaredOptions.js";
@@ -203,7 +204,9 @@ export function wiring(
     const pkg = entry.info.name;
     if (
       !entry.manifest ||
-      (entry.providerPath && pkg !== "@absolutejs/compliance") ||
+      (entry.providerPath &&
+        !auditProvider(pkg, entry.info.version) &&
+        pkg !== "@absolutejs/compliance") ||
       !reviewApis(pkg).length
     )
       continue;

@@ -107,6 +107,10 @@ export function factoryReview(
     warnings,
     pending,
     get,
+    structured: (key: string) =>
+      call.objectLiteral?.(key) ||
+      call.isArray?.(key) ||
+      call.callback?.(key) === true,
     required,
     object,
     text,

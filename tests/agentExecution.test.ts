@@ -17,6 +17,7 @@ for (const row of inventory) {
       function scan(
         options: string,
         version = row.version,
+        production = false,
       ): string | undefined {
         let status: string | undefined;
         visitCalls(
@@ -28,7 +29,7 @@ for (const row of inventory) {
             `(${options})`,
           (c) => {
             if (c.method !== method) return;
-            const check = inspectAction(c, loc, pkg, false, version);
+            const check = inspectAction(c, loc, pkg, production, version);
             expect(JSON.stringify(check) ?? "").not.toContain("PRIVATE_MARKER");
             status = check?.status;
           },
@@ -39,10 +40,57 @@ for (const row of inventory) {
       test(from + " " + api, () => {
         expect((row.apis as Record<string, string[]>)["."]).toContain(factory!);
         const [good, bad] = cases[api]!;
-        expect(scan(good)).toBe("ok");
+        expect(scan(good)).toBe(
+          api === "createPostgresAuditSink" ? "skip" : "ok",
+        );
         expect(scan(bad)).toBe("fail");
         expect(scan("dynamic,dynamic,dynamic")).toBe("skip");
         expect(scan(bad, "0.0.1")).toBeUndefined();
+        if (api === "createMemoryArtifactStore")
+          expect(scan(good, row.version, true)).toBe("fail");
+        if (api === "managedArtifacts") {
+          expect(scan(good.replace("durable:true", "durable:flag"))).toBe(
+            "skip",
+          );
+          expect(scan(good.replace("pinExact(){}", "pinExact:0"))).toBe("fail");
+        }
+        if (api === "createAudit") {
+          expect(scan("{sinks:[]}")).toBe("fail");
+          expect(scan("{sinks:[provided]}")).toBe("skip");
+          expect(scan("{sinks:[{append(){},bestEffort:1}]}")).toBe("fail");
+        }
+        if (api === "createS3AuditSink") {
+          expect(scan("{put(){},flushIntervalMs:0}")).toBe("ok");
+          expect(scan("{put(){},maxBatchBytes:0}")).toBe("fail");
+          expect(scan("{put(){},onReview:1}")).toBe("fail");
+        }
+        if (api === "auditObjectKey") {
+          const key = (n: number) =>
+            JSON.stringify({
+              tenant: "t",
+              destination: "d",
+              eventId: "a".repeat(n),
+            });
+          const max = 1024 - "audit/outbox/v1/id-t/id-d/id-.jsonl".length;
+          expect(scan(key(max))).toBe("ok");
+          expect(scan(key(max + 1))).toBe("fail");
+          expect(
+            scan(
+              JSON.stringify({
+                tenant: "t",
+                destination: "d",
+                eventId: "\ud800",
+              }),
+            ),
+          ).toBe("fail");
+        }
+        if (api === "createSlsaProvenancePredicate") {
+          expect(scan(good.replace("runs/1", "runs/0"))).toBe("fail");
+          expect(scan(good.replace("runs/1", "runs/1?x"))).toBe("fail");
+          expect(scan(good.replace("a".repeat(40), "A".repeat(40)))).toBe(
+            "fail",
+          );
+        }
         if (api === "createA2aClient") {
           expect(scan(good.replace("2147483647", "2147483648"))).toBe("fail");
           expect(

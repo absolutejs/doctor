@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Audit and artifact checks in Doctor 0.143
+
+The [audit review](docs/audit-contracts-review.md) covers managed and synthetic artifacts, GitHub workflow identity, event delivery, Postgres query limits and S3 upload recovery.
+
 ## Agent protocols in Doctor 0.142
 
 The [protocol review](docs/protocol-contracts-review.md) covers A2A, Agent Reputation, Agents MCP, MCP, Policy and WebMCP, including how Doctor handles conflicting task tenants and tool permissions.

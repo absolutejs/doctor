@@ -1,3 +1,4 @@
+import { auditContracts } from "./auditContracts.js";
 import { protocolContracts } from "./protocolContracts.js";
 import { extensionRules } from "./exchangeExtensions.js";
 import {
@@ -26,6 +27,7 @@ type Rule = {
 const rules: Record<string, Rule> = {
   ...extensionRules,
   ...protocolContracts,
+  ...auditContracts,
   "agent-memory": {
     version: "0.3.0",
     names: ["createAgentMemory"],

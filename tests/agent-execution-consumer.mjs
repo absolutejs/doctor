@@ -13,7 +13,7 @@ import { writeFileSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import inventory from "../docs/census-exports.json";
 const pins = {
-    "@absolutejs/billing": "0.27.0",
+    "@absolutejs/billing": "0.27.1",
     "@absolutejs/sync": "4.11.0",
     "drizzle-orm": "1.0.0-rc.6",
     elysia: "2.0.0-rc.1",
@@ -49,5 +49,10 @@ withConsumer("--agent", pins, ({ root, run }) => {
     join(import.meta.dir, "agent-execution-runtime.mjs"),
     join(root, "exercise.mjs"),
   );
+  copyFileSync(
+    join(import.meta.dir, "audit-runtime.mjs"),
+    join(root, "audit-runtime.mjs"),
+  );
+  console.log(run(root, ["audit-runtime.mjs"]).trim());
   console.log(run(root, ["exercise.mjs"]).trim());
 });

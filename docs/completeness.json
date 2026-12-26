@@ -1877,5 +1877,101 @@
       "webmcp#validateWebMcpTool"
     ],
     "methods": ["createWebMcpEffectCatalog.check"]
+  },
+  {
+    "pin": "artifacts@0.9.0",
+    "handler": "auditContracts.ts",
+    "guide": "audit-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Managed catalog protection, durable execution and exact blob operations, synthetic fixtures and service and tool inputs",
+    "compatibility": "Root imports at 0.9.0 tested with packed Doctor",
+    "limits": "Verify migration, access control, cleanup and recovery with durable stores.",
+    "functionName": "artifacts",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "artifacts#createArtifactGeneratorRegistry",
+      "artifacts#createArtifactService",
+      "artifacts#createArtifactTools",
+      "artifacts#createMemoryArtifactAssetStore",
+      "artifacts#createMemoryArtifactStore",
+      "artifacts#managedArtifacts"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "attest@0.3.1",
+    "handler": "auditContracts.ts",
+    "guide": "audit-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "GitHub identity and certificate inputs, blob paths, digest-pinned images and repository-specific SLSA run URLs",
+    "compatibility": "Root imports at 0.3.1 tested with packed Doctor",
+    "limits": "Verify actual signatures, bundles and issuer trust with Cosign.",
+    "functionName": "attest",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "attest#createBlobSigningCommands",
+      "attest#createBlobVerificationCommand",
+      "attest#createImagePublicationCommands",
+      "attest#createImageVerificationCommands",
+      "attest#createSlsaProvenancePredicate",
+      "attest#defineGithubWorkflowIdentity",
+      "attest#githubCertificateIdentity"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "audit@0.3.1",
+    "handler": "auditContracts.ts",
+    "guide": "audit-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Sink lists, required outbox delivery, memory and console settings, event shapes, timestamps and query windows",
+    "compatibility": "Root imports at 0.3.1 tested with packed Doctor",
+    "limits": "Check event serialization, delivery, integrity and draining on actual sinks.",
+    "functionName": "audit",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "audit#auditSinkDelivery",
+      "audit#bestEffort",
+      "audit#consoleSink",
+      "audit#createAudit",
+      "audit#memorySink"
+    ],
+    "methods": ["createAudit.append", "memorySink.append", "memorySink.list"]
+  },
+  {
+    "pin": "audit-postgres@0.4.0",
+    "handler": "auditContracts.ts",
+    "guide": "audit-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Native table and migration identifiers, SQL tag review, Drizzle operations and three list limits",
+    "compatibility": "Root imports at 0.4.0 tested with packed Doctor",
+    "limits": "Verify SQL tag unsafe(), migrations, privileges and database transactions.",
+    "functionName": "postgres",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "audit-postgres#auditPostgresMigrationPlan",
+      "audit-postgres#createBunSqlDrizzleAuditSink",
+      "audit-postgres#createDrizzleAuditSink",
+      "audit-postgres#createPostgresAuditSink",
+      "audit-postgres#getAuditPostgresSchemaSql"
+    ],
+    "methods": [
+      "createPostgresAuditSink.list",
+      "createDrizzleAuditSink.list",
+      "createBunSqlDrizzleAuditSink.list"
+    ]
+  },
+  {
+    "pin": "audit-s3@0.2.0",
+    "handler": "auditContracts.ts",
+    "guide": "audit-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Encoded outbox key length, buffer limits, callbacks, event time and upload review decisions",
+    "compatibility": "Root imports at 0.2.0 tested with packed Doctor",
+    "limits": "Verify PUT permissions, serialized sizes, review freshness and durable storage.",
+    "functionName": "s3",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["audit-s3#auditObjectKey", "audit-s3#createS3AuditSink"],
+    "methods": ["createS3AuditSink.append", "createS3AuditSink.resolve"]
   }
 ]

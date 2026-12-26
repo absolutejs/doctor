@@ -1046,7 +1046,15 @@
     "slots": [],
     "implementations": 0,
     "provider": 1,
-    "source": []
+    "source": [
+      "createBlobSigningCommands()",
+      "createBlobVerificationCommand()",
+      "createImagePublicationCommands()",
+      "createImageVerificationCommands()",
+      "createSlsaProvenancePredicate()",
+      "defineGithubWorkflowIdentity()",
+      "githubCertificateIdentity()"
+    ]
   },
   {
     "name": "@absolutejs/attribution",
@@ -1121,7 +1129,13 @@
     ],
     "implementations": 2,
     "provider": 1,
-    "source": []
+    "source": [
+      "auditSinkDelivery()",
+      "bestEffort()",
+      "consoleSink()",
+      "createAudit()",
+      "memorySink()"
+    ]
   },
   {
     "name": "@absolutejs/audit-elysia",
@@ -1156,8 +1170,11 @@
     "implementations": 2,
     "provider": null,
     "source": [
+      "auditPostgresMigrationPlan()",
+      "createBunSqlDrizzleAuditSink()",
       "createDrizzleAuditSink()",
-      "createPostgresAuditSink()"
+      "createPostgresAuditSink()",
+      "getAuditPostgresSchemaSql()"
     ]
   },
   {
@@ -1175,6 +1192,7 @@
     "implementations": 1,
     "provider": null,
     "source": [
+      "auditObjectKey()",
       "createS3AuditSink()"
     ]
   },

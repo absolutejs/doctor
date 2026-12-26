@@ -1,3 +1,4 @@
+import { auditProvider } from "./auditContracts.js";
 import { installedCommands } from "./installedCommands.js";
 import { reviewSchedules } from "./schedules.js";
 import { reviewApis } from "./reviewApis.js";
@@ -483,7 +484,9 @@ async function inspectProject(
     !options.signal?.aborted &&
     entries.some(
       (e) =>
-        (!e.providerPath || e.info.name === "@absolutejs/compliance") &&
+        (!e.providerPath ||
+          auditProvider(e.info.name, e.info.version) ||
+          e.info.name === "@absolutejs/compliance") &&
         ((e.manifest && reviewApis(e.info.name).length > 0) ||
           e.manifest?.slots ||
           e.manifest?.implements?.length ||
