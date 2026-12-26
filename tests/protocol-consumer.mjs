@@ -78,8 +78,8 @@ const reg=registry(); reg.registerAll(list,{exposedTo:["http://example.test"]});
       "fail",
       "packageRegistry.endpoint",
     );
-    row("agent", "createMcpClient", "ok");
-    row("agent", "discoverA2aAgent", "ok");
+    row("agent", "createMcpClient", "warn","Upgrade MCP");
+    row("agent", "discoverA2aAgent", "warn","Upgrade for scoped execution");
     row("agent", "createWebMcpRegistry.registerAll", "fail", "exposedTo");
     assert(
       check(source, ["--a2a"], 1).every(

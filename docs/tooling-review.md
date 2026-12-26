@@ -1,5 +1,7 @@
 # Tooling prerequisites
 
+Doctor 0.136 also [checks installed commands and companion files](census-audit.md) for Angular Check, Vue Check, BVM and Doctor.
+
 ## Angular Check and Vue Check
 
 Doctor can check the installed Bun and peer versions without compiling the

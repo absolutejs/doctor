@@ -75,7 +75,8 @@ withConsumer("--browser-session", pins, ({ root, run }) => {
  }
  const metadata=await runDiagnostics({packages:${JSON.stringify(Object.keys(pins))},metadataOnly:true,envKeys:[]});
  if(!metadata.checks.some(c=>c.id==="@absolutejs/renown/cli/renown"&&c.status==="ok"))throw Error("Missing Renown CLI");
- const unrelated=await runDiagnostics({packages:["@absolutejs/doctor"]});
+ // Renown has an installed command and no source handlers. Doctor scans this fixture itself.
+ const unrelated=await runDiagnostics({packages:["@absolutejs/renown"]});
  console.log(JSON.stringify({checks,methodCount:methods.length,manifests:metadata.checks.filter(c=>c.id.endsWith("/manifest")&&c.status==="ok").map(c=>c.package),leaked:[...metadata.checks,...unrelated.checks].some(c=>c.source)}));
  `;
   writeFileSync(join(root, "check.mjs"), script);

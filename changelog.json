@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check pinned options across 435 public calls, validate Expo Auth, Eden and Recovery inputs, and inspect installed CLI files. Track offline evidence for 204 packages."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.136.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Add 30 import checks, 25 client method checks and a Renown CLI installation check. Expand the offline audit guide to cover all 61 integrations."
 				}
 			],

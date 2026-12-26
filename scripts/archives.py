@@ -75,11 +75,20 @@ def unpack(root, name, version, pinned):
             raise ValueError("package identity mismatch")
         directory = root / "node_modules" / name
         directory.mkdir(parents=True)
-        # Preserve only evidence that the packaged CLI exists and is nonempty.
-        if name == "@absolutejs/renown" and "package/dist/cli.mjs" in files:
-            if files["package/dist/cli.mjs"].size:
-                (directory / "dist").mkdir(exist_ok=True)
-                (directory / "dist/cli.mjs").write_bytes(b" ")
+        # Keep only file presence, never executable content, for installed CLI probes.
+        targets = {
+            "@absolutejs/renown": ["dist/cli.mjs"],
+            "@absolutejs/doctor": ["dist/cli.js", "dist/index.js", "dist/workers.js", "dist/source.js"],
+            "@absolutejs/angular-check": ["src/cli.ts", "src/cache.ts", "src/worker.mjs"],
+            "@absolutejs/vue-check": ["src/cli.ts", "src/cache.ts", "src/serialize.ts", "src/codegen.ts", "src/generate.ts", "src/native.ts"],
+            "@absolutejs/bvm": ["bin/bvm.js"],
+        }
+        for target in targets.get(name, []):
+            member = files.get("package/" + target)
+            if member and member.size:
+                dest = directory / target
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b" ")
         exports = pkg.get("exports", {})
         for key in ("./manifest.json", "./manifest", "./diagnostics"):
             target = exports.get(key) if isinstance(exports, dict) else None

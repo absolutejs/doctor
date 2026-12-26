@@ -432,14 +432,15 @@
     "packages": [
       "auth-expo@0.0.10"
     ],
-    "guide": "auth-review.md",
-    "generic": "Check native peers here. Verify secure storage and callback delivery on device."
+    "guide": "census-audit.md",
+    "test": "census-runtime-consumer.mjs"
   },
   {
     "packages": [
       "eden@0.3.3"
     ],
-    "generic": "Error handling, pagination and read deadlines use per-call inputs. Library tests cover behavior and there is no app configuration to inspect."
+    "guide": "census-audit.md",
+    "test": "census-runtime-consumer.mjs"
   },
   {
     "guide": "messaging-review.md",
@@ -497,18 +498,18 @@
     "guide": "adapter-review.md"
   },
   {
-    "guide": "tooling-review.md",
+    "guide": "census-audit.md",
     "packages": [
       "angular-check@0.1.3"
     ],
-    "generic": "Bun and Angular compiler CLI and TypeScript peer checks cover installation. Run the compiler for template and project errors."
+    "test": "census-runtime-consumer.mjs"
   },
   {
-    "guide": "tooling-review.md",
+    "guide": "census-audit.md",
     "packages": [
       "vue-check@0.4.1"
     ],
-    "generic": "Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors."
+    "test": "census-runtime-consumer.mjs"
   },
   {
     "guide": "tooling-review.md",
@@ -528,20 +529,18 @@
     ]
   },
   {
-    "guide": "tooling-review.md",
-    "test": "tooling-consumer.mjs",
+    "guide": "census-audit.md",
+    "test": "census-runtime-consumer.mjs",
     "packages": [
       "bvm@0.1.7"
-    ],
-    "generic": "The launcher selects Bun outside the app. Check the running version against package engines."
+    ]
   },
   {
-    "guide": "tooling-review.md",
-    "test": "tooling-consumer.mjs",
+    "guide": "census-audit.md",
+    "test": "census-runtime-consumer.mjs",
     "packages": [
       "doctor@0.135.0"
-    ],
-    "generic": "No application settings. Verify the installed CLI with the packed smoke test."
+    ]
   },
   {
     "guide": "adapter-review.md",

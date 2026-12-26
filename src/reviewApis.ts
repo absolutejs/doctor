@@ -1,3 +1,5 @@
+import { declaredApis } from "./declaredOptions.js";
+import { censusApis } from "./censusChecks.js";
 import { integrationApis } from "./integrations.js";
 import { adapterApis } from "./adapterChecks.js";
 import { toolingApis } from "./tooling.js";
@@ -17,6 +19,8 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...declaredApis(pkg),
+    ...censusApis(pkg),
     ...integrationApis(pkg),
     ...adapterApis(pkg),
     ...toolingApis(pkg),

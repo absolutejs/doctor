@@ -948,6 +948,7 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
+    "command": "angular-check",
     "source": []
   },
   {
@@ -1219,7 +1220,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createAbsoluteExpoAuthAdapters()",
+      "createAbsoluteExpoAuthClient()"
+    ]
   },
   {
     "name": "@absolutejs/auth-twilio",
@@ -1398,6 +1402,7 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
+    "command": "bvm",
     "source": []
   },
   {
@@ -2381,7 +2386,8 @@
     "provider": null,
     "source": [
       "createPostgresPushFanoutClaimStore()",
-      "createPostgresPushSubscriptionStore()"
+      "createPostgresPushSubscriptionStore()",
+      "inventoryLegacyDispatch()"
     ]
   },
   {
@@ -2546,7 +2552,13 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "command": "doctor",
+    "source": [
+      "defineDiagnostics()",
+      "diagnose()",
+      "listPackages()",
+      "runDiagnostics()"
+    ]
   },
   {
     "name": "@absolutejs/documents",
@@ -2638,7 +2650,13 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "clampPageIndex()",
+      "getPageCount()",
+      "getPageRange()",
+      "normalizeOffsetPage()",
+      "withResponseDeadline()"
+    ]
   },
   {
     "name": "@absolutejs/egress",
@@ -2712,7 +2730,9 @@
     "provider": null,
     "source": [
       "apolloSource.source",
-      "moltsetsSource.source"
+      "companyIdentityMatch()",
+      "moltsetsSource.source",
+      "selectCompanyIdentity()"
     ]
   },
   {
@@ -3821,7 +3841,12 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "binding()",
+      "createRecoveryAuthority()",
+      "managedRecovery()",
+      "recoverySchedule()"
+    ]
   },
   {
     "name": "@absolutejs/reliability",
@@ -4495,7 +4520,8 @@
     "values": 1,
     "provider": null,
     "source": [
-      "automergeText"
+      "automergeText",
+      "createAutomergeText()"
     ]
   },
   {
@@ -4594,6 +4620,7 @@
     "values": 1,
     "provider": null,
     "source": [
+      "createLoroText()",
       "loroText"
     ]
   },
@@ -4838,6 +4865,7 @@
     "values": 1,
     "provider": null,
     "source": [
+      "createYjsText()",
       "yjsText"
     ]
   },
@@ -5478,6 +5506,7 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
+    "command": "vue-check",
     "source": []
   },
   {

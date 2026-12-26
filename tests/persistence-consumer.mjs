@@ -72,7 +72,7 @@ withConsumer(
         );
         assert.equal(
           check(init + "setup({store:custom})", [flag]).find(
-            (c) => c.source?.api === call,
+            (c) => c.source?.api === call && c.source.kind === "slot" && c.source.slot === "store",
           )?.status,
           "skip",
         );

@@ -1,3 +1,5 @@
+import { inspectDeclared } from "./declaredOptions.js";
+import { inspectCensus } from "./censusChecks.js";
 import { integrationMethods, integrationArguments } from "./packageChecks.js";
 import { inspectIntegration } from "./integrations.js";
 import { inspectAdapter } from "./adapterChecks.js";
@@ -463,6 +465,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectCensus(call, loc, owner, production) ??
           inspectIntegration(call, loc, owner, production) ??
           inspectAdapter(call, loc, owner, production, versions.get(owner)) ??
           inspectTooling(call, loc, owner, production) ??
@@ -493,6 +496,27 @@ export function wiring(
             environment,
             versions.get(owner),
           );
+        // Preserve domain-specific findings. Add type contradictions even when
+        // the package already has a host, slot or factory check for this call.
+        const declaration = inspectDeclared(
+          call,
+          loc,
+          owner,
+          production,
+          versions.get(owner),
+        );
+        if (declaration?.status === "fail") {
+          if (finding) {
+            if (finding.status === "ok") finding.detail = declaration.detail;
+            else if (finding.status !== "fail")
+              finding.detail = declaration.detail + ". " + finding.detail;
+            finding.status = "fail";
+          } else {
+            checks.push(declaration);
+            observed.add(owner);
+            if (checks.length >= 96) return false;
+          }
+        }
         if (finding) {
           observed.add(owner);
           checks.push(finding);

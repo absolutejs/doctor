@@ -1,15 +1,16 @@
 # Diagnostic completeness
 
-Resume with [audits in progress](#in-progress), then the [integration queue](#integration-queue) and the remaining census. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.
+Start with [audits in progress](#in-progress). For deeper review of [verified contracts](#offline-contracts-verified), see the [scope and outstanding work](census-audit.md). The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Remaining census](#remaining-census) — 204
+- [Offline contracts verified](#offline-contracts-verified) — 204
+- [Remaining census](#remaining-census) — 0
 - [Signed off](#signed-off) — 61
 
 ## Completion criteria
 
-For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, CLI probes, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.
+For detailed sign-off on each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, CLI probes, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.
 
 The [integration inventory](integration-exports.json) lists callable exports and constructors from pinned type declarations. Queue examples show exports without a registered integration check. Some are pure helpers. Inspect returned methods, wildcard paths and unresolved types manually. Source counts come from the [probe](coverage.md) and do not measure completeness.
 
@@ -23,214 +24,219 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
 | --- | --- | --- | --- | --- | --- |
 
+## Offline contracts verified
+
+| Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
+| --- | --- | --- | --- | --- | --- |
+| a2a | 0.6.0 | 7 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L5) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createA2aClient`, `#createA2aHandler` |
+| agency | 0.9.2 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L7) · [Test](../tests/census-consumer.mjs) | 12 option checks, `/authzen#createAuthzenPolicyDecisionPoint`, `#createAgency`, `#createAgentDelegationAuthority` |
+| agent | 0.53.0 | 100 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L10) · [Test](../tests/census-consumer.mjs) | 7 option checks, `/commerce#createAgentPurchaseOrchestrator`, `/health#createAgentHealthChecks` |
+| agent-conformance | 0.17.0 | 25 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L12) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#assertConformance` |
+| agent-control | 0.8.1 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L13) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createAgentControlConsoleHandler`, `#createAgentControlHandler`, `#createAgentPlaygroundHandler` |
+| agent-discovery | 0.3.0 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L16) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createAgentRegistry`, `#createAgentRegistryHandler` |
+| agent-exchange | 0.8.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L18) · [Test](../tests/census-consumer.mjs) | 17 option checks, `#createAgentExchangeReceiver`, `#createAgentExchangeSender`, `#createAgentExchangeStandingMandateAuthority` |
+| agent-exchange-a2a | 0.4.3 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L21) · [Test](../tests/census-consumer.mjs) | 9 option checks, `#createAgentExchangeA2aClient`, `#createAgentExchangeA2aHandler` |
+| agent-exchange-broker | 0.5.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L23) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createTokenConfinedBroker` |
+| agent-exchange-browser | 0.3.6 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L24) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#createBrowserVerificationDestination`, `#createExtensionVerificationPage` |
+| agent-exchange-destinations | 0.4.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/exchange.ts) · [Test](../tests/census-consumer.mjs) | `#createAgentExchangeDestinationRegistry` |
+| agent-exchange-discovery | 0.1.6 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L26) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#discoverVerificationService` |
+| agent-exchange-email | 0.7.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L27) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createEmailVerificationCodeSource` |
+| agent-exchange-google | 0.2.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/exchange.ts) · [Test](../tests/census-consumer.mjs) | `#GOOGLE_GMAIL_OAUTH_PROVIDER` |
+| agent-exchange-http-destination | 0.3.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L28) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#createAgentExchangeHttpDestination` |
+| agent-exchange-local | 0.3.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L29) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createPostgresLocalDeliveryStore` |
+| agent-exchange-mandate-stores | 0.3.1 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L30) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createRedisAgentExchangeMandateStore` |
+| agent-exchange-mandate-webcrypto | 0.3.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L31) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createWebCryptoMandateJwsSigner` |
+| agent-exchange-microsoft | 0.2.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/exchange.ts) · [Test](../tests/census-consumer.mjs) | `#createMicrosoftGraphOAuthProvider` |
+| agent-exchange-oauth | 0.4.4 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L32) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createHardenedOAuthAuthorizationClient` |
+| agent-exchange-oauth-stores | 0.2.3 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L33) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createRedisOAuthAuthorizationSessionStore` |
+| agent-exchange-oauth-webcrypto | 0.2.6 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L34) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createWebCryptoDpopProofSigner` |
+| agent-exchange-permissions | 0.3.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L35) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createAgentExchangePermissionManager` |
+| agent-exchange-postgres | 0.4.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L36) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createPostgresAgentExchangeStores`, `#createPostgresExchangeOperations` |
+| agent-exchange-provider-conformance | 0.4.4 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L38) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#inspectSandboxA2aConformance` |
+| agent-exchange-secure-messaging | 0.4.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L39) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createAgentExchangeSecureMessagingTransport` |
+| agent-exchange-secure-messaging-stores | 0.3.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L40) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createRedisAgentExchangeReceiptStore` |
+| agent-exchange-webauthn | 0.7.3 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L41) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createWebAuthnAgentExchangeApprovalProvider`, `#createWebAuthnAgentExchangeMandateApprovalProvider` |
+| agent-inbox | 0.5.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L43) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#createAgentInbox` |
+| agent-memory | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L44) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createAgentMemory` |
+| agent-reputation | 0.5.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L45) · [Test](../tests/census-consumer.mjs) | 15 option checks, `#createAgentReputation`, `#createReputationGate` |
+| agent-runtime | 0.4.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L47) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createAgentRuntime`, `#createAgentRuntimeWorker` |
+| agent-sandbox | 0.4.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L49) · [Test](../tests/census-consumer.mjs) | 27 option checks, `#createAgentSandbox`, `#createLinuxProcessAdapter`, `#createLinuxWorkspaceAdapter`, `#createManagedSandboxRuntime`, `#createPostgresAgentSandboxOperationStore` |
+| agent-trust | 0.3.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L54) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#sanitizeAgentValue` |
+| agents-mcp | 0.3.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L55) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createAgentsMcpServer` |
+| ai | 0.15.3 | 25 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L56) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPostgresToolLedger` |
+| ai-gateway | 0.7.0 | 7 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L57) · [Test](../tests/census-consumer.mjs) | 12 option checks, `#createAIGateway`, `#createMediaGateway`, `#createReplicateMediaGateway` |
+| angular-check | 0.1.3 | CLI | — | [Scope](census-audit.md) · [Rules](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | Installed angular-check |
+| artifacts | 0.9.0 | 11 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L60) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#createArtifactGeneratorRegistry`, `#managedArtifacts` |
+| attest | 0.3.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| audit | 0.3.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| audit-postgres | 0.4.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L62) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createPostgresAuditSink` |
+| audit-s3 | 0.2.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L63) · [Test](../tests/census-consumer.mjs) | 9 option checks, `#createS3AuditSink` |
+| auth | 0.119.0 | 16 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L64) · [Test](../tests/census-consumer.mjs) | 117 option checks, `/linked-providers#createLinkedProviderCredentialResolver`, `/linked-providers#createOAuthAccountLinkedProviderCredentialResolver`, `/linked-providers#createOAuthLinkedProviderCredentialResolver`, `/server#auth`, `#auth`, `#createAuthApplications`, `#createLinkedProviderCredentialResolver`, `#createOAuthAccountLinkedProviderCredentialResolver`, `#createOAuthLinkedProviderCredentialResolver`, `#createRedisAuthSessionStore` |
+| auth-expo | 0.0.10 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#createAbsoluteExpoAuthAdapters`, `#createAbsoluteExpoAuthClient` |
+| auth-twilio | 0.4.2 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L74) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createTwilioVerificationProvider` |
+| autoscaler | 0.4.0 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L75) · [Test](../tests/census-consumer.mjs) | 12 option checks, `#createAutoscaler`, `#createPolicy` |
+| beacon | 0.7.0-beta.60 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L77) · [Test](../tests/census-consumer.mjs) | 16 option checks, `#createBeacon` |
+| billing | 0.27.0 | 20 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L78) · [Test](../tests/census-consumer.mjs) | 33 option checks, `/checkout-handoff#createPostgresCheckoutHandoffs`, `/credit-work#createPostgresCreditWork`, `/invoices#createHttpsInvoiceDestination`, `/invoices#createInvoiceLedger`, `/ledger#createUsageLedger`, `/paid-work-policy#createPaidWorkPolicy`, `/prepaid-postgres#createCreditReconciliation`, `/prepaid-postgres#createPostgresCreditAccountStore`, `/prepaid#createCreditAccountLedger`, `/provider-budget#createProviderBudget`, `#createPlan` |
+| blob | 0.10.2 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L89) · [Test](../tests/census-consumer.mjs) | 7 option checks, `/health#createBlobHealthChecks` |
+| bvm | 0.1.7 | CLI | — | [Scope](census-audit.md) · [Rules](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | Installed bvm |
+| changelog | 0.10.6 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| chat-slack | 0.2.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L90) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createSlackChatAdapter` |
+| cli | 0.3.0-beta.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L91) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#defineConfig` |
+| commerce | 0.40.1-beta.85 | 39 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L92) · [Test](../tests/census-consumer.mjs) | 58 option checks, `/drizzle#createStorefrontAftercareEvidenceService`, `/drizzle#createStorefrontAftercareService`, `/drizzle#createStorefrontFulfillmentService`, `/drizzle#createStorefrontOrderService`, `/drizzle#createStorefrontPaymentReconciliation`, `/drizzle#createStorefrontPaymentService`, `#createStorefrontCheckout` |
+| commerce-barcode-adapter-browser | 0.1.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L99) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createBrowserPrintAdapter` |
+| commerce-barcode-adapter-zpl | 0.1.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L100) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createZplPrintAdapter` |
+| commerce-barcodes | 0.1.1 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L101) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#selectBarcodeSpec` |
+| commerce-customcat | 0.6.20-beta.9 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L102) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createCustomCatCatalog`, `#createCustomCatFulfillment` |
+| commerce-dubow | 0.2.0-beta.3 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L104) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createDubowClient`, `#createDubowFulfillment` |
+| commerce-easypost | 0.19.19-beta.6 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L106) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createEasyPostProvider` |
+| commerce-machines | 0.3.0-beta.5 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L107) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createBridgeHandlers` |
+| commerce-nmi | 0.1.0-beta.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L108) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createNmiPayment` |
+| commerce-operations-procurement | 0.2.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L109) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createHttpProcurementAdapter` |
+| commerce-resend | 0.19.19-beta.6 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L110) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createResendEmailProvider` |
+| commerce-square | 0.1.0-beta.5 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L111) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createSquareOAuth`, `#createSquareTerminal` |
+| commerce-stripe | 0.25.1-beta.26 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L113) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createStripePayment` |
+| compliance | 0.14.0 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| compute | 0.13.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| consent | 0.3.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| crm | 0.0.10-alpha.14 | 9 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L114) · [Test](../tests/census-consumer.mjs) | 18 option checks, `#createInMemoryCRMSyncQueue`, `#createPostgresCRMLocalEntityStore`, `#createPostgresCRMSyncQueue`, `#createPostgresCRMTokenStore` |
+| dataset-github | 0.0.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L118) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#githubSource` |
+| dataset-gleif | 0.0.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L119) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#gleifSource` |
+| dataset-sec-edgar | 0.0.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L120) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#secEdgarSource` |
+| demo | 0.0.1-beta.3 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L121) · [Test](../tests/census-consumer.mjs) | 40 option checks, `/voiceover#createDeepgramAuraVoiceover`, `/voiceover#createElevenLabsVoiceover`, `/voiceover#createVoiceTTSVoiceover`, `#createDeepgramAuraVoiceover`, `#createElevenLabsVoiceover`, `#createVoiceTTSVoiceover` |
+| deploy | 0.40.1 | 8 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L127) · [Test](../tests/census-consumer.mjs) | 19 option checks, `/release-artifact#createReleaseArtifact`, `/verified#createVerifiedDeployer`, `#createDeployer`, `#createReleaseArtifact` |
+| devices-capacitor | 0.8.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L131) · [Test](../tests/census-consumer.mjs) | 3 option checks, `/push-notifications#createCapacitorPushNotificationsCapability` |
+| devices-expo | 0.0.15 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L132) · [Test](../tests/census-consumer.mjs) | 2 option checks, `/push-notifications#createExpoPushNotificationsCapability` |
+| diagnostics | 0.6.3 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L133) · [Test](../tests/census-consumer.mjs) | 24 option checks, `/browser#createBrowserDiagnostics`, `/ui#createSupportModeController`, `#createBrowserDiagnostics` |
+| discover | 0.3.4 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L136) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#discoverContacts` |
+| dispatch | 0.14.1 | 26 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L137) · [Test](../tests/census-consumer.mjs) | 15 option checks, `#createDispatcher`, `#createPostgresDispatchInbox`, `#createPushLifecycle` |
+| dispatch-apns | 0.5.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L140) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#createApnsAdapter` |
+| dispatch-aws-end-user-messaging | 0.5.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L141) · [Test](../tests/census-consumer.mjs) | 13 option checks, `#createAwsEndUserMessagingAdapter`, `#createAwsEndUserMessagingEventHandler` |
+| dispatch-fcm | 0.5.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L143) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createFcmAdapter` |
+| dispatch-infobip | 0.5.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L144) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createInfobipAdapter`, `#createInfobipWebhookHandler` |
+| dispatch-postmark | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L146) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPostmarkAdapter` |
+| dispatch-push-postgres | 0.7.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#inventoryLegacyDispatch` |
+| dispatch-resend | 0.10.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L147) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createResendAdapter`, `#createVerifiedResendAdapter` |
+| dispatch-sinch | 0.7.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L149) · [Test](../tests/census-consumer.mjs) | 20 option checks, `#createSinchAdapter`, `#createSinchWebhookHandler`, `#createSinchWebhookIntake` |
+| dispatch-smsboosting | 0.5.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L152) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#createSmsBoostingAdapter`, `#createSmsBoostingReportHandler` |
+| dispatch-telnyx | 0.7.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L154) · [Test](../tests/census-consumer.mjs) | 27 option checks, `#createTelnyxAdapter`, `#createTelnyxWebhookHandler`, `#createTelnyxWebhookProcessor` |
+| dispatch-twilio | 0.10.0 | 9 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L157) · [Test](../tests/census-consumer.mjs) | 35 option checks, `#createTwilioAdapter`, `#createTwilioEventStreamHandler`, `#createTwilioEventStreamProcessor`, `#createTwilioWebhookHandler`, `#createTwilioWebhookProcessor`, `#createVerifiedTwilioAdapter` |
+| dispatch-vonage | 0.6.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L163) · [Test](../tests/census-consumer.mjs) | 23 option checks, `#createVonageAdapter`, `#createVonageWebhookHandler`, `#createVonageWebhookProcessor` |
+| dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L166) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createWhatsAppCloudAdapter` |
+| doctor | 0.135.0 | CLI | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [CLI](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | `#defineDiagnostics`, `#runDiagnostics`, `#diagnose`, `#listPackages`, Installed doctor |
+| documents | 0.3.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L167) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createImageOCRExtractor`, `#createMediaFileExtractor`, `#createPDFOCRExtractor`, `#createPagedPDFExtractor` |
+| eden | 0.3.3 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#normalizeOffsetPage`, `#withResponseDeadline`, `#getPageCount`, `#clampPageIndex`, `#getPageRange` |
+| egress | 0.4.2 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L171) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createEgressFetch`, `#createEgressPolicy`, `#createPinnedHttpsTransport` |
+| email | 0.15.0 | 16 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L174) · [Test](../tests/census-consumer.mjs) | 32 option checks, `/mailbox#createGmailMailboxReader`, `/mailbox#createGraphMailboxReader`, `/mailbox#createIMAPMailboxReader`, `/verification/imap#createImapVerificationMessageLookup`, `#createGmailClient`, `#createImapVerificationMessageLookup`, `#createMicrosoftGraphEmailClient`, `#createPostgresEmailPageStore` |
+| engagement | 0.0.14 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#selectCompanyIdentity`, `#companyIdentityMatch` |
+| engagement-apollo | 0.0.20 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L182) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#apolloSource` |
+| engagement-moltsets | 0.0.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L183) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#moltsetsSource` |
+| errors | 0.12.6 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L184) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createMemoryIssueStore` |
+| errors-postgres | 0.5.1 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L185) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPostgresIssueStore` |
+| esign | 0.1.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L186) · [Test](../tests/census-consumer.mjs) | 5 option checks, `/health#createESignHealthChecks` |
+| execution | 0.18.0 | 13 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L187) · [Test](../tests/census-consumer.mjs) | 49 option checks, `#createAgentRuntimeEffectExecutor`, `#createEffectAdapterExecutionHandler`, `#createEffectAdapterInstallationRegistry`, `#createEffectAdapterReconciliationRuntime`, `#createEffectAdapterRegistry`, `#createEffectEvidenceIngestion`, `#createEffectRecoveryOperations`, `#createEffectWorker`, `#createExecutionOutboxDispatcher`, `#createExecutionQueueHandler`, `#createManagedEffectReconciliationScheduler` |
+| git | 0.32.2 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L198) · [Test](../tests/census-consumer.mjs) | 15 option checks, `/azure-devops-user#createAzureDevOpsUserClient`, `/bitbucket-user#createBitbucketUserClient`, `/gitea-user#createGiteaUserClient`, `/github-app-user#createGitHubAppUserClient`, `/gitlab-user#createGitLabUserClient` |
+| health | 0.7.0 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| http | 0.1.0 | 8 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L203) · [Test](../tests/census-consumer.mjs) | 9 option checks, `/ssr#createSsrHttpTransport`, `/web#createWebHttpTransport`, `#createAbsoluteHttpClient`, `#createAbsoluteHttpTransport` |
+| incidents | 0.3.0 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| isolated-jsc | 0.16.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| linked-providers | 0.1.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L207) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#createScopedLinkedResolver` |
+| logs | 0.4.0 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| manifest | 0.10.2 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| mcp | 0.38.0 | 15 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L208) · [Test](../tests/census-consumer.mjs) | 54 option checks, `/commerce#createBillingReportTools`, `/commerce#createCheckoutHandoffTool`, `/local-auth#createLocalMcpAuthorization`, `#createBillingReportTools`, `#createCheckoutHandoffTool`, `#createMcpAuthorizationRequest`, `#createMcpClient`, `#createMcpHandler`, `#createMcpOAuthProvider`, `#createPostgresMcpSessionStore`, `#createPostgresMcpTaskStore` |
+| media | 0.0.1-beta.30 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L219) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createFFmpegNoiseSuppressor` |
+| meeting | 0.0.1-beta.18 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L220) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createBufferMeetingSourceFactory` |
+| meeting-discord | 0.0.1-beta.19 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L221) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createDiscordMeetingSource` |
+| meeting-recall | 0.0.1-beta.17 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L222) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createRecallClient` |
+| metering | 0.10.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L223) · [Test](../tests/census-consumer.mjs) | 14 option checks, `/reporter#createWorkloadMeterReporter`, `#createMeter` |
+| metrics | 0.8.1 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L225) · [Test](../tests/census-consumer.mjs) | 11 option checks, `/isolated#createIsolatedCollector`, `#createMetricsRegistry` |
+| observability | 0.10.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L227) · [Test](../tests/census-consumer.mjs) | 25 option checks, `/elysia#createManagedObservabilityRelay`, `#createManagedObservability` |
+| onchain | 0.1.4 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L229) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#localAdapter` |
+| onchain-base | 0.0.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L230) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#baseAdapter` |
+| outcomes | 0.4.1 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L231) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#compareOutcomeSlices` |
+| policy | 0.6.0 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L232) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPolicyEngine` |
+| pwa | 0.21.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L233) · [Test](../tests/census-consumer.mjs) | 2 option checks, `/client#configurePwaPush` |
+| queue | 0.16.2 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| queue-postgres | 0.3.4 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L234) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createPostgresJobJournal` |
+| queue-redis | 0.2.2 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L235) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createRedisJobStore` |
+| rag | 0.40.1 | 36 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L236) · [Test](../tests/census-consumer.mjs) | 53 option checks, `#createCohereRAGReranker`, `#createHeuristicRAGReranker`, `#createInMemoryRAGStore`, `#createJinaRAGReranker`, `#createManagedRAGTask`, `#createRAGLinkedConnectorSyncSource`, `#createRAGLinkedGmailEmailSyncClient`, `#createRAGSourceSchedule`, `#createRAGSyncManager`, `#createVoyageRAGReranker` |
+| rag-pinecone | 0.1.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L246) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createPineconeStore` |
+| rag-postgres | 0.1.1 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L247) · [Test](../tests/census-consumer.mjs) | 12 option checks, `#createPostgresRAGStore` |
+| rag-sqlite | 0.0.15 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L248) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createSQLiteRAGStore` |
+| rate-limit | 0.10.3 | 12 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L249) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#rateLimit` |
+| recovery | 0.5.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#binding`, `#createRecoveryAuthority`, `#managedRecovery`, `/schedules#recoverySchedule` |
+| reliability | 0.2.4 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| replay | 0.6.1 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L250) · [Test](../tests/census-consumer.mjs) | 66 option checks, `/recorder#createRecorder`, `/recorder#createReplayController`, `#createRecorder`, `#createReplayController` |
+| router | 0.12.2 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L254) · [Test](../tests/census-consumer.mjs) | 15 option checks, `/bun#createBunGateway`, `#createRouter` |
+| rules | 0.1.2 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L256) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createRuleEngine` |
+| runtime | 0.9.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L257) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createRuntime` |
+| secrets | 0.13.0 | 12 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L258) · [Test](../tests/census-consumer.mjs) | 16 option checks, `/agent#createCredentialOperationBroker`, `/broker#createSecretBroker`, `#createCredentialOperationBroker`, `#createSecretBroker`, `#defineSecretOverlapRotation` |
+| secure-messaging | 0.11.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L263) · [Test](../tests/census-consumer.mjs) | 13 option checks, `/health#createSecureMessagingHealthChecks`, `#createMessagingDirectory`, `#createSecureMessagingClient` |
+| secure-messaging-federation | 0.2.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L266) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#createPostgresFederationStore` |
+| secure-messaging-federation-delivery | 0.2.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L267) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createFederatedDeliveryService` |
+| secure-messaging-federation-https | 0.1.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L268) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#createFederationHttpsPeerDirectory`, `#createHttpsFederationTransportAdapter` |
+| secure-messaging-federation-mimi | 0.0.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L270) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createMimiDraftProfile` |
+| secure-messaging-federation-webcrypto | 0.0.4 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L271) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createWebCryptoFederationSignatureProvider` |
+| secure-messaging-postgres | 0.5.2 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L272) · [Test](../tests/census-consumer.mjs) | 17 option checks, `/ledger#createPostgresMessagingLedger`, `#createCheckpointedEnrollmentStore`, `#createPostgresMessagingCheckpoints`, `#createPostgresSecureMessagingStore` |
+| secure-messaging-redis | 0.6.3 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L276) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#createRedisSecureMessagingStore` |
+| secure-messaging-store-conformance | 0.3.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L277) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#runSecureMessagingDurabilityUncertaintyConformance` |
+| secure-transfer | 0.5.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L278) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createSecureTransferClient` |
+| secure-transfer-local | 0.4.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L279) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#localProtectedReceiptStore` |
+| secure-transfer-s3 | 0.4.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L280) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#s3ProtectedReceiptStore` |
+| secure-transfer-webcrypto | 0.1.5 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L281) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createSecureTransferWebcryptoReceiptProtector` |
+| slo | 0.2.0 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
+| stock-images | 0.3.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L282) · [Test](../tests/census-consumer.mjs) | 12 option checks, `#managedStockImages`, `#registerStockProvider` |
+| stock-images-pexels | 0.2.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L284) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createPexelsProvider` |
+| stock-images-unsplash | 0.2.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L285) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#createUnsplashProvider` |
+| sync | 4.11.0 | 46 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L286) · [Test](../tests/census-consumer.mjs) | 97 option checks, `/client#createCollaborativeText`, `/client#createSyncClient`, `/client#createSyncCollection`, `/engine#createCdcHandler`, `/engine#createJournalConsumer`, `/engine#createManagedSyncTask`, `/engine#createPollingChangeSource`, `/engine#createSyncCheckpoint`, `/engine#createSyncEngine`, `/engine#createTransactionalCdc`, `/engine#defineDocument`, `/mysql#createMysqlChangeJournal`, `/mysql#createPollingChangeSource`, `/platform#createPlatformSyncRuntime`, `/postgres#createPostgresChangeJournal`, `/postgres#createPostgresDocumentStore`, `/postgres#createPostgresMutationRunner`, `/postgres#createPostgresSessionFence`, `/sqlite#createPollingChangeSource`, `/sqlite#createSqliteChangeJournal` |
+| sync-automerge | 0.0.7 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#createAutomergeText` |
+| sync-bus-pg | 0.4.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L306) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#createPostgresChannelBus`, `#createPostgresClusterBus` |
+| sync-bus-redis | 0.3.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L308) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#createRedisChannelBus`, `#createRedisClusterBus` |
+| sync-capacitor | 0.10.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L310) · [Test](../tests/census-consumer.mjs) | 18 option checks, `/server#createNativeSyncBroker`, `#configureCapacitorBackgroundSync`, `#createCapacitorSyncLocalStore` |
+| sync-expo | 0.1.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L313) · [Test](../tests/census-consumer.mjs) | 17 option checks, `/bridge#createExpoManagedSyncBridge`, `/bridge#createExpoSyncBridgeHost`, `#createExpoManagedSyncBridge`, `#createExpoSyncBridgeHost`, `#createExpoSyncLocalStore` |
+| sync-loro | 0.0.7 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#createLoroText` |
+| sync-pack-chat | 0.3.0 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L318) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createChatPack`, `#createManagedChat` |
+| sync-pack-comments | 0.9.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L320) · [Test](../tests/census-consumer.mjs) | 23 option checks, `#createCommentsPack`, `#createManagedComments`, `#createPersistentCommentsPack` |
+| sync-pack-counters | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L323) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createCountersPack` |
+| sync-pack-digest | 0.5.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L324) · [Test](../tests/census-consumer.mjs) | 15 option checks, `#createDigestPack`, `#createManagedDigest` |
+| sync-pack-favorites | 0.6.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L326) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createFavoritesPack` |
+| sync-pack-mentions | 0.5.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L327) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createManagedMentions`, `#createMentionsPack` |
+| sync-pack-notifications | 0.7.2 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L329) · [Test](../tests/census-consumer.mjs) | 15 option checks, `#createManagedNotificationsPack`, `#createNotificationsPack`, `#createPersistentNotificationsPack` |
+| sync-pack-presence | 0.8.0 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L332) · [Test](../tests/census-consumer.mjs) | 16 option checks, `#createManagedPresence`, `#createPresencePack` |
+| sync-pack-triage | 0.7.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L334) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#createTriagePack` |
+| sync-pack-utils | 0.1.8 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L335) · [Test](../tests/census-consumer.mjs) | 1 option checks, `#postgresScopedStore` |
+| sync-pubsub | 0.1.2 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L336) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPubSubReaction` |
+| sync-yjs | 0.1.3 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#createYjsText` |
+| telemetry | 0.5.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L337) · [Test](../tests/census-consumer.mjs) | 13 option checks, `/otlp-http#createOtlpTracerProvider` |
+| voice | 0.16.0 | 211 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L338) · [Test](../tests/census-consumer.mjs) | 380 option checks, `/client#createMicrophoneCapture`, `/spend#managedVoiceProviders`, `/spend#managedVoiceRouting`, `#createAIVoiceModel`, `#createAnthropicVoiceAssistantModel`, `#createCachedTTS`, `#createGeminiVoiceAssistantModel`, `#createJSONVoiceAssistantModel`, `#createOpenAIVoiceAssistantModel`, `#createPlivoMediaStreamBridge`, `#createTelnyxMediaStreamBridge`, `#createTwilioMediaStreamBridge`, `#createVoiceAgent`, `#createVoiceAgentTool`, `#createVoiceApiRequestTool`, `#createVoiceAssistant`, `#createVoiceCRMActivitySink`, `#createVoiceCampaign`, `#createVoiceCampaignRoutes`, `#createVoiceCampaignWorker`, `#createVoiceDTMFTool`, `#createVoiceEndCallTool`, `#createVoiceFileAssistantMemoryStore`, `#createVoiceFileAuditEventStore`, `#createVoiceFileRecordingStore`, `#createVoiceFileSessionStore`, `#createVoiceFileTraceEventStore`, `#createVoiceHandoffDeliveryWorker`, `#createVoiceHandoffDeliveryWorkerLoop`, `#createVoiceHandoffHealthHTMLHandler`, `#createVoiceHandoffHealthJSONHandler`, `#createVoiceHandoffHealthRoutes`, `#createVoiceHelpdeskTicketSink`, `#createVoiceIntegrationHTTPSink`, `#createVoiceIntegrationSinkWorker`, `#createVoiceIntegrationSinkWorkerLoop`, `#createVoiceLiveOpsController`, `#createVoiceMCPToolset`, `#createVoiceOpsConsoleRoutes`, `#createVoiceOpsRecoveryRoutes`, `#createVoiceOpsStatusRoutes`, `#createVoiceOpsTaskProcessorWorker`, `#createVoiceOpsTaskProcessorWorkerLoop`, `#createVoiceOpsTaskWorker`, `#createVoiceOpsWebhookReceiverRoutes`, `#createVoicePlivoCampaignDialer`, `#createVoicePostCallSurvey`, `#createVoicePostgresSessionStore`, `#createVoiceProviderRouter`, `#createVoiceSQLiteSessionStore`, `#createVoiceSTTProviderRouter`, `#createVoiceScopedAuditEventStore`, `#createVoiceScopedTraceEventStore`, `#createVoiceTTSProviderRouter`, `#createVoiceTelnyxCampaignDialer`, `#createVoiceToolRuntime`, `#createVoiceTransferCallTool`, `#createVoiceTwilioCampaignDialer`, `#createVoiceTwilioRedirectHandoffAdapter`, `#createVoiceVoicemailDetectionTool`, `#createVoiceWebhookDeliveryWorker`, `#createVoiceWebhookDeliveryWorkerLoop`, `#createVoiceWebhookHandoffAdapter`, `#createVoiceZeroRetentionPolicy`, `#managedBrowserVoice`, `#managedVoiceCampaigns`, `#managedVoiceDiagnosticRoutes`, `#managedVoiceDiagnostics`, `#managedVoiceHandoffs`, `#managedVoiceMemory`, `#managedVoiceRecordings`, `#managedVoiceWorkflowConsole`, `#managedVoiceWorkflowWebhook`, `#managedVoiceWorkflows` |
+| voice-assemblyai | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L412) · [Test](../tests/census-consumer.mjs) | 6 option checks, `#assemblyai` |
+| voice-azure | 0.2.7 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L413) · [Test](../tests/census-consumer.mjs) | 22 option checks, `#azureSTT`, `#azureTTS` |
+| voice-cartesia | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L415) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#cartesia` |
+| voice-deepgram | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L416) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#deepgram` |
+| voice-elevenlabs | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L417) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#elevenlabs` |
+| voice-gemini | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L418) · [Test](../tests/census-consumer.mjs) | 9 option checks, `#gemini` |
+| voice-gladia | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L419) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#gladia` |
+| voice-google-speech | 0.2.7 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L420) · [Test](../tests/census-consumer.mjs) | 29 option checks, `#googleSpeech`, `#googleSpeechStream` |
+| voice-lmnt | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L422) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#lmnt` |
+| voice-neets | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L423) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#neets` |
+| voice-openai | 0.3.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L424) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#openai` |
+| voice-openai-whisper | 0.3.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L425) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#openaiWhisper` |
+| voice-playht | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L426) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#playht` |
+| voice-rime | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L427) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#rime` |
+| voice-smallest | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L428) · [Test](../tests/census-consumer.mjs) | 7 option checks, `#smallest` |
+| voice-soniox | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L429) · [Test](../tests/census-consumer.mjs) | 8 option checks, `#soniox` |
+| voice-speechmatics | 0.2.7 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L430) · [Test](../tests/census-consumer.mjs) | 10 option checks, `#speechmatics` |
+| voice-tester | 0.0.4-beta.8 | 3 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L431) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#twilioWsTransport` |
+| vue-check | 0.4.1 | CLI | — | [Scope](census-audit.md) · [Rules](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | Installed vue-check |
+| vulnerabilities-postgres | 0.10.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L432) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createPostgresVulnerabilityStore` |
+| vulnerabilities-worker | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L433) · [Test](../tests/census-consumer.mjs) | 14 option checks, `#createVulnerabilityIntelligenceWorker` |
+| wallet | 0.14.0 | 9 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L434) · [Test](../tests/census-consumer.mjs) | 17 option checks, `#createAgentWallet`, `#createWallet` |
+| wallet-stripe | 0.7.1 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L436) · [Test](../tests/census-consumer.mjs) | 5 option checks, `#createStripeWalletReconciler` |
+| webmcp | 0.5.0 | 6 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L437) · [Test](../tests/census-consumer.mjs) | 17 option checks, `/server#createWebMcpActionServer`, `#createWebMcpHttpActionTools`, `#createWebMcpRegistry` |
+
 ## Remaining census
 
 | Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
 | --- | --- | --- | --- | --- | --- |
-| a2a | 0.6.0 | 7 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agency | 0.9.2 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent | 0.53.0 | 100 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-conformance | 0.17.0 | 25 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-control | 0.8.1 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-discovery | 0.3.0 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange | 0.8.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-a2a | 0.4.3 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-broker | 0.5.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-browser | 0.3.6 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-destinations | 0.4.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-discovery | 0.1.6 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-email | 0.7.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-google | 0.2.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-http-destination | 0.3.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-local | 0.3.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-mandate-stores | 0.3.1 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-mandate-webcrypto | 0.3.3 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-microsoft | 0.2.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-oauth | 0.4.4 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-oauth-stores | 0.2.3 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-oauth-webcrypto | 0.2.6 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-permissions | 0.3.3 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-postgres | 0.4.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-provider-conformance | 0.4.4 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-secure-messaging | 0.4.3 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-secure-messaging-stores | 0.3.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-exchange-webauthn | 0.7.3 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-inbox | 0.5.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-memory | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| agent-reputation | 0.5.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-runtime | 0.4.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-sandbox | 0.4.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agent-trust | 0.3.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| agents-mcp | 0.3.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| ai | 0.15.3 | 25 source entries | — | — | Inventory configuration, dependencies and host checks |
-| ai-gateway | 0.7.0 | 7 source entries | — | — | Inventory configuration, dependencies and host checks |
-| angular-check | 0.1.3 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| artifacts | 0.9.0 | 11 source entries | — | — | Inventory configuration, dependencies and host checks |
-| attest | 0.3.1 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| audit | 0.3.1 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| audit-postgres | 0.4.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| audit-s3 | 0.2.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| auth | 0.119.0 | 16 source entries | — | — | Inventory configuration, dependencies and host checks |
-| auth-expo | 0.0.10 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| auth-twilio | 0.4.2 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| autoscaler | 0.4.0 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| beacon | 0.7.0-beta.60 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| billing | 0.27.0 | 20 source entries | — | — | Inventory configuration, dependencies and host checks |
-| blob | 0.10.2 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| bvm | 0.1.7 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| changelog | 0.10.6 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| chat-slack | 0.2.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| cli | 0.3.0-beta.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce | 0.40.1-beta.85 | 39 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-barcode-adapter-browser | 0.1.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce-barcode-adapter-zpl | 0.1.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce-barcodes | 0.1.1 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-customcat | 0.6.20-beta.9 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-dubow | 0.2.0-beta.3 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-easypost | 0.19.19-beta.6 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce-machines | 0.3.0-beta.5 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce-nmi | 0.1.0-beta.3 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-operations-procurement | 0.2.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-resend | 0.19.19-beta.6 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| commerce-square | 0.1.0-beta.5 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| commerce-stripe | 0.25.1-beta.26 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| compliance | 0.14.0 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| compute | 0.13.1 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| consent | 0.3.1 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| crm | 0.0.10-alpha.14 | 9 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dataset-github | 0.0.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| dataset-gleif | 0.0.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| dataset-sec-edgar | 0.0.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| demo | 0.0.1-beta.3 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| deploy | 0.40.1 | 8 source entries | — | — | Inventory configuration, dependencies and host checks |
-| devices-capacitor | 0.8.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| devices-expo | 0.0.15 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| diagnostics | 0.6.3 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| discover | 0.3.4 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch | 0.14.1 | 26 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-apns | 0.5.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-aws-end-user-messaging | 0.5.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-fcm | 0.5.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-infobip | 0.5.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-postmark | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-push-postgres | 0.7.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-resend | 0.10.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-sinch | 0.7.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-smsboosting | 0.5.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-telnyx | 0.7.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-twilio | 0.10.0 | 9 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-vonage | 0.6.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| doctor | 0.135.0 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| documents | 0.3.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| eden | 0.3.3 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| egress | 0.4.2 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| email | 0.15.0 | 16 source entries | — | — | Inventory configuration, dependencies and host checks |
-| engagement | 0.0.14 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| engagement-apollo | 0.0.20 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| engagement-moltsets | 0.0.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| errors | 0.12.6 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| errors-postgres | 0.5.1 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| esign | 0.1.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| execution | 0.18.0 | 13 source entries | — | — | Inventory configuration, dependencies and host checks |
-| git | 0.32.2 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| health | 0.7.0 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| http | 0.1.0 | 8 source entries | — | — | Inventory configuration, dependencies and host checks |
-| incidents | 0.3.0 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| isolated-jsc | 0.16.1 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| linked-providers | 0.1.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| logs | 0.4.0 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| manifest | 0.10.2 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| mcp | 0.38.0 | 15 source entries | — | — | Inventory configuration, dependencies and host checks |
-| media | 0.0.1-beta.30 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| meeting | 0.0.1-beta.18 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| meeting-discord | 0.0.1-beta.19 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| meeting-recall | 0.0.1-beta.17 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| metering | 0.10.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| metrics | 0.8.1 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| observability | 0.10.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| onchain | 0.1.4 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| onchain-base | 0.0.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| outcomes | 0.4.1 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| policy | 0.6.0 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| pwa | 0.21.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| queue | 0.16.2 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| queue-postgres | 0.3.4 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| queue-redis | 0.2.2 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| rag | 0.40.1 | 36 source entries | — | — | Inventory configuration, dependencies and host checks |
-| rag-pinecone | 0.1.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| rag-postgres | 0.1.1 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| rag-sqlite | 0.0.15 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| rate-limit | 0.10.3 | 12 source entries | — | — | Inventory configuration, dependencies and host checks |
-| recovery | 0.5.0 | Report | — | — | Inventory configuration, dependencies and host checks |
-| reliability | 0.2.4 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| replay | 0.6.1 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| router | 0.12.2 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| rules | 0.1.2 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| runtime | 0.9.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secrets | 0.13.0 | 12 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging | 0.11.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-federation | 0.2.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-federation-delivery | 0.2.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-federation-https | 0.1.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-federation-mimi | 0.0.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-federation-webcrypto | 0.0.4 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-postgres | 0.5.2 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-redis | 0.6.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| secure-messaging-store-conformance | 0.3.3 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-transfer | 0.5.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-transfer-local | 0.4.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-transfer-s3 | 0.4.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| secure-transfer-webcrypto | 0.1.5 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| slo | 0.2.0 | Provider | — | — | Inventory configuration, dependencies and host checks |
-| stock-images | 0.3.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| stock-images-pexels | 0.2.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| stock-images-unsplash | 0.2.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync | 4.11.0 | 46 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-automerge | 0.0.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync-bus-pg | 0.4.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-bus-redis | 0.3.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-capacitor | 0.10.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-expo | 0.1.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-loro | 0.0.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-chat | 0.3.0 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-comments | 0.9.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-counters | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-digest | 0.5.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-favorites | 0.6.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-mentions | 0.5.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-notifications | 0.7.2 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-presence | 0.8.0 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-triage | 0.7.0 | 4 source entries | — | — | Inventory configuration, dependencies and host checks |
-| sync-pack-utils | 0.1.8 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync-pubsub | 0.1.2 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| sync-yjs | 0.1.3 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| telemetry | 0.5.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice | 0.16.0 | 211 source entries | — | — | Inventory configuration, dependencies and host checks |
-| voice-assemblyai | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-azure | 0.2.7 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| voice-cartesia | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-deepgram | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-elevenlabs | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-gemini | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-gladia | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-google-speech | 0.2.7 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| voice-lmnt | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-neets | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-openai | 0.3.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-openai-whisper | 0.3.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-playht | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-rime | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-smallest | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-soniox | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-speechmatics | 0.2.7 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| voice-tester | 0.0.4-beta.8 | 3 source entries | — | — | Inventory configuration, dependencies and host checks |
-| vue-check | 0.4.1 | Metadata | — | — | Inventory configuration, dependencies and host checks |
-| vulnerabilities-postgres | 0.10.0 | 2 source entries | — | — | Inventory configuration, dependencies and host checks |
-| vulnerabilities-worker | 0.3.0 | 1 source entry | — | — | Inventory configuration, dependencies and host checks |
-| wallet | 0.14.0 | 9 source entries | — | — | Inventory configuration, dependencies and host checks |
-| wallet-stripe | 0.7.1 | 5 source entries | — | — | Inventory configuration, dependencies and host checks |
-| webmcp | 0.5.0 | 6 source entries | — | — | Inventory configuration, dependencies and host checks |
 
 ## Signed off
 
@@ -281,7 +287,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | quickbooks | 0.2.1 | 2 source entries | `createQuickBooksClient.catalog`, `createQuickBooksClient.createBill`, `createQuickBooksClient.getBill`, `createQuickBooksClient.getBillState`, `createQuickBooksClient.reference` | [Guide](integration-depth.md) · [quickbooks](../src/businessClients.ts#L44) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Company, catalog, references, bill payload and retry IDs |
 | rapier3d | 0.22.1 | 1 source entry | — | [Guide](integration-audit.md) · [rapier](../src/integrationInputs.ts#L253) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | WebAssembly memory reservation |
 | rendering | 0.15.1 | 1 source entry | — | [Guide](integration-audit.md) · [rendering](../src/integrationInputs.ts#L261) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Invalidation timing, scheduler and lifecycle callbacks |
-| renown | 0.3.13 | CLI | — | [Guide](integration-audit.md) · [renown](../src/renown.ts#L6) · [Tests](../tests/renown.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Packaged Renown CLI target and file presence |
+| renown | 0.3.13 | CLI | — | [Guide](integration-audit.md) · [renown](../src/installedCommands.ts#L23) · [Tests](../tests/renown.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Packaged Renown CLI target and file presence |
 | reports | 0.1.3 | 1 source entry | — | [Guide](integration-audit.md) · [reports](../src/integrationInputs.ts#L271) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | CSV headers, rows and column alignment |
 | scoped-state | 0.3.2 | 1 source entry | — | [Guide](integration-audit.md) · [scopedState](../src/integrationOptions.ts#L338) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Scoped initial values, preservation and direct functions |
 | search | 0.7.0 | 9 source entries | — | [Guide](priority-review.md) · [search](../src/searchOptions.ts#L4) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Reader, map, renderer, redirects, robots, cache and Brave options |

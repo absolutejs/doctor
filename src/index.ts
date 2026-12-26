@@ -1,4 +1,4 @@
-import { renown } from "./renown.js";
+import { installedCommands } from "./installedCommands.js";
 import { reviewSchedules } from "./schedules.js";
 import { reviewApis } from "./reviewApis.js";
 import { selfRules, factoryKey } from "./self.js";
@@ -148,17 +148,7 @@ function inspect(
     "Manifest",
     "Contract " + info.contract + " validated.",
   );
-  if (info.name === "@absolutejs/renown") {
-    const ready = renown(directory, metadata.bin);
-    add(
-      "cli/renown",
-      ready ? "ok" : "fail",
-      "Renown CLI",
-      ready
-        ? "Found the packaged Renown command."
-        : "Reinstall Renown with its bin.renown file inside the package.",
-    );
-  }
+  checks.push(...installedCommands(entry));
   const engine = record(metadata.engines) ? metadata.engines.bun : undefined;
   if (typeof engine === "string") {
     const range = engine.length <= 160 ? validRange(engine) : null;

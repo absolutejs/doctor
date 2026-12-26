@@ -849,7 +849,7 @@
   },
   {
     "pin": "renown@0.3.13",
-    "handler": "renown.ts",
+    "handler": "installedCommands.ts",
     "guide": "integration-audit.md",
     "test": "renown.test.ts",
     "scope": "Packaged Renown CLI target and file presence",

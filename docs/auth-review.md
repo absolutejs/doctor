@@ -1,5 +1,7 @@
 # Auth diagnostics review
 
+Doctor 0.136 adds [Expo client and adapter checks](census-audit.md) for visible options. Confirm the redirect on a device.
+
 The initial snapshot of Auth 0.113.2 detected the root `auth` session
 store recipe. It missed the recommended `/server` entry, optional verification
 provider, two client-backed session factories and all twenty conditional

@@ -197,6 +197,10 @@ Do not pass environment values. The library only needs names.
 
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
+## Offline checks in Doctor 0.136
+
+The [package tracker](docs/completeness.md) links the 61 integration audits and 204 additional [offline contract reviews](docs/census-audit.md). Run `absolute-doctor --auth-expo --eden --production` to check mobile authentication, pagination and request deadlines.
+
 
 ## Integration checks in Doctor 0.135
 

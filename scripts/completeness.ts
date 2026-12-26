@@ -1,3 +1,4 @@
+import { censusEvidence } from "./censusAudits.js";
 import { clientMethodNames } from "../src/packageChecks.js";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -77,6 +78,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   const sections = {
     "In progress": [] as string[],
     "Integration queue": [] as string[],
+    "Offline contracts verified": [] as string[],
     "Remaining census": [] as string[],
     "Signed off": [] as string[],
   };
@@ -102,13 +104,18 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       integrationApis(row.name).some(([, names]) =>
         names.some((api) => !row.source.includes(api + "()")),
       );
+    const offline = !record && !snapshot ? censusEvidence(row) : undefined;
     const section = record
       ? !changed && !missing && !stale && !record.next
         ? "Signed off"
         : "In progress"
       : snapshot
         ? "Integration queue"
-        : "Remaining census";
+        : offline
+          ? offline.verified
+            ? "Offline contracts verified"
+            : "In progress"
+          : "Remaining census";
     let next =
       record?.next ??
       (record
@@ -130,6 +137,10 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
             ...(gaps.length > 3 ? ["and " + (gaps.length - 3) + " more"] : []),
           ].join(", ") || "Audit options and compatibility";
     }
+    if (offline)
+      next = offline.verified
+        ? offline.scope
+        : "Recheck changed census pin, probes and contracts";
     if (changed) next = "Review changed imports or client methods";
     if (record && record.command !== row.command)
       next = "Review the installed CLI command";
@@ -150,7 +161,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         (record.exercise
           ? " · [Fixture](../tests/" + record.exercise + ")"
           : "")
-      : "—";
+      : (offline?.links ?? "—");
     const mechanism = row.command
       ? "CLI"
       : row.provider
@@ -177,7 +188,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   return [
     "# Diagnostic completeness",
     "",
-    "Resume with [audits in progress](#in-progress), then the [integration queue](#integration-queue) and the remaining census. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
+    "Start with [audits in progress](#in-progress). For deeper review of [verified contracts](#offline-contracts-verified), see the [scope and outstanding work](census-audit.md). The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
     "",
     ...Object.entries(sections).map(
       ([title, items]) =>
@@ -191,7 +202,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     "",
     "## Completion criteria",
     "",
-    "For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, CLI probes, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.",
+    "For detailed sign-off on each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, CLI probes, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.",
     "",
     "The [integration inventory](integration-exports.json) lists callable exports and constructors from pinned type declarations. Queue examples show exports without a registered integration check. Some are pure helpers. Inspect returned methods, wildcard paths and unresolved types manually. Source counts come from the [probe](coverage.md) and do not measure completeness.",
     "",

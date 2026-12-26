@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 import re
+import sys
 import tarfile
 import tempfile
 
@@ -43,6 +44,10 @@ if __name__ == "__main__":
         for group in groups if group.get("test") == "integrations-consumer.mjs"
         for pin in group["packages"]
     }
+    if sys.argv[1:] == ["--remaining"]:
+        names = {r["name"] for r in json.loads(Path("docs/coverage.json").read_text())} - names
+    elif sys.argv[1:]:
+        raise ValueError("Expected --remaining or no arguments")
     rows = [r for r in json.loads(Path("docs/coverage.json").read_text()) if r["name"] in names]
     if len(rows) != len(names):
         raise ValueError("Missing census entry")

@@ -173,11 +173,13 @@ export function measure(root: string) {
       implementations: m.implements?.length ?? 0,
       ...(values ? { values } : {}),
       provider: info.provider?.contract ?? null,
-      ...(ids.includes("cli/renown") &&
-      checks.some(
-        (c) => c.id === info.name + "/cli/renown" && c.status === "ok",
+      ...(checks.some(
+        (c) =>
+          c.package === info.name &&
+          c.id.startsWith(info.name + "/cli/") &&
+          c.status === "ok",
       )
-        ? { command: "renown" }
+        ? { command: info.name.slice(12) }
         : {}),
       source: probe(root, all, entry),
     };

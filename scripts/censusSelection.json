@@ -1,0 +1,787 @@
+{
+  "a2a": [
+    ":createA2aClient",
+    ":createA2aHandler"
+  ],
+  "agency": [
+    "/authzen:createAuthzenPolicyDecisionPoint",
+    ":createAgency",
+    ":createAgentDelegationAuthority"
+  ],
+  "agent": [
+    "/commerce:createAgentPurchaseOrchestrator",
+    "/health:createAgentHealthChecks"
+  ],
+  "agent-conformance": [
+    ":assertConformance"
+  ],
+  "agent-control": [
+    ":createAgentControlConsoleHandler",
+    ":createAgentControlHandler",
+    ":createAgentPlaygroundHandler"
+  ],
+  "agent-discovery": [
+    ":createAgentRegistry",
+    ":createAgentRegistryHandler"
+  ],
+  "agent-exchange": [
+    ":createAgentExchangeReceiver",
+    ":createAgentExchangeSender",
+    ":createAgentExchangeStandingMandateAuthority"
+  ],
+  "agent-exchange-a2a": [
+    ":createAgentExchangeA2aClient",
+    ":createAgentExchangeA2aHandler"
+  ],
+  "agent-exchange-broker": [
+    ":createTokenConfinedBroker"
+  ],
+  "agent-exchange-browser": [
+    ":createBrowserVerificationDestination",
+    ":createExtensionVerificationPage"
+  ],
+  "agent-exchange-discovery": [
+    ":discoverVerificationService"
+  ],
+  "agent-exchange-email": [
+    ":createEmailVerificationCodeSource"
+  ],
+  "agent-exchange-http-destination": [
+    ":createAgentExchangeHttpDestination"
+  ],
+  "agent-exchange-local": [
+    ":createPostgresLocalDeliveryStore"
+  ],
+  "agent-exchange-mandate-stores": [
+    ":createRedisAgentExchangeMandateStore"
+  ],
+  "agent-exchange-mandate-webcrypto": [
+    ":createWebCryptoMandateJwsSigner"
+  ],
+  "agent-exchange-oauth": [
+    ":createHardenedOAuthAuthorizationClient"
+  ],
+  "agent-exchange-oauth-stores": [
+    ":createRedisOAuthAuthorizationSessionStore"
+  ],
+  "agent-exchange-oauth-webcrypto": [
+    ":createWebCryptoDpopProofSigner"
+  ],
+  "agent-exchange-permissions": [
+    ":createAgentExchangePermissionManager"
+  ],
+  "agent-exchange-postgres": [
+    ":createPostgresAgentExchangeStores",
+    ":createPostgresExchangeOperations"
+  ],
+  "agent-exchange-provider-conformance": [
+    ":inspectSandboxA2aConformance"
+  ],
+  "agent-exchange-secure-messaging": [
+    ":createAgentExchangeSecureMessagingTransport"
+  ],
+  "agent-exchange-secure-messaging-stores": [
+    ":createRedisAgentExchangeReceiptStore"
+  ],
+  "agent-exchange-webauthn": [
+    ":createWebAuthnAgentExchangeApprovalProvider",
+    ":createWebAuthnAgentExchangeMandateApprovalProvider"
+  ],
+  "agent-inbox": [
+    ":createAgentInbox"
+  ],
+  "agent-memory": [
+    ":createAgentMemory"
+  ],
+  "agent-reputation": [
+    ":createAgentReputation",
+    ":createReputationGate"
+  ],
+  "agent-runtime": [
+    ":createAgentRuntime",
+    ":createAgentRuntimeWorker"
+  ],
+  "agent-sandbox": [
+    ":createAgentSandbox",
+    ":createLinuxProcessAdapter",
+    ":createLinuxWorkspaceAdapter",
+    ":createManagedSandboxRuntime",
+    ":createPostgresAgentSandboxOperationStore"
+  ],
+  "agent-trust": [
+    ":sanitizeAgentValue"
+  ],
+  "agents-mcp": [
+    ":createAgentsMcpServer"
+  ],
+  "ai": [
+    ":createPostgresToolLedger"
+  ],
+  "ai-gateway": [
+    ":createAIGateway",
+    ":createMediaGateway",
+    ":createReplicateMediaGateway"
+  ],
+  "artifacts": [
+    ":createArtifactGeneratorRegistry",
+    ":managedArtifacts"
+  ],
+  "audit-postgres": [
+    ":createPostgresAuditSink"
+  ],
+  "audit-s3": [
+    ":createS3AuditSink"
+  ],
+  "auth": [
+    "/linked-providers:createLinkedProviderCredentialResolver",
+    "/linked-providers:createOAuthAccountLinkedProviderCredentialResolver",
+    "/linked-providers:createOAuthLinkedProviderCredentialResolver",
+    "/server:auth",
+    ":auth",
+    ":createAuthApplications",
+    ":createLinkedProviderCredentialResolver",
+    ":createOAuthAccountLinkedProviderCredentialResolver",
+    ":createOAuthLinkedProviderCredentialResolver",
+    ":createRedisAuthSessionStore"
+  ],
+  "auth-twilio": [
+    ":createTwilioVerificationProvider"
+  ],
+  "autoscaler": [
+    ":createAutoscaler",
+    ":createPolicy"
+  ],
+  "beacon": [
+    ":createBeacon"
+  ],
+  "billing": [
+    "/checkout-handoff:createPostgresCheckoutHandoffs",
+    "/credit-work:createPostgresCreditWork",
+    "/invoices:createHttpsInvoiceDestination",
+    "/invoices:createInvoiceLedger",
+    "/ledger:createUsageLedger",
+    "/paid-work-policy:createPaidWorkPolicy",
+    "/prepaid-postgres:createCreditReconciliation",
+    "/prepaid-postgres:createPostgresCreditAccountStore",
+    "/prepaid:createCreditAccountLedger",
+    "/provider-budget:createProviderBudget",
+    ":createPlan"
+  ],
+  "blob": [
+    "/health:createBlobHealthChecks"
+  ],
+  "chat-slack": [
+    ":createSlackChatAdapter"
+  ],
+  "cli": [
+    ":defineConfig"
+  ],
+  "commerce": [
+    "/drizzle:createStorefrontAftercareEvidenceService",
+    "/drizzle:createStorefrontAftercareService",
+    "/drizzle:createStorefrontFulfillmentService",
+    "/drizzle:createStorefrontOrderService",
+    "/drizzle:createStorefrontPaymentReconciliation",
+    "/drizzle:createStorefrontPaymentService",
+    ":createStorefrontCheckout"
+  ],
+  "commerce-barcode-adapter-browser": [
+    ":createBrowserPrintAdapter"
+  ],
+  "commerce-barcode-adapter-zpl": [
+    ":createZplPrintAdapter"
+  ],
+  "commerce-barcodes": [
+    ":selectBarcodeSpec"
+  ],
+  "commerce-customcat": [
+    ":createCustomCatCatalog",
+    ":createCustomCatFulfillment"
+  ],
+  "commerce-dubow": [
+    ":createDubowClient",
+    ":createDubowFulfillment"
+  ],
+  "commerce-easypost": [
+    ":createEasyPostProvider"
+  ],
+  "commerce-machines": [
+    ":createBridgeHandlers"
+  ],
+  "commerce-nmi": [
+    ":createNmiPayment"
+  ],
+  "commerce-operations-procurement": [
+    ":createHttpProcurementAdapter"
+  ],
+  "commerce-resend": [
+    ":createResendEmailProvider"
+  ],
+  "commerce-square": [
+    ":createSquareOAuth",
+    ":createSquareTerminal"
+  ],
+  "commerce-stripe": [
+    ":createStripePayment"
+  ],
+  "crm": [
+    ":createInMemoryCRMSyncQueue",
+    ":createPostgresCRMLocalEntityStore",
+    ":createPostgresCRMSyncQueue",
+    ":createPostgresCRMTokenStore"
+  ],
+  "dataset-github": [
+    ":githubSource"
+  ],
+  "dataset-gleif": [
+    ":gleifSource"
+  ],
+  "dataset-sec-edgar": [
+    ":secEdgarSource"
+  ],
+  "demo": [
+    "/voiceover:createDeepgramAuraVoiceover",
+    "/voiceover:createElevenLabsVoiceover",
+    "/voiceover:createVoiceTTSVoiceover",
+    ":createDeepgramAuraVoiceover",
+    ":createElevenLabsVoiceover",
+    ":createVoiceTTSVoiceover"
+  ],
+  "deploy": [
+    "/release-artifact:createReleaseArtifact",
+    "/verified:createVerifiedDeployer",
+    ":createDeployer",
+    ":createReleaseArtifact"
+  ],
+  "devices-capacitor": [
+    "/push-notifications:createCapacitorPushNotificationsCapability"
+  ],
+  "devices-expo": [
+    "/push-notifications:createExpoPushNotificationsCapability"
+  ],
+  "diagnostics": [
+    "/browser:createBrowserDiagnostics",
+    "/ui:createSupportModeController",
+    ":createBrowserDiagnostics"
+  ],
+  "discover": [
+    ":discoverContacts"
+  ],
+  "dispatch": [
+    ":createDispatcher",
+    ":createPostgresDispatchInbox",
+    ":createPushLifecycle"
+  ],
+  "dispatch-apns": [
+    ":createApnsAdapter"
+  ],
+  "dispatch-aws-end-user-messaging": [
+    ":createAwsEndUserMessagingAdapter",
+    ":createAwsEndUserMessagingEventHandler"
+  ],
+  "dispatch-fcm": [
+    ":createFcmAdapter"
+  ],
+  "dispatch-infobip": [
+    ":createInfobipAdapter",
+    ":createInfobipWebhookHandler"
+  ],
+  "dispatch-postmark": [
+    ":createPostmarkAdapter"
+  ],
+  "dispatch-resend": [
+    ":createResendAdapter",
+    ":createVerifiedResendAdapter"
+  ],
+  "dispatch-sinch": [
+    ":createSinchAdapter",
+    ":createSinchWebhookHandler",
+    ":createSinchWebhookIntake"
+  ],
+  "dispatch-smsboosting": [
+    ":createSmsBoostingAdapter",
+    ":createSmsBoostingReportHandler"
+  ],
+  "dispatch-telnyx": [
+    ":createTelnyxAdapter",
+    ":createTelnyxWebhookHandler",
+    ":createTelnyxWebhookProcessor"
+  ],
+  "dispatch-twilio": [
+    ":createTwilioAdapter",
+    ":createTwilioEventStreamHandler",
+    ":createTwilioEventStreamProcessor",
+    ":createTwilioWebhookHandler",
+    ":createTwilioWebhookProcessor",
+    ":createVerifiedTwilioAdapter"
+  ],
+  "dispatch-vonage": [
+    ":createVonageAdapter",
+    ":createVonageWebhookHandler",
+    ":createVonageWebhookProcessor"
+  ],
+  "dispatch-whatsapp-cloud": [
+    ":createWhatsAppCloudAdapter"
+  ],
+  "documents": [
+    ":createImageOCRExtractor",
+    ":createMediaFileExtractor",
+    ":createPDFOCRExtractor",
+    ":createPagedPDFExtractor"
+  ],
+  "egress": [
+    ":createEgressFetch",
+    ":createEgressPolicy",
+    ":createPinnedHttpsTransport"
+  ],
+  "email": [
+    "/mailbox:createGmailMailboxReader",
+    "/mailbox:createGraphMailboxReader",
+    "/mailbox:createIMAPMailboxReader",
+    "/verification/imap:createImapVerificationMessageLookup",
+    ":createGmailClient",
+    ":createImapVerificationMessageLookup",
+    ":createMicrosoftGraphEmailClient",
+    ":createPostgresEmailPageStore"
+  ],
+  "engagement-apollo": [
+    ":apolloSource"
+  ],
+  "engagement-moltsets": [
+    ":moltsetsSource"
+  ],
+  "errors": [
+    ":createMemoryIssueStore"
+  ],
+  "errors-postgres": [
+    ":createPostgresIssueStore"
+  ],
+  "esign": [
+    "/health:createESignHealthChecks"
+  ],
+  "execution": [
+    ":createAgentRuntimeEffectExecutor",
+    ":createEffectAdapterExecutionHandler",
+    ":createEffectAdapterInstallationRegistry",
+    ":createEffectAdapterReconciliationRuntime",
+    ":createEffectAdapterRegistry",
+    ":createEffectEvidenceIngestion",
+    ":createEffectRecoveryOperations",
+    ":createEffectWorker",
+    ":createExecutionOutboxDispatcher",
+    ":createExecutionQueueHandler",
+    ":createManagedEffectReconciliationScheduler"
+  ],
+  "git": [
+    "/azure-devops-user:createAzureDevOpsUserClient",
+    "/bitbucket-user:createBitbucketUserClient",
+    "/gitea-user:createGiteaUserClient",
+    "/github-app-user:createGitHubAppUserClient",
+    "/gitlab-user:createGitLabUserClient"
+  ],
+  "http": [
+    "/ssr:createSsrHttpTransport",
+    "/web:createWebHttpTransport",
+    ":createAbsoluteHttpClient",
+    ":createAbsoluteHttpTransport"
+  ],
+  "linked-providers": [
+    ":createScopedLinkedResolver"
+  ],
+  "mcp": [
+    "/commerce:createBillingReportTools",
+    "/commerce:createCheckoutHandoffTool",
+    "/local-auth:createLocalMcpAuthorization",
+    ":createBillingReportTools",
+    ":createCheckoutHandoffTool",
+    ":createMcpAuthorizationRequest",
+    ":createMcpClient",
+    ":createMcpHandler",
+    ":createMcpOAuthProvider",
+    ":createPostgresMcpSessionStore",
+    ":createPostgresMcpTaskStore"
+  ],
+  "media": [
+    ":createFFmpegNoiseSuppressor"
+  ],
+  "meeting": [
+    ":createBufferMeetingSourceFactory"
+  ],
+  "meeting-discord": [
+    ":createDiscordMeetingSource"
+  ],
+  "meeting-recall": [
+    ":createRecallClient"
+  ],
+  "metering": [
+    "/reporter:createWorkloadMeterReporter",
+    ":createMeter"
+  ],
+  "metrics": [
+    "/isolated:createIsolatedCollector",
+    ":createMetricsRegistry"
+  ],
+  "observability": [
+    "/elysia:createManagedObservabilityRelay",
+    ":createManagedObservability"
+  ],
+  "onchain": [
+    ":localAdapter"
+  ],
+  "onchain-base": [
+    ":baseAdapter"
+  ],
+  "outcomes": [
+    ":compareOutcomeSlices"
+  ],
+  "policy": [
+    ":createPolicyEngine"
+  ],
+  "pwa": [
+    "/client:configurePwaPush"
+  ],
+  "queue-postgres": [
+    ":createPostgresJobJournal"
+  ],
+  "queue-redis": [
+    ":createRedisJobStore"
+  ],
+  "rag": [
+    ":createCohereRAGReranker",
+    ":createHeuristicRAGReranker",
+    ":createInMemoryRAGStore",
+    ":createJinaRAGReranker",
+    ":createManagedRAGTask",
+    ":createRAGLinkedConnectorSyncSource",
+    ":createRAGLinkedGmailEmailSyncClient",
+    ":createRAGSourceSchedule",
+    ":createRAGSyncManager",
+    ":createVoyageRAGReranker"
+  ],
+  "rag-pinecone": [
+    ":createPineconeStore"
+  ],
+  "rag-postgres": [
+    ":createPostgresRAGStore"
+  ],
+  "rag-sqlite": [
+    ":createSQLiteRAGStore"
+  ],
+  "rate-limit": [
+    ":rateLimit"
+  ],
+  "replay": [
+    "/recorder:createRecorder",
+    "/recorder:createReplayController",
+    ":createRecorder",
+    ":createReplayController"
+  ],
+  "router": [
+    "/bun:createBunGateway",
+    ":createRouter"
+  ],
+  "rules": [
+    ":createRuleEngine"
+  ],
+  "runtime": [
+    ":createRuntime"
+  ],
+  "secrets": [
+    "/agent:createCredentialOperationBroker",
+    "/broker:createSecretBroker",
+    ":createCredentialOperationBroker",
+    ":createSecretBroker",
+    ":defineSecretOverlapRotation"
+  ],
+  "secure-messaging": [
+    "/health:createSecureMessagingHealthChecks",
+    ":createMessagingDirectory",
+    ":createSecureMessagingClient"
+  ],
+  "secure-messaging-federation": [
+    ":createPostgresFederationStore"
+  ],
+  "secure-messaging-federation-delivery": [
+    ":createFederatedDeliveryService"
+  ],
+  "secure-messaging-federation-https": [
+    ":createFederationHttpsPeerDirectory",
+    ":createHttpsFederationTransportAdapter"
+  ],
+  "secure-messaging-federation-mimi": [
+    ":createMimiDraftProfile"
+  ],
+  "secure-messaging-federation-webcrypto": [
+    ":createWebCryptoFederationSignatureProvider"
+  ],
+  "secure-messaging-postgres": [
+    "/ledger:createPostgresMessagingLedger",
+    ":createCheckpointedEnrollmentStore",
+    ":createPostgresMessagingCheckpoints",
+    ":createPostgresSecureMessagingStore"
+  ],
+  "secure-messaging-redis": [
+    ":createRedisSecureMessagingStore"
+  ],
+  "secure-messaging-store-conformance": [
+    ":runSecureMessagingDurabilityUncertaintyConformance"
+  ],
+  "secure-transfer": [
+    ":createSecureTransferClient"
+  ],
+  "secure-transfer-local": [
+    ":localProtectedReceiptStore"
+  ],
+  "secure-transfer-s3": [
+    ":s3ProtectedReceiptStore"
+  ],
+  "secure-transfer-webcrypto": [
+    ":createSecureTransferWebcryptoReceiptProtector"
+  ],
+  "stock-images": [
+    ":managedStockImages",
+    ":registerStockProvider"
+  ],
+  "stock-images-pexels": [
+    ":createPexelsProvider"
+  ],
+  "stock-images-unsplash": [
+    ":createUnsplashProvider"
+  ],
+  "sync": [
+    "/client:createCollaborativeText",
+    "/client:createSyncClient",
+    "/client:createSyncCollection",
+    "/engine:createCdcHandler",
+    "/engine:createJournalConsumer",
+    "/engine:createManagedSyncTask",
+    "/engine:createPollingChangeSource",
+    "/engine:createSyncCheckpoint",
+    "/engine:createSyncEngine",
+    "/engine:createTransactionalCdc",
+    "/engine:defineDocument",
+    "/mysql:createMysqlChangeJournal",
+    "/mysql:createPollingChangeSource",
+    "/platform:createPlatformSyncRuntime",
+    "/postgres:createPostgresChangeJournal",
+    "/postgres:createPostgresDocumentStore",
+    "/postgres:createPostgresMutationRunner",
+    "/postgres:createPostgresSessionFence",
+    "/sqlite:createPollingChangeSource",
+    "/sqlite:createSqliteChangeJournal"
+  ],
+  "sync-bus-pg": [
+    ":createPostgresChannelBus",
+    ":createPostgresClusterBus"
+  ],
+  "sync-bus-redis": [
+    ":createRedisChannelBus",
+    ":createRedisClusterBus"
+  ],
+  "sync-capacitor": [
+    "/server:createNativeSyncBroker",
+    ":configureCapacitorBackgroundSync",
+    ":createCapacitorSyncLocalStore"
+  ],
+  "sync-expo": [
+    "/bridge:createExpoManagedSyncBridge",
+    "/bridge:createExpoSyncBridgeHost",
+    ":createExpoManagedSyncBridge",
+    ":createExpoSyncBridgeHost",
+    ":createExpoSyncLocalStore"
+  ],
+  "sync-pack-chat": [
+    ":createChatPack",
+    ":createManagedChat"
+  ],
+  "sync-pack-comments": [
+    ":createCommentsPack",
+    ":createManagedComments",
+    ":createPersistentCommentsPack"
+  ],
+  "sync-pack-counters": [
+    ":createCountersPack"
+  ],
+  "sync-pack-digest": [
+    ":createDigestPack",
+    ":createManagedDigest"
+  ],
+  "sync-pack-favorites": [
+    ":createFavoritesPack"
+  ],
+  "sync-pack-mentions": [
+    ":createManagedMentions",
+    ":createMentionsPack"
+  ],
+  "sync-pack-notifications": [
+    ":createManagedNotificationsPack",
+    ":createNotificationsPack",
+    ":createPersistentNotificationsPack"
+  ],
+  "sync-pack-presence": [
+    ":createManagedPresence",
+    ":createPresencePack"
+  ],
+  "sync-pack-triage": [
+    ":createTriagePack"
+  ],
+  "sync-pack-utils": [
+    ":postgresScopedStore"
+  ],
+  "sync-pubsub": [
+    ":createPubSubReaction"
+  ],
+  "telemetry": [
+    "/otlp-http:createOtlpTracerProvider"
+  ],
+  "voice": [
+    "/client:createMicrophoneCapture",
+    "/spend:managedVoiceProviders",
+    "/spend:managedVoiceRouting",
+    ":createAIVoiceModel",
+    ":createAnthropicVoiceAssistantModel",
+    ":createCachedTTS",
+    ":createGeminiVoiceAssistantModel",
+    ":createJSONVoiceAssistantModel",
+    ":createOpenAIVoiceAssistantModel",
+    ":createPlivoMediaStreamBridge",
+    ":createTelnyxMediaStreamBridge",
+    ":createTwilioMediaStreamBridge",
+    ":createVoiceAgent",
+    ":createVoiceAgentTool",
+    ":createVoiceApiRequestTool",
+    ":createVoiceAssistant",
+    ":createVoiceCRMActivitySink",
+    ":createVoiceCampaign",
+    ":createVoiceCampaignRoutes",
+    ":createVoiceCampaignWorker",
+    ":createVoiceDTMFTool",
+    ":createVoiceEndCallTool",
+    ":createVoiceFileAssistantMemoryStore",
+    ":createVoiceFileAuditEventStore",
+    ":createVoiceFileRecordingStore",
+    ":createVoiceFileSessionStore",
+    ":createVoiceFileTraceEventStore",
+    ":createVoiceHandoffDeliveryWorker",
+    ":createVoiceHandoffDeliveryWorkerLoop",
+    ":createVoiceHandoffHealthHTMLHandler",
+    ":createVoiceHandoffHealthJSONHandler",
+    ":createVoiceHandoffHealthRoutes",
+    ":createVoiceHelpdeskTicketSink",
+    ":createVoiceIntegrationHTTPSink",
+    ":createVoiceIntegrationSinkWorker",
+    ":createVoiceIntegrationSinkWorkerLoop",
+    ":createVoiceLiveOpsController",
+    ":createVoiceMCPToolset",
+    ":createVoiceOpsConsoleRoutes",
+    ":createVoiceOpsRecoveryRoutes",
+    ":createVoiceOpsStatusRoutes",
+    ":createVoiceOpsTaskProcessorWorker",
+    ":createVoiceOpsTaskProcessorWorkerLoop",
+    ":createVoiceOpsTaskWorker",
+    ":createVoiceOpsWebhookReceiverRoutes",
+    ":createVoicePlivoCampaignDialer",
+    ":createVoicePostCallSurvey",
+    ":createVoicePostgresSessionStore",
+    ":createVoiceProviderRouter",
+    ":createVoiceSQLiteSessionStore",
+    ":createVoiceSTTProviderRouter",
+    ":createVoiceScopedAuditEventStore",
+    ":createVoiceScopedTraceEventStore",
+    ":createVoiceTTSProviderRouter",
+    ":createVoiceTelnyxCampaignDialer",
+    ":createVoiceToolRuntime",
+    ":createVoiceTransferCallTool",
+    ":createVoiceTwilioCampaignDialer",
+    ":createVoiceTwilioRedirectHandoffAdapter",
+    ":createVoiceVoicemailDetectionTool",
+    ":createVoiceWebhookDeliveryWorker",
+    ":createVoiceWebhookDeliveryWorkerLoop",
+    ":createVoiceWebhookHandoffAdapter",
+    ":createVoiceZeroRetentionPolicy",
+    ":managedBrowserVoice",
+    ":managedVoiceCampaigns",
+    ":managedVoiceDiagnosticRoutes",
+    ":managedVoiceDiagnostics",
+    ":managedVoiceHandoffs",
+    ":managedVoiceMemory",
+    ":managedVoiceRecordings",
+    ":managedVoiceWorkflowConsole",
+    ":managedVoiceWorkflowWebhook",
+    ":managedVoiceWorkflows"
+  ],
+  "voice-assemblyai": [
+    ":assemblyai"
+  ],
+  "voice-azure": [
+    ":azureSTT",
+    ":azureTTS"
+  ],
+  "voice-cartesia": [
+    ":cartesia"
+  ],
+  "voice-deepgram": [
+    ":deepgram"
+  ],
+  "voice-elevenlabs": [
+    ":elevenlabs"
+  ],
+  "voice-gemini": [
+    ":gemini"
+  ],
+  "voice-gladia": [
+    ":gladia"
+  ],
+  "voice-google-speech": [
+    ":googleSpeech",
+    ":googleSpeechStream"
+  ],
+  "voice-lmnt": [
+    ":lmnt"
+  ],
+  "voice-neets": [
+    ":neets"
+  ],
+  "voice-openai": [
+    ":openai"
+  ],
+  "voice-openai-whisper": [
+    ":openaiWhisper"
+  ],
+  "voice-playht": [
+    ":playht"
+  ],
+  "voice-rime": [
+    ":rime"
+  ],
+  "voice-smallest": [
+    ":smallest"
+  ],
+  "voice-soniox": [
+    ":soniox"
+  ],
+  "voice-speechmatics": [
+    ":speechmatics"
+  ],
+  "voice-tester": [
+    ":twilioWsTransport"
+  ],
+  "vulnerabilities-postgres": [
+    ":createPostgresVulnerabilityStore"
+  ],
+  "vulnerabilities-worker": [
+    ":createVulnerabilityIntelligenceWorker"
+  ],
+  "wallet": [
+    ":createAgentWallet",
+    ":createWallet"
+  ],
+  "wallet-stripe": [
+    ":createStripeWalletReconciler"
+  ],
+  "webmcp": [
+    "/server:createWebMcpActionServer",
+    ":createWebMcpHttpActionTools",
+    ":createWebMcpRegistry"
+  ]
+}
