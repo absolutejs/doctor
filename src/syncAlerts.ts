@@ -430,6 +430,14 @@ export function inspectAlerts(
     if (prod && (api === "createVoiceSession" || get("synthetic") === true))
       errors.add("Use managed browser sessions in production");
     if (api === "managedBrowserVoice") {
+      callback("reconcileInterruption");
+      if (prod && version && Bun.semver.satisfies(version, "<0.15.0"))
+        errors.add(
+          "Upgrade Voice and browser monitors together for exact scoped stop commands",
+        );
+      pending.add(
+        "verify version 3 offline adoption, exact stop acknowledgements, provider cancellation and reviewed resume grants",
+      );
       callback("history");
       if (prod && version && Bun.semver.satisfies(version, "<0.11.0"))
         errors.add("Require Voice 0.11 browser history cutover");

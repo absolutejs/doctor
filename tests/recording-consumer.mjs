@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.14.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.15.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -83,6 +83,18 @@ withConsumer(
         name,
       );
     }
+    const interruption = check(
+      "import {managedBrowserVoice} from '@absolutejs/voice';managedBrowserVoice({reconcileInterruption:false})",
+      ["--voice", "--production"],
+      1,
+    );
+    assert(
+      interruption.some(
+        (c) =>
+          c.status === "fail" &&
+          JSON.stringify(c).includes("reconcileInterruption"),
+      ),
+    );
     const managed = check(
       "import {voice} from '@absolutejs/voice';voice({browser:authority})",
       ["--voice", "--production"],

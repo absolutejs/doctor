@@ -3,23 +3,23 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { withConsumer } from "./consumer.mjs";
 const versions = {
-  assemblyai: "0.2.5",
-  azure: "0.2.5",
-  cartesia: "0.2.5",
-  deepgram: "0.2.5",
-  elevenlabs: "0.2.5",
-  gemini: "0.2.5",
-  gladia: "0.2.5",
-  "google-speech": "0.2.5",
-  lmnt: "0.2.5",
-  neets: "0.2.5",
-  openai: "0.3.5",
-  "openai-whisper": "0.3.5",
-  playht: "0.2.5",
-  rime: "0.2.5",
-  smallest: "0.2.5",
-  soniox: "0.2.5",
-  speechmatics: "0.2.5",
+  assemblyai: "0.2.6",
+  azure: "0.2.6",
+  cartesia: "0.2.6",
+  deepgram: "0.2.6",
+  elevenlabs: "0.2.6",
+  gemini: "0.2.6",
+  gladia: "0.2.6",
+  "google-speech": "0.2.6",
+  lmnt: "0.2.6",
+  neets: "0.2.6",
+  openai: "0.3.6",
+  "openai-whisper": "0.3.6",
+  playht: "0.2.6",
+  rime: "0.2.6",
+  smallest: "0.2.6",
+  soniox: "0.2.6",
+  speechmatics: "0.2.6",
 };
 const spec = (name, v) =>
   process.env.VOICE_PACKS
@@ -35,9 +35,9 @@ withConsumer(
   "--voice",
   {
     ...adapters,
-    "@absolutejs/voice": spec("voice", "0.14.0"),
+    "@absolutejs/voice": spec("voice", "0.15.0"),
     elysia: "2.0.0-rc.1",
-    "@absolutejs/ai": "0.14.0",
+    "@absolutejs/ai": "0.15.0",
     "@absolutejs/sync": "4.0.0",
   },
   ({ root, run, check }) => {

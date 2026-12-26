@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voice 0.15 interruption and resume controls."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.129.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.14 handoff authority and transfer evidence."
 				}
 			],
