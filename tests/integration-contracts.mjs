@@ -11,9 +11,10 @@ const clients = [
   "hcss",
   "procore",
   "quickbooks",
+  "vulnerabilities-ubuntu",
 ];
 const pins = Object.fromEntries(
-  clients.map((pkg) => {
+  [...clients, "vulnerabilities", "vulnerabilities-osv"].map((pkg) => {
     const name = "@absolutejs/" + pkg;
     return [name, coverage.find((r) => r.name === name).version];
   }),
@@ -28,6 +29,8 @@ import {createHcssClient} from "@absolutejs/hcss";
 import {createJobSource,validateJobBoard} from "@absolutejs/job-sources";
 import {deliveryLogPayload} from "@absolutejs/procore";
 import {createQuickBooksClient,billPayload} from "@absolutejs/quickbooks";
+import {createUbuntuAdapter, normalizeUbuntuOsvAdvisory, canonicalUbuntuOsvUrl} from "@absolutejs/vulnerabilities-ubuntu";
+import {normalizeOsvAdvisory} from "@absolutejs/vulnerabilities-osv";
 let called=false;
 function blocked(){called=true;throw Error("Unexpected callback")}
 const pool={launch:blocked,authorize:blocked};
@@ -56,6 +59,22 @@ const log={contents:"box",trackingNumber:"1",comments:"",deliveryFrom:"",date:"2
 deliveryLogPayload(log);
 assert.throws(()=>deliveryLogPayload({...log,timeHour:24}));
 assert.throws(()=>deliveryLogPayload({...log,timeMinute:60}));
+const component={ecosystem:"Ubuntu:24.04",name:"demo",version:"1"};
+assert.equal(createUbuntuAdapter({components:[component],fetch:blocked}).descriptor.id,"ubuntu");
+assert.throws(()=>createUbuntuAdapter({components:[],fetch:blocked}));
+for(const invalid of [{ecosystem:"Other"},{version:""},{name:" "}]){
+  assert.throws(()=>createUbuntuAdapter({components:[{...component,...invalid}],fetch:blocked}));
+}
+const modified="2025-01-01T00:00:00Z";
+const advisory={id:"USN-0000-0",modified,aliases:["demo","demo"]};
+const raw=normalizeOsvAdvisory(advisory,{fetchedAt:modified});
+const ubuntu=normalizeUbuntuOsvAdvisory(advisory,modified);
+assert.deepEqual(ubuntu.aliases,raw.aliases);
+assert.equal(ubuntu.contract,raw.contract);
+assert.equal(ubuntu.source.name,"ubuntu");
+assert.equal(ubuntu.source.url,canonicalUbuntuOsvUrl(advisory.id));
+assert(ubuntu.source.url.endsWith("/usn/USN-0000-0.json"));
+assert.throws(()=>normalizeUbuntuOsvAdvisory({...advisory,modified:"bad"},modified));
 assert.equal(called,false);
 `,
   );

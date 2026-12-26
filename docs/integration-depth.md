@@ -99,6 +99,7 @@ bun test tests/reviews.test.ts tests/integrations.test.ts
 bun run build
 bun tests/integrations-consumer.mjs
 bun tests/integration-contracts.mjs
+bun tests/integration-peers.mjs
 ```
 
 The archive reader checks SHA-512 against [coverage.json](coverage.json). The
@@ -113,3 +114,36 @@ clients' own local validators in a separate disposable consumer. It checks
 accepted and rejected boundaries and fails if a transport, authorization,
 token or browser launch callback runs. This test is separate from Doctor's
 static scan.
+
+## Ubuntu advisory integration
+
+For `--vulnerabilities-ubuntu`, provide at least one component with a nonblank
+package name, version and `Ubuntu:<release>` ecosystem. Supply a function when
+overriding fetch. Use Vulnerabilities 0.14 up to 0.18 exclusive and the OSV
+adapter 0.1.8 up to 0.2 exclusive. The contract test checks the adapter against
+the pinned OSV implementation using synthetic advisory metadata, including
+alias preservation, the canonical source URL and rejection of invalid times.
+The URL builder and normalizer operate on individual records and have no
+persistent configuration. Verify feed freshness, package inventory and
+network availability in the host.
+
+The [peer test](../tests/integration-peers.mjs) uses each package's installed
+manifest and simulates an absent peer, a version in range and a version outside
+the range. It exercises Doctor's metadata decisions. Runtime interoperability
+requires separate tests with the actual dependencies.
+
+## Release verification for 0.133.0
+
+The [release commit](https://github.com/absolutejs/doctor/commit/5c8c16869b5483ed8d74b536b1d947574360530a)
+passed 320 local tests and the [Linux, macOS and Windows checks](https://github.com/absolutejs/doctor/actions/runs/51889277727).
+The [publish workflow](https://github.com/absolutejs/doctor/actions/runs/51889277741)
+rebuilt the package and published with [signed provenance](https://search.sigstore.dev/?logIndex=4591000489).
+The local build, CI artifact and [npm download](https://www.npmjs.com/package/@absolutejs/doctor/v/0.133.0)
+matched byte for byte. The Doctor entry in [coverage.json](coverage.json) records
+the SHA-512 integrity value.
+
+With `DOCTOR_SPEC=0.133.0`, the three consumer scripts above verified 91 import
+pairs across 45 packages, five client method pairs, 61 manifests, six offline
+contract fixtures and 294 outcomes for 98 peer declarations across 42 packages.
+These counts measure test coverage. See the [audit queue](completeness.md)
+for outstanding package work.

@@ -18,6 +18,7 @@ type Audit = {
   guide: string;
   test: string;
   handler: string;
+  functionName: string;
   scope?: string;
   compatibility?: string;
   limits?: string;
@@ -25,7 +26,7 @@ type Audit = {
 export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   const byName = new Map(rows.map((r) => [r.name.slice(12), r]));
   if (byName.size !== rows.length) throw Error("Duplicate census package");
-  const records = new Map<string, Audit>();
+  const records = new Map<string, Audit & { line: number }>();
   for (const audit of evidence) {
     const [name, version, ...extra] = audit.pin.split("@");
     if (
@@ -48,7 +49,17 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       ![audit.scope, audit.compatibility, audit.limits].every((s) => s?.trim())
     )
       throw Error("Incomplete sign-off " + audit.pin);
-    records.set(name, audit);
+    const code = readFileSync(join(docs, "../src", audit.handler), "utf8");
+    const line =
+      code
+        .split("\n")
+        .findIndex(
+          (s) =>
+            s.startsWith("export function " + audit.functionName + "(") ||
+            s.startsWith("function " + audit.functionName + "("),
+        ) + 1;
+    if (!line) throw Error("Missing diagnostic function for " + audit.pin);
+    records.set(name, { ...audit, line });
   }
   const exportsByName = new Map(inventory.map((item) => [item.pkg, item]));
   const sections = {
@@ -102,8 +113,12 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const evidenceLinks = record
       ? "[Guide](" +
         record.guide +
-        ") · [Code](../src/" +
+        ") · [" +
+        record.functionName +
+        "](../src/" +
         record.handler +
+        "#L" +
+        record.line +
         ") · [Tests](../tests/" +
         record.test +
         ")"

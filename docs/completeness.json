@@ -6,119 +6,138 @@
     "test": "integrations.test.ts",
     "scope": "Pool, launcher, health, human input and access methods",
     "compatibility": "Health peer and Playwright launcher",
-    "limits": "Runtime policy, focus and termination"
+    "limits": "Runtime policy, focus and termination",
+    "functionName": "browserSession"
   },
   {
     "pin": "arazzo@0.1.7",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Review workflow execution, discovery and OAuth scope references"
+    "next": "Review workflow execution, discovery and OAuth scope references",
+    "functionName": "arazzo"
   },
   {
     "pin": "attach@0.1.0-beta.2",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Check remote download and script origin policies"
+    "next": "Check remote download and script origin policies",
+    "functionName": "attach"
   },
   {
     "pin": "audience-audiense@0.0.4",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Trace audience source registration and baseline ID overrides"
+    "next": "Trace audience source registration and baseline ID overrides",
+    "functionName": "audiense"
   },
   {
     "pin": "audit-elysia@0.3.4",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Exercise plugin ordering with Elysia and trace correlation with telemetry"
+    "next": "Exercise plugin ordering with Elysia and trace correlation with telemetry",
+    "functionName": "auditElysia"
   },
   {
     "pin": "calendar@0.5.0",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Trace watch renewal channels and page versus sync tokens"
+    "next": "Trace watch renewal channels and page versus sync tokens",
+    "functionName": "calendar"
   },
   {
     "pin": "commerce-operations@0.1.0",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Audit tender and reservation rules and adapter registration"
+    "next": "Audit tender and reservation rules and adapter registration",
+    "functionName": "commerceOperations"
   },
   {
     "pin": "commerce-wishes@0.2.0-beta.2",
     "handler": "serviceOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Review webhook signature wiring and payment reconciliation"
+    "next": "Review webhook signature wiring and payment reconciliation",
+    "functionName": "commerceWishes"
   },
   {
     "pin": "insights@0.1.0-beta.8",
     "handler": "trackingOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Exercise Drizzle database compatibility and tracking consent changes"
+    "next": "Exercise Drizzle database compatibility and tracking consent changes",
+    "functionName": "insights"
   },
   {
     "pin": "performance@0.1.1-beta.6",
     "handler": "trackingOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Check route shape normalization and rollup callback lists"
+    "next": "Check route shape normalization and rollup callback lists",
+    "functionName": "performance"
   },
   {
     "pin": "product-analytics@0.6.7",
     "handler": "trackingOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Compare validateTrackingEvent calls with event catalog versions"
+    "next": "Compare validateTrackingEvent calls with event catalog versions",
+    "functionName": "productAnalytics"
   },
   {
     "pin": "search@0.7.0",
     "handler": "searchOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Trace overrides from readWebpage and mapWebsite through robots and redirect policy"
+    "next": "Trace overrides from readWebpage and mapWebsite through robots and redirect policy",
+    "functionName": "search"
   },
   {
     "pin": "support@0.2.0-beta.7",
     "handler": "packageChecks.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Trace requester views and Drizzle schema compatibility"
+    "next": "Trace requester views and Drizzle schema compatibility",
+    "functionName": "support"
   },
   {
     "pin": "tour@0.3.0-beta.11",
     "handler": "packageChecks.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Audit condition registries, controller and action bindings"
+    "next": "Audit condition registries, controller and action bindings",
+    "functionName": "tour"
   },
   {
     "pin": "vulnerabilities@0.17.10",
     "handler": "vulnerabilityOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Audit snapshot stores, scan policy and evidence publishing"
+    "next": "Audit snapshot stores, scan policy and evidence publishing",
+    "functionName": "vulnerabilities"
   },
   {
     "pin": "vulnerabilities-ubuntu@0.1.10",
     "handler": "vulnerabilityOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Validate normalization against Ubuntu and OSV advisory fixtures"
+    "functionName": "ubuntu",
+    "scope": "Ubuntu component validation and advisory normalization",
+    "compatibility": "Pinned OSV adapter and vulnerability contract, required peer ranges",
+    "limits": "Live feed availability, freshness and host inventory accuracy"
   },
   {
     "pin": "vulnerabilities-witness@0.7.20",
     "handler": "vulnerabilityOptions.ts",
     "guide": "integration-depth.md",
     "test": "integrations.test.ts",
-    "next": "Trace schema initialization and signing key rotation"
+    "next": "Trace schema initialization and signing key rotation",
+    "functionName": "witness"
   },
   {
     "pin": "procore@0.2.1",
@@ -127,7 +146,8 @@
     "test": "integrations.test.ts",
     "scope": "Client, uploads, delivery logs and scoped project calls",
     "compatibility": "Token callback, cancellation and fetch transport",
-    "limits": "Binary size, project permissions and delivery outcome"
+    "limits": "Binary size, project permissions and delivery outcome",
+    "functionName": "procore"
   },
   {
     "pin": "quickbooks@0.2.1",
@@ -136,7 +156,8 @@
     "test": "integrations.test.ts",
     "scope": "Company, catalog, references, bill payload and retry IDs",
     "compatibility": "Token callback and fetch transport",
-    "limits": "Tenant, token scope and retry history"
+    "limits": "Tenant, token scope and retry history",
+    "functionName": "quickbooks"
   },
   {
     "pin": "hcss@0.1.1",
@@ -145,7 +166,8 @@
     "test": "integrations.test.ts",
     "scope": "HeavyJob client, request limits and four UUID methods",
     "compatibility": "Fetch signature and native transport",
-    "limits": "Credentials, access and unit ownership"
+    "limits": "Credentials, access and unit ownership",
+    "functionName": "hcss"
   },
   {
     "pin": "job-sources@0.2.2",
@@ -154,6 +176,7 @@
     "test": "integrations.test.ts",
     "scope": "Board identity, regions, list and bounded transport",
     "compatibility": "Injected fetch and AbortSignal",
-    "limits": "Transport authorization and partial feeds"
+    "limits": "Transport authorization and partial feeds",
+    "functionName": "jobSources"
   }
 ]

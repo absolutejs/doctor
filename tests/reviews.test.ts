@@ -83,3 +83,14 @@ test("each registered integration has a corresponding public callable export at 
     }
   }
 });
+
+test("the completeness queue links each audited package to its diagnostic function", () => {
+  const pkg = packages.find((p) => p.name === "@absolutejs/hcss")!;
+  const audit = audits.find((a) => a.pin.startsWith("hcss@"))!;
+  expect(renderCompleteness([pkg], [audit])).toMatch(
+    /\[hcss\]\(\.\.\/src\/businessClients\.ts#L\d+\)/,
+  );
+  expect(() =>
+    renderCompleteness([pkg], [{ ...audit, functionName: "missingHandler" }]),
+  ).toThrow("Missing diagnostic function");
+});

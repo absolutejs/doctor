@@ -539,7 +539,7 @@
     "guide": "tooling-review.md",
     "test": "tooling-consumer.mjs",
     "packages": [
-      "doctor@0.132.0"
+      "doctor@0.133.0"
     ],
     "generic": "No application settings. Verify the installed CLI with the packed smoke test."
   },
