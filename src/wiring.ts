@@ -1,3 +1,4 @@
+import { inspectIntegration } from "./integrations.js";
 import { inspectAdapter } from "./adapterChecks.js";
 import { inspectTooling } from "./tooling.js";
 import { inspectAlerts } from "./syncAlerts.js";
@@ -460,6 +461,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectIntegration(call, loc, owner, production) ??
           inspectAdapter(call, loc, owner, production, versions.get(owner)) ??
           inspectTooling(call, loc, owner, production) ??
           inspectNetwork(call, loc, owner, production, versions.get(owner)) ??

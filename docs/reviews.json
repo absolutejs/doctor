@@ -576,5 +576,198 @@
       "vulnerabilities-postgres@0.10.0",
       "vulnerabilities-worker@0.3.0"
     ]
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "analytics@0.1.3",
+      "arazzo@0.1.7",
+      "attach@0.1.0-beta.2",
+      "attribution@0.3.5",
+      "audience@0.0.6",
+      "audience-audiense@0.0.4",
+      "audit-elysia@0.3.4",
+      "blog@0.2.2",
+      "browser-session@0.2.5",
+      "calendar@0.5.0",
+      "chat@0.1.2",
+      "chat-matrix@0.1.2",
+      "commerce-operations@0.1.0",
+      "commerce-operations-promostandards@0.3.0",
+      "commerce-wishes@0.2.0-beta.2",
+      "devices@0.7.4",
+      "e2ee@0.8.2",
+      "e2ee-mls@0.6.0",
+      "e2ee-webcrypto@0.3.0",
+      "esign-docusign@0.0.6",
+      "esign-dropbox-sign@0.0.6",
+      "handoff@0.2.1",
+      "hcss@0.1.1",
+      "insights@0.1.0-beta.8",
+      "job-sources@0.2.2",
+      "key-transparency@0.2.2",
+      "key-transparency-memory@0.2.1",
+      "machines-bridge@0.2.0-beta.3",
+      "partnership@0.32.1",
+      "performance@0.1.1-beta.6",
+      "procore@0.2.1",
+      "product-analytics@0.6.7",
+      "quickbooks@0.2.1",
+      "scoped-state@0.3.2",
+      "search@0.7.0",
+      "support@0.2.0-beta.7",
+      "tour@0.3.0-beta.11",
+      "vulnerabilities@0.17.10",
+      "vulnerabilities-epss@0.1.11",
+      "vulnerabilities-kev@0.1.11",
+      "vulnerabilities-osv@0.1.14",
+      "vulnerabilities-ubuntu@0.1.10",
+      "vulnerabilities-witness@0.7.20"
+    ]
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "absolute@0.20.0-beta.594"
+    ],
+    "generic": "The framework owns build and frontend checks. Use absolute doctor --framework-only --production in the built app."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "admin@0.3.2"
+    ],
+    "generic": "The package defines roles and read models. The host must authorize access before querying project records."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "collectibles@0.1.4"
+    ],
+    "generic": "The helpers compute traits, serials and rarity from supplied values. Test deterministic results on the collection data."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "commerce-barcodes-bwip@0.1.0"
+    ],
+    "generic": "The renderer consumes individual barcode requests. Check the renderer peer here and use Commerce Barcodes to check printer wiring."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "commerce-programs@0.2.0-beta.1"
+    ],
+    "generic": "Kit allocations and credits are per-cart calculations. Validate catalog prices and membership in the storefront."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "commerce-stores@0.4.0-beta.5"
+    ],
+    "generic": "Store policy parsers validate records at load time. Test release visibility and permission decisions with the selected store."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "dbml@0.5.2"
+    ],
+    "generic": "Schema export is an explicit CLI task. Verify access in that task without loading schema code or contacting a database during diagnosis."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "enrich@0.1.9"
+    ],
+    "generic": "Verification inputs belong to individual lookups. Test with host fixtures and keep network probes out of project discovery."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "hotkeys@0.1.2"
+    ],
+    "generic": "Bindings depend on active scopes and focused elements. Exercise collisions and input handling in the browser."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "marketplace@0.1.12"
+    ],
+    "generic": "Settlement functions consume orders and policy per transaction. The host owns authorization, idempotency and persistence."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "rapier3d@0.22.1"
+    ],
+    "generic": "The engine depends on WebAssembly initialization and runtime world state. Exercise the actual simulation target."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "rendering@0.15.1"
+    ],
+    "generic": "Material lifetime and visibility depend on the live scene and GPU. Check the Three.js peer and render a representative scene."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "renown@0.3.13"
+    ],
+    "generic": "The editor and CLI own tracker setup. Project discovery should leave user history and background services untouched."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "reports@0.1.3"
+    ],
+    "generic": "Charts and CSV exports consume caller-provided records. Test escaping, accessibility and permitted fields at export time."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "svg-parts@0.1.0-beta.4"
+    ],
+    "generic": "Part discovery depends on SVG geometry and the selected asset. Test names and recoloring on that asset."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "theme@0.1.2"
+    ],
+    "generic": "Preference resolution depends on browser storage, CSP and hydration. Check the bootstrap in the rendered page."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "vue-composables@0.4.2"
+    ],
+    "generic": "Check Vue compatibility through its peer range. Exercise hydration and notifications in component tests."
+  },
+  {
+    "guide": "integration-review.md",
+    "test": "integrations-consumer.mjs",
+    "packages": [
+      "vulnerabilities-report@0.1.7"
+    ],
+    "generic": "The report builder validates evidence supplied at generation time. Check scope and determinations in the reporting pipeline."
   }
 ]

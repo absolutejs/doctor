@@ -1,0 +1,71 @@
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { writeFileSync, readFileSync } from "node:fs";
+import { withConsumer } from "./consumer.mjs";
+import coverage from "../docs/coverage.json" with { type: "json" };
+import cases from "./integrationCases.ts";
+import reviews from "../docs/reviews.json" with { type: "json" };
+
+const pkg = (path) => "@absolutejs/" + path.split("/")[0];
+const names = [...new Set(cases.map(([path]) => pkg(path)))];
+const metadata = reviews
+  .filter((g) => g.generic && g.test === "integrations-consumer.mjs")
+  .flatMap((g) => g.packages.map((p) => pkg(p.split("@")[0])));
+const pins = Object.fromEntries(
+  [...names, ...metadata].map((name) => [
+    name,
+    coverage.find((r) => r.name === name).version,
+  ]),
+);
+withConsumer("--browser-session", pins, ({ root, run }) => {
+  for (const [path] of cases) {
+    const name = pkg(path);
+    const { exports } = JSON.parse(
+      readFileSync(join(root, "node_modules", name, "package.json"), "utf8"),
+    );
+    const sub = "." + ("@absolutejs/" + path).slice(name.length);
+    assert(exports[sub], name + " missing " + sub);
+  }
+  const script = `
+ import {runDiagnostics} from "@absolutejs/doctor";
+ import {writeFileSync} from "node:fs";
+ const cases=${JSON.stringify(cases)};
+ const checks=[];
+ // Keep each scan below the shared source finding cap.
+ for(let i=0;i<cases.length;i+=8){
+  const batch=cases.slice(i,i+8);
+  const packages=[...new Set(batch.map(([path])=>"@absolutejs/"+path.split("/")[0]))];
+  const code=batch.map(([path,api,good,bad],j)=>
+   'import {'+api+' as f'+j+'} from "@absolutejs/'+path+'"; f'+j+'('+good+'); f'+j+'('+bad+');'
+  ).join("\\n");
+  writeFileSync("app.ts",code+'\\nthrow Error("NEVER_EXECUTE")');
+  const report=await runDiagnostics({packages,production:true,envKeys:[]});
+  if(JSON.stringify(report).includes("PRIVATE_MARKER"))throw Error("Input disclosed");
+  checks.push(...report.checks.filter(c=>c.id.includes("/inputs/")));
+ }
+ const metadata=await runDiagnostics({packages:${JSON.stringify([...names, ...metadata])},metadataOnly:true,envKeys:[]});
+ const unrelated=await runDiagnostics({packages:["@absolutejs/doctor"]});
+ console.log(JSON.stringify({checks,manifests:metadata.checks.filter(c=>c.id.endsWith("/manifest")&&c.status==="ok").map(c=>c.package),leaked:[...metadata.checks,...unrelated.checks].some(c=>c.source)}));
+ `;
+  writeFileSync(join(root, "check.mjs"), script);
+  const { checks, manifests, leaked } = JSON.parse(run(root, ["check.mjs"]));
+  assert(!leaked);
+  assert.deepEqual(manifests.sort(), Object.keys(pins).sort());
+  for (const [path, name, , , expected = "ok"] of cases) {
+    const found = checks.filter(
+      (c) => c.source.from === "@absolutejs/" + path && c.source.api === name,
+    );
+    assert.deepEqual(
+      found.map((c) => c.status),
+      [expected, "fail"],
+      name + " " + JSON.stringify(found.map((c) => c.detail)),
+    );
+  }
+  console.log(
+    "Verified",
+    cases.length,
+    "import pairs and",
+    manifests.length,
+    "package manifests",
+  );
+});

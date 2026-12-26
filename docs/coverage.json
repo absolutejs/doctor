@@ -925,7 +925,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "defineAnalyticsSchema()"
+    ]
   },
   {
     "name": "@absolutejs/angular-check",
@@ -957,7 +959,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createArazzoHttpActionProjection()"
+    ]
   },
   {
     "name": "@absolutejs/artifacts",
@@ -1003,7 +1007,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDropboxSource()",
+      "createGoogleDriveSource()"
+    ]
   },
   {
     "name": "@absolutejs/attest",
@@ -1035,7 +1042,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createGoogleAdsTag()",
+      "createRedditPixel()"
+    ]
   },
   {
     "name": "@absolutejs/audience",
@@ -1051,7 +1061,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "inferPsychographics()",
+      "profileAffinity()"
+    ]
   },
   {
     "name": "@absolutejs/audience-audiense",
@@ -1067,7 +1080,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "audienseSource()"
+    ]
   },
   {
     "name": "@absolutejs/audit",
@@ -1101,7 +1116,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "auditElysia()"
+    ]
   },
   {
     "name": "@absolutejs/audit-postgres",
@@ -1326,7 +1343,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBlog()",
+      "defineBlogSite()"
+    ]
   },
   {
     "name": "@absolutejs/browser-session",
@@ -1342,7 +1362,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBrowserSessionPool()",
+      "createManagedChromiumLauncher()"
+    ]
   },
   {
     "name": "@absolutejs/bvm",
@@ -1374,7 +1397,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createCalendarPublisher()",
+      "createGoogleCalendarReader()",
+      "createGoogleCalendarWatchClient()"
+    ]
   },
   {
     "name": "@absolutejs/changelog",
@@ -1406,7 +1433,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "syncChatPage()"
+    ]
   },
   {
     "name": "@absolutejs/chat-matrix",
@@ -1422,7 +1451,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMatrixChatAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/chat-slack",
@@ -1719,7 +1750,12 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createHttpSupplierAdapter()",
+      "createWebhookAccountingAdapter()",
+      "createWebhookDeliveryAdapter()",
+      "createWebhookNotificationAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-operations-procurement",
@@ -1754,7 +1790,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createPromoStandardsAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-programs",
@@ -1860,7 +1898,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createWishesPayment()"
+    ]
   },
   {
     "name": "@absolutejs/compliance",
@@ -2069,7 +2109,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDevicePushLifecycle()"
+    ]
   },
   {
     "name": "@absolutejs/devices-capacitor",
@@ -2509,7 +2551,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "defineE2EEProviderManifest()"
+    ]
   },
   {
     "name": "@absolutejs/e2ee-mls",
@@ -2525,7 +2569,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMlsMessagingProvider()"
+    ]
   },
   {
     "name": "@absolutejs/e2ee-webcrypto",
@@ -2541,7 +2587,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createWebCryptoEnvelopeProvider()"
+    ]
   },
   {
     "name": "@absolutejs/eden",
@@ -2759,7 +2807,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "docusign()",
+      "docusignOAuth()"
+    ]
   },
   {
     "name": "@absolutejs/esign-dropbox-sign",
@@ -2775,7 +2826,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "dropboxSign()",
+      "dropboxSignOAuth()"
+    ]
   },
   {
     "name": "@absolutejs/execution",
@@ -2843,7 +2897,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createHandoffRecorder()"
+    ]
   },
   {
     "name": "@absolutejs/hcss",
@@ -2859,7 +2915,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createHcssClient()"
+    ]
   },
   {
     "name": "@absolutejs/health",
@@ -2948,7 +3006,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBrowserTracker()",
+      "createInsights()"
+    ]
   },
   {
     "name": "@absolutejs/isolated-jsc",
@@ -2980,7 +3041,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createJobSource()"
+    ]
   },
   {
     "name": "@absolutejs/key-transparency",
@@ -2996,7 +3059,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createKeyTransparencyClient()"
+    ]
   },
   {
     "name": "@absolutejs/key-transparency-memory",
@@ -3012,7 +3077,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createMemoryKeyTransparencyProvider()"
+    ]
   },
   {
     "name": "@absolutejs/linked-providers",
@@ -3064,7 +3131,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "runBridge()",
+      "runBridgeHttpPoll()"
+    ]
   },
   {
     "name": "@absolutejs/manifest",
@@ -3344,7 +3414,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createCandidateLedger()"
+    ]
   },
   {
     "name": "@absolutejs/performance",
@@ -3360,7 +3432,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createRouteTimingCollector()",
+      "startResourceTiming()"
+    ]
   },
   {
     "name": "@absolutejs/policy",
@@ -3400,7 +3475,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createProcoreClient()"
+    ]
   },
   {
     "name": "@absolutejs/product-analytics",
@@ -3416,7 +3493,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "startProductAnalytics()",
+      "startWorkflowTracking()"
+    ]
   },
   {
     "name": "@absolutejs/pwa",
@@ -3510,7 +3590,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createQuickBooksClient()"
+    ]
   },
   {
     "name": "@absolutejs/rag",
@@ -3845,7 +3927,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "scopedState()"
+    ]
   },
   {
     "name": "@absolutejs/search",
@@ -3861,7 +3945,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createBraveSearch()"
+    ]
   },
   {
     "name": "@absolutejs/secrets",
@@ -4234,7 +4320,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createSupportDesk()"
+    ]
   },
   {
     "name": "@absolutejs/svg-parts",
@@ -4729,7 +4817,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "useSpotlight()",
+      "useTourChecklist()",
+      "useTourHotspots()"
+    ]
   },
   {
     "name": "@absolutejs/voice",
@@ -5338,7 +5430,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createVulnerabilityEvidence()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-epss",
@@ -5354,7 +5448,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEpssAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-kev",
@@ -5370,7 +5466,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createKevAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-osv",
@@ -5386,7 +5484,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createOsvAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-postgres",
@@ -5437,7 +5537,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createUbuntuAdapter()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-witness",
@@ -5453,7 +5555,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEvidenceWitnessHttpHandler()",
+      "createEvidenceWitnessService()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-worker",

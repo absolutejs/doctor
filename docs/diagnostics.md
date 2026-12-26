@@ -60,6 +60,7 @@ decision pin after checking changes since the last review.
 Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
 `--check` to detect drift. The full coverage command also updates it.
 
+- **Sessions, services, analytics and reporting** have an [integration review](integration-review.md).
 - **Storage, workers, meetings and integrations** share an [adapter review](adapter-review.md) with Artifacts and Stock Images.
 - **Email and RAG** have a [delivery and checkpoint review](email-review.md).
 - **Recovery** has a [report review](recovery-review.md).
@@ -111,8 +112,7 @@ Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
 - **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
 - **Tooling** has a [prerequisite, deployment and provider review](tooling-review.md). Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
-- **Manifest-only rows** need a decision too. The first census found 61
-  with no additional checks in this probe. For pure libraries, document why
+- **New metadata-only packages** also need a decision. For pure libraries, document why
   discovery or type checks suffice. For operational packages, record an
   example of a preventable failure before adding a check.
 
