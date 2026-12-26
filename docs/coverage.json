@@ -1456,7 +1456,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "defineConfig()"
+    ]
   },
   {
     "name": "@absolutejs/collectibles",
@@ -2022,7 +2024,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createDeepgramAuraVoiceover()",
+      "createElevenLabsVoiceover()",
+      "createVoiceTTSVoiceover()"
+    ]
   },
   {
     "name": "@absolutejs/deploy",
@@ -2454,8 +2460,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.103.0",
-    "integrity": "sha512-e60IVsDz01aMPtv9EzDJlreI2CkLvu1TOoLwCatIbFiO6cCI2dcjMMq+hX8yZXZRvwqv90VhxAaN14W/vb3DQw==",
+    "version": "0.130.0",
+    "integrity": "sha512-aKW9MyKsrSReVmQ/5KM2+GQuPackNfSJvmCswwqGPPwqk3hQQZ8bvVPyiCF0LShAV0dyKxBgz6cJsr4H2VvqYA==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -5280,7 +5286,11 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "runScenario()",
+      "runTwilioScenario()",
+      "twilioWsTransport()"
+    ]
   },
   {
     "name": "@absolutejs/vue-check",

@@ -54,3 +54,24 @@ Review [mandatory provider spend admission](payments-review.md#provider-spend-ad
 ## Voice 0.2 tools
 
 Run `absolute-doctor --voice --production` with Doctor 0.66. Classify each tool as `read-only` or `side-effect`. Supply a host `authorize` callback for writes, including built-in call actions and HTTP requests. Configure MCP bridge policies by exact remote name. Unlisted tools remain hidden. Review dynamic policies and ensure the host binds each approval to the authenticated caller, business action and exact inputs. Verify durable recovery with a lost result and a fresh worker. A successful static check cannot prove that a tool is read-only or a grant is durable.
+
+## Voice Tester 0.0.4-beta.8
+
+Use `absolute-doctor --voice-tester --production` with a build containing
+the tooling checks. This selector is separate from `--voice`.
+
+Use `runTwilioScenario` for a direct `wsUrl`. The generic `runScenario`
+requires a prebuilt transport. A URL alone leaves the caller without the
+transport it needs to read audio. For a custom transport, check its ID,
+sample rate, readiness promise and frame, playback and shutdown methods.
+
+Doctor checks visible TTS and STT API keys, scenario ID, positive duration
+and decision callback. For the Twilio runner and `twilioWsTransport`, use
+a wss URL without embedded user information or a fragment. Development
+checks also accept loopback ws. Dynamic scenarios and credentials require
+host verification. The scan never opens a socket or sends audio.
+
+The [packed consumer](../tests/tooling-consumer.mjs) checks valid, broken,
+dynamic, metadata-only and unrelated selections. Verify service access,
+caller consent, actual timeouts and transcript handling in a controlled
+test environment before running live scenarios.

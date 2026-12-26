@@ -513,5 +513,38 @@
       "vue-check@0.4.1"
     ],
     "generic": "Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors."
+  },
+  {
+    "guide": "tooling-review.md",
+    "test": "tooling-consumer.mjs",
+    "packages": [
+      "cli@0.3.0-beta.4",
+      "demo@0.0.1-beta.3",
+      "changelog@0.10.6",
+      "manifest@0.10.2"
+    ]
+  },
+  {
+    "guide": "voice-review.md",
+    "test": "tooling-consumer.mjs",
+    "packages": [
+      "voice-tester@0.0.4-beta.8"
+    ]
+  },
+  {
+    "guide": "tooling-review.md",
+    "test": "tooling-consumer.mjs",
+    "packages": [
+      "bvm@0.1.7"
+    ],
+    "generic": "The launcher selects Bun outside the app. Check the running version against package engines."
+  },
+  {
+    "guide": "tooling-review.md",
+    "test": "tooling-consumer.mjs",
+    "packages": [
+      "doctor@0.130.0"
+    ],
+    "generic": "No application settings. Verify the installed CLI with the packed smoke test."
   }
 ]

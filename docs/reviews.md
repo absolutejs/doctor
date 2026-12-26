@@ -2,14 +2,14 @@
 
 Generated from [review decisions](reviews.json) and the [coverage matrix](coverage.md). All 265 packages use the @absolutejs scope.
 
-- [Partial](#partial) — 34
-- [Pending](#pending) — 66
-- [Reviewed](#reviewed) — 161
-- [Intentionally generic](#intentionally-generic) — 4
+- [Partial](#partial) — 32
+- [Pending](#pending) — 61
+- [Reviewed](#reviewed) — 166
+- [Intentionally generic](#intentionally-generic) — 6
 
 ## Resume here
 
-Open tooling packages in alphabetical order — bvm, changelog, cli, demo, doctor, manifest.
+Tooling reviews are up to date for these pins. Continue with [partial reviews](#partial), then [pending packages](#pending).
 
 Use the [review procedure](diagnostics.md#review-queue) to close a row. A version change reopens the decision. The version is the census pin, which may differ from the release used by a guide or test.
 
@@ -27,7 +27,6 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | artifacts | 0.9.0 | Source (11) | [Test](../tests/artifacts-consumer.mjs) |
 | audit-postgres | 0.4.0 | Source (2) | — |
 | audit-s3 | 0.2.0 | Source (1) | — |
-| changelog | 0.10.6 | Provider v1 | — |
 | chat-slack | 0.2.0 | Source (1) | — |
 | commerce-machines | 0.3.0-beta.5 | Source (1) | — |
 | crm | 0.0.10-alpha.14 | Source (9) | — |
@@ -37,7 +36,6 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | esign | 0.1.0 | Source (1) | — |
 | git | 0.32.2 | Source (5) | — |
 | isolated-jsc | 0.16.1 | Provider v1 | — |
-| manifest | 0.10.2 | Provider v1 | — |
 | meeting | 0.0.1-beta.18 | Source (3) | — |
 | meeting-discord | 0.0.1-beta.19 | Source (1) | — |
 | meeting-recall | 0.0.1-beta.17 | Source (1) | — |
@@ -74,11 +72,9 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | audit-elysia | 0.3.4 | Metadata | — |
 | blog | 0.2.2 | Metadata | — |
 | browser-session | 0.2.5 | Metadata | — |
-| bvm | 0.1.7 | Metadata | — |
 | calendar | 0.5.0 | Metadata | — |
 | chat | 0.1.2 | Metadata | — |
 | chat-matrix | 0.1.2 | Metadata | — |
-| cli | 0.3.0-beta.4 | Metadata | — |
 | collectibles | 0.1.4 | Metadata | — |
 | commerce-barcodes-bwip | 0.1.0 | Metadata | — |
 | commerce-operations | 0.1.0 | Metadata | — |
@@ -87,9 +83,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | commerce-stores | 0.4.0-beta.5 | Metadata | — |
 | commerce-wishes | 0.2.0-beta.2 | Metadata | — |
 | dbml | 0.5.2 | Metadata | — |
-| demo | 0.0.1-beta.3 | Metadata | — |
 | devices | 0.7.4 | Metadata | — |
-| doctor | 0.103.0 | Metadata | — |
 | e2ee | 0.8.2 | Metadata | — |
 | e2ee-mls | 0.6.0 | Metadata | — |
 | e2ee-webcrypto | 0.3.0 | Metadata | — |
@@ -120,7 +114,6 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | svg-parts | 0.1.0-beta.4 | Metadata | — |
 | theme | 0.1.2 | Metadata | — |
 | tour | 0.3.0-beta.11 | Metadata | — |
-| voice-tester | 0.0.4-beta.8 | Metadata | — |
 | vue-composables | 0.4.2 | Metadata | — |
 | vulnerabilities | 0.17.10 | Metadata | — |
 | vulnerabilities-epss | 0.1.11 | Metadata | — |
@@ -179,6 +172,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | beacon | 0.7.0-beta.60 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | billing | 0.27.0 | Source (20) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |
 | blob | 0.10.2 | Source (5) | [Guide](blob-review.md) · [Test](../tests/blob-consumer.mjs) |
+| changelog | 0.10.6 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| cli | 0.3.0-beta.4 | Source (1) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | commerce | 0.40.1-beta.85 | Source (39) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcode-adapter-browser | 0.1.1 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcode-adapter-zpl | 0.1.1 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
@@ -196,6 +191,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | consent | 0.3.1 | Provider v1 | [Guide](consent-review.md) · [Test](../tests/consent-consumer.mjs) |
 | dataset-github | 0.0.3 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | dataset-gleif | 0.0.4 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
+| demo | 0.0.1-beta.3 | Source (3) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | deploy | 0.40.1 | Source (8) | [Guide](deploy-review.md) · [Test](../tests/deploy-consumer.mjs) |
 | devices-capacitor | 0.8.4 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | devices-expo | 0.0.15 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
@@ -227,6 +223,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | incidents | 0.3.0 | Provider v1 | [Guide](incidents-review.md) · [Test](../tests/incidents-consumer.mjs) |
 | linked-providers | 0.1.0 | Source (1) | [Guide](linked-accounts.md) · [Test](../tests/linked.test.ts) |
 | logs | 0.4.0 | Provider v1 | [Guide](logs-review.md) · [Test](../tests/logs-consumer.mjs) |
+| manifest | 0.10.2 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | mcp | 0.38.0 | Source (15) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | media | 0.0.1-beta.30 | Source (1) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
 | metering | 0.10.0 | Source (6) | [Guide](metering-review.md) · [Test](../tests/metering-consumer.mjs) |
@@ -292,6 +289,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | voice-smallest | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-soniox | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-speechmatics | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
+| voice-tester | 0.0.4-beta.8 | Source (3) | [Guide](voice-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | wallet | 0.14.0 | Source (9) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
 | wallet-stripe | 0.7.1 | Source (5) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
 | webmcp | 0.5.0 | Source (6) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
@@ -302,5 +300,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | --- | --- | --- | --- |
 | angular-check | 0.1.3 | Metadata | [Guide](tooling-review.md) · Bun and Angular compiler CLI and TypeScript peer checks cover installation. Run the compiler for template and project errors. |
 | auth-expo | 0.0.10 | Metadata | [Guide](auth-review.md) · Check native peers here. Verify secure storage and callback delivery on device. |
+| bvm | 0.1.7 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · The launcher selects Bun outside the app. Check the running version against package engines. |
+| doctor | 0.130.0 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · No application settings. Verify the installed CLI with the packed smoke test. |
 | eden | 0.3.3 | Metadata | Error handling, pagination and read deadlines use per-call inputs. Library tests cover behavior and there is no app configuration to inspect. |
 | vue-check | 0.4.1 | Metadata | [Guide](tooling-review.md) · Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors. |

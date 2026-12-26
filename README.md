@@ -197,6 +197,17 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Tooling and Voice Tester
+
+Use `absolute-doctor --cli --demo` to check visible deployment definitions
+and voiceover settings. The [tooling guide](docs/tooling-review.md) also
+covers package prerequisites and local release history.
+
+Run `absolute-doctor --voice-tester --production` to review scenario inputs
+without placing calls. Use `runTwilioScenario` with a WebSocket URL or
+`runScenario` with a prebuilt transport. See the [Voice guide](docs/voice-review.md)
+for the separate host and adapter checks.
+
 ## Adapter checks in Doctor 0.5
 
 Doctor matches each slot against the contracts implemented by validated direct

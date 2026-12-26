@@ -50,7 +50,7 @@ separately because those packages handle their own host checks.
 
 ## Review queue
 
-Start with the [open tooling packages](reviews.md#resume-here). After reviewing
+Start with the [open reviews](reviews.md#resume-here). After reviewing
 a package, add its exact census pin, guide and regression test to
 [reviews.json](reviews.json). Use a test alone to record partial work.
 Set `report` for a dedicated runtime report outside the source probe. For
@@ -89,7 +89,7 @@ Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
 - **Agent Exchange** has a [permissions, OAuth, delivery and conformance review](exchange-review.md).
 - **Agent** has a [stack, execution and tool review](agent-review.md).
 - **AI** has a [provider and request review](ai-review.md).
-- **Voice and the 17 voice adapters** have a [readiness and routing review](voice-review.md).
+- **Voice, its 17 adapters and Voice Tester** have a [readiness and routing review](voice-review.md).
 - **Attest** has a [release evidence and signature review](attest-review.md).
 - **Consent** has a [tracking, GPC and withdrawal review](consent-review.md).
 - **Compliance** has a [consent, deletion and signed SOC 2 evidence review](compliance-review.md).
@@ -108,7 +108,7 @@ Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
 - **Metering** has a [ledger, budget and delivery review](metering-review.md).
 - **Billing** has an [invoice and historical pricing review](invoice-review.md).
 - **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
-- **Tooling** starts with [Angular Check and Vue Check](tooling-review.md). Prioritize high-impact configuration errors
+- **Tooling** has a [prerequisite, deployment and provider review](tooling-review.md). Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61
   with no additional checks in this probe. For pure libraries, document why

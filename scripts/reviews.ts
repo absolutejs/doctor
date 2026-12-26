@@ -112,9 +112,11 @@ export function renderReviews(rows: Package[], groups: Decision[] = decisions) {
     "",
     "## Resume here",
     "",
-    "Open tooling packages in alphabetical order — " +
-      (tooling.join(", ") || "none") +
-      ".",
+    tooling.length
+      ? "Open tooling packages in alphabetical order — " +
+        tooling.join(", ") +
+        "."
+      : "Tooling reviews are up to date for these pins. Continue with [partial reviews](#partial), then [pending packages](#pending).",
     "",
     "Use the [review procedure](diagnostics.md#review-queue) to close a row. A version change reopens the decision. The version is the census pin, which may differ from the release used by a guide or test.",
     "",

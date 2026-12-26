@@ -1,3 +1,4 @@
+import { inspectTooling } from "./tooling.js";
 import { inspectAlerts } from "./syncAlerts.js";
 import { inspectWebPush } from "./webPush.js";
 import { inspectIntake } from "./dispatchIntake.js";
@@ -458,6 +459,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectTooling(call, loc, owner, production) ??
           inspectNetwork(call, loc, owner, production, versions.get(owner)) ??
           inspectEgress(call, loc, owner, production, versions.get(owner)) ??
           inspectSecrets(call, loc, owner, production, versions.get(owner)) ??

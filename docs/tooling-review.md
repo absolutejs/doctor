@@ -23,3 +23,48 @@ To repeat, declare one checker as a direct dependency, install it with
 the listed peers and run `absolute-doctor` with its selector and `--json`.
 Compare with an isolated fixture that omits the peers, including any
 hoisted copies. Inspect the runtime and peer results separately.
+
+## CLI and Demo
+
+Use a Doctor build containing the tooling checks. The published 0.130.0
+pin predates these additions.
+
+- `absolute-doctor --cli` inspects `defineConfig`. A secrets-only project
+  can omit deployments. Each visible stage needs a unique name, a nonblank
+  remote path and a target factory. A duplicate name can send an operation
+  to the first matching stage. Confirm the resolved host, access rights
+  and file permissions separately before any remote operation.
+- `absolute-doctor --demo` checks the root and `/voiceover` exports.
+  ElevenLabs and Deepgram Aura need an API key and output directory.
+  Aura accepts 8000, 16000, 24000 or 48000 Hz. Voice TTS takes an adapter
+  with an open method. Verify credentials, directory access, browser
+  dependencies and FFmpeg on the recording host.
+
+Dynamic options can produce a skip. No target factory runs and no narration
+is requested. The [source tests](../tests/tooling.test.ts) exercise invalid
+and unresolved values.
+
+## Package-owned providers
+
+- `absolute-doctor --changelog` compares local release history with the package
+  identity and version. A mismatch warns. Run the package's own release gate
+  for registry comparison and pending entries.
+- `absolute-doctor --manifest` checks the declared contract, module and JSON
+  export targets and serialized identity. A mismatched identity warns.
+  A consumer import test still needs to exercise the published module.
+
+Both providers skip undeclared projects when focused. Metadata-only mode
+omits provider execution. The [packed consumer](../tests/tooling-consumer.mjs)
+checks both identity outcomes against the installed providers.
+
+## BVM and Doctor
+
+The BVM npm launcher has no app settings. Its runtime selection depends
+on shell overrides, ancestor version files, package engines and the user's
+default. Doctor checks the running Bun against package requirements.
+Check the actual selected version in the target shell with `bun --version`.
+
+Doctor itself has no application settings in its manifest. Verify the
+installed CLI through `absolute-doctor --list --json` and the
+[packed CLI smoke test](../tests/packed.mjs). The tooling consumer checks
+discovery of both packages without running BVM or invoking Doctor recursively.
