@@ -1,0 +1,32 @@
+import { withConsumer } from "./consumer.mjs";
+import { actionApis, actionMethods } from "../src/agentExecution.ts";
+import { cases, components } from "./agentExecutionCases.ts";
+import { writeFileSync, copyFileSync } from "node:fs";
+import { join } from "node:path";
+import inventory from "../docs/census-exports.json";
+const pins = {
+    "@absolutejs/billing": "0.27.0",
+    "@absolutejs/sync": "4.11.0",
+    "drizzle-orm": "1.0.0-rc.6",
+    elysia: "2.0.0-rc.1",
+  },
+  scans = [];
+for (const row of inventory) {
+  const pkg = "@absolutejs/" + row.pkg;
+  for (const [path, names] of actionApis(pkg)) {
+    pins[pkg] = row.version;
+    for (const api of [...names, ...actionMethods(pkg)])
+      scans.push({ pkg, path, api, args: [...cases[api], "dynamic,dynamic"] });
+  }
+}
+withConsumer("--agent", pins, ({ root, run }) => {
+  writeFileSync(
+    join(root, "cases.json"),
+    JSON.stringify({ scans, components }),
+  );
+  copyFileSync(
+    join(import.meta.dir, "agent-execution-runtime.mjs"),
+    join(root, "exercise.mjs"),
+  );
+  console.log(run(root, ["exercise.mjs"]).trim());
+});

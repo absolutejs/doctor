@@ -397,6 +397,7 @@ function argumentValue(
 function outputField(input: Field, key: string, graph?: Graph) {
   const p = returned(input, graph);
   if (!p) return unknown;
+  if (key === "$self") return literal(p);
   if (literal(p) !== unknown || p.isArrayExpression()) return absent;
   return literal(field(p, key, graph));
 }
@@ -647,6 +648,7 @@ function calls(
         args.slice(0, at + 1).find((p) => p.isSpreadElement()) ?? args[at];
       const options = first && unwrap(first, graph);
       const receiverValue = (key: string): Field => {
+        if (key === "$self") return receiverOptions;
         let item: Field = receiverOptions;
         for (const part of key.split(".")) {
           if (typeof item === "symbol") return item;

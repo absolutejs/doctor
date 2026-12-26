@@ -1302,5 +1302,112 @@
       "createTwilioVerificationProvider.check",
       "createTwilioVerificationProvider.start"
     ]
+  },
+  {
+    "pin": "agency@0.9.2",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Delegation store callbacks, root and child identity fields, visible audience mismatches, scope lists, spend units, parent placement and depth zero",
+    "compatibility": "Direct root imports at 0.9.2 tested with packed Doctor",
+    "limits": "The authority must compare child permissions and expiry with the stored parent and enforce revocation.",
+    "functionName": "delegation",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agency#createAgentDelegationAuthority"],
+    "methods": [
+      "createAgentDelegationAuthority.issue",
+      "createAgentDelegationAuthority.delegate"
+    ]
+  },
+  {
+    "pin": "execution@0.18.0",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Runtime executor store durability flag, get, enqueue, updateDispatch, authorization callback and polling interval",
+    "compatibility": "Direct root imports at 0.18.0 tested with packed Doctor",
+    "limits": "Test durable dispatch and recovery across restarts.",
+    "functionName": "executor",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["execution#createAgentRuntimeEffectExecutor"],
+    "methods": []
+  },
+  {
+    "pin": "agent@0.53.0",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Stack component names, simple readiness returns and lookups against a visible component list",
+    "compatibility": "Direct root imports at 0.53.0 tested with packed Doctor",
+    "limits": "Run readiness checks on actual component instances.",
+    "functionName": "stack",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent#defineAgentStack"],
+    "methods": ["defineAgentStack.get"]
+  },
+  {
+    "pin": "agent-control@0.8.1",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Playground adapter catalog, plan and execute callbacks, plan store, authorization hooks and positive plan lifetime",
+    "compatibility": "Direct root imports at 0.8.1 tested with packed Doctor",
+    "limits": "Confirm operator permissions, mutation approval and ledger behavior.",
+    "functionName": "playground",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-control#createAgentPlaygroundHandler"],
+    "methods": []
+  },
+  {
+    "pin": "agent-runtime@0.4.0",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Runtime lease ceiling of 2,147,483,647 ms, step limits, clock, ID and driver spend callbacks",
+    "compatibility": "Direct root imports at 0.4.0 tested with packed Doctor",
+    "limits": "Verify lease renewal, recovery and budget enforcement with real storage.",
+    "functionName": "runtime",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-runtime#createAgentRuntime"],
+    "methods": []
+  },
+  {
+    "pin": "agent-sandbox@0.4.0",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Capability ID and action kind agreement, request ID, HTTP origin, method and path boundaries",
+    "compatibility": "Direct root imports at 0.4.0 tested with packed Doctor",
+    "limits": "Run the package policy for headers, bodies, filesystem and process permissions.",
+    "functionName": "sandbox",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-sandbox#authorizeAgentSandboxAction"],
+    "methods": []
+  },
+  {
+    "pin": "ai@0.15.3",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Tool loop model name, turn and token limits, duplicate registrations, streaming selection and stop lists",
+    "compatibility": "Direct root imports at 0.15.3 tested with packed Doctor",
+    "limits": "Confirm provider support, tool schemas, execution policy and actual token usage.",
+    "functionName": "tools",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["ai#generateAIWithTools", "ai#streamAIWithTools"],
+    "methods": []
+  },
+  {
+    "pin": "ai-gateway@0.7.0",
+    "handler": "agentExecution.ts",
+    "guide": "agent-execution-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Price identifiers, provider key format and a grant window longer than 60 seconds alongside existing model and pricing checks",
+    "compatibility": "Direct root imports at 0.7.0 tested with packed Doctor",
+    "limits": "Verify the account, price approval, database and provider receipts.",
+    "functionName": "gateway",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["ai-gateway#createAIGateway"],
+    "methods": ["createAIGateway.run"]
   }
 ]

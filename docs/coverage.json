@@ -796,6 +796,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "authorizeAgentSandboxAction()",
       "createAgentSandbox()",
       "createFetchAgentSandboxAdapter()",
       "createLinuxProcessAdapter()",

@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check agent delegation, runtime and playground permissions, sandbox requests, AI tool selection and gateway grant expiry across eight pinned packages."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.139.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Auth cookie and session policy, OAuth scope and token route conflicts, OIDC storage, mobile sign-in and Twilio Verify configuration."
 				}
 			],

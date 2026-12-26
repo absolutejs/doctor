@@ -1,3 +1,4 @@
+import { actionApis } from "./agentExecution.js";
 import { authApis } from "./auth.js";
 import { declaredApis } from "./declaredOptions.js";
 import { censusApis } from "./censusChecks.js";
@@ -20,6 +21,7 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...actionApis(pkg),
     ...authApis(pkg),
     ...declaredApis(pkg),
     ...censusApis(pkg),

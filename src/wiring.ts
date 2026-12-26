@@ -1,3 +1,4 @@
+import { actionMethods, inspectAction } from "./agentExecution.js";
 import { authMethods, inspectAuth } from "./auth.js";
 import { inspectDeclared } from "./declaredOptions.js";
 import { inspectCensus } from "./censusChecks.js";
@@ -207,6 +208,7 @@ export function wiring(
     )
       continue;
     reviewed.add(pkg);
+    for (const name of actionMethods(pkg)) methods.add(name.split(".")[1]!);
     for (const name of authMethods(pkg)) methods.add(name.split(".")[1]!);
     if (pkg === "@absolutejs/voice")
       for (const qualified of voiceMethods)
@@ -469,7 +471,7 @@ export function wiring(
         reviewed.has(owner) &&
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
-        const finding =
+        let finding =
           inspectAuth(call, loc, owner, production, versions.get(owner)) ??
           inspectVoiceMethod(
             call,
@@ -509,6 +511,23 @@ export function wiring(
             environment,
             versions.get(owner),
           );
+        const action = inspectAction(
+          call,
+          loc,
+          owner,
+          production,
+          versions.get(owner),
+        );
+        if (action) {
+          if (!finding) finding = action;
+          else if (finding.status === "ok" && action.status !== "ok") {
+            finding.status = action.status;
+            finding.detail = action.detail;
+          } else if (action.status !== "ok") {
+            finding.detail += ". " + action.detail;
+            if (action.status === "fail") finding.status = "fail";
+          }
+        }
         // Preserve domain-specific findings. Add type contradictions even when
         // the package already has a host, slot or factory check for this call.
         const declaration = inspectDeclared(

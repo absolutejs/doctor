@@ -1,3 +1,4 @@
+import { actionApis, actionMethods } from "../src/agentExecution.js";
 import { authApis, authMethods } from "../src/auth.js";
 import { alertApis } from "../src/syncAlerts.js";
 import { voiceFactories } from "../src/voiceAdapters.js";
@@ -95,41 +96,46 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       (record && record.pin !== name + "@" + row.version) ||
       (snapshot && snapshot.version !== row.version);
     const voice = record?.exercise === "voice-consumer.mjs";
+    const action = record?.exercise === "agent-execution-consumer.mjs";
     const auth = record?.exercise === "auth-security-consumer.mjs";
-    const registered: [string, string[]][] = auth
-      ? authApis(row.name)
-      : !voice
-        ? integrationApis(row.name)
-        : name === "voice"
-          ? alertApis(row.name).map(([path, names]) => [
-              path,
-              names.filter((api) =>
-                [
-                  "voice",
-                  "managedBrowserVoice",
-                  "createAcousticBargeInDetector",
-                  "managedVoiceProviders",
-                  "managedVoiceRouting",
-                  "postgresVoiceProviderLedger",
-                  "postgresVoiceRouteStore",
-                ].includes(api),
-              ),
-            ])
-          : voiceFactories
-              .filter(([path]) => path === name)
-              .map(([, api]) => [row.name, [api]]);
+    const registered: [string, string[]][] = action
+      ? actionApis(row.name)
+      : auth
+        ? authApis(row.name)
+        : !voice
+          ? integrationApis(row.name)
+          : name === "voice"
+            ? alertApis(row.name).map(([path, names]) => [
+                path,
+                names.filter((api) =>
+                  [
+                    "voice",
+                    "managedBrowserVoice",
+                    "createAcousticBargeInDetector",
+                    "managedVoiceProviders",
+                    "managedVoiceRouting",
+                    "postgresVoiceProviderLedger",
+                    "postgresVoiceRouteStore",
+                  ].includes(api),
+                ),
+              ])
+            : voiceFactories
+                .filter(([path]) => path === name)
+                .map(([, api]) => [row.name, [api]]);
     const imports = registered
       .flatMap(([path, apis]) => apis.map((api) => path.slice(12) + "#" + api))
       .sort();
-    const methods = auth
-      ? authMethods(row.name)
-      : voice && name === "voice"
-        ? voiceMethods
-        : clientMethodNames(row.name);
+    const methods = action
+      ? actionMethods(row.name)
+      : auth
+        ? authMethods(row.name)
+        : voice && name === "voice"
+          ? voiceMethods
+          : clientMethodNames(row.name);
     const changed =
       record &&
       !record.next &&
-      (((voice || auth) && !censusEvidence(row)?.verified) ||
+      (((voice || auth || action) && !censusEvidence(row)?.verified) ||
         record.command !== row.command ||
         JSON.stringify(imports) !== JSON.stringify(record.imports) ||
         JSON.stringify(methods) !== JSON.stringify(record.methods));

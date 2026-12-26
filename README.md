@@ -197,6 +197,11 @@ Do not pass environment values. The library only needs names.
 
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
+
+## Agents and AI in Doctor 0.139
+
+See the [Agents and AI review](docs/agent-execution-review.md) for the eight package versions, checked APIs and offline test boundaries.
+
 ## Auth in Doctor 0.138
 
 Run `absolute-doctor --auth --production` to review session storage, cookie settings, OAuth routes, OIDC stores and mobile clients. Use `--auth-expo` and `--auth-twilio` for the adapters. The [Auth guide](docs/auth-review.md) lists verified versions and the Twilio peer mismatch.

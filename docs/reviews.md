@@ -68,7 +68,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agent-memory | 0.3.0 | Source (1) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-reputation | 0.5.0 | Source (6) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | agent-runtime | 0.4.0 | Source (2) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
-| agent-sandbox | 0.4.0 | Source (6) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
+| agent-sandbox | 0.4.0 | Source (7) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-trust | 0.3.0 | Source (6) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
 | agents-mcp | 0.3.0 | Source (2) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | ai | 0.15.3 | Source (25) | [Guide](ai-review.md) · [Test](../tests/ai-consumer.mjs) |
