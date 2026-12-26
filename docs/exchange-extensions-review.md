@@ -37,3 +37,9 @@ Each name below follows `@absolutejs/agent-exchange-`. The checks apply to the p
 ## Reproduction
 
 Run `bun test tests/exchangeExtensions.test.ts tests/exchange.test.ts`, then `bun run build` and `bun tests/exchange-extensions-consumer.mjs`. Use `DOCTOR_SPEC=0.141.0` for the published package. The packed suite checks 27 API paths, including five client methods and the Gmail value. The scanner fixtures are inert source examples. Separate runtime tests use installed packages, local doubles and a temporary Web Crypto key pair. They exercise constructors, policy refusals and provider descriptors without network requests, live credentials, clipboard writes or database connections.
+
+## Release verification
+
+[Doctor 0.141.0](https://github.com/absolutejs/doctor/commit/c20bdf4f06321dc1f9bd6f3e22ce037daaca3d4e) passed 548 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51912286845). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51912286960) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4592065797). The unsigned local tarball, CI artifact and public download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh installs of 0.141.0 passed 27 extension API checks, 21 extension runtime fixtures, the historical Exchange suite and the earlier 22 Agent and AI cases. Regression checks covered 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
