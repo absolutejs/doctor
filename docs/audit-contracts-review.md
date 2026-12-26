@@ -29,3 +29,9 @@ Supply a PUT callback, positive batch limits and a finite timer from 0 through 2
 ## Reproduction
 
 Run `bun test tests/agentExecution.test.ts tests/reviews.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. The consumer checks valid, invalid and unresolved calls, including a valid Postgres tag whose implementation needs review. It runs [local runtime fixtures](../tests/audit-runtime.mjs) with in-memory sinks, fake database clients and a simulated upload failure. Run `bun tests/census-runtime-consumer.mjs` for installed providers and `bun tests/artifacts-consumer.mjs` for readiness evidence. Set `DOCTOR_SPEC=0.143.0` to repeat against the published package.
+
+## Release verification
+
+[Doctor 0.143.0](https://github.com/absolutejs/doctor/commit/2f4741794b2a685c0669903914b7d728cf382049) passed 601 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51916760128). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51916760108) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4592247731). The unsigned local archive, CI artifact and npm download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh installs passed 74 API cases including 33 audit and artifact paths, all five local runtime fixtures, readiness evidence checks, 27 adapter pairs and 14 installed providers. Regression checks covered 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
