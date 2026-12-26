@@ -1,3 +1,4 @@
+import { calls, inspectOperation } from "./integrationCalls.js";
 import { checkPackage, inspectClient } from "./packageChecks.js";
 import { factoryReview } from "./factoryReview.js";
 import {
@@ -8,6 +9,7 @@ import {
 } from "./source.js";
 
 type Inputs = {
+  operation?: (typeof calls)[number][2];
   healthNames?: string[];
 
   text?: string[];
@@ -36,6 +38,24 @@ const bounded = {
 // Each entry describes the options accepted at a specific public import.
 // Limits apply when present. Choices require an explicit selection.
 const contracts: [string, string, Inputs][] = [
+  [
+    "search/web",
+    "readWebpage",
+    {
+      text: ["url"],
+      optionalCallbacks: ["readDocument", "render", "fetchResource"],
+      limits: ["maxChars"],
+    },
+  ],
+  [
+    "search/web",
+    "mapWebsite",
+    {
+      text: ["url"],
+      optionalCallbacks: ["render", "fetchResource"],
+      limits: ["maxUrls"],
+    },
+  ],
   [
     "search/web",
     "createWebsiteReaderClient",
@@ -499,6 +519,8 @@ const contracts: [string, string, Inputs][] = [
   ],
 ];
 
+for (const [path, name, operation] of calls)
+  contracts.push([path, name, { operation }]);
 const definitions = new Map<string, Map<string, Inputs>>();
 const imports = new Map<string, Map<string, string[]>>();
 for (const [path, api, inputs] of contracts) {
@@ -527,6 +549,7 @@ export function inspectIntegration(
   const inputs = definitions.get(call.from)?.get(call.name);
   if (!inputs) return;
   const review = factoryReview(call, loc, pkg, production, "inputs");
+  if (inputs.operation) return inspectOperation(inputs.operation, call, review);
   const {
     api,
     errors,

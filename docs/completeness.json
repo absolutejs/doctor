@@ -7,119 +7,299 @@
     "scope": "Pool, launcher, health, human input and access methods",
     "compatibility": "Health peer and Playwright launcher",
     "limits": "Runtime policy, focus and termination",
-    "functionName": "browserSession"
+    "functionName": "browserSession",
+    "exercise": "integration-contracts.mjs",
+    "imports": [
+      "browser-session#createBrowserSessionPool",
+      "browser-session/health#createBrowserSessionHealthChecks",
+      "browser-session/playwright#applyBrowserHumanInput",
+      "browser-session/playwright#createManagedChromiumLauncher",
+      "browser-session/playwright#getBrowserFocus",
+      "browser-session/playwright#maskedBrowserPreview"
+    ],
+    "methods": [
+      "createBrowserSessionPool.close",
+      "createBrowserSessionPool.create",
+      "createBrowserSessionPool.inspect",
+      "createBrowserSessionPool.interact",
+      "createBrowserSessionPool.verify"
+    ]
   },
   {
     "pin": "arazzo@0.1.7",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Review workflow execution, discovery and OAuth scope references",
-    "functionName": "arazzo"
+    "functionName": "arazzo",
+    "scope": "Projection, OAuth scopes, bounded discovery and workflow authorization",
+    "compatibility": "Generated OpenAPI requirements and discovery response",
+    "limits": "Server access policy and operation side effects",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "arazzo#createArazzoHttpActionProjection",
+      "arazzo#discoverArazzo",
+      "arazzo#executeArazzoWorkflow",
+      "arazzo/health#createArazzoHealthChecks"
+    ],
+    "methods": []
   },
   {
     "pin": "attach@0.1.0-beta.2",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Check remote download and script origin policies",
-    "functionName": "attach"
+    "functionName": "attach",
+    "scope": "Provider options, file rules, download and script origins",
+    "compatibility": "Synthetic browser script loading and file download",
+    "limits": "Actual provider scripts, file safety and redirects",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "attach#checkAttachment",
+      "attach#downloadAttachment",
+      "attach#loadScript",
+      "attach/dropbox#createDropboxSource",
+      "attach/google-drive#createGoogleDriveSource"
+    ],
+    "methods": []
   },
   {
     "pin": "audience-audiense@0.0.4",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Trace audience source registration and baseline ID overrides",
-    "functionName": "audiense"
+    "functionName": "audiense",
+    "scope": "Source credentials, audience references and baseline overrides",
+    "compatibility": "Audiense registration and Audience provider contract",
+    "limits": "Real report access and vendor-specific segment data",
+    "exercise": "priority-consumer.mjs",
+    "imports": ["audience-audiense#audienseSource"],
+    "methods": [
+      "audienseSource.affinities",
+      "audienseSource.getAudience",
+      "audienseSource.overlap"
+    ]
   },
   {
     "pin": "audit-elysia@0.3.4",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Exercise plugin ordering with Elysia and trace correlation with telemetry",
-    "functionName": "auditElysia"
+    "functionName": "auditElysia",
+    "scope": "Plugin hooks, actor, request IDs, exclusions and trace correlation",
+    "compatibility": "Elysia route lifecycle with an active OpenTelemetry context",
+    "limits": "Host middleware order and audit sink durability",
+    "exercise": "priority-consumer.mjs",
+    "imports": ["audit-elysia#auditElysia"],
+    "methods": []
   },
   {
     "pin": "calendar@0.5.0",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Trace watch renewal channels and page versus sync tokens",
-    "functionName": "calendar"
+    "functionName": "calendar",
+    "scope": "Publication identity, incremental sync, page limits and channel leases",
+    "compatibility": "Google list, watch and stop with injected responses",
+    "limits": "Durable cursor updates, renewal scheduling and callback ownership",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "calendar/google#createGoogleCalendarReader",
+      "calendar/google#createGoogleCalendarWatchClient",
+      "calendar/health#createCalendarHealthChecks",
+      "calendar/providers#createCalendarPublisher"
+    ],
+    "methods": [
+      "createCalendarPublisher.publish",
+      "createGoogleCalendarReader.listEvents",
+      "createGoogleCalendarWatchClient.stop",
+      "createGoogleCalendarWatchClient.watchEvents"
+    ]
   },
   {
     "pin": "commerce-operations@0.1.0",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Audit tender and reservation rules and adapter registration",
-    "functionName": "commerceOperations"
+    "functionName": "commerceOperations",
+    "scope": "Vendor and webhook endpoints, tenders and reservation windows",
+    "compatibility": "Local delivery registry, payment totals and expiry calculation",
+    "limits": "External delivery, price policy and inventory reconciliation",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "commerce-operations#createHttpSupplierAdapter",
+      "commerce-operations#createWebhookAccountingAdapter",
+      "commerce-operations#createWebhookDeliveryAdapter",
+      "commerce-operations#createWebhookNotificationAdapter",
+      "commerce-operations#reservationExpiresAt",
+      "commerce-operations#validateTenders"
+    ],
+    "methods": []
   },
   {
     "pin": "commerce-wishes@0.2.0-beta.2",
     "handler": "serviceOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Review webhook signature wiring and payment reconciliation",
-    "functionName": "commerceWishes"
+    "functionName": "commerceWishes",
+    "scope": "Webhook inputs, token checkout, refund and reconciliation calls",
+    "compatibility": "Local signature verification and matching or mismatched sale reports",
+    "limits": "Provider transaction status and persisted retry state",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "commerce-wishes#createWishesPayment",
+      "commerce-wishes#verifyWishesWebhook"
+    ],
+    "methods": [
+      "createWishesPayment.createTokenizedCheckout",
+      "createWishesPayment.refundTransaction",
+      "createWishesPayment.verifyDecline",
+      "createWishesPayment.verifySale"
+    ]
   },
   {
     "pin": "insights@0.1.0-beta.8",
     "handler": "trackingOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Exercise Drizzle database compatibility and tracking consent changes",
-    "functionName": "insights"
+    "functionName": "insights",
+    "scope": "Drizzle handles, browser tracker, consent, storage and event properties",
+    "compatibility": "Drizzle mock and browser queue through consent changes",
+    "limits": "Database persistence, user consent and network delivery",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "insights#createInsights",
+      "insights/browser#createBrowserTracker",
+      "insights/health#createInsightsHealthChecks"
+    ],
+    "methods": ["createBrowserTracker.track"]
   },
   {
     "pin": "performance@0.1.1-beta.6",
     "handler": "trackingOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Check route shape normalization and rollup callback lists",
-    "functionName": "performance"
+    "functionName": "performance",
+    "scope": "Route shapes, resource endpoints, timing and rollup callbacks",
+    "compatibility": "Drizzle mock, route normalization and timer teardown",
+    "limits": "Real route cardinality, scheduling and database writes",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "performance#createRouteTimingCollector",
+      "performance#routeShape",
+      "performance#startPerformanceRollup",
+      "performance/client#startResourceTiming"
+    ],
+    "methods": []
   },
   {
     "pin": "product-analytics@0.6.7",
     "handler": "trackingOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Compare validateTrackingEvent calls with event catalog versions",
-    "functionName": "productAnalytics"
+    "functionName": "productAnalytics",
+    "scope": "Catalog definitions, event versions and payload fields",
+    "compatibility": "Pinned catalog builder and event validator",
+    "limits": "Runtime catalogs and data retention enforcement",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "product-analytics#defineTrackingCatalog",
+      "product-analytics#validateTrackingEvent",
+      "product-analytics/client#startProductAnalytics",
+      "product-analytics/client#startWorkflowTracking",
+      "product-analytics/health#createProductAnalyticsHealthChecks"
+    ],
+    "methods": []
   },
   {
     "pin": "search@0.7.0",
     "handler": "searchOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Trace overrides from readWebpage and mapWebsite through robots and redirect policy",
-    "functionName": "search"
+    "functionName": "search",
+    "scope": "Reader, map, renderer, redirects, robots, cache and Brave options",
+    "compatibility": "Robots denial with injected transports for page reads and mapping",
+    "limits": "DNS, redirect responses, provider availability and worker isolation",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "search#withSearchCache",
+      "search/brave#createBraveSearch",
+      "search/health#createSearchHealthChecks",
+      "search/web#createRobotsPolicy",
+      "search/web#createWebpageReaderClient",
+      "search/web#createWebsiteReaderClient",
+      "search/web#mapWebsite",
+      "search/web#readWebpage",
+      "search/web/playwright#createPlaywrightWebRenderer"
+    ],
+    "methods": []
   },
   {
     "pin": "support@0.2.0-beta.7",
     "handler": "packageChecks.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Trace requester views and Drizzle schema compatibility",
-    "functionName": "support"
+    "functionName": "support",
+    "scope": "Desk database and health setup, requester projections",
+    "compatibility": "Drizzle mock and removal of internal notes and commit metadata",
+    "limits": "Authorization and actual response serialization",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "support#createSupportDesk",
+      "support#forRequesterMessage",
+      "support#forRequesterTicket",
+      "support/health#createSupportHealthChecks"
+    ],
+    "methods": []
   },
   {
     "pin": "tour@0.3.0-beta.11",
     "handler": "packageChecks.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Audit condition registries, controller and action bindings",
-    "functionName": "tour"
+    "functionName": "tour",
+    "scope": "Controller, registry namespaces, handlers, conditions and demo data",
+    "compatibility": "Vue controller activation, lookup and handler teardown",
+    "limits": "Mounted DOM, router lifecycle and replay behavior",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "tour#useSpotlight",
+      "tour#useTourActions",
+      "tour#useTourChecklist",
+      "tour#useTourConditions",
+      "tour#useTourController",
+      "tour#useTourDemo",
+      "tour#useTourGate",
+      "tour#useTourHotspots"
+    ],
+    "methods": [
+      "useTourActions.register",
+      "useTourActions.registerAll",
+      "useTourActions.resolve",
+      "useTourConditions.register",
+      "useTourConditions.registerAll",
+      "useTourConditions.resolve"
+    ]
   },
   {
     "pin": "vulnerabilities@0.17.10",
     "handler": "vulnerabilityOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Audit snapshot stores, scan policy and evidence publishing",
-    "functionName": "vulnerabilities"
+    "functionName": "vulnerabilities",
+    "scope": "Feed stores and history, freshness, report policy and evidence inputs",
+    "compatibility": "Recorded synthetic feed snapshot with the pinned store",
+    "limits": "Actual scan results, trusted signing identity and publication policy",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "vulnerabilities#createVulnerabilityEvidence",
+      "vulnerabilities#syncFeed",
+      "vulnerabilities#syncFeedRecorded",
+      "vulnerabilities/evidence-bundle#signVulnerabilityEvidenceBundle",
+      "vulnerabilities/evidence-bundle#verifyVulnerabilityEvidenceBundle",
+      "vulnerabilities/health#createVulnerabilityHealthChecks",
+      "vulnerabilities/scan#scanProject"
+    ],
+    "methods": []
   },
   {
     "pin": "vulnerabilities-ubuntu@0.1.10",
@@ -129,15 +309,31 @@
     "functionName": "ubuntu",
     "scope": "Ubuntu component validation and advisory normalization",
     "compatibility": "Pinned OSV adapter and vulnerability contract, required peer ranges",
-    "limits": "Live feed availability, freshness and host inventory accuracy"
+    "limits": "Live feed availability, freshness and host inventory accuracy",
+    "exercise": "integration-contracts.mjs",
+    "imports": ["vulnerabilities-ubuntu#createUbuntuAdapter"],
+    "methods": []
   },
   {
     "pin": "vulnerabilities-witness@0.7.20",
     "handler": "vulnerabilityOptions.ts",
-    "guide": "integration-depth.md",
+    "guide": "priority-review.md",
     "test": "integrations.test.ts",
-    "next": "Trace schema initialization and signing key rotation",
-    "functionName": "witness"
+    "functionName": "witness",
+    "scope": "Service, schema handle, key timestamps, rotation and maintenance",
+    "compatibility": "SQL call order and serialized signing-state transition",
+    "limits": "Real database migrations, backup restoration and key custody",
+    "exercise": "priority-consumer.mjs",
+    "imports": [
+      "vulnerabilities-witness#createEvidenceWitnessHttpHandler",
+      "vulnerabilities-witness#createEvidenceWitnessService",
+      "vulnerabilities-witness#createEvidenceWitnessSigningState",
+      "vulnerabilities-witness#createMemoryEvidenceWitnessStore",
+      "vulnerabilities-witness#rotateEvidenceWitnessSigningState",
+      "vulnerabilities-witness/postgres#createPostgresEvidenceWitnessStore",
+      "vulnerabilities-witness/postgres#ensurePostgresEvidenceWitnessSchema"
+    ],
+    "methods": ["createEvidenceWitnessService.maintain"]
   },
   {
     "pin": "procore@0.2.1",
@@ -147,7 +343,22 @@
     "scope": "Client, uploads, delivery logs and scoped project calls",
     "compatibility": "Token callback, cancellation and fetch transport",
     "limits": "Binary size, project permissions and delivery outcome",
-    "functionName": "procore"
+    "functionName": "procore",
+    "exercise": "integration-contracts.mjs",
+    "imports": ["procore#createProcoreClient", "procore#deliveryLogPayload"],
+    "methods": [
+      "createProcoreClient.contracts",
+      "createProcoreClient.costCodes",
+      "createProcoreClient.createDeliveryLog",
+      "createProcoreClient.deliveryLog",
+      "createProcoreClient.deliveryLogs",
+      "createProcoreClient.locations",
+      "createProcoreClient.projects",
+      "createProcoreClient.purchaseOrders",
+      "createProcoreClient.uploadFile",
+      "createProcoreClient.users",
+      "createProcoreClient.vendors"
+    ]
   },
   {
     "pin": "quickbooks@0.2.1",
@@ -157,7 +368,16 @@
     "scope": "Company, catalog, references, bill payload and retry IDs",
     "compatibility": "Token callback and fetch transport",
     "limits": "Tenant, token scope and retry history",
-    "functionName": "quickbooks"
+    "functionName": "quickbooks",
+    "exercise": "integration-contracts.mjs",
+    "imports": ["quickbooks#billPayload", "quickbooks#createQuickBooksClient"],
+    "methods": [
+      "createQuickBooksClient.catalog",
+      "createQuickBooksClient.createBill",
+      "createQuickBooksClient.getBill",
+      "createQuickBooksClient.getBillState",
+      "createQuickBooksClient.reference"
+    ]
   },
   {
     "pin": "hcss@0.1.1",
@@ -167,7 +387,15 @@
     "scope": "HeavyJob client, request limits and four UUID methods",
     "compatibility": "Fetch signature and native transport",
     "limits": "Credentials, access and unit ownership",
-    "functionName": "hcss"
+    "functionName": "hcss",
+    "exercise": "integration-contracts.mjs",
+    "imports": ["hcss#createHcssClient"],
+    "methods": [
+      "createHcssClient.costCodes",
+      "createHcssClient.jobMaterials",
+      "createHcssClient.jobs",
+      "createHcssClient.materialBudgets"
+    ]
   },
   {
     "pin": "job-sources@0.2.2",
@@ -177,6 +405,13 @@
     "scope": "Board identity, regions, list and bounded transport",
     "compatibility": "Injected fetch and AbortSignal",
     "limits": "Transport authorization and partial feeds",
-    "functionName": "jobSources"
+    "functionName": "jobSources",
+    "exercise": "integration-contracts.mjs",
+    "imports": [
+      "job-sources#createJobSource",
+      "job-sources#jobBoardKey",
+      "job-sources#validateJobBoard"
+    ],
+    "methods": ["createJobSource.list"]
   }
 ]

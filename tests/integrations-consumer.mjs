@@ -44,6 +44,15 @@ withConsumer("--browser-session", pins, ({ root, run }) => {
   checks.push(...report.checks.filter(c=>c.id.includes("/inputs/")));
  }
  const methods=[
+  ["calendar/google","createGoogleCalendarReader","listEvents","{pageToken:'next',syncToken:'cursor'}","{syncToken:'cursor',timeMax:'2025-01-01T00:00:00Z'}"],
+  ["calendar/google","createGoogleCalendarWatchClient","watchEvents","{address:'https://host.example/hook',id:'watch',token:'abc',ttlSeconds:60}","{address:'http://host.example/hook',id:'watch',token:'abc'}"],
+  ["calendar/providers","createCalendarPublisher","publish","{title:'Event',key:'11111111-1111-1111-1111-111111111111',date:'2026-01-02'}","{title:'Event',key:'bad',date:'2026-01-02'}"],
+  ["commerce-wishes","createWishesPayment","verifySale","{orderId:'ord1',amountCents:5}","{orderId:'ord1',amountCents:-1}"],
+  ["audience-audiense","audienseSource","affinities","{id:'r',meta:{baselineId:'b'}}","{id:'r',meta:{baselineId:''}}"],
+  ["tour","useTourActions","register","'welcome',()=>{}","'welcome',false"],
+  ["tour","useTourConditions","registerAll","{ready:()=>true}","{ready:true}"],
+  ["insights/browser","createBrowserTracker","track","'active',{ok:true}","'active',{data:{}}"],
+  ["vulnerabilities-witness","createEvidenceWitnessService","maintain","{maxKeyAgeMs:10}","{maxKeyAgeMs:0}"],
   ["browser-session","createBrowserSessionPool","create","'a',{ownerId:'a',resourceRef:'r',accountRef:'b',serviceOrigin:'https://app.example'}","'PRIVATE_MARKER',{ownerId:'a',resourceRef:'r',accountRef:'b',serviceOrigin:'https://app.example'}"],
   ["job-sources","createJobSource","list","{provider:'lever',region:'eu',board:'a'}","{provider:'ashby',region:'eu',board:'a'}"],
   ["hcss","createHcssClient","jobs","'00000000-0000-0000-0000-000000000000'","'PRIVATE_MARKER'"],
@@ -54,18 +63,20 @@ withConsumer("--browser-session", pins, ({ root, run }) => {
    'import {'+factory+' as make'+i+'} from "@absolutejs/'+pkg+'";const c'+i+'=make'+i+'(config);c'+i+'.'+method+'('+good+');c'+i+'.'+method+'('+bad+');'
  ).join("\\n");
  writeFileSync("app.ts",methodCode);
- const clientReport=await runDiagnostics({packages:methods.map(([pkg])=>"@absolutejs/"+pkg),production:true,envKeys:[]});
+ const clientReport=await runDiagnostics({packages:[...new Set(methods.map(([pkg])=>"@absolutejs/"+pkg.split("/")[0]))],production:true,envKeys:[]});
  if(JSON.stringify(clientReport).includes("PRIVATE_MARKER"))throw Error("Method input disclosed");
  for(const [pkg,factory,method] of methods){
-   const matches=clientReport.checks.filter(c=>c.package==="@absolutejs/"+pkg&&c.source?.api===factory+"."+method);
+   const matches=clientReport.checks.filter(c=>c.source?.from==="@absolutejs/"+pkg&&c.source?.api===factory+"."+method);
    if(matches.map(c=>c.status).join(",")!=="ok,fail")throw Error("Client method "+factory+"."+method+" "+JSON.stringify(matches));
  }
  const metadata=await runDiagnostics({packages:${JSON.stringify([...names, ...metadata])},metadataOnly:true,envKeys:[]});
  const unrelated=await runDiagnostics({packages:["@absolutejs/doctor"]});
- console.log(JSON.stringify({checks,manifests:metadata.checks.filter(c=>c.id.endsWith("/manifest")&&c.status==="ok").map(c=>c.package),leaked:[...metadata.checks,...unrelated.checks].some(c=>c.source)}));
+ console.log(JSON.stringify({checks,methodCount:methods.length,manifests:metadata.checks.filter(c=>c.id.endsWith("/manifest")&&c.status==="ok").map(c=>c.package),leaked:[...metadata.checks,...unrelated.checks].some(c=>c.source)}));
  `;
   writeFileSync(join(root, "check.mjs"), script);
-  const { checks, manifests, leaked } = JSON.parse(run(root, ["check.mjs"]));
+  const { checks, methodCount, manifests, leaked } = JSON.parse(
+    run(root, ["check.mjs"]),
+  );
   assert(!leaked);
   assert.deepEqual(manifests.sort(), Object.keys(pins).sort());
   for (const [path, name, , , expected = "ok"] of cases) {
@@ -81,7 +92,9 @@ withConsumer("--browser-session", pins, ({ root, run }) => {
   console.log(
     "Verified",
     cases.length,
-    "import pairs and",
+    "import pairs,",
+    methodCount,
+    "method pairs and",
     manifests.length,
     "package manifests",
   );

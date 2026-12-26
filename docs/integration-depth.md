@@ -1,5 +1,7 @@
 # Integration diagnostics in Doctor 0.133
 
+See [Doctor 0.134 priority audits](priority-review.md) for the follow-up on all 15 open packages from this group.
+
 Run `absolute-doctor --browser-session --production` in the host project, replacing
 the selector with the package you want to review. Doctor follows named imports,
 aliases and direct factory receivers. It reads visible source without executing the

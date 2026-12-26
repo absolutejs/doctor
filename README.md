@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Integration checks in Doctor 0.134
+
+Run `absolute-doctor --calendar --commerce-wishes --production` to review synchronization and payment inputs. See the [15 priority audits](docs/priority-review.md) for service, analytics, UI and evidence checks.
+
 ## Integration checks in Doctor 0.133
 
 Use `absolute-doctor --browser-session --job-sources --production` to check pool access and job board configuration. The [audit guide](docs/integration-depth.md) covers package options, client calls and runtime limits.

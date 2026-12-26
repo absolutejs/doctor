@@ -1,3 +1,8 @@
+import {
+  operationMethods,
+  inspectOperationMethod,
+  serviceMethodNames,
+} from "./integrationCalls.js";
 import { browserSession } from "./browserSession.js";
 import { hcss, jobSources, quickbooks, procore } from "./businessClients.js";
 import {
@@ -96,15 +101,19 @@ function support({ api, get, object, methods, limit }: Input) {
     limit("database.purgeGraceMs", 0);
   }
 }
-function tour({ api, optionalText, get, object, errors }: Input) {
+function tour({ api, optionalText, get, methods, errors }: Input) {
   if (api === "useSpotlight") {
     optionalText("mobileQuery");
-    if (get("actions") !== absent) object("actions");
+    if (get("actions") !== absent)
+      methods("actions", "register", "registerAll", "resolve");
   } else if (api === "useTourDemo") {
     if (get("demo") === absent)
       errors.add("Provide sample demo data separately from the live getter");
   } else optionalText("storageKey");
-  if (get("conditions") !== absent) object("conditions");
+  if (get("conditions") !== absent)
+    methods("conditions", "register", "registerAll", "resolve");
+  if (api === "useSpotlight" || api === "useTourDemo")
+    methods("controller", "start", "stop");
 }
 function health(
   {
@@ -241,7 +250,10 @@ const clients = [
   ],
 ] as const;
 export function integrationMethods(pkg: string): readonly string[] {
-  return clients.find(([name]) => "@absolutejs/" + name === pkg)?.[2] ?? [];
+  return [
+    ...operationMethods(pkg),
+    ...(clients.find(([name]) => "@absolutejs/" + name === pkg)?.[2] ?? []),
+  ];
 }
 export const integrationArguments = new Map([
   [
@@ -262,6 +274,8 @@ export const integrationArguments = new Map([
   ],
 ]);
 export function inspectClient(call: ImportedCall, r: Review) {
+  const service = inspectOperationMethod(call, r);
+  if (service) return service;
   const method = call.method;
   if (
     !method ||
@@ -443,4 +457,15 @@ export function inspectClient(call: ImportedCall, r: Review) {
     }
   }
   return finish();
+}
+
+export function clientMethodNames(pkg: string) {
+  return [
+    ...serviceMethodNames(pkg),
+    ...clients.flatMap(([path, factory, methods]) =>
+      "@absolutejs/" + path === pkg
+        ? methods.map((method) => factory + "." + method)
+        : [],
+    ),
+  ].sort();
 }

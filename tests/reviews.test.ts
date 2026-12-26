@@ -94,3 +94,67 @@ test("the completeness queue links each audited package to its diagnostic functi
     renderCompleteness([pkg], [{ ...audit, functionName: "missingHandler" }]),
   ).toThrow("Missing diagnostic function");
 });
+
+test("an import or client method registration change reopens the specific audit", () => {
+  const row = packages.find((p) => p.name === "@absolutejs/calendar")!;
+  const audit = audits.find((a) => a.pin.startsWith("calendar@"))!;
+  expect(renderCompleteness([row], [audit])).toContain(
+    "createGoogleCalendarReader.listEvents",
+  );
+  for (const change of [
+    { methods: [] },
+    { imports: [...audit.imports, "calendar#removed"] },
+  ]) {
+    const tracker = renderCompleteness([row], [{ ...audit, ...change }]);
+    expect(tracker).toContain("[In progress](#in-progress) — 1");
+    expect(tracker).toContain("Review changed imports or client methods");
+  }
+});
+
+import { visitCalls } from "../src/source.js";
+import { inspectIntegration } from "../src/integrations.js";
+import {
+  integrationMethods,
+  integrationArguments,
+} from "../src/packageChecks.js";
+
+test("each audited client method resolves on its own factory and import", () => {
+  for (const audit of audits) {
+    const pkg = "@absolutejs/" + audit.pin.split("@")[0];
+    for (const name of audit.methods) {
+      const [factory, method] = name.split(".");
+      const paths = integrationApis(pkg).filter(([, apis]) =>
+        apis.includes(factory!),
+      );
+      expect(paths.length).toBeGreaterThan(0);
+      for (const [from] of paths) {
+        const found: string[] = [];
+        visitCalls(
+          "example.ts",
+          `import {${factory} as make} from "${from}";const client=make(options);client.${method}(value);`,
+          (call) => {
+            if (!call.method) return;
+            const result = inspectIntegration(
+              call,
+              {
+                file: "example.ts",
+                path: "example.ts",
+                line: 1,
+                id: "1",
+                label: "test",
+              },
+              pkg,
+              true,
+            );
+            if (result) found.push(result.label);
+          },
+          {
+            methods: new Set(integrationMethods(pkg)),
+            optionsArguments: integrationArguments,
+          },
+        );
+        expect(found).toEqual([name]);
+      }
+    }
+  }
+});

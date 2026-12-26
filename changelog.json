@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check workflow, calendar, payment, tracking, tour and evidence calls across 15 integrations. Add optional factoryList to ImportedCall and support whole argument lists in argumentMembers.",
+					"symbols": [
+						"ImportedCall"
+					]
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.134.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check browser sessions, job sources, HCSS, Procore and QuickBooks client methods. Expand health, analytics, search, commerce, vulnerability and UI diagnostics. Add optional argumentMembers to ImportedCall for list and registry inspection.",
 					"symbols": [
 						"ImportedCall"

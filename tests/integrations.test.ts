@@ -31,18 +31,29 @@ for (const [path, name, good, bad, status = "ok"] of cases) {
       expect(check(path, name, good)).toBe(status);
       expect(check(path, name, bad)).toBe("fail");
       // Two-argument operations require a second argument even with a dynamic first argument.
-      const dynamic = [
-        "syncChatPage",
-        "checkAttachment",
-        "withSearchCache",
-        "createCandidateLedger",
-        "inferPsychographics",
-        "profileAffinity",
-      ].includes(name)
-        ? "config,dependency"
-        : name === "applyBrowserHumanInput"
-          ? "page,input,origin"
-          : "config";
+      const dynamic =
+        name === "validateTrackingEvent"
+          ? "catalog,event,version,payload"
+          : [
+                "executeArazzoWorkflow",
+                "reservationExpiresAt",
+                "verifyWishesWebhook",
+              ].includes(name)
+            ? "first,second,third"
+            : [
+                  "downloadAttachment",
+                  "validateTenders",
+                  "syncChatPage",
+                  "checkAttachment",
+                  "withSearchCache",
+                  "createCandidateLedger",
+                  "inferPsychographics",
+                  "profileAffinity",
+                ].includes(name)
+              ? "config,dependency"
+              : name === "applyBrowserHumanInput"
+                ? "page,input,origin"
+                : "config";
       expect(["skip", "warn"]).toContain(check(path, name, dynamic));
     },
   );
@@ -372,7 +383,9 @@ function client(pkg: string, factory: string, method: string, args: string) {
       }
     },
     {
-      methods: new Set(integrationMethods(from)),
+      methods: new Set(
+        integrationMethods(from.split("/").slice(0, 2).join("/")),
+      ),
       optionsArguments: integrationArguments,
     },
   );
@@ -462,4 +475,346 @@ test("Procore validates the third delivery and upload argument", () => {
   ).toBe("skip");
   expect(invoke("projects", "'1'")).toBe("ok");
   expect(invoke("vendors", "'1','0'")).toBe("fail");
+});
+
+test("Arazzo requires authorization unless explicitly waived and validates scope entries", () => {
+  const run = (opts: string, prod = true) =>
+    check("arazzo", "executeArazzoWorkflow", "doc,'pay'," + opts, prod);
+  expect(run("{adapter:{executeOperation(){}},allowUnreviewed:true}")).toBe(
+    "warn",
+  );
+  expect(
+    run("{adapter:{executeOperation(){}},allowUnreviewed:true}", false),
+  ).toBe("skip");
+  expect(run("{adapter:{executeOperation(){},authorize(){}},maxSteps:0}")).toBe(
+    "fail",
+  );
+  expect(run("{adapter:runtime}")).toBe("skip");
+  const project = cases.find(
+    (c) => c[1] === "createArazzoHttpActionProjection",
+  )![2];
+  expect(
+    check(
+      "arazzo",
+      "createArazzoHttpActionProjection",
+      project.slice(0, -1) +
+        ",security:{schemeName:'api',scopes:{PRIVATE_MARKER:false},authorizationUrl:'https://auth.example',tokenUrl:'https://auth.example/token'}}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "arazzo",
+      "discoverArazzo",
+      "'http://localhost:8888/doc',{maxBytes:5}",
+    ),
+  ).toBe("ok");
+});
+test("attachment destinations and credential sharing", () => {
+  expect(
+    check(
+      "attach",
+      "downloadAttachment",
+      "'https://example.org/a','a',{credentials:'include'}",
+    ),
+  ).toBe("warn");
+  expect(check("attach", "loadScript", "'https://example.org/script.js'")).toBe(
+    "warn",
+  );
+  expect(check("attach", "loadScript", "'//external.example/script.js'")).toBe(
+    "fail",
+  );
+  expect(check("attach", "downloadAttachment", "source,'file'")).toBe("skip");
+});
+test("Audiense identifies per-reference baseline overrides without revealing them", () => {
+  const invoke = (method: string, args: string) =>
+    client("audience-audiense", "audienseSource", method, args);
+  expect(
+    invoke("affinities", "{id:'a',meta:{baselineId:'PRIVATE_MARKER'}}"),
+  ).toBe("ok");
+  expect(invoke("getAudience", "{id:'a',meta:{baselineId:''}}")).toBe("fail");
+  expect(invoke("overlap", "ref,{id:'b',meta:{influencersId:1}}")).toBe("fail");
+  expect(invoke("affinities", "ref")).toBe("skip");
+});
+test("Elysia keeps credentials out of request IDs and flags disabled auditing", () => {
+  const plugin = (extra: string) =>
+    check(
+      "audit-elysia",
+      "auditElysia",
+      "{audit:{append(){}},actor(){}, " + extra + "}",
+    );
+  expect(plugin("requestIdHeader:'Authorization'")).toBe("fail");
+  expect(plugin("requestIdHeader:null")).toBe("ok");
+  expect(plugin("correlateOtelTraceId:true")).toBe("skip");
+  expect(plugin("exclude:()=>true")).toBe("warn");
+});
+test("calendar sync filters, lease bounds and stops", () => {
+  const read = (arg: string) =>
+    client("calendar/google", "createGoogleCalendarReader", "listEvents", arg);
+  const watch = (arg: string) =>
+    client(
+      "calendar/google",
+      "createGoogleCalendarWatchClient",
+      "watchEvents",
+      arg,
+    );
+  expect(read("{pageToken:'p',syncToken:'s',maxResults:2500}")).toBe("ok");
+  expect(read("{maxResults:2501}")).toBe("fail");
+  expect(
+    read("{syncToken:'PRIVATE_MARKER',timeMin:'2026-01-01T00:00:00Z'}"),
+  ).toBe("fail");
+  expect(
+    read("{timeMin:'2026-01-02T00:00:00Z',timeMax:'2026-01-01T00:00:00Z'}"),
+  ).toBe("fail");
+  expect(read("opts")).toBe("skip");
+  for (const ttl of [59, 60, 604800, 604801])
+    expect(
+      watch(
+        "{id:'c',token:'PRIVATE_MARKER',address:'https://example.org/events',ttlSeconds:" +
+          ttl +
+          "}",
+      ),
+    ).toBe(ttl === 59 || ttl === 604801 ? "fail" : "ok");
+  expect(
+    client(
+      "calendar/google",
+      "createGoogleCalendarWatchClient",
+      "stop",
+      "{id:'c'}",
+    ),
+  ).toBe("fail");
+  expect(
+    client(
+      "calendar/providers",
+      "createCalendarPublisher",
+      "publish",
+      "{title:'e',key:'11111111-1111-1111-1111-111111111111',date:'2025-02-29'}",
+    ),
+  ).toBe("fail");
+});
+test("tender coverage and reservation selection", () => {
+  const pay = (v: string) =>
+    check("commerce-operations", "validateTenders", "100," + v);
+  expect(pay("[{amountCents:200,kind:'cash'}]")).toBe("ok");
+  expect(pay("[{amountCents:total,kind:'cash'}]")).toBe("skip");
+  expect(pay("[]")).toBe("fail");
+  expect(pay("[{amountCents:1.2,kind:'cash'}]")).toBe("fail");
+  expect(
+    check(
+      "commerce-operations",
+      "reservationExpiresAt",
+      "created,'unknown',policy",
+    ),
+  ).toBe("fail");
+});
+test("Wishes verifies raw input and order amounts", () => {
+  const invoke = (method: string, v: string) =>
+    client("commerce-wishes", "createWishesPayment", method, v);
+  expect(
+    check(
+      "commerce-wishes",
+      "verifyWishesWebhook",
+      "JSON.stringify(parsed),header,key",
+    ),
+  ).toBe("fail");
+  expect(invoke("verifySale", "{orderId:'ref',amountCents:0}")).toBe("ok");
+  expect(invoke("verifyDecline", "{orderId:'bad id',amountCents:50}")).toBe(
+    "fail",
+  );
+  expect(invoke("refundTransaction", "'transaction','key',-5")).toBe("fail");
+  expect(
+    invoke(
+      "createTokenizedCheckout",
+      "{paymentToken:'PRIVATE_MARKER',idempotencyKey:'key',amountCents:5,currency:'EUR',totals:{taxCents:0,shippingCents:0}}",
+    ),
+  ).toBe("fail");
+  expect(invoke("verifySale", "order")).toBe("skip");
+});
+test("Insights gating and scalar property checks", () => {
+  expect(
+    check(
+      "insights/browser",
+      "createBrowserTracker",
+      "{enabled:()=>true,transport(){}}",
+    ),
+  ).toBe("warn");
+  expect(
+    client(
+      "insights/browser",
+      "createBrowserTracker",
+      "track",
+      "'view',{ok:true,count:2}",
+    ),
+  ).toBe("ok");
+  expect(
+    client(
+      "insights/browser",
+      "createBrowserTracker",
+      "track",
+      "'view',{PRIVATE_MARKER:{}}",
+    ),
+  ).toBe("fail");
+  expect(
+    client("insights/browser", "createBrowserTracker", "track", "'view',props"),
+  ).toBe("skip");
+});
+test("performance rollup checks callback elements and route identifiers", () => {
+  for (const [extra, status] of [
+    ["[async()=>{}]", "skip"],
+    ["[false]", "fail"],
+    ["[callback]", "skip"],
+  ] as const)
+    expect(
+      check(
+        "performance",
+        "startPerformanceRollup",
+        "db,{alsoRun:" + extra + "}",
+      ),
+    ).toBe(status);
+  expect(
+    check(
+      "performance",
+      "routeShape",
+      "'/test',{idPatterns:['PRIVATE_MARKER']}",
+    ),
+  ).toBe("fail");
+});
+test("product analytics follows the imported catalog builder with exact event versions", () => {
+  const from = "@absolutejs/product-analytics";
+  const report: string[] = [];
+  visitCalls(
+    "test.ts",
+    `import {defineTrackingCatalog as define,validateTrackingEvent as validate} from "${from}";
+ const catalog=define([{event:'visit',version:2,fields:{count:{required:true,kind:'number',minimum:1}}}]);
+ validate(catalog,'visit',1,{count:1});
+ validate(catalog,'visit',2,{count:2});
+ validate(catalog,'visit',2,{count:0});
+ validate(catalog,'visit',2,{});
+ validate(catalog,'visit',2,props);`,
+    (call) => {
+      if (call.name === "validateTrackingEvent")
+        report.push(
+          inspectIntegration(
+            call,
+            {
+              file: "test.ts",
+              path: "test.ts",
+              line: 1,
+              label: "test",
+              id: "0",
+            },
+            from,
+            true,
+          )!.status,
+        );
+    },
+  );
+  expect(report).toEqual(["fail", "ok", "fail", "fail", "skip"]);
+});
+test("public readers require valid policy and redirect options", () => {
+  for (const api of ["mapWebsite", "readWebpage"]) {
+    const read = (opts: string) =>
+      check("search/web", api, "{url:'https://example.org'," + opts + "}");
+    expect(read("robots:{userAgent:'reader',allows(){}}")).toBe("fail");
+    expect(
+      read(
+        "robots:policy,allowedRedirectOrigins:['https://PRIVATE_MARKER@example.org']",
+      ),
+    ).toBe("fail");
+    expect(read("robots:policy")).toBe("skip");
+    expect(read("")).toBe("warn");
+  }
+});
+test("requester projections use complete records", () => {
+  expect(check("support", "forRequesterTicket", "{fix:null}")).toBe("skip");
+  expect(check("support", "forRequesterMessage", "{}")).toBe("fail");
+  expect(check("support", "forRequesterTicket", "[]")).toBe("fail");
+});
+test("Tour controllers and registries check handlers", () => {
+  for (const api of ["useTourActions", "useTourConditions"]) {
+    expect(client("tour", api, "register", "'next',()=>true")).toBe("ok");
+    expect(client("tour", api, "registerAll", "{PRIVATE_MARKER:1}")).toBe(
+      "fail",
+    );
+    expect(client("tour", api, "resolve", "name")).toBe("skip");
+  }
+  expect(
+    check("tour", "useTourDemo", "{demo:[],live(){},controller:{start(){}}}"),
+  ).toBe("fail");
+});
+test("feed freshness, stores and evidence verification", () => {
+  expect(
+    check(
+      "vulnerabilities",
+      "syncFeed",
+      "{store:db,adapter:feed,maxStaleMs:-1}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "vulnerabilities/scan",
+      "scanProject",
+      "{root:'.',sourceTimeBudgetMs:0}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "vulnerabilities/evidence-bundle",
+      "verifyVulnerabilityEvidenceBundle",
+      "{bundle:data,trustedKeys:[]}",
+    ),
+  ).toBe("warn");
+  expect(
+    check(
+      "vulnerabilities/evidence-bundle",
+      "verifyVulnerabilityEvidenceBundle",
+      "{bundle:data,trustedKeys:[key]}",
+    ),
+  ).toBe("skip");
+});
+test("witness schema handle, key timestamps and rotation age", () => {
+  const invoke = (arg: string) =>
+    client(
+      "vulnerabilities-witness",
+      "createEvidenceWitnessService",
+      "maintain",
+      arg,
+    );
+  expect(invoke("{maxKeyAgeMs:1}")).toBe("ok");
+  expect(invoke("{maxKeyAgeMs:0}")).toBe("fail");
+  expect(invoke("policy")).toBe("skip");
+  expect(
+    check(
+      "vulnerabilities-witness/postgres",
+      "ensurePostgresEvidenceWitnessSchema",
+      "{}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "vulnerabilities-witness",
+      "rotateEvidenceWitnessSigningState",
+      "state,'bad'",
+    ),
+  ).toBe("fail");
+});
+
+test("script attributes cannot replace the reviewed source", () => {
+  expect(
+    check("attach", "loadScript", "'/local.js',{SRC:'PRIVATE_MARKER'}"),
+  ).toBe("fail");
+  expect(check("attach", "loadScript", "'/local.js',attributes")).toBe("skip");
+});
+test("dynamic field constraints require host review even when a value is visible", () => {
+  const validate = (constraint: string) =>
+    check(
+      "product-analytics",
+      "validateTrackingEvent",
+      "[{event:'e',version:1,fields:{name:{kind:'string'," +
+        constraint +
+        "}}}],'e',1,{name:'a'}",
+    );
+  expect(validate("maximum:limit")).toBe("skip");
+  expect(validate("values:allowed")).toBe("skip");
+  expect(validate("values:['b']")).toBe("fail");
+  expect(validate("values:['a']")).toBe("ok");
 });

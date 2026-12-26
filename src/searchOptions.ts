@@ -2,6 +2,9 @@ import type { Input } from "./packageChecks.js";
 import { absent, unknown } from "./source.js";
 
 export function search({
+  methods,
+  text,
+  object,
   endpoint,
   prod,
   warnings,
@@ -30,7 +33,29 @@ export function search({
     return;
   }
   if (call.from === "@absolutejs/search/web") {
-    if (api === "createRobotsPolicy") {
+    if (api === "readWebpage" || api === "mapWebsite") {
+      endpoint("url");
+      if (get("robots") !== absent) {
+        methods("robots", "allows", "sitemaps");
+        if (call.objectLiteral?.("robots")) text("robots.userAgent");
+      } else if (prod)
+        warnings.add("Pass a robots policy for automated public reads");
+      if (get("signal") !== absent) object("signal");
+      if (api === "readWebpage") {
+        const mode = get("mode");
+        if (mode === unknown) pending.add("read mode");
+        else if (mode !== absent && mode !== "auto" && mode !== "browser")
+          errors.add("Choose auto or browser read mode");
+        if (mode === "browser" && get("render") === absent)
+          warnings.add("Provide a browser renderer for browser mode");
+      }
+      const cap = api === "readWebpage" ? get("maxChars") : get("maxUrls");
+      if (
+        typeof cap === "number" &&
+        (api === "readWebpage" ? cap < 1000 || cap > 100000 : cap > 5000)
+      )
+        warnings.add("Use a limit within the reader's supported range");
+    } else if (api === "createRobotsPolicy") {
       const user = get("userAgent");
       if (typeof user === "string" && !/^[A-Za-z_-]/.test(user.trim()))
         errors.add("Begin userAgent with a robots product token");

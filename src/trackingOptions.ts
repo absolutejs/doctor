@@ -31,7 +31,18 @@ export function performance({
       call.argumentLiteral?.(1) !== unknown
     )
       errors.add("Supply rollup options as an object");
-    pending.add("database and rollup callbacks");
+    pending.add("rollup database");
+    const tasks = call.argumentMembers?.(1, "alsoRun", "list");
+    const supplied = call.argumentLiteral?.(1, "alsoRun");
+    if (!tasks && supplied !== absent) {
+      if (supplied === unknown) pending.add("rollup callbacks");
+      else errors.add("Pass a list of rollup callbacks");
+    }
+    for (const task of tasks ?? []) {
+      const cb = task.callback("$self");
+      if (cb === unknown) pending.add("rollup callback");
+      else if (cb !== true) errors.add("Use functions in alsoRun");
+    }
   } else if (api === "startResourceTiming") {
     endpoint("endpoint", true);
     optionalText("release");

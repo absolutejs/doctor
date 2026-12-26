@@ -24,6 +24,7 @@ export function audiense({ endpoint, optionalText, get, errors }: Input) {
     errors.add("Use a Basic authentication clientId without a colon");
 }
 export function auditElysia({
+  call,
   pending,
   methods,
   callback,
@@ -38,11 +39,26 @@ export function auditElysia({
   if (correlate === unknown) pending.add("correlateOtelTraceId");
   else if (correlate !== absent && typeof correlate !== "boolean")
     errors.add("Set correlateOtelTraceId to a boolean");
+  if (correlate === true)
+    pending.add("active OpenTelemetry span at audit append");
+  if (prod && call.returnLiteral?.("exclude") === true)
+    warnings.add(
+      "Narrow the exclusion predicate so audited routes are recorded",
+    );
   callback("exclude", true);
   optionalText("kind");
   const header = get("requestIdHeader");
   if (header !== null && header !== absent) {
     optionalText("requestIdHeader");
+    if (
+      typeof header === "string" &&
+      /^(authorization|proxy-authorization|cookie|set-cookie|x-api-key)$/i.test(
+        header,
+      )
+    )
+      errors.add(
+        "Use a dedicated request ID header instead of recording credentials",
+      );
     if (
       typeof header === "string" &&
       !/^[!#$%&'*+.^_\x60|~0-9A-Za-z-]+$/.test(header)
@@ -122,7 +138,18 @@ export function arazzo({
   optionalText("self");
   if (get("security") !== absent && object("security")) {
     text("security.schemeName");
-    object("security.scopes");
+    if (object("security.scopes")) {
+      const scopes = call.members?.("security.scopes", "registry");
+      if (!scopes) pending.add("OAuth scopes");
+      for (const scope of scopes ?? []) {
+        if (!scope.name || /\s/.test(scope.name))
+          errors.add("Use individual OAuth scope identifiers");
+        const desc = scope.literal("$self");
+        if (desc === unknown) pending.add("scope descriptions");
+        else if (typeof desc !== "string")
+          errors.add("Describe each OAuth scope with a string");
+      }
+    }
     for (const key of ["security.authorizationUrl", "security.tokenUrl"]) {
       text(key);
       endpoint(key);

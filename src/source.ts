@@ -417,6 +417,11 @@ export type ImportedCall = Reference & {
     index: number,
     key: string,
   ): ReturnType<typeof literal>;
+  factoryList?(
+    index: number,
+    from: string,
+    name: string,
+  ): SourceMember[] | undefined;
   argumentMembers?(
     index: number,
     key: string,
@@ -735,13 +740,29 @@ function calls(
           const object = unwrap(config, graph);
           return object ? literal(field(object, key, graph)) : unknown;
         },
+        factoryList(index, from, name) {
+          const arg = args[index];
+          if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
+            return;
+          const node = resolve(arg, graph);
+          if (!node || "from" in node || !node.isCallExpression()) return;
+          const ref = imported(node.get("callee"), graph);
+          if (!ref || ref.name !== name || ref.from !== from) return;
+          const list = node.get("arguments")[0];
+          if (!list || !list.isExpression()) return;
+          return members(unwrap(list, graph) ?? unknown, "list", graph);
+        },
         argumentMembers(index, key, mode) {
           const arg = args[index];
           if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
             return;
           const options = unwrap(arg, graph);
           return options
-            ? members(field(options, key, graph), mode, graph)
+            ? members(
+                key === "$self" ? options : field(options, key, graph),
+                mode,
+                graph,
+              )
             : undefined;
         },
         argumentField(index, key) {

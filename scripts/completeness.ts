@@ -1,3 +1,4 @@
+import { clientMethodNames } from "../src/packageChecks.js";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import inventory from "../docs/integration-exports.json";
@@ -22,6 +23,9 @@ type Audit = {
   scope?: string;
   compatibility?: string;
   limits?: string;
+  exercise?: string;
+  imports?: string[];
+  methods?: string[];
 };
 export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   const byName = new Map(rows.map((r) => [r.name.slice(12), r]));
@@ -40,13 +44,18 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     for (const file of [
       audit.guide,
       "../tests/" + audit.test,
+      ...(audit.exercise ? ["../tests/" + audit.exercise] : []),
       "../src/" + audit.handler,
     ])
       if (!existsSync(join(docs, file)))
         throw Error("Missing evidence " + file);
     if (
       !audit.next &&
-      ![audit.scope, audit.compatibility, audit.limits].every((s) => s?.trim())
+      (![audit.scope, audit.compatibility, audit.limits, audit.exercise].every(
+        (s) => s?.trim(),
+      ) ||
+        !audit.imports?.length ||
+        !audit.methods)
     )
       throw Error("Incomplete sign-off " + audit.pin);
     const code = readFileSync(join(docs, "../src", audit.handler), "utf8");
@@ -74,6 +83,15 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const stale =
       (record && record.pin !== name + "@" + row.version) ||
       (snapshot && snapshot.version !== row.version);
+    const imports = integrationApis(row.name)
+      .flatMap(([path, apis]) => apis.map((api) => path.slice(12) + "#" + api))
+      .sort();
+    const methods = clientMethodNames(row.name);
+    const changed =
+      record &&
+      !record.next &&
+      (JSON.stringify(imports) !== JSON.stringify(record.imports) ||
+        JSON.stringify(methods) !== JSON.stringify(record.methods));
     const missing =
       record &&
       !record.next &&
@@ -81,7 +99,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         names.some((api) => !row.source.includes(api + "()")),
       );
     const section = record
-      ? !missing && !stale && !record.next
+      ? !changed && !missing && !stale && !record.next
         ? "Signed off"
         : "In progress"
       : snapshot
@@ -108,6 +126,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
             ...(gaps.length > 3 ? ["and " + (gaps.length - 3) + " more"] : []),
           ].join(", ") || "Audit options and compatibility";
     }
+    if (changed) next = "Review changed imports or client methods";
     if (missing) next = "Restore missing source checks and review the scope";
     if (stale) next = "Reopen for " + row.version + " and refresh evidence";
     const evidenceLinks = record
@@ -121,7 +140,10 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         record.line +
         ") · [Tests](../tests/" +
         record.test +
-        ")"
+        ")" +
+        (record.exercise
+          ? " · [Fixture](../tests/" + record.exercise + ")"
+          : "")
       : "—";
     const mechanism = row.provider
       ? "Provider"
@@ -133,14 +155,21 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           : "Metadata";
     sections[section].push(
       "| " +
-        [name, row.version, mechanism, evidenceLinks, next].join(" | ") +
+        [
+          name,
+          row.version,
+          mechanism,
+          methods.length ? methods.map((m) => "`" + m + "`").join(", ") : "—",
+          evidenceLinks,
+          next,
+        ].join(" | ") +
         " |",
     );
   }
   return [
     "# Diagnostic completeness",
     "",
-    "Start with the 21 packages that used only shared rules in Doctor 0.132, then the other 40 integrations, then the remaining census. The [review tracker](reviews.md) records existing evidence. This queue tracks depth separately.",
+    "Resume with [audits in progress](#in-progress), then the [integration queue](#integration-queue) and the remaining census. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
     "",
     ...Object.entries(sections).map(
       ([title, items]) =>
@@ -154,15 +183,15 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     "",
     "## Completion criteria",
     "",
-    "For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins reopen the audit.",
+    "For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.",
     "",
     "The [integration inventory](integration-exports.json) lists callable exports and constructors from pinned type declarations. Queue examples show exports without a registered integration check. Some are pure helpers. Inspect returned methods, wildcard paths and unresolved types manually. Source counts come from the [probe](coverage.md) and do not measure completeness.",
     "",
     ...Object.entries(sections).flatMap(([title, items]) => [
       "## " + title,
       "",
-      "| Package | Pin | Existing evidence | Audit links | Next task or signed scope |",
-      "| --- | --- | --- | --- | --- |",
+      "| Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |",
+      "| --- | --- | --- | --- | --- | --- |",
       ...items,
       "",
     ]),
