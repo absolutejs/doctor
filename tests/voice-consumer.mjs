@@ -1,3 +1,11 @@
+import {
+  voiceCases,
+  extra,
+  grant,
+  ticket,
+  speech,
+  model,
+} from "./voiceCases.ts";
 import assert from "node:assert/strict";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -113,6 +121,132 @@ withConsumer(
         );
       }
     }
+    const settings = (name) =>
+      name === "openaiWhisper"
+        ? "gateway:{mode:'turn',transcribe:async()=>{}},authorize:async()=>{}"
+        : opts;
+    for (const bad of [false, true]) {
+      const results = scan(
+        Object.entries(voiceCases)
+          .map(
+            ([name, [key, good, broken]]) =>
+              name +
+              "({" +
+              settings(name) +
+              "," +
+              extra(name) +
+              key +
+              ":" +
+              (bad ? broken : good) +
+              "})",
+          )
+          .join(";"),
+        bad,
+      );
+      for (const name of names) {
+        const expected = bad ? (name === "elevenlabs" ? "warn" : "fail") : "ok";
+        const match = results.filter(
+          (c) => c.source.factory === name || c.source.api === name,
+        );
+        assert(
+          match.some((c) => c.status === expected),
+          name + JSON.stringify(match),
+        );
+      }
+    }
+    for (const [api, selector, input] of [
+      ["neets", "neets", "fetch:async()=>{}"],
+      ["googleSpeechStream", "google-speech", "transport:()=>{}"],
+      ["soniox", "soniox", "webSocket:{factory(){}}"],
+      ["gladia", "gladia", ""],
+    ]) {
+      const result = scan(api + "({" + opts + "," + input + "})", true, [
+        "--voice-" + selector,
+        "--production",
+      ]);
+      assert(result.some((c) => c.status === "fail" && c.source.api === api));
+    }
+    const checks = scan(
+      `
+    import {managedVoiceProviders,managedVoiceRouting,postgresVoiceRouteStore,postgresVoiceProviderLedger} from "@absolutejs/voice/spend"
+    import {createAcousticBargeInDetector as detector} from "@absolutejs/voice"
+    const router=managedVoiceRouting(host)
+    router.render(${ticket},${speech.replace("8000", "7999")},()=>tts,()=>{},signal)
+    router.transcribe(${ticket},${speech.replace("actor:'u'", "actor:'x'")},audio,()=>stt,signal)
+    router.model(${ticket},${model.replace("32768", "32769")},signal)
+    const providers=managedVoiceProviders(host)
+    providers.bind(${grant},()=>adapter)
+    providers.bind(${grant.replace("1000000", "1000001")},()=>adapter)
+    detector({sustainedMs:600});detector({interruptionCues:[""]})
+    postgresVoiceRouteStore({});postgresVoiceProviderLedger({})
+    `,
+      true,
+    );
+    for (const api of [
+      "managedVoiceProviders.bind",
+      "managedVoiceRouting.render",
+      "managedVoiceRouting.transcribe",
+      "managedVoiceRouting.model",
+      "createAcousticBargeInDetector",
+      "postgresVoiceRouteStore",
+      "postgresVoiceProviderLedger",
+    ]) {
+      assert(
+        checks.some((c) => c.source.api === api && c.status === "fail"),
+        api,
+      );
+    }
+    write(
+      "managed.test.mjs",
+      imports +
+        `
+    import {test,expect} from "bun:test"
+    import {managedVoiceProviders,managedVoiceRouting,voiceProviderConfigDigest,installVoiceProviderFixtures} from "@absolutejs/voice/spend"
+    import {createAcousticBargeInDetector} from "@absolutejs/voice"
+    const providers=managedVoiceProviders({ledger:{transaction(){throw Error("No ledger IO")}}})
+    const config={${opts}}
+    const base=${grant}
+    test("bind exact managed provider configs without opening sessions",()=>{
+      for(const [provider,make] of Object.entries({${names.filter((n) => n !== "openaiWhisper").join(",")}})){
+
+        const binding={...base,provider,configDigest:voiceProviderConfigDigest(provider,config)}
+        const bind=()=>providers.bind(binding,()=>make(config))
+        if(["lmnt","gladia"].includes(provider))expect(bind).toThrow()
+        else {
+          expect(typeof bind().open).toBe("function")
+          expect(()=>providers.bind({...binding,maxOperations:1000001},()=>make(config))).toThrow()
+          expect(()=>providers.bind(binding,()=>make({...config,apiKey:"different"}))).toThrow()
+          const overridden={...config,baseUrl:"https://fixture.invalid"}
+          expect(()=>providers.bind({...binding,configDigest:voiceProviderConfigDigest(provider,overridden)},()=>make(overridden))).toThrow()
+        }
+      }
+    })
+    test("reject invalid route plans before any ledger operation",async()=>{
+      let touched=false
+      const router=managedVoiceRouting({store:{transaction(){touched=true;throw Error()}}})
+      const t={...${ticket},expiresAt:Date.now()+60000}
+      const signal=new AbortController().signal
+      await expect(router.render(t,${speech.replace("8000", "7999")},()=>{},()=>{},signal)).rejects.toThrow()
+      expect(()=>router.transcribe(t,${speech.replace("actor:'u'", "actor:'x'")},new Uint8Array(2),()=>{},signal)).toThrow()
+      expect(()=>router.model(t,${model.replace("32768", "32769")},signal)).toThrow()
+      expect(touched).toBe(false)
+    })
+    test("fixture flush rules and acoustic decisions",async()=>{
+      await installVoiceProviderFixtures()
+      const turn={gateway:{mode:"turn",transcribe:async()=>{}},authorize:async()=>{}}
+      expect(typeof openaiWhisper({...turn,maxBufferedBytes:1920000}).open).toBe("function")
+      expect(()=>openaiWhisper({...turn,maxBufferedBytes:1920001})).toThrow()
+      expect(()=>openaiWhisper({...turn,flushOnClose:true})).toThrow()
+      expect(()=>googleSpeech({apiKey:"a",flushOnClose:true})).toThrow()
+      const detector=createAcousticBargeInDetector({interruptionCues:["pause"]})
+      const audio=ms=>detector.evaluate({partialText:"yes",wordCount:1,isBackchannelByText:true,turnAudio:[new Uint8Array(32*ms).fill(16)],turnAudioFormat:{container:"raw",sampleRateHz:16000,channels:1,encoding:"pcm_s16le"}})
+      expect(audio(599).shouldCancel).toBe(false)
+      expect(audio(600).reason).toBe("acoustic_sustained")
+      expect(detector.evaluate({partialText:"pause"}).reason).toBe("text_interruption")
+      expect(detector.evaluate({partialText:"yes",isBackchannelByText:true}).shouldCancel).toBe(false)
+    })`,
+    );
+    run(root, ["test", "managed.test.mjs"]);
     const restricted = scan(
       "gladia({apiKey:'test'});neets({apiKey:'test',voiceId:'v',baseUrl:'https://fixture.invalid'})",
       true,
@@ -250,4 +384,6 @@ withConsumer(
     assert.match(evidence?.detail, /private Voice report/);
   },
 );
-console.log("Voice host, readiness and 19 adapter factories passed");
+console.log(
+  "Voice host, routing, grant binding, interruption, readiness and 19 adapter factories passed",
+);

@@ -197,6 +197,10 @@ Do not pass environment values. The library only needs names.
 
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
+## Voice in Doctor 0.137
+
+Run `absolute-doctor --voice --production` to check provider grants, render and transcription plans, model budgets and interruption settings. The [Voice guide](docs/voice-review.md) lists the 19 factory checks for 17 adapters and the limits of offline review.
+
 ## Offline checks in Doctor 0.136
 
 The [package tracker](docs/completeness.md) links the 61 integration audits and 204 additional [offline contract reviews](docs/census-audit.md). Run `absolute-doctor --auth-expo --eden --production` to check mobile authentication, pagination and request deadlines.

@@ -177,6 +177,7 @@ const packs = new Map<string, [number, string[]]>([
     [
       3,
       [
+        "createAcousticBargeInDetector",
         ...fixtureRoutes,
         ...memoryFixtures,
         ...legacyDiagnostics,
@@ -334,6 +335,8 @@ export function alertApis(pkg: string): [string, string[]][] {
       [
         pkg + "/spend",
         [
+          "postgresVoiceProviderLedger",
+          "postgresVoiceRouteStore",
           "managedVoiceRouting",
           "managedVoiceProviders",
           "installVoiceProviderFixtures",
@@ -411,6 +414,35 @@ export function inspectAlerts(
               : "sync-alerts",
   );
 
+  if (pkg === "@absolutejs/voice" && api === "createAcousticBargeInDetector") {
+    if (call.invalidOptions) errors.add("Supply detector options");
+    limit("sustainedMs");
+    if (get("interruptionCues") !== absent) {
+      const cues = call.members?.("interruptionCues", "list");
+      if (!cues) {
+        if (
+          get("interruptionCues") === unknown &&
+          !call.objectLiteral?.("interruptionCues")
+        )
+          pending.add("interruption cues");
+        else errors.add("Use a list of interruption cues");
+      }
+      for (const cue of cues ?? []) {
+        const v = cue.literal("$self");
+        if (v === unknown) pending.add("interruption cue");
+        else if (typeof v !== "string" || !v.trim())
+          errors.add("Supply nonblank interruption cues");
+      }
+    }
+    return finish();
+  }
+  if (
+    call.from === "@absolutejs/voice/spend" &&
+    ["postgresVoiceProviderLedger", "postgresVoiceRouteStore"].includes(api)
+  ) {
+    if (object("$self")) callback("begin");
+    return finish();
+  }
   if (
     pkg === "@absolutejs/voice" &&
     ["applyBrowserNoiseSuppression", "createMicrophoneCapture"].includes(api)

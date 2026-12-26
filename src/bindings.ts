@@ -1,3 +1,4 @@
+import { inspectVoiceAdapter, pinnedVoiceAdapter } from "./voiceAdapters.js";
 import { inspectPayments } from "./payments.js";
 import { deploymentHost } from "./deploy.js";
 import { notificationHost, dispatchHost, dispatchOptions } from "./dispatch.js";
@@ -495,6 +496,7 @@ export function inspectSelf(
   production: boolean,
   owner = pkg,
   environment?: ReadonlySet<string>,
+  ownerVersion?: string,
 ) {
   const empty = call.factory("$self") === absent;
   const value = (key: string) => (empty ? absent : call.literal(key));
@@ -735,11 +737,17 @@ export function inspectSelf(
   )
     invalid.push("Use distinct clients for " + rule.clients.join(" and "));
 
+  const voiceAdapter =
+    owner.startsWith("@absolutejs/voice-") &&
+    rule.contract.startsWith("voice/");
+  const pinned = voiceAdapter && pinnedVoiceAdapter(call, ownerVersion);
+  if (voiceAdapter && pinned && !empty)
+    inspectVoiceAdapter(call, invalid, unresolved, warnings);
   if (
     production &&
     !call.outsideProduction &&
-    pkg === "@absolutejs/voice" &&
-    owner.startsWith("@absolutejs/voice-")
+    voiceAdapter &&
+    (pkg === "@absolutejs/voice" || pinned)
   ) {
     if (["lmnt", "gladia", "openaiWhisper"].includes(call.name))
       invalid.push("Fixture-only Voice provider route");
@@ -754,12 +762,24 @@ export function inspectSelf(
       "getAccessToken",
       "flushOnClose",
     ]) {
-      if (value(k) !== absent && value(k) !== unknown)
+      if (
+        value(k) !== absent &&
+        (value(k) !== unknown ||
+          call.objectLiteral?.(k) ||
+          call.isArray?.(k) ||
+          call.callback?.(k) === true)
+      )
         invalid.push("Remove live override " + k);
       else if (value(k) === unknown) unresolved.push(k);
     }
-    if (call.name === "googleSpeechStream" && value("transport") !== absent)
-      invalid.push("Use the built-in gRPC transport");
+    if (call.name === "googleSpeechStream" && value("transport") !== absent) {
+      if (
+        value("transport") === unknown &&
+        call.callback?.("transport") === unknown
+      )
+        unresolved.push("transport");
+      else invalid.push("Use the built-in gRPC transport");
+    }
     unresolved.push("verify managedVoiceProviders.bind and Voice 0.16");
   }
   if (

@@ -1,3 +1,6 @@
+import { alertApis } from "../src/syncAlerts.js";
+import { voiceFactories } from "../src/voiceAdapters.js";
+import { voiceMethods } from "../src/voice.js";
 import { censusEvidence } from "./censusAudits.js";
 import { clientMethodNames } from "../src/packageChecks.js";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -69,7 +72,9 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         .findIndex(
           (s) =>
             s.startsWith("export function " + audit.functionName + "(") ||
-            s.startsWith("function " + audit.functionName + "("),
+            s.startsWith("function " + audit.functionName + "(") ||
+            (audit.handler === "voiceAdapters.ts" &&
+              s.startsWith("  " + audit.functionName + "(")),
         ) + 1;
     if (!line) throw Error("Missing diagnostic function for " + audit.pin);
     records.set(name, { ...audit, line });
@@ -88,20 +93,43 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const stale =
       (record && record.pin !== name + "@" + row.version) ||
       (snapshot && snapshot.version !== row.version);
-    const imports = integrationApis(row.name)
+    const voice = record?.exercise === "voice-consumer.mjs";
+    const registered: [string, string[]][] = !voice
+      ? integrationApis(row.name)
+      : name === "voice"
+        ? alertApis(row.name).map(([path, names]) => [
+            path,
+            names.filter((api) =>
+              [
+                "voice",
+                "managedBrowserVoice",
+                "createAcousticBargeInDetector",
+                "managedVoiceProviders",
+                "managedVoiceRouting",
+                "postgresVoiceProviderLedger",
+                "postgresVoiceRouteStore",
+              ].includes(api),
+            ),
+          ])
+        : voiceFactories
+            .filter(([path]) => path === name)
+            .map(([, api]) => [row.name, [api]]);
+    const imports = registered
       .flatMap(([path, apis]) => apis.map((api) => path.slice(12) + "#" + api))
       .sort();
-    const methods = clientMethodNames(row.name);
+    const methods =
+      voice && name === "voice" ? voiceMethods : clientMethodNames(row.name);
     const changed =
       record &&
       !record.next &&
-      (record.command !== row.command ||
+      ((voice && !censusEvidence(row)?.verified) ||
+        record.command !== row.command ||
         JSON.stringify(imports) !== JSON.stringify(record.imports) ||
         JSON.stringify(methods) !== JSON.stringify(record.methods));
     const missing =
       record &&
       !record.next &&
-      integrationApis(row.name).some(([, names]) =>
+      registered.some(([, names]) =>
         names.some((api) => !row.source.includes(api + "()")),
       );
     const offline = !record && !snapshot ? censusEvidence(row) : undefined;

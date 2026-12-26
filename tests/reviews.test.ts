@@ -1,3 +1,5 @@
+import { inspectVoiceMethod, voiceMethods } from "../src/voice.js";
+import { alertApis } from "../src/syncAlerts.js";
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { renderReviews, tracker } from "../scripts/reviews";
@@ -123,8 +125,9 @@ test("each audited client method resolves on its own factory and import", () => 
     const pkg = "@absolutejs/" + audit.pin.split("@")[0];
     for (const name of audit.methods) {
       const [factory, method] = name.split(".");
-      const paths = integrationApis(pkg).filter(([, apis]) =>
-        apis.includes(factory!),
+      const voice = pkg === "@absolutejs/voice";
+      const paths = (voice ? alertApis(pkg) : integrationApis(pkg)).filter(
+        ([, apis]) => apis.includes(factory!),
       );
       expect(paths.length).toBeGreaterThan(0);
       for (const [from] of paths) {
@@ -134,22 +137,30 @@ test("each audited client method resolves on its own factory and import", () => 
           `import {${factory} as make} from "${from}";const client=make(options);client.${method}(value);`,
           (call) => {
             if (!call.method) return;
-            const result = inspectIntegration(
-              call,
-              {
-                file: "example.ts",
-                path: "example.ts",
-                line: 1,
-                id: "1",
-                label: "test",
-              },
-              pkg,
-              true,
-            );
+            const loc = {
+              file: "example.ts",
+              path: "example.ts",
+              line: 1,
+              id: "1",
+              label: "test",
+            };
+            const result = voice
+              ? inspectVoiceMethod(
+                  call,
+                  loc,
+                  pkg,
+                  true,
+                  audit.pin.split("@")[1],
+                )
+              : inspectIntegration(call, loc, pkg, true);
             if (result) found.push(result.label);
           },
           {
-            methods: new Set(integrationMethods(pkg)),
+            methods: new Set(
+              voice
+                ? voiceMethods.map((name) => name.split(".")[1]!)
+                : integrationMethods(pkg),
+            ),
             optionsArguments: integrationArguments,
           },
         );

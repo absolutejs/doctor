@@ -24,7 +24,7 @@ import { reviewApis } from "./reviewApis.js";
 import { exchangeValues, inspectExchange } from "./exchange.js";
 import { agentApis, inspectAgent } from "./agent.js";
 import { observations } from "./observability.js";
-import { realtimeFormat } from "./voice.js";
+import { realtimeFormat, inspectVoiceMethod, voiceMethods } from "./voice.js";
 import {
   standaloneSlots,
   selfRules,
@@ -206,6 +206,9 @@ export function wiring(
     )
       continue;
     reviewed.add(pkg);
+    if (pkg === "@absolutejs/voice")
+      for (const qualified of voiceMethods)
+        methods.add(qualified.split(".")[1]!);
     if (pkg === "@absolutejs/secrets")
       for (const method of ["request", "put", "review"]) methods.add(method);
     for (const method of paymentMethods(pkg)) methods.add(method);
@@ -465,6 +468,13 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectVoiceMethod(
+            call,
+            loc,
+            owner,
+            production,
+            versions.get(owner),
+          ) ??
           inspectCensus(call, loc, owner, production) ??
           inspectIntegration(call, loc, owner, production) ??
           inspectAdapter(call, loc, owner, production, versions.get(owner)) ??
@@ -567,6 +577,7 @@ export function wiring(
             production,
             direct.pkg,
             environment,
+            versions.get(direct.pkg),
           );
           checks.push(...results.slice(0, 96 - checks.length));
           if (checks.length >= 96) return false;
@@ -589,6 +600,7 @@ export function wiring(
               production,
               direct.pkg,
               environment,
+              versions.get(direct.pkg),
             ).slice(0, 96 - checks.length),
           );
         else

@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check managed Voice grants, routing plans and acoustic interruptions. Validate 19 adapter factories and enforce production transport restrictions in focused scans."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.137.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check pinned options across 435 public calls, validate Expo Auth, Eden and Recovery inputs, and inspect installed CLI files. Track offline evidence for 204 packages."
 				}
 			],

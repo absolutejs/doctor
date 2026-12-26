@@ -1,6 +1,6 @@
 # Offline contract review in Doctor 0.136
 
-The [tracker](completeness.md) separates the 61 detailed integration audits from 204 packages with verified offline contracts. Follow **Rules** to the implementation for a package. A leading `#` marks a root export and `/client#` marks an export from the client subpath. For existing checks, see the individual [package guides and tests](reviews.md).
+At 0.136 the [tracker](completeness.md) separated the 61 detailed integration audits from 204 packages with verified offline contracts. Follow **Rules** to the implementation for a package. A leading `#` marks a root export and `/client#` marks an export from the client subpath. For existing checks, see the individual [package guides and tests](reviews.md).
 
 ## What Doctor checks
 
@@ -14,7 +14,7 @@ The [tracker](completeness.md) separates the 61 detailed integration audits from
 
 The [packed fixture](../tests/census-fixture.mjs) checks 204 staged package manifests, 459 broken source examples and 1,167 simulated peer outcomes across 182 packages. The [unit tests](../tests/census.test.ts) cover valid, invalid and dynamic field values and pin changes. The runtime fixture also exercises Expo with mocked native dependencies, Eden with a local fetcher, Recovery with temporary keys and Doctor with invalid flags.
 
-These checks cover selected entry points. To promote a row to detailed sign-off, compare the [callable inventory](census-exports.json) with the selected calls, resolve missing types and wildcard paths, inspect returned client methods and test cross-field behavior at runtime. Start with [Voice](voice-review.md) for audio routing and provider behavior. Live calls, device permissions, secure storage, service credentials and database durability require deployment tests. An offline pass cannot establish those properties.
+These checks cover selected entry points. To promote a row to detailed sign-off, compare the [callable inventory](census-exports.json) with the selected calls, resolve missing types and wildcard paths, inspect returned client methods and test cross-field behavior at runtime. Doctor 0.137 adds [detailed Voice audits](voice-review.md) for the host and 17 adapters, bringing detailed sign-offs to 79. The original 204-package fixture continues to cover them. Live calls, device permissions, secure storage, service credentials and database durability require deployment tests. An offline pass cannot establish those properties.
 
 ## Repeat the review
 

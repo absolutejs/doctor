@@ -2,6 +2,45 @@
 
 For Voice 0.16.0 use Doctor 0.136.0 for the [380 additional option checks across 74 calls](census-audit.md). The original adapter review used Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
 
+## Doctor 0.137 offline sign-off
+
+This review covers Voice 0.16.0, the OpenAI and Whisper adapters at 0.3.7 and the other 15 adapters at 0.2.7. Voice Tester is a separate scenario tool. See the [tracker](completeness.md), [host rules](../src/voice.ts), [adapter handlers](../src/voiceAdapters.ts), [boundary tests](../tests/voice.test.ts) and [packed consumer](../tests/voice-consumer.mjs).
+
+Run `absolute-doctor --voice --production` from the application. To isolate one adapter use its package selector, for example `--voice-google-speech --production`. Both paths check managed transport restrictions at these pins. Remove custom endpoints, request or socket factories, token callbacks and automatic flush options from live provider configs. The built-in Google stream uses gRPC. Gladia, LMNT and Whisper have no managed live route at these pins.
+
+### Host, grants and routing
+
+- On `managedVoiceProviders(...).bind(grant, make)`, supply a factory callback, enforced grant, nonblank identity fields up to 256 characters, a deadline and 1–1,000,000 operations. Standalone costs require a budget, period and positive integer micro limit. Outer costs need request identity, digest, scope, period and limit. Recompute the config digest after changing adapter options. Check the live deadline within one hour.
+- On `managedVoiceRouting` calls, use a 1–300,000 ms timeout. Check expiry within 24 hours at runtime. For `render` and `transcribe`, match the grant to the tenant, account, actor, session and revision. Supply raw mono or stereo audio at 8,000–96,000 Hz in pcm_s16le, alaw or mulaw. Adapter-specific rates can be narrower. Only rendering may share a fixed prompt. Keep render text within 16,384 characters.
+- For `model`, authorize one request, at most 32,768 output tokens and a grant covering ticket expiry. Match policy fields to the grant or pass a gateway with a run callback and input of up to 65,536 characters. Use transaction-capable clients for the Postgres route store and provider ledger.
+- Give `createAcousticBargeInDetector` a positive integer duration and nonblank custom cues. At the default threshold the fixture verifies that voiced PCM marked as a backchannel continues at 599 ms and cancels at 600 ms. Measure real microphone noise and speaker overlap separately.
+
+### Provider checks and fixes
+
+| Adapter | Review and remediation |
+| --- | --- |
+| AssemblyAI | Use confidence from 0 to 1. Keep minimum silence within maximum turn silence. |
+| Azure STT and TTS | Use a region label for default endpoints, a positive connection timeout and a positive style degree. Select raw audio for streaming. |
+| Cartesia | Supply a voice ID or numeric embedding. Stream raw pcm_s16le or pcm_f32le, or use 8 kHz companded audio. Managed routes have a narrower encoding set. |
+| Deepgram | Separate Flux thresholds from Nova endpointing. Zero disables keepalive. Use nonnegative intervals and confidence from 0 to 1. |
+| ElevenLabs | Use raw output. Check WebSocket idle settings against the 1–180 second clamp, keepalive minimum and generation deadline. Clamping produces a warning. |
+| Gemini Live | Choose AUDIO or TEXT modalities, positive token and top-K limits and top-P from 0 to 1. |
+| Gladia | For fixtures, check the language list and connection timeout. |
+| Google Speech REST and streaming | Flush buffered turns explicitly. Use a positive buffer size. Supply a full recognizer path when overriding the streaming default. |
+| LMNT | Retired. Migrate live synthesis. For fixtures, match explicit mulaw rates to 8 kHz. |
+| Neets | Use PCM, a positive integer sample rate and nonnegative temperature. |
+| OpenAI Realtime | Use gpt-transcribe or null for committed transcription, positive silence and speed settings, and a positive token budget or inf. |
+| OpenAI Whisper | For fixtures, authorize each turn and flush explicitly. Keep the buffer between 2 and 1,920,000 bytes. |
+| PlayHT | Supply user and voice IDs, positive speed and 8 kHz for explicit mulaw rates. |
+| Rime | Check the speaker, positive speed scaling and 8 kHz for explicit mulaw rates. |
+| Smallest | Supply a voice ID, positive integer PCM rate and positive speed. |
+| Soniox | Check language hints for blanks and use a positive connection timeout. |
+| Speechmatics | Check region, JWT or key, positive delay and connection timeout. |
+
+The numeric checks include Doctor configuration recommendations. Vendor acceptance still depends on the selected model and account. The scanner follows visible named imports and statically resolved client calls. It defers dynamic inputs. It cannot establish live permission, grant validity, provider availability, billing reconciliation, fallback quality or audio latency.
+
+To repeat, run `bun run build`, `bun test tests/voice.test.ts tests/reviews.test.ts`, `bun tests/voice-consumer.mjs` and `bun tests/recording-consumer.mjs`. The consumer binds synthetic configs without opening live sessions. For an installed release, set `DOCTOR_SPEC` to the exact npm version.
+
 ## Voice 0.16 browser capture
 
 Run `absolute-doctor --voice --production`. For `managedBrowserVoice`, check
