@@ -3768,7 +3768,7 @@
   },
   {
     "pkg": "doctor",
-    "version": "0.138.0",
+    "version": "0.139.0",
     "apis": {
       ".": [
         "DoctorError",
