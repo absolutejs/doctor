@@ -86,6 +86,16 @@ export function inspectLinked(
     if (api === "linkedESignProvider") {
       if (prod && get("mode") === "synthetic")
         errors.add("Remove synthetic credentials");
+      if (get("$self") !== unknown) errors.add("Supply a scoped resolver");
+      for (const field of ["ownerRef", "provider"]) {
+        const value = call.argumentLiteral?.(1, field);
+        if (value === unknown) pending.add(field);
+        else if (typeof value !== "string" || !value.trim())
+          errors.add("Supply nonblank " + field);
+      }
+      const factory = call.argumentCallback?.(2);
+      if (factory === unknown) pending.add("provider factory");
+      else if (factory !== true) errors.add("Supply a provider factory");
       pending.add("scoped host resolver");
     } else if (object(key)) {
       if (prod && get(key + ".mode") !== "durable")

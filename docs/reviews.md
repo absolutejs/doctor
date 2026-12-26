@@ -2,14 +2,14 @@
 
 Generated from [review decisions](reviews.json) and the [coverage matrix](coverage.md). All 265 packages use the @absolutejs scope.
 
-- [Partial](#partial) — 32
+- [Partial](#partial) — 0
 - [Pending](#pending) — 61
-- [Reviewed](#reviewed) — 166
+- [Reviewed](#reviewed) — 198
 - [Intentionally generic](#intentionally-generic) — 6
 
 ## Resume here
 
-Tooling reviews are up to date for these pins. Continue with [partial reviews](#partial), then [pending packages](#pending).
+No partial reviews remain. Continue with [pending packages](#pending).
 
 Use the [review procedure](diagnostics.md#review-queue) to close a row. A version change reopens the decision. The version is the census pin, which may differ from the release used by a guide or test.
 
@@ -24,38 +24,6 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 
 | Package | Pin | Check path | Evidence or decision |
 | --- | --- | --- | --- |
-| artifacts | 0.9.0 | Source (11) | [Test](../tests/artifacts-consumer.mjs) |
-| audit-postgres | 0.4.0 | Source (2) | — |
-| audit-s3 | 0.2.0 | Source (1) | — |
-| chat-slack | 0.2.0 | Source (1) | — |
-| commerce-machines | 0.3.0-beta.5 | Source (1) | — |
-| crm | 0.0.10-alpha.14 | Source (9) | — |
-| dataset-sec-edgar | 0.0.4 | Source (1) | — |
-| documents | 0.3.0 | Source (4) | — |
-| errors-postgres | 0.5.1 | Source (2) | — |
-| esign | 0.1.0 | Source (1) | — |
-| git | 0.32.2 | Source (5) | — |
-| isolated-jsc | 0.16.1 | Provider v1 | — |
-| meeting | 0.0.1-beta.18 | Source (3) | — |
-| meeting-discord | 0.0.1-beta.19 | Source (1) | — |
-| meeting-recall | 0.0.1-beta.17 | Source (1) | — |
-| onchain | 0.1.4 | Source (2) | — |
-| onchain-base | 0.0.4 | Source (1) | — |
-| queue-postgres | 0.3.4 | Source (2) | — |
-| queue-redis | 0.2.2 | Source (1) | — |
-| rag-pinecone | 0.1.1 | Source (1) | — |
-| rag-postgres | 0.1.1 | Source (1) | — |
-| rag-sqlite | 0.0.15 | Source (1) | — |
-| rules | 0.1.2 | Source (2) | — |
-| secure-messaging-store-conformance | 0.3.3 | Source (2) | — |
-| stock-images | 0.3.0 | Source (3) | [Test](../tests/stock-consumer.mjs) |
-| stock-images-pexels | 0.2.0 | Source (1) | [Test](../tests/stock-consumer.mjs) |
-| stock-images-unsplash | 0.2.0 | Source (1) | [Test](../tests/stock-consumer.mjs) |
-| sync-expo | 0.1.0 | Source (4) | — |
-| sync-pack-utils | 0.1.8 | Source (1) | [Test](../tests/scoped-sync-consumer.mjs) |
-| sync-pubsub | 0.1.2 | Source (1) | — |
-| vulnerabilities-postgres | 0.10.0 | Source (2) | — |
-| vulnerabilities-worker | 0.3.0 | Source (1) | — |
 
 ## Pending
 
@@ -164,8 +132,11 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agents-mcp | 0.3.0 | Source (2) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | ai | 0.15.3 | Source (25) | [Guide](ai-review.md) · [Test](../tests/ai-consumer.mjs) |
 | ai-gateway | 0.7.0 | Source (7) | [Guide](payments-review.md) · [Test](../tests/gateway-consumer.mjs) |
+| artifacts | 0.9.0 | Source (11) | [Guide](adapter-review.md) · [Test](../tests/artifacts-consumer.mjs) |
 | attest | 0.3.1 | Provider v1 | [Guide](attest-review.md) · [Test](../tests/attest-consumer.mjs) |
 | audit | 0.3.1 | Provider v1 | [Guide](audit-review.md) · [Test](../tests/audit-consumer.mjs) |
+| audit-postgres | 0.4.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| audit-s3 | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | auth | 0.119.0 | Source (16) | [Guide](auth-review.md) · [Test](../tests/auth-consumer.mjs) |
 | auth-twilio | 0.4.2 | Source (1) | [Guide](auth-review.md) · [Test](../tests/auth-consumer.mjs) |
 | autoscaler | 0.4.0 | Source (5) | [Guide](autoscaler-review.md) · [Test](../tests/autoscaler-consumer.mjs) |
@@ -173,6 +144,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | billing | 0.27.0 | Source (20) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |
 | blob | 0.10.2 | Source (5) | [Guide](blob-review.md) · [Test](../tests/blob-consumer.mjs) |
 | changelog | 0.10.6 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| chat-slack | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | cli | 0.3.0-beta.4 | Source (1) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | commerce | 0.40.1-beta.85 | Source (39) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcode-adapter-browser | 0.1.1 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
@@ -181,6 +153,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | commerce-customcat | 0.6.20-beta.9 | Source (3) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-dubow | 0.2.0-beta.3 | Source (4) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-easypost | 0.19.19-beta.6 | Source (1) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
+| commerce-machines | 0.3.0-beta.5 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | commerce-nmi | 0.1.0-beta.3 | Source (2) | [Guide](payments-review.md) · [Test](../tests/reconciliation-consumer.mjs) |
 | commerce-operations-procurement | 0.2.0 | Source (2) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-resend | 0.19.19-beta.6 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
@@ -189,8 +162,10 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | compliance | 0.14.0 | Provider v1 | [Guide](compliance-review.md) · [Test](../tests/compliance-consumer.mjs) |
 | compute | 0.13.1 | Provider v1 | [Guide](worker-review.md) · [Test](../tests/worker-consumer.mjs) |
 | consent | 0.3.1 | Provider v1 | [Guide](consent-review.md) · [Test](../tests/consent-consumer.mjs) |
+| crm | 0.0.10-alpha.14 | Source (9) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | dataset-github | 0.0.3 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | dataset-gleif | 0.0.4 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
+| dataset-sec-edgar | 0.0.4 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | demo | 0.0.1-beta.3 | Source (3) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | deploy | 0.40.1 | Source (8) | [Guide](deploy-review.md) · [Test](../tests/deploy-consumer.mjs) |
 | devices-capacitor | 0.8.4 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
@@ -211,34 +186,50 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | dispatch-twilio | 0.10.0 | Source (9) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | dispatch-vonage | 0.6.0 | Source (4) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | dispatch-whatsapp-cloud | 0.3.0 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
+| documents | 0.3.0 | Source (4) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | egress | 0.4.2 | Source (4) | [Guide](egress-review.md) · [Test](../tests/egress-consumer.mjs) |
 | email | 0.15.0 | Source (16) | [Guide](email-review.md) · [Test](../tests/email.test.ts) |
 | engagement | 0.0.14 | Source (2) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | engagement-apollo | 0.0.20 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | engagement-moltsets | 0.0.3 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | errors | 0.12.6 | Source (3) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
+| errors-postgres | 0.5.1 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| esign | 0.1.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | execution | 0.18.0 | Source (13) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
+| git | 0.32.2 | Source (5) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | health | 0.7.0 | Provider v1 | [Guide](health-review.md) · [Test](../tests/health-consumer.mjs) |
 | http | 0.1.0 | Source (8) | [Guide](network-review.md) · [Test](../tests/network-consumer.mjs) |
 | incidents | 0.3.0 | Provider v1 | [Guide](incidents-review.md) · [Test](../tests/incidents-consumer.mjs) |
+| isolated-jsc | 0.16.1 | Provider v1 | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | linked-providers | 0.1.0 | Source (1) | [Guide](linked-accounts.md) · [Test](../tests/linked.test.ts) |
 | logs | 0.4.0 | Provider v1 | [Guide](logs-review.md) · [Test](../tests/logs-consumer.mjs) |
 | manifest | 0.10.2 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | mcp | 0.38.0 | Source (15) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | media | 0.0.1-beta.30 | Source (1) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
+| meeting | 0.0.1-beta.18 | Source (3) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| meeting-discord | 0.0.1-beta.19 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| meeting-recall | 0.0.1-beta.17 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | metering | 0.10.0 | Source (6) | [Guide](metering-review.md) · [Test](../tests/metering-consumer.mjs) |
 | metrics | 0.8.1 | Source (3) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | observability | 0.10.0 | Source (3) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
+| onchain | 0.1.4 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| onchain-base | 0.0.4 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | outcomes | 0.4.1 | Source (2) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | policy | 0.6.0 | Source (5) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | pwa | 0.21.0 | Source (6) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | queue | 0.16.2 | Provider v1 | [Guide](worker-review.md) · [Test](../tests/worker-consumer.mjs) |
+| queue-postgres | 0.3.4 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| queue-redis | 0.2.2 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | rag | 0.40.1 | Source (36) | [Guide](email-review.md) · [Test](../tests/checkpoints.test.ts) |
+| rag-pinecone | 0.1.1 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| rag-postgres | 0.1.1 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| rag-sqlite | 0.0.15 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | rate-limit | 0.10.3 | Source (12) | [Guide](network-review.md) · [Test](../tests/network-consumer.mjs) |
 | recovery | 0.5.0 | Report | [Guide](recovery-review.md) · [Test](../tests/recovery-consumer.mjs) |
 | reliability | 0.2.4 | Provider v1 | [Guide](reliability-review.md) · [Test](../tests/reliability-consumer.mjs) |
 | replay | 0.6.1 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | router | 0.12.2 | Source (2) | [Guide](capacity-review.md) · [Test](../tests/capacity-consumer.mjs) |
+| rules | 0.1.2 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | runtime | 0.9.0 | Source (4) | [Guide](capacity-review.md) · [Test](../tests/capacity-consumer.mjs) |
 | secrets | 0.13.0 | Source (12) | [Guide](secrets-review.md) · [Test](../tests/secrets-consumer.mjs) |
 | secure-messaging | 0.11.0 | Source (4) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
@@ -249,16 +240,21 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | secure-messaging-federation-webcrypto | 0.0.4 | Source (1) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | secure-messaging-postgres | 0.5.2 | Source (6) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | secure-messaging-redis | 0.6.3 | Source (1) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
+| secure-messaging-store-conformance | 0.3.3 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | secure-transfer | 0.5.0 | Source (4) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | secure-transfer-local | 0.4.0 | Source (3) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | secure-transfer-s3 | 0.4.0 | Source (3) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | secure-transfer-webcrypto | 0.1.5 | Source (1) | [Guide](messaging-review.md) · [Test](../tests/exchange.test.ts) |
 | slo | 0.2.0 | Provider v1 | [Guide](slo-review.md) · [Test](../tests/slo-consumer.mjs) |
+| stock-images | 0.3.0 | Source (3) | [Guide](adapter-review.md) · [Test](../tests/stock-consumer.mjs) |
+| stock-images-pexels | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/stock-consumer.mjs) |
+| stock-images-unsplash | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/stock-consumer.mjs) |
 | sync | 4.11.0 | Source (46) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-automerge | 0.0.7 | Source (1) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-bus-pg | 0.4.0 | Source (2) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-bus-redis | 0.3.0 | Source (2) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-capacitor | 0.10.0 | Source (4) | [Guide](dispatch-review.md) · [Test](../tests/session-sync-consumer.mjs) |
+| sync-expo | 0.1.0 | Source (4) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | sync-loro | 0.0.7 | Source (1) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-pack-chat | 0.3.0 | Source (5) | [Guide](dispatch-review.md) · [Test](../tests/collaboration-consumer.mjs) |
 | sync-pack-comments | 0.9.0 | Source (6) | [Guide](dispatch-review.md) · [Test](../tests/collaboration-consumer.mjs) |
@@ -269,6 +265,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | sync-pack-notifications | 0.7.2 | Source (6) | [Guide](dispatch-review.md) · [Test](../tests/digest-consumer.mjs) |
 | sync-pack-presence | 0.8.0 | Source (3) | [Guide](dispatch-review.md) · [Test](../tests/scoped-sync-consumer.mjs) |
 | sync-pack-triage | 0.7.0 | Source (4) | [Guide](dispatch-review.md) · [Test](../tests/scoped-sync-consumer.mjs) |
+| sync-pack-utils | 0.1.8 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| sync-pubsub | 0.1.2 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | sync-yjs | 0.1.3 | Source (1) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | telemetry | 0.5.0 | Source (1) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | voice | 0.16.0 | Source (211) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
@@ -290,6 +288,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | voice-soniox | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-speechmatics | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-tester | 0.0.4-beta.8 | Source (3) | [Guide](voice-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| vulnerabilities-postgres | 0.10.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| vulnerabilities-worker | 0.3.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | wallet | 0.14.0 | Source (9) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
 | wallet-stripe | 0.7.1 | Source (5) | [Guide](payments-review.md) · [Test](../tests/payments-consumer.mjs) |
 | webmcp | 0.5.0 | Source (6) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |

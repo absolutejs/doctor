@@ -486,19 +486,15 @@
       "stock-images@0.3.0",
       "stock-images-pexels@0.2.0",
       "stock-images-unsplash@0.2.0"
-    ]
+    ],
+    "guide": "adapter-review.md"
   },
   {
     "test": "artifacts-consumer.mjs",
     "packages": [
       "artifacts@0.9.0"
-    ]
-  },
-  {
-    "test": "scoped-sync-consumer.mjs",
-    "packages": [
-      "sync-pack-utils@0.1.8"
-    ]
+    ],
+    "guide": "adapter-review.md"
   },
   {
     "guide": "tooling-review.md",
@@ -546,5 +542,39 @@
       "doctor@0.130.0"
     ],
     "generic": "No application settings. Verify the installed CLI with the packed smoke test."
+  },
+  {
+    "guide": "adapter-review.md",
+    "test": "adapters-consumer.mjs",
+    "packages": [
+      "audit-postgres@0.4.0",
+      "audit-s3@0.2.0",
+      "chat-slack@0.2.0",
+      "commerce-machines@0.3.0-beta.5",
+      "crm@0.0.10-alpha.14",
+      "dataset-sec-edgar@0.0.4",
+      "documents@0.3.0",
+      "errors-postgres@0.5.1",
+      "esign@0.1.0",
+      "git@0.32.2",
+      "isolated-jsc@0.16.1",
+      "meeting@0.0.1-beta.18",
+      "meeting-discord@0.0.1-beta.19",
+      "meeting-recall@0.0.1-beta.17",
+      "onchain@0.1.4",
+      "onchain-base@0.0.4",
+      "queue-postgres@0.3.4",
+      "queue-redis@0.2.2",
+      "rag-pinecone@0.1.1",
+      "rag-postgres@0.1.1",
+      "rag-sqlite@0.0.15",
+      "rules@0.1.2",
+      "secure-messaging-store-conformance@0.3.3",
+      "sync-expo@0.1.0",
+      "sync-pack-utils@0.1.8",
+      "sync-pubsub@0.1.2",
+      "vulnerabilities-postgres@0.10.0",
+      "vulnerabilities-worker@0.3.0"
+    ]
   }
 ]

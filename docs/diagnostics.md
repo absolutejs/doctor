@@ -60,6 +60,7 @@ decision pin after checking changes since the last review.
 Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
 `--check` to detect drift. The full coverage command also updates it.
 
+- **Storage, workers, meetings and integrations** share an [adapter review](adapter-review.md) with Artifacts and Stock Images.
 - **Email and RAG** have a [delivery and checkpoint review](email-review.md).
 - **Recovery** has a [report review](recovery-review.md).
 - **HTTP and Rate Limit** have a [transport and admission review](network-review.md).

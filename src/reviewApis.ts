@@ -1,3 +1,4 @@
+import { adapterApis } from "./adapterChecks.js";
 import { toolingApis } from "./tooling.js";
 import { alertApis } from "./syncAlerts.js";
 import { webPushApis } from "./webPush.js";
@@ -15,6 +16,7 @@ import { exchangeApis } from "./exchange.js";
 import { observationApis } from "./observability.js";
 export function reviewApis(pkg: string) {
   return [
+    ...adapterApis(pkg),
     ...toolingApis(pkg),
     ...webPushApis(pkg),
     ...intakeApis(pkg),

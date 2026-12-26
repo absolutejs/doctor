@@ -6,6 +6,27 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review storage, meeting, queue, data and worker adapter inputs and check linked e-signature arguments."
+				},
+				{
+					"kind": "changed",
+					"summary": "Reorder the Docker and gVisor literals in the generated parseDoctorArgs declaration. Both backends remain supported.",
+					"symbols": [
+						"parseDoctorArgs"
+					]
+				},
+				{
+					"kind": "added",
+					"summary": "Check CLI deployment settings, Demo narration and Voice Tester scenarios offline."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.131.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.16 microphone capture authority."
 				}
 			],

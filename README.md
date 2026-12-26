@@ -197,6 +197,12 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Adapter configuration in Doctor 0.131
+
+Run `absolute-doctor --audit-postgres --audit-s3 --production` to inspect
+sink configuration. The [adapter review](docs/adapter-review.md) covers
+storage, meetings, workers, linked credentials and private readiness reports.
+
 ## Tooling and Voice Tester
 
 Use `absolute-doctor --cli --demo` to check visible deployment definitions
