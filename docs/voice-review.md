@@ -57,8 +57,7 @@ Run `absolute-doctor --voice --production` with Doctor 0.66. Classify each tool 
 
 ## Voice Tester 0.0.4-beta.8
 
-Use `absolute-doctor --voice-tester --production` with a build containing
-the tooling checks. This selector is separate from `--voice`.
+Use `absolute-doctor --voice-tester --production` with Doctor 0.131.0 or later. This selector is separate from `--voice`.
 
 Use `runTwilioScenario` for a direct `wsUrl`. The generic `runScenario`
 requires a prebuilt transport. A URL alone leaves the caller without the

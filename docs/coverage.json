@@ -2460,8 +2460,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.130.0",
-    "integrity": "sha512-aKW9MyKsrSReVmQ/5KM2+GQuPackNfSJvmCswwqGPPwqk3hQQZ8bvVPyiCF0LShAV0dyKxBgz6cJsr4H2VvqYA==",
+    "version": "0.131.0",
+    "integrity": "sha512-bMIM7+Z8azKPHXgUC5YtQWrrRgQaePLfrtZcz3RoJBIrWN5JOCjkTl6j1ryFGhI+ZG8QFupDgp3JM7NAojoo9Q==",
     "category": "tooling",
     "contract": 2,
     "bun": false,

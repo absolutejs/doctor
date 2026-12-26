@@ -301,6 +301,6 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | angular-check | 0.1.3 | Metadata | [Guide](tooling-review.md) · Bun and Angular compiler CLI and TypeScript peer checks cover installation. Run the compiler for template and project errors. |
 | auth-expo | 0.0.10 | Metadata | [Guide](auth-review.md) · Check native peers here. Verify secure storage and callback delivery on device. |
 | bvm | 0.1.7 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · The launcher selects Bun outside the app. Check the running version against package engines. |
-| doctor | 0.130.0 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · No application settings. Verify the installed CLI with the packed smoke test. |
+| doctor | 0.131.0 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · No application settings. Verify the installed CLI with the packed smoke test. |
 | eden | 0.3.3 | Metadata | Error handling, pagination and read deadlines use per-call inputs. Library tests cover behavior and there is no app configuration to inspect. |
 | vue-check | 0.4.1 | Metadata | [Guide](tooling-review.md) · Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors. |

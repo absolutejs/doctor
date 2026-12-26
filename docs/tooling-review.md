@@ -26,8 +26,7 @@ hoisted copies. Inspect the runtime and peer results separately.
 
 ## CLI and Demo
 
-Use a Doctor build containing the tooling checks. The published 0.130.0
-pin predates these additions.
+Use Doctor 0.131.0 or later for the CLI and Demo checks.
 
 - `absolute-doctor --cli` inspects `defineConfig`. A secrets-only project
   can omit deployments. Each visible stage needs a unique name, a nonblank
@@ -68,3 +67,12 @@ Doctor itself has no application settings in its manifest. Verify the
 installed CLI through `absolute-doctor --list --json` and the
 [packed CLI smoke test](../tests/packed.mjs). The tooling consumer checks
 discovery of both packages without running BVM or invoking Doctor recursively.
+
+## Release verification for Doctor 0.131.0
+
+The [release commit](https://github.com/absolutejs/doctor/commit/39c75642367ddd090ee680e6e87c6ce29c78d65f)
+passed 191 local tests and the [Linux, macOS and Windows checks](https://github.com/absolutejs/doctor/actions/runs/51883062342).
+The [publish workflow](https://github.com/absolutejs/doctor/actions/runs/51883062363)
+rebuilt the package and published with [signed provenance](https://search.sigstore.dev/?logIndex=4590672946).
+The local and CI tarballs matched byte for byte. Their SHA-512 digest matches
+the npm integrity value recorded in [coverage.json](coverage.json).
