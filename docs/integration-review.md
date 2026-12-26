@@ -85,3 +85,14 @@ The [metadata decisions](reviews.md#intentionally-generic) explain why
 18 packages in this group rely on existing validation. For example, the
 framework CLI owns frontend checks and the DBML CLI owns explicit schema
 exports. Revisit these decisions when new package versions add app settings.
+
+## Release verification for 0.132.0
+
+The [release commit](https://github.com/absolutejs/doctor/commit/055001a9088454cbca5773a698b472dba79c7d8c)
+passed 257 local tests and the [Linux, macOS and Windows checks](https://github.com/absolutejs/doctor/actions/runs/51885365302).
+The [publish workflow](https://github.com/absolutejs/doctor/actions/runs/51885365254)
+rebuilt Doctor and published with [signed provenance](https://search.sigstore.dev/?logIndex=4590860187).
+The local, CI and npm tarballs matched byte for byte. The Doctor entry in
+[coverage.json](coverage.json) records their SHA-512 integrity value.
+The consumer test passed all 62 import pairs and 61 manifest checks with
+[0.132.0 from npm](https://www.npmjs.com/package/@absolutejs/doctor/v/0.132.0).
