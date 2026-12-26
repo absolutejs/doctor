@@ -1,6 +1,6 @@
 # Integration checks in Doctor 0.132
 
-See the [deeper integration audit](integration-depth.md) for later changes and open work.
+See the [current tracker](completeness.md) and [0.135 audit](integration-audit.md) for the expanded checks. Counts below describe 0.132.
 
 Select installed, direct packages by name. For example, run
 `absolute-doctor --browser-session --chat-matrix --production` from the
@@ -83,8 +83,7 @@ broken examples, verifies metadata-only and unrelated selections, and
 checks manifest discovery across all 61 packages in this review. It isolates
 source findings from unrelated peer setup.
 
-The [metadata decisions](reviews.md#intentionally-generic) explain why
-18 packages in this group rely on existing validation. For example, the
+At release, 18 packages in this group relied on existing validation. For example, the
 framework CLI owns frontend checks and the DBML CLI owns explicit schema
 exports. Revisit these decisions when new package versions add app settings.
 

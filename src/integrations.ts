@@ -9,6 +9,7 @@ import {
 } from "./source.js";
 
 type Inputs = {
+  positional?: boolean;
   operation?: (typeof calls)[number][2];
   healthNames?: string[];
 
@@ -38,6 +39,58 @@ const bounded = {
 // Each entry describes the options accepted at a specific public import.
 // Limits apply when present. Choices require an explicit selection.
 const contracts: [string, string, Inputs][] = [
+  ["absolute/client", "createApiClient", { optionalCallbacks: ["fetch"] }],
+  ["absolute", "createApiClient", { optionalCallbacks: ["fetch"] }],
+  ["admin", "authorizeSiteAdmin", { positional: true }],
+  ["analytics", "quantile", { positional: true }],
+  [
+    "attribution",
+    "createAttributionStore",
+    { limits: ["maxAgeMs"], optionalCallbacks: ["now"] },
+  ],
+  ["blog", "defineAuthor", { text: ["id", "name"] }],
+  ["collectibles", "chooseWeightedEdition", { positional: true }],
+  ["commerce-barcodes-bwip", "renderBarcodeSvg", { text: ["value"] }],
+  ["commerce-programs", "allocateFixedKitPrice", { positional: true }],
+  ["commerce-stores", "calculateStoreEarningsCents", {}],
+  ["dbml", "groupByPrefix", { positional: true }],
+  ["devices", "installDeviceAdapter", {}],
+  ["e2ee-webcrypto", "generateWebCryptoRecipientKeyPair", { positional: true }],
+  ["enrich", "findEmail", { text: ["domain"] }],
+  ["hotkeys", "createHotkeyRegistry", { positional: true }],
+  ["machines-bridge", "connectBridge", bridge],
+  ["marketplace", "assertIdempotencyKey", { positional: true }],
+  ["rapier3d", "reserveMemory", { positional: true }],
+  ["rendering", "createCoalescedInvalidation", { callbacks: ["invalidate"] }],
+  ["reports", "toCsv", { positional: true }],
+  ["svg-parts", "parseSvg", { positional: true }],
+  ["theme", "resolveTheme", { positional: true }],
+  ["theme/react", "resolveTheme", { positional: true }],
+  ["theme", "createThemeStore", {}],
+  ["theme/react", "createThemeStore", {}],
+  ["vue-composables", "useOffsetPagination", {}],
+  ["vulnerabilities-epss", "batchEpssCves", { positional: true }],
+  [
+    "vulnerabilities-kev",
+    "normalizeKevCatalog",
+    { text: ["title", "catalogVersion"] },
+  ],
+  ["vulnerabilities-osv", "normalizeOsvAdvisory", { text: ["id"] }],
+  [
+    "vulnerabilities-report",
+    "createVulnerabilitySecurityReport",
+    {
+      text: [
+        "title",
+        "scope",
+        "reportId",
+        "preparedBy",
+        "preparedFor",
+        "source.name",
+      ],
+    },
+  ],
+
   [
     "search/web",
     "readWebpage",
@@ -401,7 +454,7 @@ const contracts: [string, string, Inputs][] = [
   [
     "key-transparency",
     "createKeyTransparencyClient",
-    { objects: ["provider", "store"], limits: ["maxEvidenceAgeMs"] },
+    { objects: ["provider", "store"] },
   ],
   [
     "key-transparency-memory",
@@ -597,7 +650,8 @@ export function inspectIntegration(
     checkPackage(pkg, call, review);
     return finish();
   }
-  if (call.invalidOptions) errors.add("Supply an options object");
+  if (!inputs.positional && call.invalidOptions)
+    errors.add("Supply an options object");
   if (
     pkg === "@absolutejs/esign-docusign" ||
     pkg === "@absolutejs/esign-dropbox-sign"

@@ -37,7 +37,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createApiClient()"
+    ]
   },
   {
     "name": "@absolutejs/admin",
@@ -53,7 +55,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "authorizeSiteAdmin()"
+    ]
   },
   {
     "name": "@absolutejs/agency",
@@ -926,7 +930,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "defineAnalyticsSchema()"
+      "defineAnalyticsSchema()",
+      "quantile()"
     ]
   },
   {
@@ -1049,6 +1054,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createAttributionStore()",
       "createGoogleAdsTag()",
       "createRedditPixel()"
     ]
@@ -1351,6 +1357,7 @@
     "provider": null,
     "source": [
       "createBlog()",
+      "defineAuthor()",
       "defineBlogSite()"
     ]
   },
@@ -1516,7 +1523,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "chooseWeightedEdition()"
+    ]
   },
   {
     "name": "@absolutejs/commerce",
@@ -1649,7 +1658,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "renderBarcodeSvg()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-customcat",
@@ -1821,7 +1832,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "allocateFixedKitPrice()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-resend",
@@ -1875,7 +1888,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "calculateStoreEarningsCents()"
+    ]
   },
   {
     "name": "@absolutejs/commerce-stripe",
@@ -2062,7 +2077,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "groupByPrefix()"
+    ]
   },
   {
     "name": "@absolutejs/demo",
@@ -2124,7 +2141,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createDevicePushLifecycle()"
+      "createDevicePushLifecycle()",
+      "installDeviceAdapter()"
     ]
   },
   {
@@ -2602,7 +2620,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createWebCryptoEnvelopeProvider()"
+      "createWebCryptoEnvelopeProvider()",
+      "generateWebCryptoRecipientKeyPair()"
     ]
   },
   {
@@ -2747,7 +2766,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createEnrichHealthChecks()"
+      "createEnrichHealthChecks()",
+      "findEmail()"
     ]
   },
   {
@@ -2966,6 +2986,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createHotkeyRegistry()",
       "listenForHotkeys()"
     ]
   },
@@ -3153,6 +3174,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "connectBridge()",
       "runBridge()",
       "runBridgeHttpPoll()"
     ]
@@ -3187,7 +3209,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "assertIdempotencyKey()"
+    ]
   },
   {
     "name": "@absolutejs/mcp",
@@ -3747,7 +3771,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "reserveMemory()"
+    ]
   },
   {
     "name": "@absolutejs/rate-limit",
@@ -3827,7 +3853,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createCoalescedInvalidation()"
+    ]
   },
   {
     "name": "@absolutejs/renown",
@@ -3843,6 +3871,7 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
+    "command": "renown",
     "source": []
   },
   {
@@ -3878,7 +3907,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "toCsv()"
+    ]
   },
   {
     "name": "@absolutejs/router",
@@ -4377,7 +4408,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "parseSvg()"
+    ]
   },
   {
     "name": "@absolutejs/sync",
@@ -4840,7 +4873,10 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createThemeStore()",
+      "resolveTheme()"
+    ]
   },
   {
     "name": "@absolutejs/tour",
@@ -5458,7 +5494,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "useOffsetPagination()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities",
@@ -5499,6 +5537,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "batchEpssCves()",
       "createEpssAdapter()"
     ]
   },
@@ -5517,7 +5556,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createKevAdapter()"
+      "createKevAdapter()",
+      "normalizeKevCatalog()"
     ]
   },
   {
@@ -5535,7 +5575,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createOsvAdapter()"
+      "createOsvAdapter()",
+      "normalizeOsvAdvisory()"
     ]
   },
   {
@@ -5571,7 +5612,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createVulnerabilitySecurityReport()"
+    ]
   },
   {
     "name": "@absolutejs/vulnerabilities-ubuntu",

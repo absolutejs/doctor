@@ -1,3 +1,5 @@
+import * as inputs from "./integrationInputs.js";
+import * as options from "./integrationOptions.js";
 import {
   operationMethods,
   inspectOperationMethod,
@@ -157,7 +159,14 @@ function health(
   if (prod && excluded.size === names.length)
     warnings.add("Keep at least one health check enabled in production");
 }
-function hotkeys({ get, methods, object, pending, errors }: Input) {
+function hotkeys({ api, call, get, methods, object, pending, errors }: Input) {
+  if (api === "createHotkeyRegistry") {
+    const now = call.argumentCallback?.(0);
+    if (now === unknown) pending.add("clock");
+    else if (now !== true && now !== absent)
+      errors.add("Supply a hotkey clock function");
+    return;
+  }
   if (get("target") !== absent)
     methods("target", "addEventListener", "removeEventListener");
   if (get("registry") !== absent) object("registry");
@@ -168,6 +177,45 @@ function hotkeys({ get, methods, object, pending, errors }: Input) {
 }
 const checks: Record<string, (input: Input) => void> = {
   hotkeys,
+  absolute: inputs.absolute,
+  admin: inputs.admin,
+  analytics: options.analytics,
+  attribution: options.attribution,
+  audience: options.audience,
+  blog: options.blog,
+  chat: options.chat,
+  "chat-matrix": options.matrix,
+  collectibles: inputs.collectibles,
+  "commerce-barcodes-bwip": inputs.barcode,
+  "commerce-operations-promostandards": options.promoStandards,
+  "commerce-programs": inputs.programs,
+  "commerce-stores": inputs.stores,
+  dbml: inputs.dbml,
+  devices: options.devices,
+  e2ee: options.e2ee,
+  "e2ee-mls": options.mls,
+  "e2ee-webcrypto": options.webcrypto,
+  enrich: options.enrich,
+  "esign-docusign": options.docusign,
+  "esign-dropbox-sign": options.dropboxSign,
+  handoff: options.handoff,
+  "key-transparency": options.transparency,
+  "key-transparency-memory": options.memoryTransparency,
+  "machines-bridge": options.bridge,
+  marketplace: inputs.marketplace,
+  partnership: options.partnership,
+  rapier3d: inputs.rapier,
+  rendering: inputs.rendering,
+  reports: inputs.reports,
+  "scoped-state": options.scopedState,
+  "svg-parts": inputs.svgParts,
+  theme: inputs.theme,
+  "vue-composables": inputs.vue,
+  "vulnerabilities-epss": options.epss,
+  "vulnerabilities-kev": options.kev,
+  "vulnerabilities-osv": options.osv,
+  "vulnerabilities-report": inputs.vulnerabilityReport,
+
   arazzo,
   attach,
   "audience-audiense": audiense,
@@ -215,6 +263,32 @@ export function checkPackage(
 }
 
 const clients = [
+  [
+    "commerce-operations-promostandards",
+    "createPromoStandardsAdapter",
+    ["stock"],
+  ],
+  ["partnership", "createCandidateLedger", ["entriesFor"]],
+  ["handoff", "createHandoffRecorder", ["record", "summary"]],
+  ["absolute", "createApiClient", ["get", "post", "patch", "delete", "put"]],
+  [
+    "chat-matrix",
+    "createMatrixChatAdapter",
+    ["listMessages", "listConversations", "readChanges"],
+  ],
+  [
+    "esign-docusign",
+    "docusignOAuth",
+    ["authorizationUrl", "exchangeCode", "refresh", "accounts"],
+  ],
+  [
+    "esign-dropbox-sign",
+    "dropboxSignOAuth",
+    ["authorizationUrl", "exchangeCode", "refresh", "account"],
+  ],
+  ["hotkeys", "createHotkeyRegistry", ["register", "pushScope", "popScope"]],
+  ["theme", "createThemeStore", ["setPreference", "subscribe"]],
+
   [
     "browser-session",
     "createBrowserSessionPool",
@@ -281,7 +355,10 @@ export function inspectClient(call: ImportedCall, r: Review) {
     !method ||
     !clients.some(
       ([name, factory, methods]) =>
-        call.from === "@absolutejs/" + name &&
+        (call.from === "@absolutejs/" + name ||
+          (name === "absolute" &&
+            call.from === "@absolutejs/absolute/client") ||
+          (name === "theme" && call.from === "@absolutejs/theme/react")) &&
         call.name === factory &&
         (methods as readonly string[]).includes(method),
     )
@@ -305,6 +382,130 @@ export function inspectClient(call: ImportedCall, r: Review) {
   const ref = (v: ReturnType<typeof value>) =>
     typeof v === "string" && !!v.trim() && v.length <= 512;
   switch (call.name) {
+    case "createPromoStandardsAdapter":
+      input.text("productId");
+      for (const key of ["partIds", "colors", "sizes"])
+        if (input.get(key) !== absent)
+          for (const item of inputs.list(input, 0, key) ?? [])
+            inputs.validate(
+              input,
+              item.literal("$self"),
+              "nonblank " + key,
+              inputs.nonblank,
+            );
+      break;
+    case "createCandidateLedger":
+      input.text("ownerId");
+      if (input.get("intakeId") !== null) input.text("intakeId");
+      verify(
+        value(1),
+        "company or person",
+        (v) => v === "company" || v === "person",
+      );
+      break;
+    case "createHandoffRecorder":
+      input.text("correlationId");
+      if (method === "record") {
+        input.text("operation");
+        input.text("service");
+        inputs.choice(input, "outcome", [
+          "started",
+          "pending",
+          "succeeded",
+          "failed",
+          "unknown",
+        ]);
+        inputs.choice(input, "source", [
+          "host",
+          "external_api",
+          "external_surface_report",
+          "callback",
+          "reconciliation",
+        ]);
+        input.limit("attempt", 0);
+      } else {
+        input.optionalText("service");
+        input.optionalText("operation");
+      }
+      break;
+    case "createApiClient":
+      verify(
+        value(0),
+        "a root-relative API path",
+        (v) => typeof v === "string" && /^\/(?![\/\\])/.test(v),
+      );
+      break;
+    case "createMatrixChatAdapter": {
+      const cursor = method === "listMessages" ? 1 : 0;
+      if (cursor)
+        verify(
+          value(0),
+          "a Matrix room ID",
+          (v) => typeof v === "string" && v.startsWith("!"),
+        );
+      verify(
+        value(cursor),
+        "a Matrix cursor or null",
+        (v) =>
+          v === null ||
+          (method !== "listConversations" && typeof v === "string"),
+      );
+      break;
+    }
+    case "docusignOAuth":
+    case "dropboxSignOAuth":
+      if (method === "authorizationUrl" || method === "exchangeCode") {
+        if (method === "authorizationUrl" || call.name === "dropboxSignOAuth")
+          input.text("state");
+        if (method === "exchangeCode") input.text("code");
+        if (method === "authorizationUrl" || call.name === "docusignOAuth") {
+          input.text("redirectUri");
+          input.endpoint("redirectUri");
+          if (
+            typeof input.get("redirectUri") === "string" &&
+            String(input.get("redirectUri")).includes("#")
+          )
+            errors.add("Remove fragments from the OAuth redirect URI");
+        }
+      } else
+        verify(
+          value(0),
+          "a nonblank OAuth token",
+          (v) => typeof v === "string" && !!v.trim(),
+        );
+      break;
+    case "createHotkeyRegistry":
+      verify(
+        value(0),
+        method === "register" ? "a hotkey binding" : "a scope",
+        (v) => typeof v === "string" && !!v.trim(),
+      );
+      if (method === "register") {
+        verify(
+          call.argumentCallback?.(1),
+          "a hotkey handler",
+          (v) => v === true,
+        );
+        const when = call.argumentField?.(2, "when")?.callback;
+        if (when !== absent)
+          verify(when, "a hotkey condition function", (v) => v === true);
+      }
+      break;
+    case "createThemeStore":
+      if (method === "subscribe")
+        verify(
+          call.argumentCallback?.(0),
+          "a theme listener",
+          (v) => v === true,
+        );
+      else
+        verify(
+          value(0),
+          "light, dark or system",
+          (v) =>
+            typeof v === "string" && ["light", "dark", "system"].includes(v),
+        );
+      break;
     case "createBrowserSessionPool": {
       const actor = value(0);
       verify(actor, "an authenticated actor ID", ref);

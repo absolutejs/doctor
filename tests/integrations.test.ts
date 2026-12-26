@@ -41,6 +41,13 @@ for (const [path, name, good, bad, status = "ok"] of cases) {
               ].includes(name)
             ? "first,second,third"
             : [
+                  "authorizeSiteAdmin",
+                  "quantile",
+                  "chooseWeightedEdition",
+                  "allocateFixedKitPrice",
+                  "toCsv",
+                  "resolveTheme",
+                  "normalizeOsvAdvisory",
                   "downloadAttachment",
                   "validateTenders",
                   "syncChatPage",
@@ -817,4 +824,131 @@ test("dynamic field constraints require host review even when a value is visible
   expect(validate("values:allowed")).toBe("skip");
   expect(validate("values:['b']")).toBe("fail");
   expect(validate("values:['a']")).toBe("ok");
+});
+
+import { clientCases } from "./clientCases.js";
+for (const [path, factory, method, good, bad] of clientCases) {
+  test(
+    path + " " + factory + "." + method + " binds only to its own client",
+    () => {
+      const from = "@absolutejs/" + path;
+      const results: ReturnType<typeof inspectIntegration>[] = [];
+      visitCalls(
+        "app.ts",
+        `import {${factory} as setup} from "${from}";
+ const client=setup(config);client.${method}(${good});client.${method}(${bad});client.${method}(...args);
+ function unrelated(client){client.${method}(${bad})}`,
+        (call) => {
+          if (!call.method) return;
+          const result = inspectIntegration(
+            call,
+            { file: "app.ts", path: "app.ts", line: 1, id: "1", label: "app" },
+            from,
+            true,
+          );
+          if (result) results.push(result);
+        },
+        { methods: new Set(integrationMethods(from)) },
+      );
+      expect(results.map((r) => r?.status)).toEqual(["ok", "fail", "skip"]);
+      expect(JSON.stringify(results)).not.toContain("PRIVATE_MARKER");
+    },
+  );
+}
+test("production warnings follow provider policy", () => {
+  const oauth =
+    "{clientId:'a',clientSecret:'PRIVATE_MARKER',environment:'sandbox'}";
+  for (const prod of [false, true]) {
+    const status = prod ? "warn" : "ok";
+    expect(check("esign-docusign", "docusignOAuth", oauth, prod)).toBe(status);
+    expect(
+      check(
+        "e2ee-webcrypto",
+        "generateWebCryptoRecipientKeyPair",
+        "true",
+        prod,
+      ),
+    ).toBe(status);
+    expect(
+      check(
+        "machines-bridge",
+        "connectBridge",
+        "{server:'ws://example.org',token:'PRIVATE_MARKER'}",
+        prod,
+      ),
+    ).toBe(status);
+  }
+  expect(
+    check(
+      "esign-docusign",
+      "docusign",
+      "{accountId:'a',baseUri:'https://docusign.net.example.org',accessToken:'PRIVATE_MARKER',hmacSecrets:['secret']}",
+    ),
+  ).toBe("fail");
+});
+test("offline boundaries and dynamic values stay distinct", () => {
+  for (const n of [200, 201])
+    expect(
+      check(
+        "marketplace",
+        "assertIdempotencyKey",
+        JSON.stringify("a".repeat(n)),
+      ),
+    ).toBe(n === 200 ? "ok" : "fail");
+  expect(check("reports", "toCsv", "['A'],[[1,2]]")).toBe("warn");
+  expect(
+    check(
+      "vue-composables",
+      "useOffsetPagination",
+      "{total:()=>0,pageSize:ref(1)}",
+    ),
+  ).toBe("skip");
+  expect(check("scoped-state", "scopedState", "{x:{value:()=>0}}")).toBe(
+    "fail",
+  );
+  expect(
+    check(
+      "key-transparency",
+      "createKeyTransparencyClient",
+      "{provider:source,store:db,maxEvidenceAgeMs:0}",
+    ),
+  ).toBe("skip");
+  expect(
+    check(
+      "vulnerabilities-epss",
+      "createEpssAdapter",
+      "{cves:['CVE-2026-1234'],date:'2026-02-29'}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "e2ee-mls",
+      "createMlsMessagingProvider",
+      "{authenticationService:{},stateProtection:{seal(){},open(){}}}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "key-transparency-memory",
+      "createMemoryKeyTransparencyProvider",
+      "{logId:'log',verifyUpdateAuthorization(){},now:0}",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "chat",
+      "syncChatPage",
+      "{account:{provider:'matrix',connectionId:'c'},listMessages(){},listConversations(){},readChanges:false},store",
+    ),
+  ).toBe("fail");
+  expect(
+    check(
+      "audience",
+      "profileAffinity",
+      "{posts:[42]},{generateObject(){},embed(){}}",
+    ),
+  ).toBe("fail");
+  expect(check("partnership", "createCandidateLedger", "store,policy,0")).toBe(
+    "fail",
+  );
 });

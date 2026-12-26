@@ -75,6 +75,11 @@ def unpack(root, name, version, pinned):
             raise ValueError("package identity mismatch")
         directory = root / "node_modules" / name
         directory.mkdir(parents=True)
+        # Preserve only evidence that the packaged CLI exists and is nonempty.
+        if name == "@absolutejs/renown" and "package/dist/cli.mjs" in files:
+            if files["package/dist/cli.mjs"].size:
+                (directory / "dist").mkdir(exist_ok=True)
+                (directory / "dist/cli.mjs").write_bytes(b" ")
         exports = pkg.get("exports", {})
         for key in ("./manifest.json", "./manifest", "./diagnostics"):
             target = exports.get(key) if isinstance(exports, dict) else None

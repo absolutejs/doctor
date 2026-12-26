@@ -4,8 +4,8 @@ Generated from [review decisions](reviews.json) and the [coverage matrix](covera
 
 - [Partial](#partial) — 0
 - [Pending](#pending) — 0
-- [Reviewed](#reviewed) — 243
-- [Intentionally generic](#intentionally-generic) — 22
+- [Reviewed](#reviewed) — 259
+- [Intentionally generic](#intentionally-generic) — 6
 
 ## Resume here
 
@@ -35,6 +35,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | Package | Pin | Check path | Evidence or decision |
 | --- | --- | --- | --- |
 | a2a | 0.6.0 | Source (7) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
+| absolute | 0.20.0-beta.594 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
+| admin | 0.3.2 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | agency | 0.9.2 | Source (4) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
 | agent | 0.53.0 | Source (100) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-conformance | 0.17.0 | Source (25) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
@@ -71,12 +73,12 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agents-mcp | 0.3.0 | Source (2) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | ai | 0.15.3 | Source (25) | [Guide](ai-review.md) · [Test](../tests/ai-consumer.mjs) |
 | ai-gateway | 0.7.0 | Source (7) | [Guide](payments-review.md) · [Test](../tests/gateway-consumer.mjs) |
-| analytics | 0.1.3 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| analytics | 0.1.3 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | arazzo | 0.1.7 | Source (4) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | artifacts | 0.9.0 | Source (11) | [Guide](adapter-review.md) · [Test](../tests/artifacts-consumer.mjs) |
 | attach | 0.1.0-beta.2 | Source (5) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | attest | 0.3.1 | Provider v1 | [Guide](attest-review.md) · [Test](../tests/attest-consumer.mjs) |
-| attribution | 0.3.5 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| attribution | 0.3.5 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | audience | 0.0.6 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | audience-audiense | 0.0.4 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | audit | 0.3.1 | Provider v1 | [Guide](audit-review.md) · [Test](../tests/audit-consumer.mjs) |
@@ -89,7 +91,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | beacon | 0.7.0-beta.60 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | billing | 0.27.0 | Source (20) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |
 | blob | 0.10.2 | Source (5) | [Guide](blob-review.md) · [Test](../tests/blob-consumer.mjs) |
-| blog | 0.2.2 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| blog | 0.2.2 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | browser-session | 0.2.5 | Source (6) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | calendar | 0.5.0 | Source (4) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | changelog | 0.10.6 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
@@ -97,10 +99,12 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | chat-matrix | 0.1.2 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | chat-slack | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | cli | 0.3.0-beta.4 | Source (1) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| collectibles | 0.1.4 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce | 0.40.1-beta.85 | Source (39) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcode-adapter-browser | 0.1.1 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcode-adapter-zpl | 0.1.1 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcodes | 0.1.1 | Source (2) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
+| commerce-barcodes-bwip | 0.1.0 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce-customcat | 0.6.20-beta.9 | Source (3) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-dubow | 0.2.0-beta.3 | Source (4) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-easypost | 0.19.19-beta.6 | Source (1) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
@@ -109,8 +113,10 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | commerce-operations | 0.1.0 | Source (6) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce-operations-procurement | 0.2.0 | Source (2) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-operations-promostandards | 0.3.0 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| commerce-programs | 0.2.0-beta.1 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce-resend | 0.19.19-beta.6 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-square | 0.1.0-beta.5 | Source (3) | [Guide](payments-review.md) · [Test](../tests/checkout-consumer.mjs) |
+| commerce-stores | 0.4.0-beta.5 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce-stripe | 0.25.1-beta.26 | Source (3) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-wishes | 0.2.0-beta.2 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | compliance | 0.14.0 | Provider v1 | [Guide](compliance-review.md) · [Test](../tests/compliance-consumer.mjs) |
@@ -120,9 +126,10 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | dataset-github | 0.0.3 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | dataset-gleif | 0.0.4 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | dataset-sec-edgar | 0.0.4 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| dbml | 0.5.2 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | demo | 0.0.1-beta.3 | Source (3) | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
 | deploy | 0.40.1 | Source (8) | [Guide](deploy-review.md) · [Test](../tests/deploy-consumer.mjs) |
-| devices | 0.7.4 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| devices | 0.7.4 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | devices-capacitor | 0.8.4 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | devices-expo | 0.0.15 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | diagnostics | 0.6.3 | Source (3) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
@@ -144,13 +151,13 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | documents | 0.3.0 | Source (4) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | e2ee | 0.8.2 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | e2ee-mls | 0.6.0 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| e2ee-webcrypto | 0.3.0 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| e2ee-webcrypto | 0.3.0 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | egress | 0.4.2 | Source (4) | [Guide](egress-review.md) · [Test](../tests/egress-consumer.mjs) |
 | email | 0.15.0 | Source (16) | [Guide](email-review.md) · [Test](../tests/email.test.ts) |
 | engagement | 0.0.14 | Source (2) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | engagement-apollo | 0.0.20 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
 | engagement-moltsets | 0.0.3 | Source (1) | [Guide](discovery-review.md) · [Test](../tests/replica-consumer.mjs) |
-| enrich | 0.1.9 | Source (1) | [Guide](integration-depth.md) · [Test](../tests/integrations-consumer.mjs) |
+| enrich | 0.1.9 | Source (2) | [Guide](integration-depth.md) · [Test](../tests/integrations-consumer.mjs) |
 | errors | 0.12.6 | Source (3) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | errors-postgres | 0.5.1 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | esign | 0.1.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
@@ -161,7 +168,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | handoff | 0.2.1 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | hcss | 0.1.1 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | health | 0.7.0 | Provider v1 | [Guide](health-review.md) · [Test](../tests/health-consumer.mjs) |
-| hotkeys | 0.1.2 | Source (1) | [Guide](integration-depth.md) · [Test](../tests/integrations-consumer.mjs) |
+| hotkeys | 0.1.2 | Source (2) | [Guide](integration-depth.md) · [Test](../tests/integrations-consumer.mjs) |
 | http | 0.1.0 | Source (8) | [Guide](network-review.md) · [Test](../tests/network-consumer.mjs) |
 | incidents | 0.3.0 | Provider v1 | [Guide](incidents-review.md) · [Test](../tests/incidents-consumer.mjs) |
 | insights | 0.1.0-beta.8 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
@@ -171,8 +178,9 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | key-transparency-memory | 0.2.1 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | linked-providers | 0.1.0 | Source (1) | [Guide](linked-accounts.md) · [Test](../tests/linked.test.ts) |
 | logs | 0.4.0 | Provider v1 | [Guide](logs-review.md) · [Test](../tests/logs-consumer.mjs) |
-| machines-bridge | 0.2.0-beta.3 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| machines-bridge | 0.2.0-beta.3 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | manifest | 0.10.2 | Provider v1 | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| marketplace | 0.1.12 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | mcp | 0.38.0 | Source (15) | [Guide](protocol-review.md) · [Test](../tests/protocol-consumer.mjs) |
 | media | 0.0.1-beta.30 | Source (1) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
 | meeting | 0.0.1-beta.18 | Source (3) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
@@ -198,10 +206,14 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | rag-pinecone | 0.1.1 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | rag-postgres | 0.1.1 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | rag-sqlite | 0.0.15 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| rapier3d | 0.22.1 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | rate-limit | 0.10.3 | Source (12) | [Guide](network-review.md) · [Test](../tests/network-consumer.mjs) |
 | recovery | 0.5.0 | Report | [Guide](recovery-review.md) · [Test](../tests/recovery-consumer.mjs) |
 | reliability | 0.2.4 | Provider v1 | [Guide](reliability-review.md) · [Test](../tests/reliability-consumer.mjs) |
+| rendering | 0.15.1 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
+| renown | 0.3.13 | CLI | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | replay | 0.6.1 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
+| reports | 0.1.3 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | router | 0.12.2 | Source (2) | [Guide](capacity-review.md) · [Test](../tests/capacity-consumer.mjs) |
 | rules | 0.1.2 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | runtime | 0.9.0 | Source (4) | [Guide](capacity-review.md) · [Test](../tests/capacity-consumer.mjs) |
@@ -226,6 +238,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | stock-images-pexels | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/stock-consumer.mjs) |
 | stock-images-unsplash | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/stock-consumer.mjs) |
 | support | 0.2.0-beta.7 | Source (4) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| svg-parts | 0.1.0-beta.4 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | sync | 4.11.0 | Source (46) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-automerge | 0.0.7 | Source (1) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | sync-bus-pg | 0.4.0 | Source (2) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
@@ -246,6 +259,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | sync-pubsub | 0.1.2 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | sync-yjs | 0.1.3 | Source (1) | [Guide](sync-review.md) · [Test](../tests/sync-consumer.mjs) |
 | telemetry | 0.5.0 | Source (1) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
+| theme | 0.1.2 | Source (2) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | tour | 0.3.0-beta.11 | Source (8) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | voice | 0.16.0 | Source (211) | [Guide](voice-review.md) · [Test](../tests/recording-consumer.mjs) |
 | voice-assemblyai | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
@@ -266,11 +280,13 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | voice-soniox | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-speechmatics | 0.2.7 | Source (1) | [Guide](voice-review.md) · [Test](../tests/voice-consumer.mjs) |
 | voice-tester | 0.0.4-beta.8 | Source (3) | [Guide](voice-review.md) · [Test](../tests/tooling-consumer.mjs) |
+| vue-composables | 0.4.2 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | vulnerabilities | 0.17.10 | Source (7) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| vulnerabilities-epss | 0.1.11 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| vulnerabilities-kev | 0.1.11 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
-| vulnerabilities-osv | 0.1.14 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| vulnerabilities-epss | 0.1.11 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| vulnerabilities-kev | 0.1.11 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
+| vulnerabilities-osv | 0.1.14 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | vulnerabilities-postgres | 0.10.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
+| vulnerabilities-report | 0.1.7 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
 | vulnerabilities-ubuntu | 0.1.10 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | vulnerabilities-witness | 0.7.20 | Source (7) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | vulnerabilities-worker | 0.3.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
@@ -282,25 +298,9 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 
 | Package | Pin | Check path | Evidence or decision |
 | --- | --- | --- | --- |
-| absolute | 0.20.0-beta.594 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The framework owns build and frontend checks. Use absolute doctor --framework-only --production in the built app. |
-| admin | 0.3.2 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The package defines roles and read models. The host must authorize access before querying project records. |
 | angular-check | 0.1.3 | Metadata | [Guide](tooling-review.md) · Bun and Angular compiler CLI and TypeScript peer checks cover installation. Run the compiler for template and project errors. |
 | auth-expo | 0.0.10 | Metadata | [Guide](auth-review.md) · Check native peers here. Verify secure storage and callback delivery on device. |
 | bvm | 0.1.7 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · The launcher selects Bun outside the app. Check the running version against package engines. |
-| collectibles | 0.1.4 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The helpers compute traits, serials and rarity from supplied values. Test deterministic results on the collection data. |
-| commerce-barcodes-bwip | 0.1.0 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The renderer consumes individual barcode requests. Check the renderer peer here and use Commerce Barcodes to check printer wiring. |
-| commerce-programs | 0.2.0-beta.1 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Kit allocations and credits are per-cart calculations. Validate catalog prices and membership in the storefront. |
-| commerce-stores | 0.4.0-beta.5 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Store policy parsers validate records at load time. Test release visibility and permission decisions with the selected store. |
-| dbml | 0.5.2 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Schema export is an explicit CLI task. Verify access in that task without loading schema code or contacting a database during diagnosis. |
 | doctor | 0.134.0 | Metadata | [Guide](tooling-review.md) · [Test](../tests/tooling-consumer.mjs) · No application settings. Verify the installed CLI with the packed smoke test. |
 | eden | 0.3.3 | Metadata | Error handling, pagination and read deadlines use per-call inputs. Library tests cover behavior and there is no app configuration to inspect. |
-| marketplace | 0.1.12 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Settlement functions consume orders and policy per transaction. The host owns authorization, idempotency and persistence. |
-| rapier3d | 0.22.1 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The engine depends on WebAssembly initialization and runtime world state. Exercise the actual simulation target. |
-| rendering | 0.15.1 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Material lifetime and visibility depend on the live scene and GPU. Check the Three.js peer and render a representative scene. |
-| renown | 0.3.13 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The editor and CLI own tracker setup. Project discovery should leave user history and background services untouched. |
-| reports | 0.1.3 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Charts and CSV exports consume caller-provided records. Test escaping, accessibility and permitted fields at export time. |
-| svg-parts | 0.1.0-beta.4 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Part discovery depends on SVG geometry and the selected asset. Test names and recoloring on that asset. |
-| theme | 0.1.2 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Preference resolution depends on browser storage, CSP and hydration. Check the bootstrap in the rendered page. |
 | vue-check | 0.4.1 | Metadata | [Guide](tooling-review.md) · Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors. |
-| vue-composables | 0.4.2 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · Check Vue compatibility through its peer range. Exercise hydration and notifications in component tests. |
-| vulnerabilities-report | 0.1.7 | Metadata | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) · The report builder validates evidence supplied at generation time. Check scope and determinations in the reporting pipeline. |

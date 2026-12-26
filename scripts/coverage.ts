@@ -173,6 +173,12 @@ export function measure(root: string) {
       implementations: m.implements?.length ?? 0,
       ...(values ? { values } : {}),
       provider: info.provider?.contract ?? null,
+      ...(ids.includes("cli/renown") &&
+      checks.some(
+        (c) => c.id === info.name + "/cli/renown" && c.status === "ok",
+      )
+        ? { command: "renown" }
+        : {}),
       source: probe(root, all, entry),
     };
   });
@@ -182,6 +188,7 @@ export function render(rows: Rows) {
   const count = (fn: (r: Rows[number]) => unknown) => rows.filter(fn).length;
   const baseline = (r: Rows[number]) =>
     [
+      r.command ? "CLI " + r.command : "",
       r.bun ? "Bun" : "",
       r.peers ? "peers " + r.peers : "",
       r.env ? "env " + r.env : "",

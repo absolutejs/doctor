@@ -198,6 +198,14 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Integration checks in Doctor 0.135
+
+Run `absolute-doctor --chat-matrix --production` to check the homeserver,
+room IDs and pagination cursors. The [audit guide](docs/integration-audit.md)
+covers 39 library integrations and the installed Renown CLI. The
+[completeness tracker](docs/completeness.md) links all 61 integration
+audits to their handlers, tests and offline scope.
+
 ## Integration checks in Doctor 0.134
 
 Run `absolute-doctor --calendar --commerce-wishes --production` to review synchronization and payment inputs. See the [15 priority audits](docs/priority-review.md) for service, analytics, UI and evidence checks.

@@ -11,6 +11,7 @@ type Row = {
   name: string;
   version: string;
   source: string[];
+  command?: string;
   provider: number | null;
 };
 type Audit = {
@@ -24,6 +25,7 @@ type Audit = {
   compatibility?: string;
   limits?: string;
   exercise?: string;
+  command?: string;
   imports?: string[];
   methods?: string[];
 };
@@ -54,7 +56,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       (![audit.scope, audit.compatibility, audit.limits, audit.exercise].every(
         (s) => s?.trim(),
       ) ||
-        !audit.imports?.length ||
+        (!audit.imports?.length &&
+          !(audit.command === name && audit.imports?.length === 0)) ||
         !audit.methods)
     )
       throw Error("Incomplete sign-off " + audit.pin);
@@ -90,7 +93,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const changed =
       record &&
       !record.next &&
-      (JSON.stringify(imports) !== JSON.stringify(record.imports) ||
+      (record.command !== row.command ||
+        JSON.stringify(imports) !== JSON.stringify(record.imports) ||
         JSON.stringify(methods) !== JSON.stringify(record.methods));
     const missing =
       record &&
@@ -127,6 +131,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           ].join(", ") || "Audit options and compatibility";
     }
     if (changed) next = "Review changed imports or client methods";
+    if (record && record.command !== row.command)
+      next = "Review the installed CLI command";
     if (missing) next = "Restore missing source checks and review the scope";
     if (stale) next = "Reopen for " + row.version + " and refresh evidence";
     const evidenceLinks = record
@@ -145,14 +151,16 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           ? " · [Fixture](../tests/" + record.exercise + ")"
           : "")
       : "—";
-    const mechanism = row.provider
-      ? "Provider"
-      : row.source.length
-        ? row.source.length +
-          (row.source.length === 1 ? " source entry" : " source entries")
-        : name === "recovery"
-          ? "Report"
-          : "Metadata";
+    const mechanism = row.command
+      ? "CLI"
+      : row.provider
+        ? "Provider"
+        : row.source.length
+          ? row.source.length +
+            (row.source.length === 1 ? " source entry" : " source entries")
+          : name === "recovery"
+            ? "Report"
+            : "Metadata";
     sections[section].push(
       "| " +
         [
@@ -183,7 +191,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     "",
     "## Completion criteria",
     "",
-    "For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.",
+    "For each pin, inventory public entry points and options, trace package-specific checks, document intentional exclusions, exercise dependency compatibility and production behavior, and test valid, broken, dynamic and boundary inputs. Include fixes and runtime limits in the guide. Record the handler, test, scope, compatibility and limits in [completeness.json](completeness.json). Keep a concrete next task until those steps are done. Changed pins, CLI probes, registered imports or client methods reopen the audit. The client column lists registered method checks separately from the source probe.",
     "",
     "The [integration inventory](integration-exports.json) lists callable exports and constructors from pinned type declarations. Queue examples show exports without a registered integration check. Some are pure helpers. Inspect returned methods, wildcard paths and unresolved types manually. Source counts come from the [probe](coverage.md) and do not measure completeness.",
     "",

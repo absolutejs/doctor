@@ -627,60 +627,53 @@
     ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "absolute@0.20.0-beta.594"
-    ],
-    "generic": "The framework owns build and frontend checks. Use absolute doctor --framework-only --production in the built app."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "admin@0.3.2"
-    ],
-    "generic": "The package defines roles and read models. The host must authorize access before querying project records."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "collectibles@0.1.4"
-    ],
-    "generic": "The helpers compute traits, serials and rarity from supplied values. Test deterministic results on the collection data."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "commerce-barcodes-bwip@0.1.0"
-    ],
-    "generic": "The renderer consumes individual barcode requests. Check the renderer peer here and use Commerce Barcodes to check printer wiring."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "commerce-programs@0.2.0-beta.1"
-    ],
-    "generic": "Kit allocations and credits are per-cart calculations. Validate catalog prices and membership in the storefront."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "commerce-stores@0.4.0-beta.5"
-    ],
-    "generic": "Store policy parsers validate records at load time. Test release visibility and permission decisions with the selected store."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "dbml@0.5.2"
-    ],
-    "generic": "Schema export is an explicit CLI task. Verify access in that task without loading schema code or contacting a database during diagnosis."
+    ]
   },
   {
     "guide": "integration-depth.md",
@@ -697,75 +690,66 @@
     ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "marketplace@0.1.12"
-    ],
-    "generic": "Settlement functions consume orders and policy per transaction. The host owns authorization, idempotency and persistence."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "rapier3d@0.22.1"
-    ],
-    "generic": "The engine depends on WebAssembly initialization and runtime world state. Exercise the actual simulation target."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "rendering@0.15.1"
-    ],
-    "generic": "Material lifetime and visibility depend on the live scene and GPU. Check the Three.js peer and render a representative scene."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "renown@0.3.13"
-    ],
-    "generic": "The editor and CLI own tracker setup. Project discovery should leave user history and background services untouched."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "reports@0.1.3"
-    ],
-    "generic": "Charts and CSV exports consume caller-provided records. Test escaping, accessibility and permitted fields at export time."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "svg-parts@0.1.0-beta.4"
-    ],
-    "generic": "Part discovery depends on SVG geometry and the selected asset. Test names and recoloring on that asset."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "theme@0.1.2"
-    ],
-    "generic": "Preference resolution depends on browser storage, CSP and hydration. Check the bootstrap in the rendered page."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "vue-composables@0.4.2"
-    ],
-    "generic": "Check Vue compatibility through its peer range. Exercise hydration and notifications in component tests."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-audit.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "vulnerabilities-report@0.1.7"
-    ],
-    "generic": "The report builder validates evidence supplied at generation time. Check scope and determinations in the reporting pipeline."
+    ]
   }
 ]

@@ -5,6 +5,7 @@ import decisions from "../docs/reviews.json";
 type Package = {
   name: string;
   version: string;
+  command?: string;
   category?: string;
   provider: number | null;
   source: string[];
@@ -51,14 +52,16 @@ export function renderReviews(rows: Package[], groups: Decision[] = decisions) {
     if (seen.has(name)) throw Error("Duplicate package " + name);
     seen.add(name);
     const decision = index.get(name);
-    const observed = row.provider || row.source.length;
-    const mechanism = decision?.report
-      ? "Report"
-      : row.provider
-        ? "Provider v" + row.provider
-        : row.source.length
-          ? "Source (" + row.source.length + ")"
-          : "Metadata";
+    const observed = row.provider || row.source.length || row.command;
+    const mechanism = row.command
+      ? "CLI"
+      : decision?.report
+        ? "Report"
+        : row.provider
+          ? "Provider v" + row.provider
+          : row.source.length
+            ? "Source (" + row.source.length + ")"
+            : "Metadata";
     let status = observed ? "Partial" : "Pending";
     const notes: string[] = [];
     if (decision) {
