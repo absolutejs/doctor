@@ -37,7 +37,7 @@ withConsumer(
     ...adapters,
     "@absolutejs/voice": spec("voice", "0.16.0"),
     elysia: "2.0.0-rc.1",
-    "@absolutejs/ai": "0.16.0",
+    "@absolutejs/ai": "0.15.0",
     "@absolutejs/sync": "4.0.0",
   },
   ({ root, run, check }) => {
