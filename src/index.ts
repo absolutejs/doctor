@@ -1,4 +1,4 @@
-import { auditProvider } from "./auditContracts.js";
+import { hasProviderChecks } from "./agentExecution.js";
 import { installedCommands } from "./installedCommands.js";
 import { reviewSchedules } from "./schedules.js";
 import { reviewApis } from "./reviewApis.js";
@@ -485,7 +485,7 @@ async function inspectProject(
     entries.some(
       (e) =>
         (!e.providerPath ||
-          auditProvider(e.info.name, e.info.version) ||
+          hasProviderChecks(e.info.name, e.info.version) ||
           e.info.name === "@absolutejs/compliance") &&
         ((e.manifest && reviewApis(e.info.name).length > 0) ||
           e.manifest?.slots ||

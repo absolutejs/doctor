@@ -64,14 +64,6 @@ export const auditContracts = {
     inspect: s3,
   },
 };
-// These two providers run independently of Doctor's additional source checks.
-export function auditProvider(name: string, version?: string) {
-  return (
-    (name === "@absolutejs/audit" &&
-      version === auditContracts.audit.version) ||
-    (name === "@absolutejs/attest" && version === auditContracts.attest.version)
-  );
-}
 function check(
   r: Review,
   key: string,

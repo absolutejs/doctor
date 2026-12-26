@@ -91,8 +91,8 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | auth-twilio | 0.4.2 | Source (1) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
 | autoscaler | 0.4.0 | Source (5) | [Guide](autoscaler-review.md) · [Test](../tests/autoscaler-consumer.mjs) |
 | beacon | 0.7.0-beta.60 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
-| billing | 0.27.0 | Source (20) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |
-| blob | 0.10.2 | Source (5) | [Guide](blob-review.md) · [Test](../tests/blob-consumer.mjs) |
+| billing | 0.27.0 | Source (21) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |
+| blob | 0.10.2 | Source (8) | [Guide](blob-review.md) · [Test](../tests/blob-consumer.mjs) |
 | blog | 0.2.2 | Source (3) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | browser-session | 0.2.5 | Source (6) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | bvm | 0.1.7 | CLI | [Guide](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) |

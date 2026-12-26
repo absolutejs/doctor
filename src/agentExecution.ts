@@ -1,3 +1,4 @@
+import { platformContracts } from "./platformContracts.js";
 import { auditContracts } from "./auditContracts.js";
 import { protocolContracts } from "./protocolContracts.js";
 import { extensionRules } from "./exchangeExtensions.js";
@@ -28,6 +29,7 @@ const rules: Record<string, Rule> = {
   ...extensionRules,
   ...protocolContracts,
   ...auditContracts,
+  ...platformContracts,
   "agent-memory": {
     version: "0.3.0",
     names: ["createAgentMemory"],
@@ -106,6 +108,14 @@ const rules: Record<string, Rule> = {
 function rule(pkg: string) {
   if (pkg.startsWith("@absolutejs/") && Object.hasOwn(rules, pkg.slice(12)))
     return rules[pkg.slice(12)];
+}
+// Keep installed diagnostics active alongside these version-specific checks.
+export function hasProviderChecks(pkg: string, version?: string) {
+  return (
+    ["audit", "attest", "compliance", "compute", "consent"].some(
+      (name) => pkg === "@absolutejs/" + name,
+    ) && rule(pkg)?.version === version
+  );
 }
 export function actionApis(pkg: string): [string, string[]][] {
   const row = rule(pkg);

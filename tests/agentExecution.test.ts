@@ -46,6 +46,83 @@ for (const row of inventory) {
         expect(scan(bad)).toBe("fail");
         expect(scan("dynamic,dynamic,dynamic")).toBe("skip");
         expect(scan(bad, "0.0.1")).toBeUndefined();
+        if (api === "createPlan") {
+          expect(scan(good.replace("Calls", " Calls"))).toBe("fail");
+          expect(scan(good.replace("team", "x".repeat(512)))).toBe("ok");
+          expect(scan(good.replace("team", "x".repeat(513)))).toBe("fail");
+        }
+        if (api === "readProviderBalances") {
+          expect(
+            scan(
+              "{pinecone:{tokensUsed:-1,monthlyTokenLimit:null,capturedAt:'now'}}",
+            ),
+          ).toBe("fail");
+          expect(scan("{openai:{adminKey:'PRIVATE_MARKER'},brave:null}")).toBe(
+            "ok",
+          );
+        }
+        if (api === "validateKey") {
+          for (const key of [
+            "",
+            "/file",
+            "a/./b",
+            "a//b",
+            "a/",
+            "a\\b",
+            "a\0b",
+          ])
+            expect(scan(JSON.stringify(key))).toBe("fail");
+        }
+        if (api === "parseByteRange") {
+          expect(scan('"bytes=-0",1')).toBe("warn");
+          expect(scan('"bytes=0-3",2')).toBe("ok");
+          expect(scan('"bytes=2-1",3')).toBe("warn");
+        }
+        if (api === "createCompliancePolicy") {
+          expect(scan(good.replace("retentionMs:0", "id:'other'"))).toBe(
+            "fail",
+          );
+          expect(
+            scan(good.replace("retentionMs:Infinity", "retentionMs:-1")),
+          ).toBe("fail");
+          expect(
+            scan(good.replace("retentionMs:Infinity", "retentionMs:ttl")),
+          ).toBe("skip");
+        }
+        if (api === "createConsentStore") {
+          for (const category of ["constructor", "__proto__", "ads", " stats"])
+            expect(scan(good.replace("stats", category))).toBe("fail");
+        }
+        if (api === "createConsentStore.applyRemote") {
+          expect(
+            scan(
+              '{choices:{ads:false},decidedAt:1,provenance:{source:"accept-all",gpc:false,region:{country:null,regime:"opt-in",source:"unknown"}}}',
+            ),
+          ).toBe("fail");
+          expect(scan("{choices:{ads:false},decidedAt:9007199254740991}")).toBe(
+            "fail",
+          );
+        }
+        if (api === "createPool") {
+          expect(scan("{sharedMemory:true}")).toBe("fail");
+          expect(scan("{isolation:'process',binaryMiB:64,maxPending:0}")).toBe(
+            "ok",
+          );
+          expect(scan("{isolation:'process',binaryMiB:65}")).toBe("fail");
+          expect(scan("{maxReplyBytes:67108865}")).toBe("fail");
+          expect(
+            scan(
+              "{isolation:'process',processLimits:{parent:'/group',maxTasks:1}}",
+            ),
+          ).toBe("ok");
+          expect(
+            scan("{isolation:'process',processLimits:{parent:'/group'}}"),
+          ).toBe("fail");
+        }
+        if (api === "createPool.run") {
+          expect(scan("task,input,{transfer:[buffer]}")).toBe("fail");
+          expect(scan("task,input,{timeoutMs:0}")).toBe("fail");
+        }
         if (api === "createMemoryArtifactStore")
           expect(scan(good, row.version, true)).toBe("fail");
         if (api === "managedArtifacts") {

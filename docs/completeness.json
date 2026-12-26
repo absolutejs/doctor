@@ -1973,5 +1973,100 @@
     "exercise": "agent-execution-consumer.mjs",
     "imports": ["audit-s3#auditObjectKey", "audit-s3#createS3AuditSink"],
     "methods": ["createS3AuditSink.append", "createS3AuditSink.resolve"]
+  },
+  {
+    "pin": "billing@0.27.0",
+    "handler": "platformContracts.ts",
+    "guide": "platform-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Plan and invoice identifiers, dimension labels, metadata, balance credentials and usage snapshots",
+    "compatibility": "Root imports at 0.27.0 tested with packed Doctor",
+    "limits": "Confirm live balances, snapshot freshness and final invoice totals.",
+    "functionName": "billing",
+    "exercise": "platform-consumer.mjs",
+    "imports": [
+      "billing#computeInvoice",
+      "billing#createPlan",
+      "billing#readProviderBalances"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "blob@0.10.2",
+    "handler": "platformContracts.ts",
+    "guide": "platform-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Relative blob keys, UTF-8 body limits, ignored and unsatisfiable ranges",
+    "compatibility": "Root imports at 0.10.2 tested with packed Doctor",
+    "limits": "Enforce streamed byte limits and verify actual object sizes and access.",
+    "functionName": "blob",
+    "exercise": "platform-consumer.mjs",
+    "imports": ["blob#collectBody", "blob#parseByteRange", "blob#validateKey"],
+    "methods": []
+  },
+  {
+    "pin": "compliance@0.14.0",
+    "handler": "platformContracts.ts",
+    "guide": "platform-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Classification overrides, messaging ledger scopes and evidence, dispatch decisions and notification record and adoption inputs",
+    "compatibility": "Root imports at 0.14.0 tested with packed Doctor",
+    "limits": "Verify evidence authenticity, fallback permissions and atomic storage.",
+    "functionName": "compliance",
+    "exercise": "platform-consumer.mjs",
+    "imports": [
+      "compliance#createCompliancePolicy",
+      "compliance#createMessagingConsentDispatchPolicy",
+      "compliance#createMessagingConsentLedger",
+      "compliance#createNotificationPreferences"
+    ],
+    "methods": [
+      "createMessagingConsentLedger.grant",
+      "createMessagingConsentLedger.revoke",
+      "createMessagingConsentLedger.decision",
+      "createMessagingConsentLedger.history",
+      "createNotificationPreferences.record",
+      "createNotificationPreferences.adopt"
+    ]
+  },
+  {
+    "pin": "consent@0.3.1",
+    "handler": "platformContracts.ts",
+    "guide": "platform-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Region rules, GPC and category subsets, store updates, remote provenance and guard wiring",
+    "compatibility": "Root imports at 0.3.1 tested with packed Doctor",
+    "limits": "Check browser signals, storage migration, decision ordering and teardown.",
+    "functionName": "consent",
+    "exercise": "platform-consumer.mjs",
+    "imports": [
+      "consent#createConsentStore",
+      "consent#guardConsent",
+      "consent#resolveRegion"
+    ],
+    "methods": [
+      "createConsentStore.decide",
+      "createConsentStore.setRegion",
+      "createConsentStore.setGpc",
+      "createConsentStore.applyRemote"
+    ]
+  },
+  {
+    "pin": "compute@0.13.1",
+    "handler": "platformContracts.ts",
+    "guide": "platform-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Worker budgets, task declarations, process isolation and controls, binary ceilings and stream chunks",
+    "compatibility": "Root imports at 0.13.1 tested with packed Doctor",
+    "limits": "Check host capacity, cgroup delegation, buffer types and worker execution.",
+    "functionName": "compute",
+    "exercise": "platform-consumer.mjs",
+    "imports": [
+      "compute#capacity",
+      "compute#createPool",
+      "compute#defineTask",
+      "compute#processOnly"
+    ],
+    "methods": ["createPool.run", "createPool.stream"]
   }
 ]

@@ -1,5 +1,8 @@
-import { auditProvider } from "./auditContracts.js";
-import { actionMethods, inspectAction } from "./agentExecution.js";
+import {
+  hasProviderChecks,
+  actionMethods,
+  inspectAction,
+} from "./agentExecution.js";
 import { authMethods, inspectAuth } from "./auth.js";
 import { inspectDeclared } from "./declaredOptions.js";
 import { inspectCensus } from "./censusChecks.js";
@@ -205,7 +208,7 @@ export function wiring(
     if (
       !entry.manifest ||
       (entry.providerPath &&
-        !auditProvider(pkg, entry.info.version) &&
+        !hasProviderChecks(pkg, entry.info.version) &&
         pkg !== "@absolutejs/compliance") ||
       !reviewApis(pkg).length
     )

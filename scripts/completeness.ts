@@ -98,6 +98,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const voice = record?.exercise === "voice-consumer.mjs";
     const action =
       record?.exercise === "agent-execution-consumer.mjs" ||
+      record?.exercise === "platform-consumer.mjs" ||
       record?.exercise === "exchange-extensions-consumer.mjs";
     const auth = record?.exercise === "auth-security-consumer.mjs";
     const registered: [string, string[]][] = action

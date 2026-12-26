@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Billing metadata and provider snapshots, Blob keys and byte limits, Compliance evidence, Consent choices and Compute pool and stream limits at five reviewed pins."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.144.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check managed and synthetic artifacts, GitHub attestation inputs, audit sinks and events, Postgres query limits and S3 delivery and recovery across five pinned packages."
 				}
 			],

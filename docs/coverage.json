@@ -1348,6 +1348,7 @@
       "inspectCreditReceipt()",
       "installSyntheticSpendForTests()",
       "paidTool()",
+      "readProviderBalances()",
       "reviewSpendRun()",
       "withSpendRun()",
       "withZeroCostSpend()"
@@ -1371,10 +1372,13 @@
     "provider": null,
     "source": [
       "awsS3BlobStore.store",
+      "collectBody()",
       "localBlobStore.store",
       "managedBlobStore.store",
+      "parseByteRange()",
       "s3BlobStore.store",
-      "uploadThingBlobStore.store"
+      "uploadThingBlobStore.store",
+      "validateKey()"
     ]
   },
   {
@@ -1982,7 +1986,13 @@
     "slots": [],
     "implementations": 0,
     "provider": 1,
-    "source": []
+    "source": [
+      "createCompliancePolicy()",
+      "createMessagingConsentDispatchPolicy()",
+      "createMessagingConsentLedger()",
+      "createNotificationPreferences()",
+      "postgresNotificationStore()"
+    ]
   },
   {
     "name": "@absolutejs/compute",
@@ -1998,7 +2008,12 @@
     "slots": [],
     "implementations": 0,
     "provider": 1,
-    "source": []
+    "source": [
+      "capacity()",
+      "createPool()",
+      "defineTask()",
+      "processOnly()"
+    ]
   },
   {
     "name": "@absolutejs/consent",
@@ -2014,7 +2029,11 @@
     "slots": [],
     "implementations": 0,
     "provider": 1,
-    "source": []
+    "source": [
+      "createConsentStore()",
+      "guardConsent()",
+      "resolveRegion()"
+    ]
   },
   {
     "name": "@absolutejs/crm",

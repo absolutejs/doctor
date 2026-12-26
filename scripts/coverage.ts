@@ -1,4 +1,4 @@
-import { auditProvider } from "../src/auditContracts.js";
+import { hasProviderChecks } from "../src/agentExecution.js";
 import { completeness, renderCompleteness } from "./completeness";
 import { renderReviews, tracker } from "./reviews";
 import { reviewApis } from "../src/reviewApis.js";
@@ -24,7 +24,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
   const { info, manifest } = entry;
   if (
     !manifest ||
-    (entry.providerPath && !auditProvider(info.name, info.version))
+    (entry.providerPath && !hasProviderChecks(info.name, info.version))
   )
     return [];
   const imports = new Map<string, [string, string]>();

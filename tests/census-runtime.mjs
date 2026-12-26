@@ -12,7 +12,7 @@ const check = async (name) => {
     envKeys: [],
   });
   assert(!JSON.stringify(result).includes("PRIVATE_MARKER"));
-  if (name === "audit" || name === "attest")
+  if (["audit", "attest", "consent", "compute", "compliance"].includes(name))
     assert(
       result.checks.some(
         (c) => c.source?.from === pkg(name) && c.status === "fail",

@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Billing, Blob, Compliance, Consent and Compute in Doctor 0.144
+
+The [package review](docs/platform-contracts-review.md) covers billing inputs, blob byte limits, messaging evidence, consent choices and Compute pool and stream limits.
+
 ## Audit and artifact checks in Doctor 0.143
 
 The [audit review](docs/audit-contracts-review.md) covers managed and synthetic artifacts, GitHub workflow identity, event delivery, Postgres query limits and S3 upload recovery.
