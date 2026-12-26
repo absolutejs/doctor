@@ -71,3 +71,19 @@ disabled. Set `DOCTOR_SPEC` to test a published version.
 - `bun tests/integration-peers.mjs` simulates missing, supported and incompatible
   peer versions. This tests Doctor's interpretation of package metadata.
   Live transport, database, browser and provider behavior require separate tests.
+
+## Release verification for 0.135.0
+
+[Release 3223b66](https://github.com/absolutejs/doctor/commit/3223b6609b81529d07855873719a88a76af5e46f)
+passed 423 local tests and [CI on Linux, macOS and Windows](https://github.com/absolutejs/doctor/actions/runs/51895142283).
+The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51895142298)
+rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4591224473).
+The local build, GitHub artifact and public npm tarball matched byte for byte.
+The npm SHA-512 digest is pinned in [coverage.json](coverage.json).
+
+With `DOCTOR_SPEC=0.135.0`, the installed release passed 145 import pairs,
+39 client-method pairs and all 61 manifest checks. Offline fixtures passed
+for the 40 packages above and the earlier groups of six and fifteen.
+The peer suite checked 294 simulated outcomes across 42 packages.
+The tracker also tests registration of all 70 client methods against their
+factories. Registration checks alone do not establish runtime behavior.
