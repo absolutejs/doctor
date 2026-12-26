@@ -41,6 +41,22 @@ The numeric checks include Doctor configuration recommendations. Vendor acceptan
 
 To repeat, run `bun run build`, `bun test tests/voice.test.ts tests/reviews.test.ts`, `bun tests/voice-consumer.mjs` and `bun tests/recording-consumer.mjs`. The consumer binds synthetic configs without opening live sessions. For an installed release, set `DOCTOR_SPEC` to the exact npm version.
 
+### Release verification
+
+[Doctor 0.137.0](https://github.com/absolutejs/doctor/commit/f18588a1fba0b2233e20c1b7c8367c936e00de86)
+passed 474 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51901147910).
+The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51901147838)
+rebuilt the package and recorded [signed provenance](https://search.sigstore.dev/?logIndex=4591499559).
+The local archive, GitHub artifact and public npm download matched byte for byte.
+The SHA-512 digest is in [coverage.json](coverage.json).
+
+With `DOCTOR_SPEC=0.137.0`, fresh installs passed the Voice and recording
+suites, including the 19 factory checks, managed routing, grant binding,
+interruption and readiness. Both regression suites passed across 265
+manifests, including 459 broken calls, 1,167 simulated peer outcomes,
+145 import pairs and 39 client method pairs. No external audio, calls or
+paid provider sessions were used.
+
 ## Voice 0.16 browser capture
 
 Run `absolute-doctor --voice --production`. For `managedBrowserVoice`, check
