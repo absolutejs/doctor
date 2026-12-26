@@ -31,3 +31,9 @@ Binary budgets range from 1 to 64 MiB. A per-call budget cannot exceed the pool 
 ## Reproduction
 
 Run `bun test tests/agentExecution.test.ts tests/reviews.test.ts`, then `bun run build` and `bun tests/platform-consumer.mjs`. Set `DOCTOR_SPEC=0.144.0` to repeat against npm. The consumer runs each focused production CLI, tests valid, invalid and unresolved calls, and runs [local runtime fixtures](../tests/platform-runtime.mjs). It uses synthetic usage, memory stores and pre-dispatch Compute checks. It does not query provider accounts, send notifications or submit a worker job. Run `bun tests/census-runtime-consumer.mjs` for provider coexistence checks.
+
+## Release verification
+
+[Doctor 0.144.0](https://github.com/absolutejs/doctor/commit/cb40aa5a97e59984b79deb395d266a405c85897a) passed 630 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51918499883). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51918499970) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4592336770). The unsigned local archive, CI artifact and public npm download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh installs passed all five focused CLI and runtime fixtures, 29 platform API cases, 74 earlier API cases, 14 installed providers and historical consumer tests. The combined process stopped before reporting the final two suites. Both passed on a separate run covering 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
