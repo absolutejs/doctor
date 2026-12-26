@@ -27,6 +27,22 @@ The [host and adapter handlers](../src/auth.ts), [Expo checks](../src/censusChec
 
 Run `bun run build`, `bun test tests/auth.test.ts tests/census.test.ts tests/reviews.test.ts`, `bun tests/auth-security-consumer.mjs`, `bun tests/auth-consumer.mjs` and `bun tests/census-runtime-consumer.mjs`. Set `DOCTOR_SPEC` to an exact release to test an npm install. The older consumer retains Auth 0.113.3 for compatible environment and slot tests.
 
+### Release verification
+
+[Doctor 0.138.0](https://github.com/absolutejs/doctor/commit/6e9dd99e3f6aaa0581bb7deb958b5cb148cb069a)
+passed 495 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51903414813).
+The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51903414783)
+rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4591583746).
+The local archive, GitHub artifact and public npm download matched byte for byte.
+The SHA-512 digest is in [coverage.json](coverage.json).
+
+With `DOCTOR_SPEC=0.138.0`, fresh installs passed the compatibility matrix
+above, including 44 valid and invalid input pairs across three version
+combinations, both production cookie modes, Redis session round trips and
+the original OAuth environment suite. Regression fixtures passed across
+265 manifests, including 14 providers, four CLI installations, 459 broken
+calls, 1,167 simulated peer outcomes, 145 import pairs and 39 method pairs.
+
 ## Historical baseline
 
 Doctor 0.136 adds [Expo client and adapter checks](census-audit.md) for visible options. Confirm the redirect on a device.
