@@ -2540,8 +2540,8 @@
   },
   {
     "name": "@absolutejs/doctor",
-    "version": "0.135.0",
-    "integrity": "sha512-J860ZdZMYLI7+l1DlpdbGk9pJbSqYCrTDKksJgsCB30miwO/JB6NZomdKOvy4I32wKkggKrNEzwNYoY7162LMw==",
+    "version": "0.136.0",
+    "integrity": "sha512-fbtOf0I7ZEbJ8e31182XpCzOWfjXDsFr6jwoj3jV5A90uRNvXQpAKgVAUgE+v0jTS4HraQM6+Y28WxOUPGEyNg==",
     "category": "tooling",
     "contract": 2,
     "bun": false,
@@ -2552,7 +2552,7 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "command": "doctor",
+    "command": "absolute-doctor",
     "source": [
       "defineDiagnostics()",
       "diagnose()",

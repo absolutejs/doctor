@@ -125,7 +125,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | dispatch-twilio | 0.10.0 | peers 4, env 2, factories 1 | createTwilioAdapter(), createTwilioEventStreamHandler(), createTwilioEventStreamProcessor(), createTwilioWebhookHandler(), createTwilioWebhookProcessor(), createVerifiedTwilioAdapter(), drainTwilioEventStreamInbox(), drainTwilioWebhookInbox(), importTwilioPending() | — |
 | dispatch-vonage | 0.6.0 | peers 4, env 3, factories 1 | createVonageAdapter(), createVonageWebhookHandler(), createVonageWebhookProcessor(), drainVonageWebhookInbox() | — |
 | dispatch-whatsapp-cloud | 0.3.0 | peers 1, env 1, factories 1 | createWhatsAppCloudAdapter() | — |
-| doctor | 0.135.0 | CLI doctor | defineDiagnostics(), diagnose(), listPackages(), runDiagnostics() | — |
+| doctor | 0.136.0 | CLI absolute-doctor | defineDiagnostics(), diagnose(), listPackages(), runDiagnostics() | — |
 | documents | 0.3.0 | peers 1 | createImageOCRExtractor(), createMediaFileExtractor(), createPDFOCRExtractor(), createPagedPDFExtractor() | — |
 | e2ee | 0.8.2 | peers 1 | defineE2EEProviderManifest() | — |
 | e2ee-mls | 0.6.0 | peers 1 | createMlsMessagingProvider() | — |

@@ -151,6 +151,15 @@ export function measure(root: string) {
       ids.filter(
         (id) => id.startsWith(part + "/") || id.includes("/" + part + "/"),
       ).length;
+    const prefix = info.name + "/cli/";
+    const command = checks
+      .find(
+        (c) =>
+          c.package === info.name &&
+          c.id.startsWith(prefix) &&
+          c.status === "ok",
+      )
+      ?.id.slice(prefix.length);
     const slots = Object.keys(m.slots ?? {}).sort();
     const values = m.implements?.filter(isValue).length ?? 0;
     return {
@@ -173,14 +182,7 @@ export function measure(root: string) {
       implementations: m.implements?.length ?? 0,
       ...(values ? { values } : {}),
       provider: info.provider?.contract ?? null,
-      ...(checks.some(
-        (c) =>
-          c.package === info.name &&
-          c.id.startsWith(info.name + "/cli/") &&
-          c.status === "ok",
-      )
-        ? { command: info.name.slice(12) }
-        : {}),
+      ...(command ? { command } : {}),
       source: probe(root, all, entry),
     };
   });

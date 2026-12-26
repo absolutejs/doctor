@@ -50,6 +50,11 @@ separately because those packages handle their own host checks.
 
 ## Review queue
 
+The [offline contract review](census-audit.md) explains how to reproduce
+the 204 additional package checks and reopen rows when contracts change.
+The [completeness tracker](completeness.md) lists the selected public calls
+separately from the source probe.
+
 Start with the [open reviews](reviews.md#resume-here). After reviewing
 a package, add its exact census pin, guide and regression test to
 [reviews.json](reviews.json). Use a test alone to record partial work.

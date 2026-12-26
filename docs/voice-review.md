@@ -1,6 +1,6 @@
 # Voice diagnostics
 
-For Voice 0.16 use Doctor 0.130. The original adapter review used Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
+For Voice 0.16.0 use Doctor 0.136.0 for the [380 additional option checks across 74 calls](census-audit.md). The original adapter review used Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
 
 ## Voice 0.16 browser capture
 

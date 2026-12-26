@@ -151,7 +151,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | dispatch-twilio | 0.10.0 | Source (9) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | dispatch-vonage | 0.6.0 | Source (4) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
 | dispatch-whatsapp-cloud | 0.3.0 | Source (1) | [Guide](dispatch-review.md) · [Test](../tests/dispatch-consumer.mjs) |
-| doctor | 0.135.0 | CLI | [Guide](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) |
+| doctor | 0.136.0 | CLI | [Guide](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) |
 | documents | 0.3.0 | Source (4) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | e2ee | 0.8.2 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | e2ee-mls | 0.6.0 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |

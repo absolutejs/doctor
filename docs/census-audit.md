@@ -36,3 +36,20 @@ bun scripts/reviews.ts --check
 ```
 
 Review changes to [selected exports](../scripts/censusSelection.json), generated rules, pins and fixtures before recording a new baseline with `bun scripts/censusAudits.ts --record`. Regenerate both trackers and rerun the tests. The [fingerprints](census-audit.json) detect changes in pins, inventories, probe results and selected contracts. They do not authenticate builds or test execution.
+
+## Release verification
+
+[Release commit 2bb6c1d](https://github.com/absolutejs/doctor/commit/2bb6c1d9bb1c73367fc6d5a50adce8f97badf7c1)
+passed 450 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51898847613).
+The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51898847634)
+rebuilt the package and recorded [signed provenance](https://search.sigstore.dev/?logIndex=4591412654).
+The first local pack contained two stale Renown build outputs. A clean build
+matched the GitHub artifact byte for byte and passed the packed smoke test,
+both census fixtures, the 61-package integration suite and Voice readiness
+with 19 adapter factories.
+
+The public npm tarball matched the clean build and GitHub archive byte for
+byte. Its SHA-512 digest is recorded in [coverage.json](coverage.json).
+With `DOCTOR_SPEC=0.136.0`, fresh installs passed the two census fixtures
+above, the 61 integration manifests, 145 import pairs, 39 client method
+pairs and the Voice host, readiness and 19 adapter factory tests.
