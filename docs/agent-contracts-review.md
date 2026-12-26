@@ -16,3 +16,9 @@ Run `absolute-doctor --all --production` in the consumer project. These six revi
 Run `bun test tests/agentExecution.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. Use `DOCTOR_SPEC=0.140.0` to test the public package. The shared fixture includes the [earlier eight audits](agent-execution-review.md). It scans valid, invalid and unresolved calls and checks that private markers stay out of diagnostics.
 
 The six new fixtures exercise the installed packages locally. Memory denies a cross-tenant read and an old request epoch. Inbox accepts a bounded POST and rejects an oversized one. A fake registry confirms a matching ID and fails a mismatched one. Exchange rejects excess lifetime and repeated use. Trust rejects sensitive context and a web instruction. Conformance checks a complete synthetic suite and rejects inconsistent totals. These exercises use no external services.
+
+## Release verification
+
+[Doctor 0.140.0](https://github.com/absolutejs/doctor/commit/7e3cc879020f92a842e219943c4b0844e6684d06) passed 517 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51910279390). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51910279302) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4591987684). The unsigned local tarball, CI artifact and public download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh npm installs passed 22 API cases across 14 packages, including nine cases for this release. Regression checks covered 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
