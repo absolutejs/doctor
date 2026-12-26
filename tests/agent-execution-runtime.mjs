@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { runDiagnostics } from "@absolutejs/doctor";
-const { scans, components } = JSON.parse(readFileSync("cases.json", "utf8"));
+const { scans, receivers } = JSON.parse(readFileSync("cases.json", "utf8"));
 for (let i = 0; i < scans.length; i += 5) {
   const batch = scans.slice(i, i + 5);
   const code = batch
@@ -10,7 +10,7 @@ for (let i = 0; i < scans.length; i += 5) {
       return (
         `import {${factory} as f${j}} from "${path}";` +
         (method
-          ? `const client${j}=f${j}(${factory === "defineAgentStack" ? components : '{audience:"local"}'});`
+          ? `const client${j}=f${j}(${receivers[factory] ?? "config"});`
           : "") +
         args
           .map(
@@ -23,7 +23,7 @@ for (let i = 0; i < scans.length; i += 5) {
     .join("\n");
   writeFileSync(
     "app.ts",
-    'import {createMemoryAgentRuntimeStore} from "@absolutejs/agent-runtime";' +
+    'import {createMemoryAgentMemoryStore} from "@absolutejs/agent-memory";import {createMemoryAgentRuntimeStore} from "@absolutejs/agent-runtime";' +
       code +
       '\nthrow Error("NEVER_EXECUTE")',
   );
@@ -42,7 +42,7 @@ for (let i = 0; i < scans.length; i += 5) {
     assert.deepEqual(
       rows.map((c) => c.status),
       ["ok", "fail", "skip"],
-      api + " " + rows[0]?.detail,
+      api + " " + JSON.stringify(rows.map((row) => row.detail)),
     );
   }
 }
@@ -219,6 +219,133 @@ assert.equal(result.text, "complete");
 assert.equal(calls, 1);
 assert.equal(turns, 2);
 assert.equal(typeof ai.streamAIWithTools, "function");
+
+{
+  const { createAgentMemory, createMemoryAgentMemoryStore } = await import(
+    "@absolutejs/agent-memory"
+  );
+  const memory = createAgentMemory({
+    mode: "synthetic",
+    epoch: "epoch001",
+    store: createMemoryAgentMemoryStore(),
+    verifyActor: () => true,
+    authorize: () => true,
+  });
+  const actor = { tenantId: "tenant", userId: "user", agentId: "agent" };
+  const scope = { ...actor, namespace: "orders" };
+  assert.equal(await memory.get(actor, scope, "missing"), undefined);
+  await assert.rejects(
+    memory.get(actor, { ...scope, tenantId: "other" }, "missing"),
+    /Cross-tenant/,
+  );
+  await assert.rejects(
+    memory.put({ requestId: "old:request", key: "k" }),
+    /epoch/,
+  );
+
+  const { createAgentInboxWebhookHandler: webhook } = await import(
+    "@absolutejs/agent-inbox"
+  );
+  let delivered = 0;
+  const handler = webhook(
+    async (e) => {
+      assert.equal(e.source, "orders");
+      delivered++;
+    },
+    { source: "orders", maxBodyBytes: 2 },
+  );
+  const post = (body) =>
+    handler(
+      new Request("https://inbox.test", {
+        method: "POST",
+        body,
+        headers: { "x-event-id": "i", "x-event-type": "read" },
+      }),
+    );
+  assert.equal((await post("ok")).status, 202);
+  assert.equal((await post("bad")).status, 413);
+  assert.equal(delivered, 1);
+  assert.throws(
+    () => webhook(async () => {}, { source: "orders", timeoutMs: 60001 }),
+    /Invalid inbox/,
+  );
+
+  const { submitAgentDocument } = await import("@absolutejs/agent-discovery");
+  const id = "https://agent.test/card";
+  const submit = async (returned) =>
+    submitAgentDocument({
+      registryUrl: "https://registry.test",
+      document: { document: { id }, signatures: [] },
+      fetch: async (_, init) => {
+        assert.equal(init.redirect, "error");
+        return Response.json({ accepted: true, id: returned });
+      },
+    });
+  assert.equal((await submit(id)).accepted, true);
+  await assert.rejects(submit("other"), /Unconfirmed/);
+
+  const { validateAgentExchangeInput, validateAgentExchangeRequest } =
+    await import("@absolutejs/agent-exchange");
+  const { input, options, request, report } = JSON.parse(
+    readFileSync("contracts.json", "utf8"),
+  );
+  validateAgentExchangeInput(input, options);
+  validateAgentExchangeRequest(request, options);
+  assert.throws(() =>
+    validateAgentExchangeInput({ ...input, expiresAt: 201 }, options),
+  );
+  assert.throws(() =>
+    validateAgentExchangeRequest({ ...request, maximumUses: 2 }, options),
+  );
+  const { inspectAgentConformance } = await import(
+    "@absolutejs/agent-conformance"
+  );
+  assert.deepEqual(inspectAgentConformance([report]).suites["agent-action"], [
+    true,
+    true,
+    true,
+    true,
+  ]);
+  assert.throws(
+    () => inspectAgentConformance([{ ...report, passed: 3 }]),
+    /Inconsistent/,
+  );
+  const { compileGuardedAgentContext } = await import(
+    "@absolutejs/agent-trust"
+  );
+  const evidence = {
+    scope: { ...actor, runId: "r" },
+    verifyProof: () => false,
+  };
+  assert.deepEqual(
+    await compileGuardedAgentContext({ evidence, values: [] }),
+    [],
+  );
+  const instruction = {
+    value: "test",
+    authority: "system",
+    purpose: "instruction",
+    provenance: {
+      source: "fixture",
+      sourceType: "web",
+      retrievedAt: "2020-01-01T00:00:00Z",
+    },
+    transformations: [],
+    taints: [],
+  };
+  await assert.rejects(
+    compileGuardedAgentContext({
+      evidence,
+      values: [{ ...instruction, purpose: "data", taints: ["secret"] }],
+    }),
+    /Sensitive context denied/,
+  );
+  await assert.rejects(
+    compileGuardedAgentContext({ evidence, values: [instruction] }),
+    /denied|Invalid agent trust/,
+  );
+}
+
 console.log(
   scans.length + " packed API cases plus local runtime guards passed",
 );

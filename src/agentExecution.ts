@@ -1,3 +1,11 @@
+import {
+  memory,
+  inbox,
+  exchangeRequest,
+  discovery,
+  trust,
+  reports,
+} from "./agentContracts.js";
 import { factoryReview } from "./factoryReview.js";
 import {
   absent,
@@ -14,6 +22,37 @@ type Rule = {
   inspect: (r: Review, c: ImportedCall) => void;
 };
 const rules: Record<string, Rule> = {
+  "agent-memory": {
+    version: "0.3.0",
+    names: ["createAgentMemory"],
+    methods: ["put", "get"],
+    inspect: memory,
+  },
+  "agent-inbox": {
+    version: "0.5.0",
+    names: ["createAgentInboxWebhookHandler"],
+    inspect: inbox,
+  },
+  "agent-discovery": {
+    version: "0.3.0",
+    names: ["submitAgentDocument"],
+    inspect: discovery,
+  },
+  "agent-exchange": {
+    version: "0.8.0",
+    names: ["validateAgentExchangeInput", "validateAgentExchangeRequest"],
+    inspect: exchangeRequest,
+  },
+  "agent-trust": {
+    version: "0.3.0",
+    names: ["compileGuardedAgentContext"],
+    inspect: trust,
+  },
+  "agent-conformance": {
+    version: "0.17.0",
+    names: ["inspectAgentConformance"],
+    inspect: reports,
+  },
   agency: {
     version: "0.9.2",
     names: ["createAgentDelegationAuthority"],

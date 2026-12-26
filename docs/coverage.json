@@ -298,7 +298,9 @@
     "source": [
       "createAgentExchangeReceiver()",
       "createAgentExchangeSender()",
-      "createAgentExchangeStandingMandateAuthority()"
+      "createAgentExchangeStandingMandateAuthority()",
+      "validateAgentExchangeInput()",
+      "validateAgentExchangeRequest()"
     ]
   },
   {
@@ -716,7 +718,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createAgentInbox()"
+      "createAgentInbox()",
+      "createAgentInboxWebhookHandler()"
     ]
   },
   {

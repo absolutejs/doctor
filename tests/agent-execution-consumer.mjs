@@ -1,6 +1,13 @@
 import { withConsumer } from "./consumer.mjs";
 import { actionApis, actionMethods } from "../src/agentExecution.ts";
-import { cases, components } from "./agentExecutionCases.ts";
+import {
+  cases,
+  receivers,
+  exchange,
+  options,
+  request,
+  report,
+} from "./agentExecutionCases.ts";
 import { writeFileSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import inventory from "../docs/census-exports.json";
@@ -16,14 +23,20 @@ for (const row of inventory) {
   for (const [path, names] of actionApis(pkg)) {
     pins[pkg] = row.version;
     for (const api of [...names, ...actionMethods(pkg)])
-      scans.push({ pkg, path, api, args: [...cases[api], "dynamic,dynamic"] });
+      scans.push({
+        pkg,
+        path,
+        api,
+        args: [...cases[api], "dynamic,dynamic,dynamic"],
+      });
   }
 }
 withConsumer("--agent", pins, ({ root, run }) => {
   writeFileSync(
-    join(root, "cases.json"),
-    JSON.stringify({ scans, components }),
+    join(root, "contracts.json"),
+    JSON.stringify({ input: exchange, options, request, report }),
   );
+  writeFileSync(join(root, "cases.json"), JSON.stringify({ scans, receivers }));
   copyFileSync(
     join(import.meta.dir, "agent-execution-runtime.mjs"),
     join(root, "exercise.mjs"),

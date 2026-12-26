@@ -15,7 +15,111 @@ const play =
   "{authorize(){},authorizeMutation(){},adapter:{catalog(){},plan(){},execute(){}},plans:{get(){},save(){}}}";
 const agency =
   '{audience:"local",store:{get(){},save(){},listForAgent(){},revokeTree(){}}}';
+const actor = { tenantId: "tenant", userId: "user", agentId: "agent" };
+const scope = { ...actor, namespace: "orders" };
+const write = {
+  actor,
+  scope,
+  key: "k",
+  value: 1,
+  requestId: "epoch001:r",
+  provenance: {
+    source: "test",
+    sourceType: "user",
+    digest: "test",
+    retrievedAt: "2020-01-01T00:00:00Z",
+  },
+};
+const memory =
+  '{mode:"synthetic",store:createMemoryAgentMemoryStore(),verifyActor:()=>true,authorize:()=>true,epoch:"epoch001",now:()=>1700000000000}';
+const hook =
+  'async()=>{}, {source:"orders",eventIdHeader:"x-id",maxBodyBytes:1048576,timeoutMs:60000}';
+const discovery =
+  '{registryUrl:"https://registry.test",fetch:async()=>{},document:{document:{id:"https://agent.test/card"},signatures:[{algorithm:"local",keyId:"k",createdAt:"2020-01-01T00:00:00Z",digest:"d",value:"PRIVATE_MARKER"}]}}';
+const identity = {
+  agentId: "a",
+  subject: "s",
+  authority: "https://agent.test",
+};
+export const exchange = {
+  requester: identity,
+  recipient: identity,
+  purpose: "test",
+  secretKind: "token",
+  resource: {
+    accountRef: "account",
+    operation: "read",
+    provider: "local",
+    origin: "https://agent.test",
+  },
+  assurance: { approval: "policy", credential: "bearer", execution: "general" },
+  expiresAt: 200,
+};
+export const options = {
+  now: 100,
+  maxTtlMs: 100,
+  allowInsecureLocalhost: false,
+  allowedProcessingModes: ["tool-confined"],
+};
+export const request = {
+  ...exchange,
+  processingMode: "tool-confined",
+  createdAt: 99,
+  nonce: "PRIVATE_MARKER",
+  actionId: "action",
+  exchangeId: "exchange",
+  maximumUses: 1,
+};
+const context =
+  '{values:[],evidence:{scope:{tenantId:"t",userId:"u",agentId:"a",runId:"r"},verifyProof:()=>false},dataPolicy:{sink:"data",allowedPurposes:["data"],deniedTaints:["secret"]}}';
+export const report = {
+  observedAt: 1,
+  suite: "agent-action",
+  passed: 4,
+  failed: 0,
+  results: [
+    "single-use-lease",
+    "failed-execution-consumes-lease",
+    "denial-cannot-lease",
+    "approval-input-binding",
+  ].map((n) => ({ name: "action/" + n, passed: true })),
+};
+const args = (...values: unknown[]) =>
+  values.map((v) => JSON.stringify(v)).join(",");
+export const receivers: Record<string, string> = {
+  defineAgentStack: components,
+  createAgentMemory: memory,
+  createAgentDelegationAuthority: '{audience:"local"}',
+};
 export const cases: Record<string, [string, string]> = {
+  createAgentMemory: [memory, memory.replace("()=>1700000000000", "false")],
+  "createAgentMemory.put": [
+    args(write),
+    args({ ...write, requestId: "previous:r" }),
+  ],
+  "createAgentMemory.get": [
+    args(actor, scope, "k"),
+    args(actor, { ...scope, tenantId: "other" }, "k"),
+  ],
+  createAgentInboxWebhookHandler: [hook, hook.replace("1048576", "1048577")],
+  submitAgentDocument: [
+    discovery,
+    discovery.replace("signatures:", "missing:"),
+  ],
+  validateAgentExchangeInput: [
+    args(exchange, options),
+    args(exchange, options).replace('"policy"', '"standing-mandate"'),
+  ],
+  validateAgentExchangeRequest: [
+    args(request, options),
+    args({ ...request, maximumUses: 2 }, options),
+  ],
+  compileGuardedAgentContext: [
+    context,
+    context.replace('"secret"', '"unknown"'),
+  ],
+  inspectAgentConformance: [args([report]), args([{ ...report, passed: 3 }])],
+
   createAgentDelegationAuthority: [agency, agency.replace("save(){},", "")],
   "createAgentDelegationAuthority.issue": [
     grant,

@@ -15,7 +15,7 @@ Run `absolute-doctor --all --production` in the consumer project. The [completio
 
 ## Reproduction
 
-Run `bun test tests/agentExecution.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. Set `DOCTOR_SPEC=0.139.0` to repeat the consumer test with the published package.
+Run `bun test tests/agentExecution.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. To repeat this historical fixture with `DOCTOR_SPEC=0.139.0`, use the 0.139.0 release commit. The current fixture also covers the [six additional agent packages](agent-contracts-review.md).
 
 The consumer scans valid, broken and dynamic examples for 13 APIs. Independently it exercises in-memory delegation, rejected scope expansion, revocation, component lookup, executor and runtime guards, unauthorized playground access, sandbox path boundaries and gateway rejection. A synthetic zero-cost provider drives a two-turn AI loop and a single read-only tool invocation. The gateway rejects a short grant before accessing storage. No paid requests or production mutations are made.
 

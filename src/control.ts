@@ -649,7 +649,12 @@ export function inspectControl(
           gate("evidence.verifyProof");
           if (object("evidence.scope")) scope(true);
         }
-        if (get("verifyProof") !== absent)
+        if (
+          get("verifyProof") === unknown &&
+          call.callback?.("verifyProof") !== true
+        )
+          pending.add("verifyProof");
+        else if (get("verifyProof") !== absent)
           errors.add("Move verifyProof to scoped evidence");
       } else callback("verifyProof", true);
       for (const key of ["instructionPolicy", "dataPolicy"])

@@ -42,7 +42,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agent-conformance | 0.17.0 | Source (25) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
 | agent-control | 0.8.1 | Source (3) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-discovery | 0.3.0 | Source (5) | [Guide](control-review.md) · [Test](../tests/control-consumer.mjs) |
-| agent-exchange | 0.8.0 | Source (3) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
+| agent-exchange | 0.8.0 | Source (5) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-a2a | 0.4.3 | Source (3) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-broker | 0.5.1 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-browser | 0.3.6 | Source (2) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
@@ -64,7 +64,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agent-exchange-secure-messaging | 0.4.3 | Source (2) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-secure-messaging-stores | 0.3.0 | Source (3) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-webauthn | 0.7.3 | Source (3) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
-| agent-inbox | 0.5.0 | Source (1) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
+| agent-inbox | 0.5.0 | Source (2) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-memory | 0.3.0 | Source (1) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |
 | agent-reputation | 0.5.0 | Source (6) | [Guide](persistence-review.md) · [Test](../tests/persistence-consumer.mjs) |
 | agent-runtime | 0.4.0 | Source (2) | [Guide](agent-review.md) · [Test](../tests/agent-consumer.mjs) |

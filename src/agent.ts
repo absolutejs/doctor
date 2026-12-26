@@ -368,7 +368,9 @@ export function inspectAgent(
           const epoch = get("epoch");
           if (typeof epoch === "string" && !/^[A-Za-z0-9_-]{8,64}$/.test(epoch))
             errors.add("Use a fresh 8–64 character request epoch");
-          if (get("requireExpiration") !== absent)
+          if (get("requireExpiration") === unknown)
+            pending.add("requireExpiration");
+          else if (get("requireExpiration") !== absent)
             errors.add(
               "Remove requireExpiration and use maxTtlMs with UTC expiry",
             );

@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Agent diagnostics in Doctor 0.140
+
+The [agent review](docs/agent-contracts-review.md) covers Memory, Inbox, Discovery, Exchange, Trust and Conformance.
+
 ## Agents and AI in Doctor 0.139
 
 See the [Agents and AI review](docs/agent-execution-review.md) for the eight package versions, checked APIs and offline test boundaries.

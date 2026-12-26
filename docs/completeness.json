@@ -1409,5 +1409,86 @@
     "exercise": "agent-execution-consumer.mjs",
     "imports": ["ai-gateway#createAIGateway"],
     "methods": ["createAIGateway.run"]
+  },
+  {
+    "pin": "agent-memory@0.3.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Memory clock and visible live store durability, get and put scope, shared access callback, request epoch, update preconditions, provenance fields and UTC timestamps",
+    "compatibility": "Direct root imports at 0.3.0 tested with packed Doctor",
+    "limits": "Verify actors, retention against the actual clock, erasure and write policy on the durable backend.",
+    "functionName": "memory",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-memory#createAgentMemory"],
+    "methods": ["createAgentMemory.put", "createAgentMemory.get"]
+  },
+  {
+    "pin": "agent-inbox@0.5.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Webhook ingest callback, source and header names, body size up to 1 MiB and timeout up to 60 seconds",
+    "compatibility": "Direct root imports at 0.5.0 tested with packed Doctor",
+    "limits": "Authenticate deliveries and test deduplication and recovery with real storage.",
+    "functionName": "inbox",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-inbox#createAgentInboxWebhookHandler"],
+    "methods": []
+  },
+  {
+    "pin": "agent-discovery@0.3.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "HTTPS registry and document URLs, nonempty submission signatures and required signature fields",
+    "compatibility": "Direct root imports at 0.3.0 tested with packed Doctor",
+    "limits": "Validate the complete document and verify signatures and registry acceptance independently.",
+    "functionName": "discovery",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-discovery#submitAgentDocument"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange@0.8.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Request and input identities, origins, assurance combinations, mandate IDs, lifetime, processing mode and single use",
+    "compatibility": "Direct root imports at 0.8.0 tested with packed Doctor",
+    "limits": "Check actual approval, replay protection and delivery with the intended counterparties.",
+    "functionName": "exchangeRequest",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": [
+      "agent-exchange#validateAgentExchangeInput",
+      "agent-exchange#validateAgentExchangeRequest"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-trust@0.3.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Guarded context policy lists, instruction source and authority, sensitive content, taints and required proof fields",
+    "compatibility": "Direct root imports at 0.3.0 tested with packed Doctor",
+    "limits": "Verify proofs against the real scope and review dynamic content at runtime.",
+    "functionName": "trust",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-trust#compileGuardedAgentContext"],
+    "methods": []
+  },
+  {
+    "pin": "agent-conformance@0.17.0",
+    "handler": "agentContracts.ts",
+    "guide": "agent-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Report profile, observation time, known suites, scenario membership, duplicate cases, error fields and totals",
+    "compatibility": "Direct root imports at 0.17.0 tested with packed Doctor",
+    "limits": "Run the actual harnesses. Consistent reports may still describe failed scenarios.",
+    "functionName": "reports",
+    "exercise": "agent-execution-consumer.mjs",
+    "imports": ["agent-conformance#inspectAgentConformance"],
+    "methods": []
   }
 ]

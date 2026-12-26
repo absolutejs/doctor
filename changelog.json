@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review Memory, Inbox, Discovery, Exchange, Trust and Conformance calls and defer unresolved legacy options for manual review."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.140.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check agent delegation, runtime and playground permissions, sandbox requests, AI tool selection and gateway grant expiry across eight pinned packages."
 				}
 			],

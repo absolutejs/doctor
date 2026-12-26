@@ -16,7 +16,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-conformance | 0.17.0 | manifest | assertConformance(), createAgentCertification(), inspectAgentConformance(), runA2aConformance(), runActionConformance(), runArazzoConformance(), runCapabilityConformance(), runControlConformance(), runDiscoveryConformance(), runDurableExecutionBoundaryConformance(), runDurableRuntimeConformance(), runEffectAdapterExecutionConformance(), runEffectAdapterInstallationConformance(), runEffectAdapterRegistryConformance(), runEffectEvidenceConformance(), runEffectReconciliationRuntimeConformance(), runEffectRecoveryConformance(), runEgressConformance(), runExecutionConformance(), runInboxConformance(), runMcpConformance(), runMemoryConformance(), runTaskConformance(), runTrustConformance(), runWebMcpConformance() | — |
 | agent-control | 0.8.1 | peers 3 | createAgentControlConsoleHandler(), createAgentControlHandler(), createAgentPlaygroundHandler() | — |
 | agent-discovery | 0.3.0 | peers 1 | createAgentDiscoveryHandler(), createAgentRegistry(), createAgentRegistryHandler(), fetchAgentDocument(), submitAgentDocument() | — |
-| agent-exchange | 0.8.0 | peers 2 | createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority() | — |
+| agent-exchange | 0.8.0 | peers 2 | createAgentExchangeReceiver(), createAgentExchangeSender(), createAgentExchangeStandingMandateAuthority(), validateAgentExchangeInput(), validateAgentExchangeRequest() | — |
 | agent-exchange-a2a | 0.4.3 | peers 2 | connectAgentExchangeA2a(), createAgentExchangeA2aClient(), createAgentExchangeA2aHandler() | — |
 | agent-exchange-broker | 0.5.1 | peers 1 | createTokenConfinedBroker() | — |
 | agent-exchange-browser | 0.3.6 | peers 2 | createBrowserVerificationDestination(), createExtensionVerificationPage() | — |
@@ -38,7 +38,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-exchange-secure-messaging | 0.4.3 | peers 2 | createAgentExchangeSecureMessagingHandler(), createAgentExchangeSecureMessagingTransport() | — |
 | agent-exchange-secure-messaging-stores | 0.3.0 | peers 2 | createMemoryAgentExchangeReceiptStore(), createPostgresAgentExchangeReceiptStore(), createRedisAgentExchangeReceiptStore() | — |
 | agent-exchange-webauthn | 0.7.3 | peers 2 | approveAgentExchangeWithPasskey(), createWebAuthnAgentExchangeApprovalProvider(), createWebAuthnAgentExchangeMandateApprovalProvider() | — |
-| agent-inbox | 0.5.0 | peers 2 | createAgentInbox() | — |
+| agent-inbox | 0.5.0 | peers 2 | createAgentInbox(), createAgentInboxWebhookHandler() | — |
 | agent-memory | 0.3.0 | peers 2 | createAgentMemory() | — |
 | agent-reputation | 0.5.0 | peers 2, services 2, slots 1, factories 3 | createAgentReputation(), createAgentReputation.store, createDrizzleAgentReputationStore.store, createMemoryAgentReputationStore.store, createPostgresAgentReputationStore.store, createReputationGate() | — |
 | agent-runtime | 0.4.0 | peers 2 | createAgentRuntime(), createAgentRuntimeWorker() | — |
