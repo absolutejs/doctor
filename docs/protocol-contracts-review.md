@@ -23,3 +23,9 @@ Run `absolute-doctor --all --production` or focus on one installed package with 
 Run `bun test tests/agentExecution.test.ts tests/protocol.test.ts`, then `bun run build` and `bun tests/agent-execution-consumer.mjs`. Set `DOCTOR_SPEC=0.142.0` to check the npm release. The packed fixture covers 19 new API paths and the earlier 22 Agent and AI cases. Each path has a valid, invalid and unresolved example.
 
 The runtime fixtures call installed packages with local data and fake transports. They check A2A tenant selection and overrides, invalid reputation weights and counts, duplicate registry identities, malformed package counts, unauthorized MCP calls, explicit credit limits, inconsistent COAZ mappings, AARP origin enforcement and WebMCP hint conflicts. They do not contact external services or spend credits.
+
+## Release verification
+
+[Doctor 0.142.0](https://github.com/absolutejs/doctor/commit/aafca357fbd34e7ee8ccf2fe1fa48f889124d4a8) passed 568 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/51914293153). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/51914293137) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4592145405). The unsigned local archive, CI artifact and npm download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh installs passed 41 API cases including 19 new protocol paths, the local runtime checks and 15 historical protocol scenarios. Regression checks covered 27 Exchange extension API paths, 21 extension runtime fixtures, 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
