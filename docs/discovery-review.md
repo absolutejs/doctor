@@ -10,6 +10,7 @@ Discover 0.3.4 describes both contact functions with `optionsArgument` set
 to 1. Their first argument is the search request. Doctor reads the second
 argument for dependencies and does not report company names or prompts.
 
+The [consumer](../tests/replica-consumer.mjs) checks GitHub as a recognized people source and warns on GLEIF alone.
 A dataset needs `findPeople` for contacts. GLEIF 0.0.4 only provides
 company lookup, so it cannot supply contacts alone. Combine a people source
 with GLEIF or provide `extract` and one of `search`, `searchEvidence` or

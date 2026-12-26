@@ -1,6 +1,19 @@
 # Voice diagnostics
 
-Use Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
+For Voice 0.16 use Doctor 0.130. The original adapter review used Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
+
+## Voice 0.16 browser capture
+
+Run `absolute-doctor --voice --production`. For `managedBrowserVoice`, check
+`reconcileInterruption` and, when a capture object is supplied, its
+`policy`, `consume` and `overlap` callbacks. An empty capture object fails.
+Verify single-use admission, platform policy, mixing permission and restart
+behavior on the host. See the [scanner](../src/syncAlerts.ts) and
+[recording consumer](../tests/recording-consumer.mjs).
+
+For Media, run `absolute-doctor --media --production`. The same consumer
+checks FFmpeg noise suppression timeout and byte limits. Exercise the
+installed binary and real input limits separately.
 
 ## Offline review
 

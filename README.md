@@ -1,6 +1,7 @@
 # @absolutejs/doctor
 
-[Package coverage and review queue](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
+[Package review status](https://github.com/absolutejs/doctor/blob/main/docs/reviews.md) ·
+[Coverage and review procedure](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
 [AI tool classification and recovery checks](https://github.com/absolutejs/doctor/blob/main/docs/ai-review.md)
 
 Inspect a Bun project's installed direct dependencies using published AbsoluteJS

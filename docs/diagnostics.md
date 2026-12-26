@@ -1,10 +1,11 @@
 # Doctor coverage and review queue
 
+Start with [package review status](reviews.md) for outstanding work, review guides and regression tests.
 Use the [coverage matrix](coverage.md) to look up a package and the
 [machine-readable snapshot](coverage.json) for exact versions, archive
 digests, declared slots and observed calls. This is a maintained sample of
 published versions. A new release can be checked before moving the pin.
-The refreshed census matched 264 distinct public package names in the
+The refreshed census matched 265 distinct public package names in the
 AbsoluteJS checkouts, including workspace members and the BVM launcher.
 Private projects, worktrees, duplicate app copies and generated platform
 binaries are excluded. A package can have several kinds of evidence.
@@ -31,7 +32,7 @@ bun scripts/coverage.ts
 bun scripts/coverage.ts @absolutejs/auth@0.113.3
 ```
 
-The first compares both committed files. The second regenerates them with
+The first checks the matrix, snapshot and review tracker. The second regenerates them with
 the existing pins. The last updates or adds exact versions. Review changes
 in Git before committing. Keep the previous pins for unpublished work.
 When adding a repository, include all published workspace members, even
@@ -49,6 +50,18 @@ separately because those packages handle their own host checks.
 
 ## Review queue
 
+Start with the [open tooling packages](reviews.md#resume-here). After reviewing
+a package, add its exact census pin, guide and regression test to
+[reviews.json](reviews.json). Use a test alone to record partial work.
+Set `report` for a dedicated runtime report outside the source probe. For
+a metadata decision, explain the boundary in `generic`. Only advance a
+decision pin after checking changes since the last review.
+
+Run `bun scripts/reviews.ts` to rebuild the tracker offline or append
+`--check` to detect drift. The full coverage command also updates it.
+
+- **Email and RAG** have a [delivery and checkpoint review](email-review.md).
+- **Recovery** has a [report review](recovery-review.md).
 - **HTTP and Rate Limit** have a [transport and admission review](network-review.md).
 - **Egress** has an [outbound request review](egress-review.md).
 
@@ -95,7 +108,7 @@ separately because those packages handle their own host checks.
 - **Metering** has a [ledger, budget and delivery review](metering-review.md).
 - **Billing** has an [invoice and historical pricing review](invoice-review.md).
 - **Frontend** diagnostics live in the framework CLI. Use `absolute doctor --framework-only --production` after building.
-- Tooling follows. Prioritize high-impact configuration errors
+- **Tooling** starts with [Angular Check and Vue Check](tooling-review.md). Prioritize high-impact configuration errors
   and use the original helper inventory below to find existing validators.
 - **Manifest-only rows** need a decision too. The first census found 61
   with no additional checks in this probe. For pure libraries, document why

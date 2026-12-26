@@ -1,0 +1,517 @@
+[
+  {
+    "guide": "protocol-review.md",
+    "test": "protocol-consumer.mjs",
+    "packages": [
+      "a2a@0.6.0",
+      "agents-mcp@0.3.0",
+      "mcp@0.38.0",
+      "webmcp@0.5.0"
+    ]
+  },
+  {
+    "guide": "control-review.md",
+    "test": "control-consumer.mjs",
+    "packages": [
+      "agency@0.9.2",
+      "agent-conformance@0.17.0",
+      "agent-discovery@0.3.0",
+      "agent-trust@0.3.0",
+      "execution@0.18.0"
+    ]
+  },
+  {
+    "guide": "agent-review.md",
+    "test": "agent-consumer.mjs",
+    "packages": [
+      "agent@0.53.0",
+      "agent-control@0.8.1",
+      "agent-inbox@0.5.0",
+      "agent-memory@0.3.0",
+      "agent-runtime@0.4.0",
+      "agent-sandbox@0.4.0"
+    ]
+  },
+  {
+    "guide": "exchange-review.md",
+    "test": "exchange-consumer.mjs",
+    "packages": [
+      "agent-exchange@0.8.0",
+      "agent-exchange-a2a@0.4.3",
+      "agent-exchange-broker@0.5.1",
+      "agent-exchange-browser@0.3.6",
+      "agent-exchange-destinations@0.4.3",
+      "agent-exchange-discovery@0.1.6",
+      "agent-exchange-email@0.7.4",
+      "agent-exchange-google@0.2.3",
+      "agent-exchange-http-destination@0.3.4",
+      "agent-exchange-local@0.3.1",
+      "agent-exchange-mandate-stores@0.3.1",
+      "agent-exchange-mandate-webcrypto@0.3.3",
+      "agent-exchange-microsoft@0.2.3",
+      "agent-exchange-oauth@0.4.4",
+      "agent-exchange-oauth-stores@0.2.3",
+      "agent-exchange-oauth-webcrypto@0.2.6",
+      "agent-exchange-permissions@0.3.3",
+      "agent-exchange-postgres@0.4.0",
+      "agent-exchange-provider-conformance@0.4.4",
+      "agent-exchange-secure-messaging@0.4.3",
+      "agent-exchange-secure-messaging-stores@0.3.0",
+      "agent-exchange-webauthn@0.7.3"
+    ]
+  },
+  {
+    "guide": "messaging-review.md",
+    "test": "exchange.test.ts",
+    "packages": [
+      "secure-messaging@0.11.0",
+      "secure-messaging-federation@0.2.0",
+      "secure-messaging-federation-delivery@0.2.3",
+      "secure-messaging-federation-https@0.1.0",
+      "secure-messaging-federation-mimi@0.0.3",
+      "secure-messaging-federation-webcrypto@0.0.4",
+      "secure-messaging-postgres@0.5.2",
+      "secure-messaging-redis@0.6.3"
+    ]
+  },
+  {
+    "guide": "ai-review.md",
+    "test": "ai-consumer.mjs",
+    "packages": [
+      "ai@0.15.3"
+    ]
+  },
+  {
+    "guide": "attest-review.md",
+    "test": "attest-consumer.mjs",
+    "packages": [
+      "attest@0.3.1"
+    ]
+  },
+  {
+    "guide": "audit-review.md",
+    "test": "audit-consumer.mjs",
+    "packages": [
+      "audit@0.3.1"
+    ]
+  },
+  {
+    "guide": "auth-review.md",
+    "test": "auth-consumer.mjs",
+    "packages": [
+      "auth@0.119.0",
+      "auth-twilio@0.4.2"
+    ]
+  },
+  {
+    "guide": "autoscaler-review.md",
+    "test": "autoscaler-consumer.mjs",
+    "packages": [
+      "autoscaler@0.4.0"
+    ]
+  },
+  {
+    "guide": "blob-review.md",
+    "test": "blob-consumer.mjs",
+    "packages": [
+      "blob@0.10.2"
+    ]
+  },
+  {
+    "guide": "capacity-review.md",
+    "test": "capacity-consumer.mjs",
+    "packages": [
+      "router@0.12.2",
+      "runtime@0.9.0"
+    ]
+  },
+  {
+    "guide": "commerce-review.md",
+    "test": "commerce-consumer.mjs",
+    "packages": [
+      "commerce@0.40.1-beta.85",
+      "commerce-barcode-adapter-browser@0.1.1",
+      "commerce-barcode-adapter-zpl@0.1.1",
+      "commerce-barcodes@0.1.1",
+      "commerce-resend@0.19.19-beta.6",
+      "commerce-stripe@0.25.1-beta.26"
+    ]
+  },
+  {
+    "guide": "fulfillment-review.md",
+    "test": "fulfillment-consumer.mjs",
+    "packages": [
+      "commerce-customcat@0.6.20-beta.9",
+      "commerce-dubow@0.2.0-beta.3",
+      "commerce-easypost@0.19.19-beta.6",
+      "commerce-operations-procurement@0.2.0"
+    ]
+  },
+  {
+    "guide": "payments-review.md",
+    "test": "reconciliation-consumer.mjs",
+    "packages": [
+      "commerce-nmi@0.1.0-beta.3"
+    ]
+  },
+  {
+    "guide": "payments-review.md",
+    "test": "checkout-consumer.mjs",
+    "packages": [
+      "commerce-square@0.1.0-beta.5"
+    ]
+  },
+  {
+    "guide": "payments-review.md",
+    "test": "payments-consumer.mjs",
+    "packages": [
+      "wallet@0.14.0",
+      "wallet-stripe@0.7.1"
+    ]
+  },
+  {
+    "guide": "invoice-review.md",
+    "test": "invoices-consumer.mjs",
+    "packages": [
+      "billing@0.27.0"
+    ]
+  },
+  {
+    "guide": "compliance-review.md",
+    "test": "compliance-consumer.mjs",
+    "packages": [
+      "compliance@0.14.0"
+    ]
+  },
+  {
+    "guide": "consent-review.md",
+    "test": "consent-consumer.mjs",
+    "packages": [
+      "consent@0.3.1"
+    ]
+  },
+  {
+    "guide": "deploy-review.md",
+    "test": "deploy-consumer.mjs",
+    "packages": [
+      "deploy@0.40.1"
+    ]
+  },
+  {
+    "guide": "discovery-review.md",
+    "test": "replica-consumer.mjs",
+    "packages": [
+      "dataset-gleif@0.0.4",
+      "discover@0.3.4",
+      "engagement@0.0.14",
+      "engagement-apollo@0.0.20",
+      "engagement-moltsets@0.0.3"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "dispatch-consumer.mjs",
+    "packages": [
+      "devices-capacitor@0.8.4",
+      "devices-expo@0.0.15",
+      "dispatch@0.14.1",
+      "dispatch-apns@0.5.0",
+      "dispatch-aws-end-user-messaging@0.5.0",
+      "dispatch-fcm@0.5.0",
+      "dispatch-infobip@0.5.0",
+      "dispatch-postmark@0.3.0",
+      "dispatch-push-postgres@0.7.0",
+      "dispatch-resend@0.10.0",
+      "dispatch-sinch@0.7.0",
+      "dispatch-smsboosting@0.5.0",
+      "dispatch-telnyx@0.7.0",
+      "dispatch-twilio@0.10.0",
+      "dispatch-vonage@0.6.0",
+      "dispatch-whatsapp-cloud@0.3.0",
+      "pwa@0.21.0"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "collaboration-consumer.mjs",
+    "packages": [
+      "sync-pack-chat@0.3.0",
+      "sync-pack-comments@0.9.0",
+      "sync-pack-mentions@0.5.0"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "digest-consumer.mjs",
+    "packages": [
+      "sync-pack-digest@0.5.0",
+      "sync-pack-notifications@0.7.2"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "scoped-sync-consumer.mjs",
+    "packages": [
+      "sync-pack-favorites@0.6.0",
+      "sync-pack-presence@0.8.0",
+      "sync-pack-triage@0.7.0"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "reactive-sync-consumer.mjs",
+    "packages": [
+      "sync-pack-counters@0.3.0"
+    ]
+  },
+  {
+    "guide": "dispatch-review.md",
+    "test": "session-sync-consumer.mjs",
+    "packages": [
+      "sync-capacitor@0.10.0"
+    ]
+  },
+  {
+    "guide": "egress-review.md",
+    "test": "egress-consumer.mjs",
+    "packages": [
+      "egress@0.4.2"
+    ]
+  },
+  {
+    "guide": "email-review.md",
+    "test": "email.test.ts",
+    "packages": [
+      "email@0.15.0"
+    ]
+  },
+  {
+    "guide": "email-review.md",
+    "test": "checkpoints.test.ts",
+    "packages": [
+      "rag@0.40.1"
+    ]
+  },
+  {
+    "guide": "health-review.md",
+    "test": "health-consumer.mjs",
+    "packages": [
+      "health@0.7.0"
+    ]
+  },
+  {
+    "guide": "incidents-review.md",
+    "test": "incidents-consumer.mjs",
+    "packages": [
+      "incidents@0.3.0"
+    ]
+  },
+  {
+    "guide": "linked-accounts.md",
+    "test": "linked.test.ts",
+    "packages": [
+      "linked-providers@0.1.0"
+    ]
+  },
+  {
+    "guide": "logs-review.md",
+    "test": "logs-consumer.mjs",
+    "packages": [
+      "logs@0.4.0"
+    ]
+  },
+  {
+    "guide": "metering-review.md",
+    "test": "metering-consumer.mjs",
+    "packages": [
+      "metering@0.10.0"
+    ]
+  },
+  {
+    "guide": "network-review.md",
+    "test": "network-consumer.mjs",
+    "packages": [
+      "http@0.1.0",
+      "rate-limit@0.10.3"
+    ]
+  },
+  {
+    "guide": "observability-review.md",
+    "test": "observability-consumer.mjs",
+    "packages": [
+      "beacon@0.7.0-beta.60",
+      "diagnostics@0.6.3",
+      "errors@0.12.6",
+      "metrics@0.8.1",
+      "observability@0.10.0",
+      "replay@0.6.1",
+      "telemetry@0.5.0"
+    ]
+  },
+  {
+    "guide": "persistence-review.md",
+    "test": "persistence-consumer.mjs",
+    "packages": [
+      "agent-reputation@0.5.0",
+      "outcomes@0.4.1",
+      "policy@0.6.0"
+    ]
+  },
+  {
+    "guide": "reliability-review.md",
+    "test": "reliability-consumer.mjs",
+    "packages": [
+      "reliability@0.2.4"
+    ]
+  },
+  {
+    "guide": "secrets-review.md",
+    "test": "secrets-consumer.mjs",
+    "packages": [
+      "secrets@0.13.0"
+    ]
+  },
+  {
+    "guide": "slo-review.md",
+    "test": "slo-consumer.mjs",
+    "packages": [
+      "slo@0.2.0"
+    ]
+  },
+  {
+    "guide": "sync-review.md",
+    "test": "sync-consumer.mjs",
+    "packages": [
+      "sync@4.11.0",
+      "sync-automerge@0.0.7",
+      "sync-bus-pg@0.4.0",
+      "sync-bus-redis@0.3.0",
+      "sync-loro@0.0.7",
+      "sync-yjs@0.1.3"
+    ]
+  },
+  {
+    "guide": "voice-review.md",
+    "test": "recording-consumer.mjs",
+    "packages": [
+      "voice@0.16.0"
+    ]
+  },
+  {
+    "guide": "voice-review.md",
+    "test": "voice-consumer.mjs",
+    "packages": [
+      "voice-assemblyai@0.2.7",
+      "voice-azure@0.2.7",
+      "voice-cartesia@0.2.7",
+      "voice-deepgram@0.2.7",
+      "voice-elevenlabs@0.2.7",
+      "voice-gemini@0.2.7",
+      "voice-gladia@0.2.7",
+      "voice-google-speech@0.2.7",
+      "voice-lmnt@0.2.7",
+      "voice-neets@0.2.7",
+      "voice-openai@0.3.7",
+      "voice-openai-whisper@0.3.7",
+      "voice-playht@0.2.7",
+      "voice-rime@0.2.7",
+      "voice-smallest@0.2.7",
+      "voice-soniox@0.2.7",
+      "voice-speechmatics@0.2.7"
+    ]
+  },
+  {
+    "guide": "worker-review.md",
+    "test": "worker-consumer.mjs",
+    "packages": [
+      "compute@0.13.1",
+      "queue@0.16.2"
+    ]
+  },
+  {
+    "packages": [
+      "auth-expo@0.0.10"
+    ],
+    "guide": "auth-review.md",
+    "generic": "Check native peers here. Verify secure storage and callback delivery on device."
+  },
+  {
+    "packages": [
+      "eden@0.3.3"
+    ],
+    "generic": "Error handling, pagination and read deadlines use per-call inputs. Library tests cover behavior and there is no app configuration to inspect."
+  },
+  {
+    "guide": "messaging-review.md",
+    "test": "exchange.test.ts",
+    "packages": [
+      "secure-transfer@0.5.0",
+      "secure-transfer-local@0.4.0",
+      "secure-transfer-s3@0.4.0",
+      "secure-transfer-webcrypto@0.1.5"
+    ]
+  },
+  {
+    "guide": "payments-review.md",
+    "test": "gateway-consumer.mjs",
+    "packages": [
+      "ai-gateway@0.7.0"
+    ]
+  },
+  {
+    "guide": "voice-review.md",
+    "test": "recording-consumer.mjs",
+    "packages": [
+      "media@0.0.1-beta.30"
+    ]
+  },
+  {
+    "guide": "discovery-review.md",
+    "test": "replica-consumer.mjs",
+    "packages": [
+      "dataset-github@0.0.3"
+    ]
+  },
+  {
+    "guide": "recovery-review.md",
+    "test": "recovery-consumer.mjs",
+    "packages": [
+      "recovery@0.5.0"
+    ],
+    "report": true
+  },
+  {
+    "test": "stock-consumer.mjs",
+    "packages": [
+      "stock-images@0.3.0",
+      "stock-images-pexels@0.2.0",
+      "stock-images-unsplash@0.2.0"
+    ]
+  },
+  {
+    "test": "artifacts-consumer.mjs",
+    "packages": [
+      "artifacts@0.9.0"
+    ]
+  },
+  {
+    "test": "scoped-sync-consumer.mjs",
+    "packages": [
+      "sync-pack-utils@0.1.8"
+    ]
+  },
+  {
+    "guide": "tooling-review.md",
+    "packages": [
+      "angular-check@0.1.3"
+    ],
+    "generic": "Bun and Angular compiler CLI and TypeScript peer checks cover installation. Run the compiler for template and project errors."
+  },
+  {
+    "guide": "tooling-review.md",
+    "packages": [
+      "vue-check@0.4.1"
+    ],
+    "generic": "Bun and TypeScript peer checks cover installation. Run the compiler for template and project errors."
+  }
+]
