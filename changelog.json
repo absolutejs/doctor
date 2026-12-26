@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Check Voice 0.16 microphone capture authority."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.130.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Check Voice 0.15 interruption and resume controls."
 				}
 			],

@@ -3,7 +3,7 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--voice",
   {
-    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.15.0",
+    "@absolutejs/voice": process.env.VOICE_RECORD_SPEC ?? "0.16.0",
     "@absolutejs/media": process.env.MEDIA_SPEC ?? "0.0.1-beta.30",
     elysia: "2.0.0-rc.1",
   },
@@ -11,6 +11,8 @@ withConsumer(
     for (const [name, from] of [
       ["managedVoiceRouting", "/spend"],
       ["managedVoiceMemory", ""],
+      ["applyBrowserNoiseSuppression", ""],
+      ["createMicrophoneCapture", "/client"],
       ["managedVoiceHandoffs", ""],
       ["voiceHandoffReceiver", ""],
       ["twilioHandoffControl", ""],
@@ -93,6 +95,17 @@ withConsumer(
         (c) =>
           c.status === "fail" &&
           JSON.stringify(c).includes("reconcileInterruption"),
+      ),
+    );
+    const capture = check(
+      "import {managedBrowserVoice} from '@absolutejs/voice';managedBrowserVoice({capture:{}})",
+      ["--voice", "--production"],
+      1,
+    );
+    assert(
+      capture.some(
+        (c) =>
+          c.status === "fail" && JSON.stringify(c).includes("capture.consume"),
       ),
     );
     const managed = check(
