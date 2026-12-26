@@ -1,5 +1,7 @@
 # Integration checks in Doctor 0.132
 
+See the [deeper integration audit](integration-depth.md) for later changes and open work.
+
 Select installed, direct packages by name. For example, run
 `absolute-doctor --browser-session --chat-matrix --production` from the
 application directory. A focused scan follows supported imports and aliases

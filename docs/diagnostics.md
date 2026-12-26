@@ -1,6 +1,6 @@
 # Doctor coverage and review queue
 
-Start with [package review status](reviews.md) for outstanding work, review guides and regression tests.
+Start with [diagnostic completeness](completeness.md) for open audits and [package review status](reviews.md) for baseline decisions, guides and tests.
 Use the [coverage matrix](coverage.md) to look up a package and the
 [machine-readable snapshot](coverage.json) for exact versions, archive
 digests, declared slots and observed calls. This is a maintained sample of

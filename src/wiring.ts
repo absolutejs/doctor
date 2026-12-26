@@ -1,3 +1,4 @@
+import { integrationMethods, integrationArguments } from "./packageChecks.js";
 import { inspectIntegration } from "./integrations.js";
 import { inspectAdapter } from "./adapterChecks.js";
 import { inspectTooling } from "./tooling.js";
@@ -206,6 +207,7 @@ export function wiring(
     if (pkg === "@absolutejs/secrets")
       for (const method of ["request", "put", "review"]) methods.add(method);
     for (const method of paymentMethods(pkg)) methods.add(method);
+    for (const method of integrationMethods(pkg)) methods.add(method);
     for (const id of exchangeValues(pkg)) {
       valuesToScan.add(id);
       argumentValues.add(id);
@@ -755,6 +757,7 @@ export function wiring(
       optionsArguments: new Map([
         ...controlArguments,
         ...paymentArguments,
+        ...integrationArguments,
         ...protocolArguments,
         ...[...configured].map(([key, b]) => [key, b.optionsArgument] as const),
       ]),

@@ -2090,3 +2090,44 @@ test("Sandbox actions under Agent reject unsafe process fields and never disclos
   expect(check?.detail).toContain("unique capability");
   expect(JSON.stringify(check)).not.toContain("PRIVATE_MARKER");
 });
+
+test("browser health is optional and incompatible versions are visible", () => {
+  const name = "@absolutejs/browser-session",
+    peer = "@absolutejs/health";
+  project({ dependencies: { [name]: "0.2.5" } });
+  install(
+    name,
+    {},
+    {
+      version: "0.2.5",
+      peerDependencies: { [peer]: ">=0.6.0 <0.8.0" },
+      peerDependenciesMeta: { [peer]: { optional: true } },
+    },
+  );
+  const status = () => diagnose({ root }).checks.at(-1)?.status;
+  expect(status()).toBe("skip");
+  pkg(peer, { version: "0.7.0" });
+  expect(status()).toBe("ok");
+  pkg(peer, { version: "0.8.0" });
+  expect(status()).toBe("warn");
+});
+test("Ubuntu adapter requires compatible vulnerability and OSV packages", () => {
+  const name = "@absolutejs/vulnerabilities-ubuntu",
+    feed = "@absolutejs/vulnerabilities",
+    osv = "@absolutejs/vulnerabilities-osv";
+  project({ dependencies: { [name]: "0.1.10" } });
+  install(
+    name,
+    {},
+    {
+      version: "0.1.10",
+      peerDependencies: { [feed]: ">=0.14.0 <0.18.0", [osv]: ">=0.1.8 <0.2.0" },
+    },
+  );
+  pkg(feed, { version: "0.17.10" });
+  expect(diagnose({ root }).exitCode).toBe(1);
+  pkg(osv, { version: "0.1.14" });
+  expect(diagnose({ root }).exitCode).toBe(0);
+  pkg(osv, { version: "0.2.0" });
+  expect(diagnose({ root }).exitCode).toBe(1);
+});

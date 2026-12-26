@@ -1,3 +1,4 @@
+import { completeness, renderCompleteness } from "./completeness";
 import { renderReviews, tracker } from "./reviews";
 import { reviewApis } from "../src/reviewApis.js";
 import { exchangeValues } from "../src/exchange.js";
@@ -265,6 +266,7 @@ async function main() {
       [file, encode(rows)],
       [table, render(rows)],
       [tracker, renderReviews(rows)],
+      [completeness, renderCompleteness(rows)],
     ] as const) {
       if (check) {
         if (readFileSync(path, "utf8") !== body) throw Error("Stale: " + path);

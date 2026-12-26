@@ -43,6 +43,23 @@ withConsumer("--browser-session", pins, ({ root, run }) => {
   if(JSON.stringify(report).includes("PRIVATE_MARKER"))throw Error("Input disclosed");
   checks.push(...report.checks.filter(c=>c.id.includes("/inputs/")));
  }
+ const methods=[
+  ["browser-session","createBrowserSessionPool","create","'a',{ownerId:'a',resourceRef:'r',accountRef:'b',serviceOrigin:'https://app.example'}","'PRIVATE_MARKER',{ownerId:'a',resourceRef:'r',accountRef:'b',serviceOrigin:'https://app.example'}"],
+  ["job-sources","createJobSource","list","{provider:'lever',region:'eu',board:'a'}","{provider:'ashby',region:'eu',board:'a'}"],
+  ["hcss","createHcssClient","jobs","'00000000-0000-0000-0000-000000000000'","'PRIVATE_MARKER'"],
+  ["quickbooks","createQuickBooksClient","createBill",cases.find(c=>c[1]==="billPayload")[2]+",'request-1'","bill,'invalid id'"],
+  ["procore","createProcoreClient","createDeliveryLog","'1','2',"+cases.find(c=>c[1]==="deliveryLogPayload")[2],"'1','2',{}"]
+ ];
+ const methodCode=methods.map(([pkg,factory,method,good,bad],i)=>
+   'import {'+factory+' as make'+i+'} from "@absolutejs/'+pkg+'";const c'+i+'=make'+i+'(config);c'+i+'.'+method+'('+good+');c'+i+'.'+method+'('+bad+');'
+ ).join("\\n");
+ writeFileSync("app.ts",methodCode);
+ const clientReport=await runDiagnostics({packages:methods.map(([pkg])=>"@absolutejs/"+pkg),production:true,envKeys:[]});
+ if(JSON.stringify(clientReport).includes("PRIVATE_MARKER"))throw Error("Method input disclosed");
+ for(const [pkg,factory,method] of methods){
+   const matches=clientReport.checks.filter(c=>c.package==="@absolutejs/"+pkg&&c.source?.api===factory+"."+method);
+   if(matches.map(c=>c.status).join(",")!=="ok,fail")throw Error("Client method "+factory+"."+method+" "+JSON.stringify(matches));
+ }
  const metadata=await runDiagnostics({packages:${JSON.stringify([...names, ...metadata])},metadataOnly:true,envKeys:[]});
  const unrelated=await runDiagnostics({packages:["@absolutejs/doctor"]});
  console.log(JSON.stringify({checks,manifests:metadata.checks.filter(c=>c.id.endsWith("/manifest")&&c.status==="ok").map(c=>c.package),leaked:[...metadata.checks,...unrelated.checks].some(c=>c.source)}));

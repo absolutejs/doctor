@@ -1,3 +1,4 @@
+import { checkPackage, inspectClient } from "./packageChecks.js";
 import { factoryReview } from "./factoryReview.js";
 import {
   absent,
@@ -7,6 +8,8 @@ import {
 } from "./source.js";
 
 type Inputs = {
+  healthNames?: string[];
+
   text?: string[];
   objects?: string[];
   callbacks?: string[];
@@ -33,6 +36,181 @@ const bounded = {
 // Each entry describes the options accepted at a specific public import.
 // Limits apply when present. Choices require an explicit selection.
 const contracts: [string, string, Inputs][] = [
+  [
+    "search/web",
+    "createWebsiteReaderClient",
+    {
+      text: ["endpoint"],
+      limits: ["timeoutMs"],
+      optionalCallbacks: ["fetch", "fallback"],
+    },
+  ],
+  [
+    "search/web",
+    "createWebpageReaderClient",
+    {
+      text: ["endpoint"],
+      limits: ["timeoutMs"],
+      optionalCallbacks: ["fetch", "fallback"],
+    },
+  ],
+  [
+    "search/web",
+    "createRobotsPolicy",
+    { text: ["userAgent"], optionalCallbacks: ["fetchResource", "now"] },
+  ],
+  [
+    "search/web/playwright",
+    "createPlaywrightWebRenderer",
+    { optionalCallbacks: ["fetchResource"] },
+  ],
+  ["product-analytics", "defineTrackingCatalog", {}],
+  [
+    "vulnerabilities-witness/postgres",
+    "createPostgresEvidenceWitnessStore",
+    {},
+  ],
+  ["vulnerabilities-witness", "createMemoryEvidenceWitnessStore", {}],
+  ["hotkeys", "listenForHotkeys", {}],
+  [
+    "enrich/health",
+    "createEnrichHealthChecks",
+    {
+      healthNames: ["enrich_dns", "enrich_smtp", "enrich_verifier"],
+      limits: ["windowMs", "failAfter"],
+      optionalCallbacks: ["now"],
+    },
+  ],
+  [
+    "job-sources",
+    "validateJobBoard",
+    {
+      text: ["board"],
+      choices: { provider: ["greenhouse", "lever", "ashby"] },
+    },
+  ],
+  [
+    "job-sources",
+    "jobBoardKey",
+    {
+      text: ["board"],
+      choices: { provider: ["greenhouse", "lever", "ashby"] },
+    },
+  ],
+  [
+    "quickbooks",
+    "billPayload",
+    {
+      text: ["vendorId", "documentNumber", "date"],
+      choices: { currency: ["USD"] },
+      arrays: ["lines"],
+    },
+  ],
+  [
+    "procore",
+    "deliveryLogPayload",
+    { text: ["date", "contents", "trackingNumber"] },
+  ],
+  ["browser-session/health", "createBrowserSessionHealthChecks", {}],
+  ["browser-session/playwright", "applyBrowserHumanInput", {}],
+  ["browser-session/playwright", "getBrowserFocus", {}],
+  ["browser-session/playwright", "maskedBrowserPreview", {}],
+  ["attach", "checkAttachment", { text: ["name"] }],
+  ["tour", "useTourGate", { optionalCallbacks: ["roles"] }],
+  [
+    "tour",
+    "useTourDemo",
+    {
+      objects: ["controller"],
+      callbacks: ["live"],
+      optionalCallbacks: ["hasLive", "mode"],
+    },
+  ],
+  ["search", "withSearchCache", {}],
+  ["performance", "startPerformanceRollup", {}],
+  [
+    "arazzo/health",
+    "createArazzoHealthChecks",
+    {
+      healthNames: [
+        "arazzo_operations",
+        "arazzo_criteria",
+        "arazzo_authorization",
+      ],
+      limits: ["windowMs", "failAfter"],
+      optionalCallbacks: ["now"],
+    },
+  ],
+  [
+    "calendar/health",
+    "createCalendarHealthChecks",
+    {
+      healthNames: ["calendar_publish", "calendar_sync", "calendar_watch"],
+      limits: ["windowMs", "failAfter"],
+      optionalCallbacks: ["now"],
+    },
+  ],
+  [
+    "insights/health",
+    "createInsightsHealthChecks",
+    {
+      healthNames: ["insights_store", "insights_activity"],
+      limits: ["windowMs", "failAfter", "staleAfterMs"],
+      optionalCallbacks: ["now", "expected"],
+    },
+  ],
+  [
+    "product-analytics/health",
+    "createProductAnalyticsHealthChecks",
+    {
+      healthNames: [],
+      limits: ["staleAfterMs"],
+      optionalCallbacks: ["now", "expected", "lastReceivedAt", "signals"],
+    },
+  ],
+  [
+    "search/health",
+    "createSearchHealthChecks",
+    {
+      healthNames: [
+        "search_provider",
+        "search_quota",
+        "search_page_reads",
+        "search_renderer",
+        "search_reader_service",
+        "search_robots",
+        "search_cache",
+        "search_hooks",
+      ],
+      limits: ["windowMs", "failAfter", "sitesToJudge"],
+      optionalCallbacks: ["now"],
+    },
+  ],
+  [
+    "support/health",
+    "createSupportHealthChecks",
+    {
+      healthNames: ["support_desk", "support_notify", "support_backlog"],
+      limits: ["windowMs", "failAfter"],
+      optionalCallbacks: ["now"],
+    },
+  ],
+  [
+    "vulnerabilities/health",
+    "createVulnerabilityHealthChecks",
+    {
+      healthNames: [
+        "vulnerability_feeds",
+        "vulnerability_feed_store",
+        "vulnerability_feed_history",
+        "vulnerability_feed_freshness",
+        "vulnerability_scanner",
+        "vulnerability_database",
+      ],
+      limits: ["windowMs", "failAfter"],
+      optionalCallbacks: ["now"],
+    },
+  ],
   [
     "analytics",
     "defineAnalyticsSchema",
@@ -79,6 +257,7 @@ const contracts: [string, string, Inputs][] = [
     "auditElysia",
     {
       objects: ["audit"],
+
       optionalCallbacks: ["actor", "onAuditFailure", "redact"],
     },
   ],
@@ -280,7 +459,11 @@ const contracts: [string, string, Inputs][] = [
   [
     "tour",
     "useSpotlight",
-    { objects: ["controller"], callbacks: ["steps", "onClose"] },
+    {
+      objects: ["controller"],
+      callbacks: ["steps", "onClose"],
+      optionalCallbacks: ["theme", "onEvent", "tutorialSlug", "ready"],
+    },
   ],
   [
     "vulnerabilities",
@@ -311,6 +494,7 @@ const contracts: [string, string, Inputs][] = [
       text: ["origin"],
       objects: ["store", "signingState"],
       callbacks: ["loadSigningState", "storeSigningState"],
+      optionalCallbacks: ["loadBackupVerification"],
     },
   ],
 ];
@@ -335,9 +519,14 @@ export function inspectIntegration(
   pkg: string,
   production: boolean,
 ) {
-  if (call.method) return;
+  if (call.method)
+    return inspectClient(
+      call,
+      factoryReview(call, loc, pkg, production, "inputs"),
+    );
   const inputs = definitions.get(call.from)?.get(call.name);
   if (!inputs) return;
+  const review = factoryReview(call, loc, pkg, production, "inputs");
   const {
     api,
     errors,
@@ -350,7 +539,7 @@ export function inspectIntegration(
     limit,
     callback,
     finish,
-  } = factoryReview(call, loc, pkg, production, "inputs");
+  } = review;
   function choice(key: string, values: string[]) {
     const value = get(key);
     if (
@@ -376,6 +565,13 @@ export function inspectIntegration(
     const allowed = call.argumentCallback?.(0);
     if (allowed === unknown) pending.add("permission callback");
     else if (!allowed) errors.add("Supply the permission callback");
+    return finish();
+  }
+  if (
+    call.name === "defineTrackingCatalog" &&
+    pkg === "@absolutejs/product-analytics"
+  ) {
+    checkPackage(pkg, call, review);
     return finish();
   }
   if (call.invalidOptions) errors.add("Supply an options object");
@@ -603,17 +799,48 @@ export function inspectIntegration(
       }
       break;
     }
-    case "createKevAdapter":
-    case "createEpssAdapter":
+    case "createEpssAdapter": {
+      const items = call.members?.("cves", "list");
+      if (!items) pending.add("CVE identifiers");
+      else if (!items.length) errors.add("Provide at least one CVE identifier");
+      for (const item of items ?? []) {
+        const v = item.literal("$self");
+        if (v === unknown) pending.add("CVE identifier");
+        else if (typeof v !== "string" || !/^CVE-\d{4}-\d{4,}$/i.test(v.trim()))
+          errors.add("Use CVE-YYYY-NNNN identifiers");
+      }
+      if (get("date") !== absent) {
+        const date = get("date");
+        if (date === unknown) pending.add("date");
+        else if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date))
+          errors.add("Use YYYY-MM-DD for the EPSS date");
+      }
       if (get("url") !== absent) text("url");
       break;
-    case "createOsvAdapter":
+    }
+    case "createKevAdapter":
+      if (get("url") !== absent) text("url");
+      break;
+    case "createOsvAdapter": {
+      const items = call.members?.("queries", "list");
+      if (!items) pending.add("OSV queries");
+      else if (!items.length) errors.add("Provide at least one OSV query");
+      for (const query of items ?? []) {
+        const keys = ["commit", "package.purl", "package.name"].map((k) =>
+          query.literal(k),
+        );
+        if (keys.includes(unknown)) pending.add("OSV query");
+        else if (!keys.some((k) => typeof k === "string" && k.trim()))
+          errors.add("Identify an OSV package or commit");
+      }
       if (get("apiUrl") !== absent) text("apiUrl");
       if (get("retry") !== absent && object("retry")) {
         limit("retry.attempts");
         limit("retry.backoffMs", 0);
       }
       break;
+    }
   }
+  checkPackage(pkg, call, review, inputs.healthNames);
   return finish();
 }

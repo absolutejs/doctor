@@ -417,6 +417,11 @@ export type ImportedCall = Reference & {
     index: number,
     key: string,
   ): ReturnType<typeof literal>;
+  argumentMembers?(
+    index: number,
+    key: string,
+    mode: "list" | "registry",
+  ): SourceMember[] | undefined;
   argumentField?(
     index: number,
     path: string,
@@ -729,6 +734,15 @@ function calls(
           if (!config) return absent;
           const object = unwrap(config, graph);
           return object ? literal(field(object, key, graph)) : unknown;
+        },
+        argumentMembers(index, key, mode) {
+          const arg = args[index];
+          if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
+            return;
+          const options = unwrap(arg, graph);
+          return options
+            ? members(field(options, key, graph), mode, graph)
+            : undefined;
         },
         argumentField(index, key) {
           const arg = args[index];

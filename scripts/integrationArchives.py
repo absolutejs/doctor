@@ -1,0 +1,53 @@
+"""Stage verified declarations for integrationExports.mjs without installing packages."""
+import base64
+import concurrent.futures
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import tarfile
+import tempfile
+
+import archives
+
+
+def extract(row):
+    name, version = row["name"], row["version"]
+    if not re.fullmatch(r"@absolutejs/[a-z0-9][a-z0-9._-]*", name):
+        raise ValueError(name)
+    if not re.fullmatch(r"[A-Za-z0-9.+-]+", version):
+        raise ValueError(version)
+    short = name.split("/")[1]
+    data = archives.download(f"{name}/-/{short}-{version}.tgz")
+    digest = base64.b64encode(hashlib.sha512(data).digest()).decode()
+    if row["integrity"] != "sha512-" + digest:
+        raise ValueError(name)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        for entry in archive:
+            if not entry.isfile() or not entry.name.endswith((".ts", ".mts", "package.json")):
+                continue
+            if not re.fullmatch(r"package/[\w./-]+", entry.name) or ".." in entry.name:
+                raise ValueError(entry.name)
+            path = root / short / entry.name.removeprefix("package/")
+            if entry.size > 3_000_000 or not path.is_relative_to(root / short):
+                raise ValueError(entry.name)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(archive.extractfile(entry).read())
+
+
+if __name__ == "__main__":
+    groups = json.loads(Path("docs/reviews.json").read_text())
+    names = {
+        "@absolutejs/" + pin.split("@")[0]
+        for group in groups if group.get("test") == "integrations-consumer.mjs"
+        for pin in group["packages"]
+    }
+    rows = [r for r in json.loads(Path("docs/coverage.json").read_text()) if r["name"] in names]
+    if len(rows) != len(names):
+        raise ValueError("Missing census entry")
+    root = Path(tempfile.mkdtemp(prefix="doctor-integrations-", dir="/tmp"))
+    (root / "pins.json").write_text(json.dumps(rows))
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        list(pool.map(extract, rows))
+    print(root)

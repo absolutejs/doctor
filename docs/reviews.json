@@ -683,20 +683,18 @@
     "generic": "Schema export is an explicit CLI task. Verify access in that task without loading schema code or contacting a database during diagnosis."
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-depth.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "enrich@0.1.9"
-    ],
-    "generic": "Verification inputs belong to individual lookups. Test with host fixtures and keep network probes out of project discovery."
+    ]
   },
   {
-    "guide": "integration-review.md",
+    "guide": "integration-depth.md",
     "test": "integrations-consumer.mjs",
     "packages": [
       "hotkeys@0.1.2"
-    ],
-    "generic": "Bindings depend on active scopes and focused elements. Exercise collisions and input handling in the browser."
+    ]
   },
   {
     "guide": "integration-review.md",

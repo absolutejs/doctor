@@ -960,6 +960,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createArazzoHealthChecks()",
       "createArazzoHttpActionProjection()"
     ]
   },
@@ -1008,6 +1009,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "checkAttachment()",
       "createDropboxSource()",
       "createGoogleDriveSource()"
     ]
@@ -1363,8 +1365,12 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "applyBrowserHumanInput()",
+      "createBrowserSessionHealthChecks()",
       "createBrowserSessionPool()",
-      "createManagedChromiumLauncher()"
+      "createManagedChromiumLauncher()",
+      "getBrowserFocus()",
+      "maskedBrowserPreview()"
     ]
   },
   {
@@ -1398,6 +1404,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createCalendarHealthChecks()",
       "createCalendarPublisher()",
       "createGoogleCalendarReader()",
       "createGoogleCalendarWatchClient()"
@@ -2732,7 +2739,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "createEnrichHealthChecks()"
+    ]
   },
   {
     "name": "@absolutejs/errors",
@@ -2949,7 +2958,9 @@
     "slots": [],
     "implementations": 0,
     "provider": null,
-    "source": []
+    "source": [
+      "listenForHotkeys()"
+    ]
   },
   {
     "name": "@absolutejs/http",
@@ -3008,7 +3019,8 @@
     "provider": null,
     "source": [
       "createBrowserTracker()",
-      "createInsights()"
+      "createInsights()",
+      "createInsightsHealthChecks()"
     ]
   },
   {
@@ -3042,7 +3054,9 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createJobSource()"
+      "createJobSource()",
+      "jobBoardKey()",
+      "validateJobBoard()"
     ]
   },
   {
@@ -3434,6 +3448,7 @@
     "provider": null,
     "source": [
       "createRouteTimingCollector()",
+      "startPerformanceRollup()",
       "startResourceTiming()"
     ]
   },
@@ -3476,7 +3491,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createProcoreClient()"
+      "createProcoreClient()",
+      "deliveryLogPayload()"
     ]
   },
   {
@@ -3494,6 +3510,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "createProductAnalyticsHealthChecks()",
+      "defineTrackingCatalog()",
       "startProductAnalytics()",
       "startWorkflowTracking()"
     ]
@@ -3591,6 +3609,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "billPayload()",
       "createQuickBooksClient()"
     ]
   },
@@ -3946,7 +3965,13 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createBraveSearch()"
+      "createBraveSearch()",
+      "createPlaywrightWebRenderer()",
+      "createRobotsPolicy()",
+      "createSearchHealthChecks()",
+      "createWebpageReaderClient()",
+      "createWebsiteReaderClient()",
+      "withSearchCache()"
     ]
   },
   {
@@ -4321,7 +4346,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createSupportDesk()"
+      "createSupportDesk()",
+      "createSupportHealthChecks()"
     ]
   },
   {
@@ -4820,6 +4846,8 @@
     "source": [
       "useSpotlight()",
       "useTourChecklist()",
+      "useTourDemo()",
+      "useTourGate()",
       "useTourHotspots()"
     ]
   },
@@ -5431,7 +5459,8 @@
     "implementations": 0,
     "provider": null,
     "source": [
-      "createVulnerabilityEvidence()"
+      "createVulnerabilityEvidence()",
+      "createVulnerabilityHealthChecks()"
     ]
   },
   {
@@ -5557,7 +5586,9 @@
     "provider": null,
     "source": [
       "createEvidenceWitnessHttpHandler()",
-      "createEvidenceWitnessService()"
+      "createEvidenceWitnessService()",
+      "createMemoryEvidenceWitnessStore()",
+      "createPostgresEvidenceWitnessStore()"
     ]
   },
   {

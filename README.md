@@ -1,5 +1,6 @@
 # @absolutejs/doctor
 
+[Diagnostic completeness and next steps](https://github.com/absolutejs/doctor/blob/main/docs/completeness.md) ·
 [Package review status](https://github.com/absolutejs/doctor/blob/main/docs/reviews.md) ·
 [Coverage and review procedure](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
 [AI tool classification and recovery checks](https://github.com/absolutejs/doctor/blob/main/docs/ai-review.md)
@@ -196,6 +197,10 @@ Do not pass environment values. The library only needs names.
 
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
+
+## Integration checks in Doctor 0.133
+
+Use `absolute-doctor --browser-session --job-sources --production` to check pool access and job board configuration. The [audit guide](docs/integration-depth.md) covers package options, client calls and runtime limits.
 
 ## Integration checks in Doctor 0.132
 

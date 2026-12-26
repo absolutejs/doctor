@@ -1,0 +1,68 @@
+// Exercise only the pinned packages' local validators in a disposable consumer.
+// No application source is loaded and the clients never perform a request.
+import { withConsumer } from "./consumer.mjs";
+import coverage from "../docs/coverage.json" with { type: "json" };
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const clients = [
+  "browser-session",
+  "job-sources",
+  "hcss",
+  "procore",
+  "quickbooks",
+];
+const pins = Object.fromEntries(
+  clients.map((pkg) => {
+    const name = "@absolutejs/" + pkg;
+    return [name, coverage.find((r) => r.name === name).version];
+  }),
+);
+withConsumer("--browser-session", pins, ({ root, run }) => {
+  writeFileSync(
+    join(root, "contracts.mjs"),
+    `
+import assert from "node:assert/strict";
+import {createBrowserSessionPool} from "@absolutejs/browser-session";
+import {createHcssClient} from "@absolutejs/hcss";
+import {createJobSource,validateJobBoard} from "@absolutejs/job-sources";
+import {deliveryLogPayload} from "@absolutejs/procore";
+import {createQuickBooksClient,billPayload} from "@absolutejs/quickbooks";
+let called=false;
+function blocked(){called=true;throw Error("Unexpected callback")}
+const pool={launch:blocked,authorize:blocked};
+for(const limits of [{maximumSessions:1,lifetimeMs:1000},{maximumSessions:20,lifetimeMs:3600000}]){
+ const instance=createBrowserSessionPool({...pool,...limits});
+ assert.equal(instance.metrics().capacity,limits.maximumSessions);
+ await instance.stop();
+}
+for(const limits of [{maximumSessions:21},{lifetimeMs:999},{lifetimeMs:3600001}])assert.throws(()=>createBrowserSessionPool({...pool,...limits}));
+const hcss={clientSecret:"test",clientId:"a".repeat(4096),fetch:blocked};
+createHcssClient(hcss);
+assert.throws(()=>createHcssClient({...hcss,clientId:hcss.clientId+"b"}));
+const limits={maxPages:100,maxJobs:10000,maxResponseBytes:33554432,timeoutMs:120000};
+createJobSource({...limits,fetch:blocked});
+for(const [key,value] of Object.entries(limits))assert.throws(()=>createJobSource({fetch:blocked,[key]:value+1}));
+validateJobBoard({provider:"lever",board:"demo",region:"eu"});
+assert.throws(()=>validateJobBoard({provider:"ashby",board:"demo",region:"eu"}));
+const client={environment:"production",accessToken:blocked,fetch:blocked};
+createQuickBooksClient({...client,realmId:"123"});
+assert.throws(()=>createQuickBooksClient({...client,realmId:"tenant"}));
+const bill={vendorId:"12",documentNumber:"A4",date:"2024-02-29",currency:"USD",note:"",lines:[{accountId:"1",amount:"1.00",description:""}]};
+billPayload(bill);
+assert.throws(()=>billPayload({...bill,date:"2025-02-29"}));
+assert.throws(()=>billPayload({...bill,lines:[]}));
+const log={contents:"box",trackingNumber:"1",comments:"",deliveryFrom:"",date:"2025-02-28",timeHour:23,timeMinute:59};
+deliveryLogPayload(log);
+assert.throws(()=>deliveryLogPayload({...log,timeHour:24}));
+assert.throws(()=>deliveryLogPayload({...log,timeMinute:60}));
+assert.equal(called,false);
+`,
+  );
+  run(root, ["contracts.mjs"]);
+  console.log(
+    "Verified offline contracts for",
+    clients.length,
+    "pinned clients",
+  );
+});

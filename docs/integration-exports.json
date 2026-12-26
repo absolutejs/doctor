@@ -1,0 +1,2421 @@
+[
+  {
+    "pkg": "absolute",
+    "version": "0.20.0-beta.594",
+    "apis": {
+      ".": [
+        "LoaderError",
+        "activeSecurityHeadersFor",
+        "appendStreamingSlotPatchesToStream",
+        "applyIconVersion",
+        "asset",
+        "assetUnchecked",
+        "buildContentSecurityPolicy",
+        "cacheLife",
+        "cacheTag",
+        "cached",
+        "clearAllClientScripts",
+        "compileTailwind",
+        "compileTailwindConfig",
+        "compressResponses",
+        "connectInstanceBus",
+        "cookies",
+        "createApiClient",
+        "createFormActionClient",
+        "createStreamingSlotId",
+        "createStreamingSlotMetricSink",
+        "csrfField",
+        "csrfHeaders",
+        "defineAction",
+        "defineConfig",
+        "defineEnv",
+        "defineHoles",
+        "defineI18n",
+        "defineI18nRouting",
+        "defineIslandComponent",
+        "defineIslandRegistry",
+        "defineLoader",
+        "defineRenderErrorPage",
+        "defineRenderNotFoundPage",
+        "devBuildErrorResponse",
+        "devtoolsJson",
+        "disposeTailwindCompiler",
+        "enhanceHtmlResponseWithStreamingSlots",
+        "fileRoutes",
+        "fillRoutePath",
+        "fontAssets",
+        "formActionRuntime",
+        "formActions",
+        "generateClientScriptCode",
+        "generateHeadElement",
+        "getAbsoluteRequestStore",
+        "getAbsoluteRequestStoreFor",
+        "getActionState",
+        "getAllNetworkIPs",
+        "getAndClearClientScripts",
+        "getBasePath",
+        "getCspNonce",
+        "getCsrfToken",
+        "getCurrentAbsoluteRequest",
+        "getCurrentAbsoluteRoute",
+        "getCurrentRequestId",
+        "getDevPageWarmer",
+        "getEnv",
+        "getIslandBuildReference",
+        "getIslandComponent",
+        "getIslandManifestEntries",
+        "getIslandManifestKey",
+        "getLocalIPAddress",
+        "getMissingAssets",
+        "getPageEntry",
+        "getRequestLocale",
+        "getRequestTranslate",
+        "getSsrContextId",
+        "getStreamingSlotPolicy",
+        "getStreamingSlotsRuntimeScript",
+        "getVueIslandServerData",
+        "handleHTMLPageRequest",
+        "handleHTMXPageRequest",
+        "headers",
+        "htmlFileRoute",
+        "htmxFileRoute",
+        "i18nPlugin",
+        "iconMimeType",
+        "incrementalTailwindBuild",
+        "injectHtmlIntoBody",
+        "injectHtmlIntoHead",
+        "injectStreamingRuntimeIntoStream",
+        "insertedScriptAttributes",
+        "isCrossOriginRequest",
+        "isIslandComponentDefinition",
+        "isPrerendering",
+        "isTailwindCandidate",
+        "isValidHMRClientMessage",
+        "jsonLd",
+        "lazyBootstrap",
+        "lazyPlugin",
+        "liveHubOver",
+        "loadAll",
+        "networking",
+        "normalizeDevtoolsWorkspaceRoot",
+        "onHotDispose",
+        "onServerError",
+        "onVital",
+        "parseIslandProps",
+        "patchManifestIndexes",
+        "peekVueIslandServerData",
+        "prepare",
+        "publishLivePath",
+        "publishLiveTags",
+        "readCsrfToken",
+        "recordMissingAsset",
+        "redisPageStore",
+        "registerClientScript",
+        "registerDataCacheStore",
+        "registerHealthCheck",
+        "registerPageStore",
+        "registerTracer",
+        "renderIslandMarkup",
+        "renderIslandResult",
+        "renderStreamingSlotPatchTag",
+        "renderStreamingSlotPlaceholder",
+        "renderStreamingSlotsRuntimeTag",
+        "resetSecureHeaders",
+        "resolveDeferredPageAssets",
+        "resolveDevtoolsUuidCachePath",
+        "revalidateAll",
+        "revalidatePath",
+        "revalidateTag",
+        "route",
+        "runWithAbsoluteRequest",
+        "s3PageStore",
+        "scriptAttributes",
+        "scriptIdentity",
+        "scriptTag",
+        "secureHeaders",
+        "securityHeadersFor",
+        "serializeIslandProps",
+        "serializeJsonLd",
+        "serializeSpeculationRules",
+        "setDevPageWarmer",
+        "setIconVersionResolver",
+        "setLiveHub",
+        "setPageEntry",
+        "setSsrContextGetter",
+        "setStreamingSlotPolicy",
+        "startDevPrebuild",
+        "streamOutOfOrderSlots",
+        "streamSlotPayloadLines",
+        "uncompressedPage",
+        "warmTailwindCompiler",
+        "withBasePath",
+        "withDeferredStylesheets",
+        "withRegisteredStreamingSlots",
+        "withStreamingSlotPolicy",
+        "withStreamingSlots",
+        "wrapPageHandlerWithStreamingSlots"
+      ],
+      "./angular": [
+        "CsrfFieldComponent",
+        "Island",
+        "IslandStore",
+        "StreamSlotComponent",
+        "TPipe",
+        "buildAbsoluteHttpTransferCacheOptions",
+        "createDeterministicRandom",
+        "getCachedRouteData",
+        "handleAngularPageRequest",
+        "injectI18n",
+        "preserveAcrossHmr",
+        "provideAbsoluteI18n",
+        "provideDeterministicEnv",
+        "renderIsland",
+        "useFormAction",
+        "usePageContext",
+        "usePageData",
+        "useResource",
+        "useSubscription",
+        "useTimers",
+        "withPendingTask"
+      ],
+      "./angular/components": [
+        "AbsoluteActionDirective",
+        "AbsoluteLinkDirective",
+        "CsrfFieldComponent",
+        "DeferErrorTemplateDirective",
+        "DeferFallbackTemplateDirective",
+        "DeferResolvedTemplateDirective",
+        "DeferSlotComponent",
+        "HydrateRegionComponent",
+        "ImageComponent",
+        "IslandSlotComponent",
+        "JsonLdComponent",
+        "ScriptComponent",
+        "StreamSlotComponent",
+        "TPipe",
+        "absoluteRouterHandoff",
+        "jsonLdText",
+        "resolveRouterHandoff"
+      ],
+      "./angular/localize": [
+        "loadAngularLocalizePayload"
+      ],
+      "./angular/server": [
+        "angularFileRoute",
+        "buildAbsoluteHttpTransferCacheOptions",
+        "createDeterministicRandom",
+        "handleAngularPageRequest",
+        "provideDeterministicEnv",
+        "withPendingTask"
+      ],
+      "./build": [
+        "build",
+        "devBuild"
+      ],
+      "./client": [
+        "applyActionResult",
+        "captureSsrTextBaselines",
+        "createApiClient",
+        "createFormActionClient",
+        "createIslandManifestResolver",
+        "createIslandStore",
+        "csrfField",
+        "csrfHeaders",
+        "enhanceForm",
+        "enhanceForms",
+        "enhanceHtmxCsrf",
+        "formActionReducer",
+        "getIslandStoreServerSnapshot",
+        "getStreamSwapRuntimeScript",
+        "initializeIslandStores",
+        "invalidate",
+        "prepareBrowserTranslationHydration",
+        "readCsrfToken",
+        "readIslandStore",
+        "startIslands",
+        "startLivePages",
+        "submitFormAction",
+        "subscribeIslandStore"
+      ],
+      "./client/navigation": [
+        "disableNavigation",
+        "enableNavigation",
+        "isNavigationEnabled",
+        "navigateDocument"
+      ],
+      "./client/prefetch": [
+        "canPrefetch",
+        "clearPrefetchCache",
+        "consumePrefetch",
+        "hasPrefetched",
+        "isDevelopmentClient",
+        "isPrefetchableHref",
+        "observeViewport",
+        "prefetch",
+        "prefetchStylesheet",
+        "preloadModule",
+        "resetPrefetchState",
+        "resolveDefaultPrefetchMode",
+        "scheduleHoverPrefetch",
+        "speculate"
+      ],
+      "./health": [
+        "clearAbsoluteHealthLog",
+        "createAbsoluteHealthChecks"
+      ],
+      "./i18n": [
+        "alternateLinks",
+        "createTranslator",
+        "defineMessages",
+        "formatMessage",
+        "formatRichMessage",
+        "isI18nPayload",
+        "isMessageTree",
+        "localeDirection",
+        "localeFromPath",
+        "localizeHref",
+        "localizePath",
+        "lookupMessage",
+        "matchLocale",
+        "negotiateLocale",
+        "parseAcceptLanguage",
+        "parseMessage",
+        "readCookie",
+        "stripLocalePrefix"
+      ],
+      "./image": [
+        "blurPlaceholderFor",
+        "buildOptimizedUrl",
+        "generateBlurSvg",
+        "generateSrcSet",
+        "getAllSizes",
+        "servedAsIs",
+        "setBlurPlaceholders"
+      ],
+      "./islands": [
+        "createIslandStore",
+        "defineIslandRegistry",
+        "renderIslandMarkup"
+      ],
+      "./mobile": [
+        "AbsoluteMobilePageProtocolError",
+        "absoluteAndroidNodeLabel",
+        "absoluteAndroidTouchTargetDp",
+        "absoluteBundletoolPath",
+        "absoluteDeviceNativeRequirements",
+        "absoluteExpoBrandingConfig",
+        "absoluteExpoExecutable",
+        "absoluteExpoNativeObservabilityFiles",
+        "absoluteExpoNativeObservabilityPaths",
+        "absoluteIosDeviceAcceptanceCommands",
+        "absoluteMobileBrandingManifestPath",
+        "absoluteMobilePreviewDocument",
+        "absoluteMobilePromotionOperationPath",
+        "absoluteMobileUpdateSigningPayload",
+        "absolutePercentile",
+        "absolutePssMiB",
+        "absoluteRemoteMacSshBase",
+        "absoluteRemoteProjectSyncCommands",
+        "absoluteRemoteReleaseInputSyncCommands",
+        "acceptsAbsoluteMobilePage",
+        "acceptsAbsoluteNativeRouteData",
+        "acceptsAbsoluteRouteData",
+        "acquireAbsoluteRemoteMacReleaseLease",
+        "activateAbsoluteMobilePage",
+        "advanceAbsoluteMobilePromotionOperation",
+        "advanceAbsoluteMobileUpdateRollout",
+        "applyAbsoluteNativeDeepLinks",
+        "applyAbsoluteNativeDeviceCapabilities",
+        "applyAbsoluteNativeObservability",
+        "applyAbsoluteNativeReleaseReadiness",
+        "applyAbsoluteNativeUpdates",
+        "assertAbsoluteAndroidInstalledAppUpgrade",
+        "assertAbsoluteDeviceCapabilityPackages",
+        "assertAbsoluteIosInstalledAppUpgrade",
+        "auditAbsoluteMobileCiPromotion",
+        "buildAbsoluteAndroidRelease",
+        "buildAbsoluteExpoAndroidWslBundle",
+        "buildAbsoluteIosRelease",
+        "buildAbsoluteMobileCompatibilityRelease",
+        "buildAbsoluteMobileUpdate",
+        "buildAbsoluteRemoteIosRelease",
+        "cancelAbsoluteMobileUpdateRollout",
+        "canonicalizeAbsoluteMobileUpdate",
+        "captureAbsoluteMobileRouteGraph",
+        "captureAbsoluteRemoteMacCommand",
+        "carryForwardAbsoluteMobileCompatibilityReleases",
+        "cleanAbsoluteRemoteMacWorkspace",
+        "closeAbsoluteMobileSheet",
+        "copyAbsoluteMobileUpdateFile",
+        "createAbsoluteExpoBridgeError",
+        "createAbsoluteExpoBridgeResponse",
+        "createAbsoluteExpoNativeWatcher",
+        "createAbsoluteIosNativeWatcher",
+        "createAbsoluteMobileAssociationDocuments",
+        "createAbsoluteMobileAssociationPlugin",
+        "createAbsoluteMobileAuthManifest",
+        "createAbsoluteMobileBlobArtifactStore",
+        "createAbsoluteMobileBrandingManifest",
+        "createAbsoluteMobileCertificationVerification",
+        "createAbsoluteMobileCompatibilityArtifact",
+        "createAbsoluteMobileCompatibilityDispatcher",
+        "createAbsoluteMobileFileArtifactStore",
+        "createAbsoluteMobileGithubWorkflow",
+        "createAbsoluteMobileInvalidRequestResponse",
+        "createAbsoluteMobilePageErrorResponse",
+        "createAbsoluteMobilePageRequest",
+        "createAbsoluteMobilePreviewPlugin",
+        "createAbsoluteMobilePromotionOperation",
+        "createAbsoluteMobileReleaseCertification",
+        "createAbsoluteMobileRouteMetadataPlugin",
+        "createAbsoluteMobileUpdateClient",
+        "createAbsoluteMobileUpdateRuntimeDescriptor",
+        "createAbsoluteMobileUpdateServerPlugin",
+        "createAbsoluteMobileUpgradeResponse",
+        "createAbsoluteRemoteExpoIosDevProject",
+        "createAbsoluteRemoteIosDevProject",
+        "directAbsoluteProjectPackages",
+        "discoverAbsoluteDeviceCapabilities",
+        "discoverAbsoluteMobilePromotionRun",
+        "discoverAbsoluteSyncSchema",
+        "disposeAbsoluteMobilePage",
+        "drainAbsoluteMobileNativeObservability",
+        "ensureAbsoluteBundletool",
+        "fetchAbsoluteMobilePage",
+        "finalizeAbsoluteExpoUpdateExport",
+        "finalizeAbsoluteMobileCompatibilityBuild",
+        "finalizeAbsoluteMobilePage",
+        "finalizeAbsoluteRouteData",
+        "fingerprintAbsoluteExpoNativeInputs",
+        "fingerprintAbsoluteIosDevProject",
+        "fingerprintAbsoluteIosNativeProject",
+        "fingerprintAbsoluteMobileUpdateRuntime",
+        "generateAbsoluteCapacitorBranding",
+        "generateAbsoluteExpoCodeSigning",
+        "getAbsoluteMobileSyncRemediation",
+        "getAbsoluteRemoteMacProfile",
+        "getCurrentAbsoluteMobileProducerContext",
+        "hashAbsoluteMobilePropsSchema",
+        "inspectAbsoluteAndroidInstalledApp",
+        "inspectAbsoluteBundletool",
+        "inspectAbsoluteIosInstalledApp",
+        "inspectAbsoluteMobileBranding",
+        "inspectAbsoluteMobileCiRun",
+        "inspectAbsoluteMobileRouteMetadata",
+        "inspectAbsoluteMobileUpdateHealth",
+        "inspectAbsoluteMobileUpdateRollout",
+        "inspectAbsoluteMobileUpdateServer",
+        "inspectAbsoluteMobileUpdateStorage",
+        "inspectAbsoluteRemoteMac",
+        "inspectAbsoluteRemoteMacLanHost",
+        "inspectAbsoluteRemoteMacWorkspace",
+        "installAbsoluteExpoAndroidRelease",
+        "installAbsoluteExpoIosRelease",
+        "installAbsoluteIosRelease",
+        "installAbsoluteMobileAdaptiveShell",
+        "installAbsoluteMobileAuthEnvironment",
+        "installAbsoluteMobileShellHttp",
+        "installAbsoluteMobileShellObservability",
+        "installAbsoluteMobileSyncRemediation",
+        "installAbsoluteMobileUiPrimitives",
+        "installAbsoluteRemoteMacAgent",
+        "isAbsoluteExpoNativeRootInput",
+        "isAbsoluteIosNativeRootInput",
+        "isAbsoluteMobileUpdateRolloutMember",
+        "listAbsoluteMobilePromotionOperations",
+        "listAbsoluteRemoteMacProfiles",
+        "loadAbsoluteDeviceCapabilityProviders",
+        "loadAbsoluteMobileCompatibilityStore",
+        "loadAbsoluteMobileMaterializedBundle",
+        "loadAbsoluteMobileUpdatePublisher",
+        "loadAbsoluteMobileUpdateServerModule",
+        "loadAbsoluteNativeReleasePublisher",
+        "matchesAbsoluteMobileRoutePattern",
+        "materializeAbsoluteCapacitorWebBundle",
+        "materializeAbsoluteMobileAssociationFiles",
+        "materializeAbsoluteMobileCompatibilityBundle",
+        "materializeAbsoluteMobileSourcemaps",
+        "materializeAbsoluteRemoteMacAgent",
+        "missingAbsoluteDeviceCapabilityPackages",
+        "navigateAbsoluteMobilePage",
+        "normalizeAbsoluteIosDeviceHost",
+        "normalizeAbsoluteIosDeviceIdentifier",
+        "normalizeAbsoluteMobileConfig",
+        "normalizeAbsoluteMobileUpdatePath",
+        "openAbsoluteMobileSheet",
+        "pairAbsoluteRemoteMac",
+        "parseAbsoluteAndroidAccessibilityHierarchy",
+        "parseAbsoluteAndroidInstalledApp",
+        "parseAbsoluteExpoAndroidLaunchTiming",
+        "parseAbsoluteExpoAndroidMemory",
+        "parseAbsoluteExpoBridgeMessage",
+        "parseAbsoluteExpoUpdateDescriptor",
+        "parseAbsoluteIosHmrLog",
+        "parseAbsoluteIosInstalledAppInfo",
+        "parseAbsoluteIosLogLine",
+        "parseAbsoluteMobileBuildPageMetadata",
+        "parseAbsoluteMobileCertificationVerification",
+        "parseAbsoluteMobileCiRunStatus",
+        "parseAbsoluteMobileCompatibilityArtifact",
+        "parseAbsoluteMobilePageEnvelope",
+        "parseAbsoluteMobilePageRequest",
+        "parseAbsoluteMobilePromotionContext",
+        "parseAbsoluteMobilePromotionOperation",
+        "parseAbsoluteMobilePromotionRunList",
+        "parseAbsoluteMobileUnsignedUpdateManifest",
+        "parseAbsoluteMobileUpdateManifest",
+        "parseAbsoluteMobileUpdateRequest",
+        "parseBootedAbsoluteExpoIosSimulators",
+        "parseIosDeviceTypes",
+        "parseIosRuntimes",
+        "parseIosSimulators",
+        "pauseAbsoluteMobileUpdateRollout",
+        "planAbsoluteExpoDevSession",
+        "prepareAbsoluteAndroidRelease",
+        "prepareAbsoluteCapacitorInitialization",
+        "prepareAbsoluteIosDevProject",
+        "prepareAbsoluteIosRelease",
+        "projectImportsAbsoluteDeviceCapability",
+        "projectUsesAbsoluteAuth",
+        "projectUsesAbsoluteSync",
+        "promoteAbsoluteMobileUpdate",
+        "pruneAbsoluteMobileUpdates",
+        "publishAbsoluteAndroidRelease",
+        "publishAbsoluteIosRelease",
+        "publishAbsoluteMobileUpdate",
+        "readAbsoluteAndroidRelease",
+        "readAbsoluteIosRelease",
+        "readAbsoluteMobileCertificationVerification",
+        "readAbsoluteMobileLinkIntent",
+        "readAbsoluteMobileMaterializedReleases",
+        "readAbsoluteMobilePromotionOperation",
+        "readAbsoluteMobileReleaseCertification",
+        "readAbsoluteMobileUpdate",
+        "readAbsoluteSigstoreBundle",
+        "reconcileAbsoluteMobileUpdateRollout",
+        "redactAbsoluteIosLog",
+        "relativeAbsoluteMobilePromotionOperationPath",
+        "removeAbsoluteRemoteMacProfile",
+        "renderAbsoluteMobileBrandingPreview",
+        "renderAbsoluteMobileReleaseCertification",
+        "renderAbsoluteMobileUpdateRegistry",
+        "repairAbsoluteIosDevSession",
+        "reportAbsoluteMobileUpdateHealth",
+        "requestAbsoluteMobileBack",
+        "requireAbsoluteIosReleaseMetadata",
+        "resolveAbsoluteDeviceCapabilityPlan",
+        "resolveAbsoluteIosXcodeProject",
+        "resolveAbsoluteIosXcodeTarget",
+        "resolveAbsoluteMobileAuthManifest",
+        "resolveAbsoluteMobileCertificationRequirement",
+        "resolveAbsoluteMobileCompatibilityRelease",
+        "resolveAbsoluteMobileDeepLink",
+        "resolveAbsoluteMobileNavigation",
+        "resolveAbsoluteMobileRoute",
+        "resolveAbsoluteMobileUpdateRuntime",
+        "resumeAbsoluteMobileUpdateRollout",
+        "retainAbsoluteMobileCompatibilityArtifacts",
+        "rollbackAbsoluteMobileUpdate",
+        "runAbsoluteAndroidReleaseAcceptance",
+        "runAbsoluteAndroidUpgradeConformance",
+        "runAbsoluteIosDeviceReleaseAcceptance",
+        "runAbsoluteIosSimulatorReleaseAcceptance",
+        "runAbsoluteRemoteIosReleaseAcceptance",
+        "runWithAbsoluteMobileProducer",
+        "serializeAbsoluteMobileAuthEnvironment",
+        "serializeAbsoluteMobileReleaseCertification",
+        "startAbsoluteExpoDevSession",
+        "startAbsoluteIosCaEnrollmentServer",
+        "startAbsoluteIosDevSession",
+        "startAbsoluteIosTcpRelay",
+        "startAbsoluteRemoteExpoIosDevSession",
+        "startAbsoluteRemoteIosDevSession",
+        "syncAbsoluteExpoWebAssets",
+        "syncAbsoluteRemoteMacAcceptanceRelease",
+        "syncAbsoluteRemoteMacProject",
+        "syncAbsoluteRemoteMacReleaseInputs",
+        "testAbsoluteIosPhysicalDevice",
+        "unsignedAbsoluteMobileUpdate",
+        "validateAbsoluteRemoteMacProfileName",
+        "validateAbsoluteSshDestination",
+        "verifyAbsoluteMobileAssociationFiles",
+        "verifyAbsoluteMobileCompatibilityProducer",
+        "verifyAbsoluteMobileReleaseCertification",
+        "verifyAbsoluteMobileUpdateSignature",
+        "waitForAbsoluteIosHmrLog",
+        "watchAbsoluteMobileCiRun",
+        "writeAbsoluteCapacitorConfig",
+        "writeAbsoluteExpoBrandingInputs",
+        "writeAbsoluteExpoProject",
+        "writeAbsoluteMobileCertificationVerification",
+        "writeAbsoluteMobileGithubWorkflow",
+        "writeAbsoluteMobileReleaseCertification",
+        "writeAbsoluteMobileUpdateRegistry"
+      ],
+      "./mobile/ui": [
+        "closeAbsoluteMobileSheet",
+        "installAbsoluteMobileUiPrimitives",
+        "openAbsoluteMobileSheet",
+        "readAbsoluteMobileLinkIntent",
+        "requestAbsoluteMobileBack"
+      ],
+      "./next": [
+        "fromGenerateStaticParams",
+        "fromGetServerSideProps",
+        "fromGetStaticPaths",
+        "fromGetStaticProps",
+        "fromNextMetadata",
+        "nextApiRoute",
+        "nextAppLoad",
+        "nextCapture",
+        "nextRouteHandler",
+        "nextRouteLoad",
+        "nextServerActions",
+        "nextServerOnlyLoad",
+        "toNextParams",
+        "toRouteMetadata"
+      ],
+      "./next/action": [
+        "nextAction",
+        "nextForm",
+        "reviveNextAction"
+      ],
+      "./next/app": [
+        "default",
+        "nextRootLayout"
+      ],
+      "./next/cache": [
+        "cacheLife",
+        "cacheTag",
+        "refresh",
+        "revalidatePath",
+        "revalidateTag",
+        "unstable_cache",
+        "unstable_cacheLife",
+        "unstable_cacheTag",
+        "unstable_noStore",
+        "updateTag"
+      ],
+      "./next/document": [
+        "Head",
+        "Html",
+        "Main",
+        "NextScript",
+        "default"
+      ],
+      "./next/dynamic": [
+        "default"
+      ],
+      "./next/env": [
+        "loadEnvConfig"
+      ],
+      "./next/error": [
+        "default"
+      ],
+      "./next/font": [
+        "NextFonts",
+        "googleFontFamily",
+        "localFont"
+      ],
+      "./next/head": [
+        "default"
+      ],
+      "./next/headers": [
+        "cookies",
+        "draftMode",
+        "headers"
+      ],
+      "./next/image": [
+        "default"
+      ],
+      "./next/island": [
+        "nextIsland",
+        "nextIslandComponent"
+      ],
+      "./next/link": [
+        "default"
+      ],
+      "./next/navigation": [
+        "NextNavigationSignal",
+        "notFound",
+        "permanentRedirect",
+        "redirect",
+        "useParams",
+        "usePathname",
+        "useRouter",
+        "useSearchParams",
+        "useSelectedLayoutSegment",
+        "useSelectedLayoutSegments",
+        "useServerInsertedHTML"
+      ],
+      "./next/router": [
+        "formatNextUrl",
+        "useNextRoute",
+        "useRouter",
+        "withNextPage",
+        "withRouter"
+      ],
+      "./next/script": [
+        "default"
+      ],
+      "./next/server": [
+        "NextRequest",
+        "NextResponse"
+      ],
+      "./next/styled-jsx": [
+        "StyleRegistry",
+        "createStyleRegistry",
+        "useStyleRegistry"
+      ],
+      "./next/styled-jsx-css": [
+        "default",
+        "global",
+        "resolve"
+      ],
+      "./next/third-parties/google": [
+        "GoogleAnalytics",
+        "GoogleMapsEmbed",
+        "GoogleTagManager",
+        "YouTubeEmbed",
+        "sendGAEvent",
+        "sendGTMEvent"
+      ],
+      "./react": [
+        "Island",
+        "IslandSlot",
+        "getCspNonce",
+        "handleReactPageRequest",
+        "reactFileRoute",
+        "useIslandStore"
+      ],
+      "./react/components": [
+        "CsrfField",
+        "Head",
+        "Hydrate",
+        "Image",
+        "JsonLd",
+        "Link",
+        "Script",
+        "StreamSlot",
+        "SuspenseSlot",
+        "usePrefetch"
+      ],
+      "./react/hooks": [
+        "I18nProvider",
+        "createFormActionClient",
+        "formActionReducer",
+        "submitFormAction",
+        "useFormAction",
+        "useI18n",
+        "useIslandStore",
+        "useMediaQuery",
+        "usePrefetch",
+        "useResource"
+      ],
+      "./react/router": [
+        "Link",
+        "UniversalRouter",
+        "lazyRoute",
+        "usePrefetch"
+      ],
+      "./react/server": [
+        "handleReactPageRequest",
+        "reactFileRoute"
+      ],
+      "./replacements": [
+        "findReplacements"
+      ],
+      "./server-only": [],
+      "./svelte": [
+        "absoluteIslandSlot",
+        "deferredIslandEnd",
+        "deferredIslandMarker",
+        "deferredIslandStart",
+        "formAction",
+        "getI18n",
+        "handleSveltePageRequest",
+        "islandNoscriptParts",
+        "islandSlotScript",
+        "nextIslandSlotKey",
+        "renderIsland",
+        "renderToReadableStream",
+        "resolveIslandHtml",
+        "setI18n",
+        "svelteFileRoute",
+        "useIslandStore",
+        "usePrefetch",
+        "useResource"
+      ],
+      "./svelte/components/AwaitSlot.svelte": [
+        "default"
+      ],
+      "./svelte/components/CsrfField.js": [
+        "default"
+      ],
+      "./svelte/components/CsrfField.svelte": [
+        "default"
+      ],
+      "./svelte/components/Head.js": [
+        "default"
+      ],
+      "./svelte/components/Head.svelte": [
+        "default"
+      ],
+      "./svelte/components/Hydrate.js": [
+        "default"
+      ],
+      "./svelte/components/Hydrate.svelte": [
+        "default"
+      ],
+      "./svelte/components/Image.js": [
+        "default"
+      ],
+      "./svelte/components/Image.svelte": [
+        "default"
+      ],
+      "./svelte/components/JsonLd.js": [
+        "default"
+      ],
+      "./svelte/components/JsonLd.svelte": [
+        "default"
+      ],
+      "./svelte/components/Script.js": [
+        "default"
+      ],
+      "./svelte/components/Script.svelte": [
+        "default"
+      ],
+      "./svelte/components/StreamSlot.svelte": [
+        "default"
+      ],
+      "./svelte/Island.js": [
+        "default"
+      ],
+      "./svelte/Island.svelte": [
+        "default"
+      ],
+      "./svelte/IslandSlot.js": [
+        "default"
+      ],
+      "./svelte/IslandSlot.svelte": [
+        "default"
+      ],
+      "./svelte/router": [
+        "NavigationRedirect",
+        "beforeNavigate",
+        "cachedGuard",
+        "goto",
+        "invalidateGuards",
+        "preloadRoute",
+        "pushState",
+        "redirect",
+        "replaceState"
+      ],
+      "./svelte/router/LazyPage.js": [
+        "default"
+      ],
+      "./svelte/router/LazyPage.svelte": [
+        "default"
+      ],
+      "./svelte/router/Link.js": [
+        "default"
+      ],
+      "./svelte/router/Link.svelte": [
+        "default"
+      ],
+      "./svelte/router/Route.js": [
+        "default"
+      ],
+      "./svelte/router/Route.svelte": [
+        "default"
+      ],
+      "./svelte/router/Router.js": [
+        "default"
+      ],
+      "./svelte/router/Router.svelte": [
+        "default"
+      ],
+      "./svelte/server": [
+        "handleSveltePageRequest",
+        "svelteFileRoute"
+      ],
+      "./testing": [
+        "createFile",
+        "fetchPage",
+        "getAvailablePort",
+        "mutateFile",
+        "mutateFileInPlace",
+        "renameFile",
+        "restoreAllFiles",
+        "restoreFile",
+        "startProject",
+        "waitForServer",
+        "withFileMutation"
+      ],
+      "./tunnel": [
+        "parseTunnelPublicRoutes",
+        "startTunnelRelay"
+      ],
+      "./vue": [
+        "applyVueRouterRedirect",
+        "captureSsrTextBaselines",
+        "defineRoutes",
+        "defineVueSetupApp",
+        "getRouteParam",
+        "handleVuePageRequest",
+        "prepareBrowserTranslationHydration",
+        "preserveBrowserTranslation",
+        "provideI18n",
+        "useFormAction",
+        "useI18n",
+        "useIslandStore",
+        "usePrefetch",
+        "useResource",
+        "useRouteParam",
+        "useServerData"
+      ],
+      "./vue/components": [],
+      "./vue/components/Image.js": [],
+      "./vue/components/Image.vue": [],
+      "./vue/route-styles": [
+        "installVueRouteStyles",
+        "isVueRouteStyleData",
+        "vueRouteStyleText"
+      ],
+      "./vue/server": [
+        "applyVueRouterRedirect",
+        "handleVuePageRequest",
+        "vueFileRoute"
+      ]
+    },
+    "unresolved": [
+      "./asset-module-shim",
+      "./style-module-shim"
+    ]
+  },
+  {
+    "pkg": "admin",
+    "version": "0.3.2",
+    "apis": {
+      ".": [
+        "SiteAdminAuthorizationError",
+        "authorizeSiteAdmin",
+        "capabilitiesForRole",
+        "navigationForCapabilities",
+        "roleHasCapability",
+        "summarizeSiteSecurity"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "analytics",
+    "version": "0.1.3",
+    "apis": {
+      ".": [
+        "aggregateAnalytics",
+        "compareCohorts",
+        "defineAnalyticsSchema",
+        "normalizeRouteTemplate",
+        "quantile"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "arazzo",
+    "version": "0.1.7",
+    "apis": {
+      ".": [
+        "ArazzoDocumentError",
+        "ArazzoExecutionError",
+        "assertValidArazzo",
+        "compileArazzoWorkflow",
+        "createArazzoHttpActionProjection",
+        "discoverArazzo",
+        "evaluateArazzoExpression",
+        "executeArazzoWorkflow",
+        "parseArazzo",
+        "resolveArazzoValue",
+        "validateArazzo"
+      ],
+      "./health": [
+        "clearArazzoHealthLog",
+        "createArazzoHealthChecks"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "attach",
+    "version": "0.1.0-beta.2",
+    "apis": {
+      ".": [
+        "AttachError",
+        "checkAttachment",
+        "downloadAttachment",
+        "isAttachCancel",
+        "loadScript",
+        "mimeFor"
+      ],
+      "./dropbox": [
+        "createDropboxSource"
+      ],
+      "./google-drive": [
+        "createGoogleDriveSource"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "attribution",
+    "version": "0.3.5",
+    "apis": {
+      ".": [
+        "createAttributionStore",
+        "decorateAttributionUrl",
+        "hasGoogleClickIdentifiers",
+        "readGoogleClickIdentifiers"
+      ],
+      "./health": [
+        "clearAttributionHealthLog",
+        "createAttributionHealthChecks"
+      ],
+      "./google-ads": [
+        "GoogleDataManagerError",
+        "createGoogleAdsTag",
+        "sendGoogleAdsDataManagerConversion"
+      ],
+      "./reddit": [
+        "createRedditPixel"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "audience",
+    "version": "0.0.6",
+    "apis": {
+      ".": [
+        "affinityItemsOverlap",
+        "affinityOverlap",
+        "cosineSimilarity",
+        "inferPsychographics",
+        "profileAffinity"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "audience-audiense",
+    "version": "0.0.4",
+    "apis": {
+      ".": [
+        "audienseSource"
+      ]
+    },
+    "unresolved": [
+      "./*"
+    ]
+  },
+  {
+    "pkg": "audit-elysia",
+    "version": "0.3.4",
+    "apis": {
+      ".": [
+        "auditElysia"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "blog",
+    "version": "0.2.2",
+    "apis": {
+      ".": [
+        "countWords",
+        "createBlog",
+        "defineAuthor",
+        "defineBlogSite",
+        "definePost",
+        "estimateReadingTime",
+        "generateAtomFeed",
+        "generateBlogFeeds",
+        "generateJsonFeed",
+        "generateRssFeed",
+        "postPath",
+        "postUrl",
+        "textFromMarkup",
+        "toBlogHeadMetadata"
+      ],
+      "./elysia": [
+        "blogFeeds"
+      ],
+      "./react": [
+        "useActiveHeading",
+        "useReadingProgress",
+        "useReadingTime"
+      ]
+    },
+    "unresolved": [
+      "./package.json"
+    ]
+  },
+  {
+    "pkg": "browser-session",
+    "version": "0.2.5",
+    "apis": {
+      ".": [
+        "browserSessionFailure",
+        "createBrowserSessionPool"
+      ],
+      "./playwright": [
+        "applyBrowserHumanInput",
+        "createManagedChromiumLauncher",
+        "getBrowserFocus",
+        "maskedBrowserPreview"
+      ],
+      "./health": [
+        "createBrowserSessionHealthChecks"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "calendar",
+    "version": "0.5.0",
+    "apis": {
+      ".": [
+        "addDays",
+        "addMonths",
+        "dateInZone",
+        "formatCalendarDate",
+        "groupByDate",
+        "isCalendarDate",
+        "monthDates",
+        "weekDates"
+      ],
+      "./providers": [
+        "CalendarProviderError",
+        "createCalendarPublisher"
+      ],
+      "./google": [
+        "createGoogleCalendarReader",
+        "createGoogleCalendarWatchClient",
+        "normalizeGoogleCalendarEvent"
+      ],
+      "./health": [
+        "clearCalendarHealthLog",
+        "createCalendarHealthChecks"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "chat",
+    "version": "0.1.2",
+    "apis": {
+      ".": [
+        "syncChatPage"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "chat-matrix",
+    "version": "0.1.2",
+    "apis": {
+      ".": [
+        "createMatrixChatAdapter"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "collectibles",
+    "version": "0.1.4",
+    "apis": {
+      ".": [
+        "chooseWeightedEdition",
+        "createSeededRng",
+        "drawWeightedTrait",
+        "editionProbability",
+        "generateWeightedTraits",
+        "informationScore",
+        "populationReport",
+        "printingId",
+        "seededIndex",
+        "serialPermutation",
+        "shuffledSerial",
+        "stableToken"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-barcodes-bwip",
+    "version": "0.1.0",
+    "apis": {
+      ".": [
+        "renderBarcodeSvg"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-operations",
+    "version": "0.1.0",
+    "apis": {
+      ".": [
+        "applyContractPrice",
+        "commissionCents",
+        "configurationKey",
+        "createHttpSupplierAdapter",
+        "createWebhookAccountingAdapter",
+        "createWebhookDeliveryAdapter",
+        "createWebhookNotificationAdapter",
+        "nextShopFloorState",
+        "normalizeBarcode",
+        "normalizeIdentifier",
+        "reservationExpiresAt",
+        "validateTenders"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-operations-promostandards",
+    "version": "0.3.0",
+    "apis": {
+      ".": [
+        "buildInventoryLevelsEnvelope",
+        "buildMediaContentEnvelope",
+        "classTypeToView",
+        "createPromoStandardsAdapter",
+        "inventoryFault",
+        "inventoryPageFrom",
+        "parseInventoryLevels",
+        "parseMediaContent",
+        "toProductMedia"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-programs",
+    "version": "0.2.0-beta.1",
+    "apis": {
+      ".": [
+        "allocateFixedKitPrice",
+        "authorizeStoreCredit",
+        "employeeStoreCreditBalance",
+        "kitCartIssues",
+        "kitIsSellable",
+        "kitIssues",
+        "kitPriceCents",
+        "normalizeCreditRecipient",
+        "storeCreditProgramBalance",
+        "storeCreditRefundPlan"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-stores",
+    "version": "0.4.0-beta.5",
+    "apis": {
+      ".": [
+        "applyReleaseCatalogOrder",
+        "calculateStoreEarningsCents",
+        "defaultStoreHostname",
+        "defaultStoreOperatingPolicy",
+        "diffStorefrontReleases",
+        "isManualDecorator",
+        "normalizeStoreHostname",
+        "normalizeStoreSlug",
+        "parseStoreAddress",
+        "parseStoreMockupOverrides",
+        "parseStoreOperatingPolicy",
+        "parseStoreProductPolicy",
+        "releaseCollection",
+        "releasePage",
+        "releaseVisibleProductIds",
+        "serializeStorefrontReleaseContent",
+        "storeEarningBalance",
+        "storeEarningsReversal",
+        "storeLaunchReadiness",
+        "storeMemberCan",
+        "storeMockups",
+        "storeOwnerReviewIssues",
+        "storeProductSelectionIssues",
+        "storeRetailPriceCents",
+        "storeShippingQuote",
+        "storeSlugIsValid",
+        "storeThemeIsValid",
+        "storeThemeIssues",
+        "storefrontPreviewPath",
+        "storefrontPreviewSections",
+        "storefrontPreviewTheme",
+        "storefrontReleaseContent",
+        "storefrontReleaseTransition",
+        "storefrontScopedPreviewPath",
+        "storefrontScopedPreviewSections",
+        "storefrontScopedPreviewTheme"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "commerce-wishes",
+    "version": "0.2.0-beta.2",
+    "apis": {
+      ".": [
+        "WishesTransactionError",
+        "createWishesPayment",
+        "parseWishesTransactionResponse",
+        "verifyWishesWebhook"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "dbml",
+    "version": "0.5.2",
+    "apis": {
+      ".": [
+        "columnText",
+        "detailLine",
+        "detailWhen",
+        "diffModels",
+        "emptyModel",
+        "groupByPrefix",
+        "groupBySchema",
+        "indexText",
+        "isUniqueSet",
+        "printDbml",
+        "quoteExpression",
+        "quoteName",
+        "quoteText",
+        "refName",
+        "tableNoteOf",
+        "withAppRelations",
+        "withDefaultSchema"
+      ],
+      "./dbml": [
+        "fromDbml"
+      ],
+      "./drizzle": [
+        "fromDrizzle"
+      ],
+      "./drizzle-source": [
+        "appRelationsFromSource",
+        "isSchemaSource"
+      ],
+      "./mysql": [
+        "fromMysql"
+      ],
+      "./postgres": [
+        "fromPostgres",
+        "parseDefault"
+      ],
+      "./sqlite": [
+        "fromSqlite"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "devices",
+    "version": "0.7.4",
+    "apis": {
+      ".": [
+        "DeviceError",
+        "availableCapability",
+        "createDevicePushLifecycle",
+        "installDeviceAdapter",
+        "isDeviceError",
+        "normalizeDeviceError",
+        "normalizeDeviceLocalNotification",
+        "normalizeDeviceShareContent",
+        "parseDeviceLink",
+        "runtimeCapability",
+        "unavailableCapability",
+        "validateDeviceLocationOptions"
+      ],
+      "./runtime": [
+        "getDeviceAdapter",
+        "installDeviceAdapter"
+      ],
+      "./ssr": [
+        "createSsrDeviceAdapter"
+      ],
+      "./testing": [
+        "assertDeviceAdapterConformance",
+        "createTestDeviceAdapter",
+        "createTestPermission",
+        "inspectDeviceAdapterConformance"
+      ],
+      "./web": [
+        "createWebDeviceAdapter"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "e2ee",
+    "version": "0.8.2",
+    "apis": {
+      ".": [
+        "E2EEConfigurationError",
+        "E2EEProviderSelectionError",
+        "checkE2EECertification",
+        "defineE2EECertificationReport",
+        "defineE2EEProviderManifest",
+        "explainProviderCompatibility",
+        "planSecurityModeTransition",
+        "requireMessagingSessionMode",
+        "selectE2EEProvider",
+        "validateAuthenticatedContext",
+        "validateConversationState",
+        "validateDeviceCredential",
+        "validateKeyPackage",
+        "validateRecoveryGrant",
+        "validateRecoveryRequest"
+      ],
+      "./health": [
+        "createE2EEHealthChecks"
+      ],
+      "./conformance": [
+        "checkE2EEProviderConformance",
+        "checkMessagingProviderConformance"
+      ],
+      "./certification": [
+        "checkE2EECertification",
+        "defineE2EECertificationReport"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "e2ee-mls",
+    "version": "0.6.0",
+    "apis": {
+      ".": [
+        "createMlsMessagingProvider"
+      ],
+      "./provider-manifest": [],
+      "./certification": []
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "e2ee-webcrypto",
+    "version": "0.3.0",
+    "apis": {
+      ".": [
+        "createWebCryptoEnvelopeProvider",
+        "generateWebCryptoRecipientKeyPair"
+      ],
+      "./provider-manifest": [],
+      "./certification": []
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "enrich",
+    "version": "0.1.9",
+    "apis": {
+      ".": [
+        "DnsLookupError",
+        "applyTemplate",
+        "asTemplate",
+        "bimiLogoUrl",
+        "companyLogoUrl",
+        "domainFromUrl",
+        "emailDomainMatchesCompany",
+        "emailPatterns",
+        "findEmail",
+        "inferTemplate",
+        "isDisposableDomain",
+        "isFreeProvider",
+        "isRoleLocalpart",
+        "parseBimiRecord",
+        "parseName",
+        "personAvatarCandidates",
+        "personAvatarUrl",
+        "probeImageUrl",
+        "probeMailbox",
+        "registrableDomain",
+        "smtpVerifier",
+        "socialHandle",
+        "socialUrlsFromLinks",
+        "templatedCandidates",
+        "validateImageUrl",
+        "validatePublicContactEvidence",
+        "validatedAvatarUrl",
+        "verifyEmail"
+      ],
+      "./health": [
+        "clearEnrichHealthLog",
+        "createEnrichHealthChecks"
+      ],
+      "./profile": [
+        "companyLogoUrl",
+        "personAvatarCandidates",
+        "personAvatarUrl",
+        "probeImageUrl",
+        "socialHandle",
+        "socialUrlsFromLinks",
+        "validateImageUrl",
+        "validatedAvatarUrl"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "esign-docusign",
+    "version": "0.0.6",
+    "apis": {
+      ".": [
+        "docusign",
+        "docusignOAuth"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "esign-dropbox-sign",
+    "version": "0.0.6",
+    "apis": {
+      ".": [
+        "dropboxSign",
+        "dropboxSignOAuth"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "handoff",
+    "version": "0.2.1",
+    "apis": {
+      ".": [
+        "createHandoffRecorder",
+        "handoffCorrelationFrom",
+        "memoryHandoffStore",
+        "sanitizeHandoffText",
+        "summarizeHandoff",
+        "unsettledIn",
+        "withHandoffCorrelation"
+      ],
+      "./health": [
+        "clearHandoffHealthLog",
+        "createHandoffHealthChecks"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "hcss",
+    "version": "0.1.1",
+    "apis": {
+      ".": [
+        "HcssError",
+        "createHcssClient"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "hotkeys",
+    "version": "0.1.2",
+    "apis": {
+      ".": [
+        "chordFromEvent",
+        "chordMatches",
+        "createHotkeyRegistry",
+        "formatBinding",
+        "groupedBindings",
+        "isTextEntryTarget",
+        "listenForHotkeys",
+        "modLabel",
+        "modModifier",
+        "parseBinding"
+      ],
+      "./vue": [
+        "useHotkey",
+        "useHotkeyScope",
+        "useHotkeys"
+      ]
+    },
+    "unresolved": [
+      "./package.json"
+    ]
+  },
+  {
+    "pkg": "insights",
+    "version": "0.1.0-beta.8",
+    "apis": {
+      ".": [
+        "InsightsInputError",
+        "createInsights"
+      ],
+      "./health": [
+        "clearInsightsHealthLog",
+        "createInsightsHealthChecks"
+      ],
+      "./drizzle": [],
+      "./browser": [
+        "createBrowserTracker"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "job-sources",
+    "version": "0.2.2",
+    "apis": {
+      ".": [
+        "createJobSource",
+        "jobBoardKey",
+        "parseJobBoardUrl",
+        "validateJobBoard"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "key-transparency",
+    "version": "0.2.2",
+    "apis": {
+      ".": [
+        "KeyTransparencyError",
+        "KeyTransparencyProviderSelectionError",
+        "checkKeyTransparencyCertification",
+        "checkKeyTransparencyProviderConformance",
+        "createKeyTransparencyClient",
+        "createMemoryKeyTransparencyViewStore",
+        "defineKeyTransparencyCertificationReport",
+        "defineKeyTransparencyProviderManifest",
+        "explainKeyTransparencyProviderCompatibility",
+        "keyTransparencyLabelDigest",
+        "keyTransparencyValueDigest",
+        "selectKeyTransparencyProvider"
+      ],
+      "./health": [
+        "clearKTHealthLog",
+        "clearKTMonitors",
+        "createKeyTransparencyHealthChecks"
+      ],
+      "./conformance": [
+        "checkKeyTransparencyProviderConformance"
+      ],
+      "./certification": [
+        "checkKeyTransparencyCertification",
+        "defineKeyTransparencyCertificationReport"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "key-transparency-memory",
+    "version": "0.2.1",
+    "apis": {
+      ".": [
+        "createMemoryKeyTransparencyProvider"
+      ],
+      "./certification": []
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "machines-bridge",
+    "version": "0.2.0-beta.3",
+    "apis": {
+      ".": [
+        "buildInfo",
+        "buildLegacyInfo",
+        "bunSpawner",
+        "connectBridge",
+        "createEmitter",
+        "createTelemetryHub",
+        "decodeSnmpMessage",
+        "encodeSnmpGet",
+        "encodeSnmpInformResponse",
+        "executeAction",
+        "executeJob",
+        "globToRegExp",
+        "listPrinters",
+        "osPrint",
+        "powershell",
+        "probeSource",
+        "probeTelemetry",
+        "readJsonPath",
+        "readingFromWebhook",
+        "runBridge",
+        "runBridgeHttpPoll",
+        "scanReportFolder",
+        "startWatcher",
+        "toMachineExports",
+        "toWebSocketUrl",
+        "varbindRecord"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "marketplace",
+    "version": "0.1.12",
+    "apis": {
+      ".": [
+        "applyAntiSnipe",
+        "assertIdempotencyKey",
+        "assertMarketAmount",
+        "assertMarketTransition",
+        "criteriaFromAsset",
+        "decodeMarketCursor",
+        "encodeMarketCursor",
+        "matchesAssetCriteria",
+        "minimumNextBid",
+        "normalizeAuctionDraft",
+        "normalizeListingDraft",
+        "normalizeOrderDuration",
+        "planSaleSettlement"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "partnership",
+    "version": "0.32.1",
+    "apis": {
+      ".": [
+        "TrustFitCheckpointError",
+        "TrustFitCheckpointWriteError",
+        "TrustFitReviewError",
+        "analyzeCompetitor",
+        "assessCommercialOpportunity",
+        "assessPartnerEligibility",
+        "assetContentIssues",
+        "buildAssetEvidence",
+        "calculateAssetScenario",
+        "calculatePartnerRevenuePipeline",
+        "candidateIdentity",
+        "claimsMeasureSettlesDecision",
+        "classifyRelationship",
+        "clientResourceIssue",
+        "collectFinancialObservations",
+        "compactReviewTokens",
+        "compareClientOutcomes",
+        "createCandidateLedger",
+        "draftOutreach",
+        "draftPartnershipAsset",
+        "editPartnershipAsset",
+        "frameConnection",
+        "generateAmplificationPlan",
+        "generateDealStructure",
+        "generateExitPlan",
+        "generateLaunchPlan",
+        "generateMaturationPlan",
+        "generateMeetingPrep",
+        "generateNudges",
+        "generateRenewalPlan",
+        "indexReviewEvidence",
+        "isPartnerRecommendation",
+        "isSharedOutcome",
+        "memberFacingTextIssues",
+        "normalizeCandidateName",
+        "outreachWordBudget",
+        "parsePartnershipAssetType",
+        "partnerEligibilityDecision",
+        "partnerRevenueResearchQueries",
+        "partnershipScoreOverall",
+        "prepareOutreachOpportunity",
+        "presentAssetEvidenceDocument",
+        "quoteAppearsIn",
+        "recipientTerminologyIssues",
+        "recordedPartnershipScore",
+        "redlineDeal",
+        "registrableDomain",
+        "renderAssetEvidencePlan",
+        "researchMetadata",
+        "researchPartnerRevenuePipeline",
+        "restoreBrandCasing",
+        "revenueResearchCoverage",
+        "reviewAssetContent",
+        "reviewOpportunityApplication",
+        "samePageUrl",
+        "scoreTrustFit",
+        "selectReviewedClientOutcome",
+        "senderSignalCapabilityIssue",
+        "summarizeMatchQuality",
+        "transformOutreach",
+        "uniqueFinancialObservations",
+        "unsupportedParticipationExclusion",
+        "validateAssetEvidenceDocument",
+        "validateTrustFitReview",
+        "verifyPartner",
+        "writeCommercialOutreach"
+      ],
+      "./health": [
+        "clearPartnershipHealthLog",
+        "createPartnershipHealthChecks"
+      ],
+      "./revenue": [
+        "calculatePartnerRevenuePipeline",
+        "collectFinancialObservations",
+        "partnerRevenueResearchQueries",
+        "researchPartnerRevenuePipeline",
+        "revenueResearchCoverage",
+        "uniqueFinancialObservations"
+      ],
+      "./feedback": [
+        "isPartnerRecommendation",
+        "summarizeMatchQuality"
+      ],
+      "./assessment": [
+        "assessmentContractIssues",
+        "partnershipScoreOverall",
+        "recordedPartnershipScore",
+        "validateTrustFitReview"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "performance",
+    "version": "0.1.1-beta.6",
+    "apis": {
+      ".": [
+        "createRouteTimingCollector",
+        "databaseHealth",
+        "histogramQuantile",
+        "mergeHistograms",
+        "performanceOverview",
+        "performanceProblems",
+        "ratingFor",
+        "recordResourceTimings",
+        "recordWebVital",
+        "resourceTimings",
+        "rollUpWebVitals",
+        "routeLatency",
+        "routeShape",
+        "routeTrend",
+        "setPerfDecision",
+        "startPerformanceRollup",
+        "webVitalMatrix",
+        "webVitalTrend"
+      ],
+      "./client": [
+        "assetKey",
+        "startResourceTiming"
+      ],
+      "./drizzle": []
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "procore",
+    "version": "0.2.1",
+    "apis": {
+      ".": [
+        "ProcoreError",
+        "createProcoreClient",
+        "deliveryLogPayload"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "product-analytics",
+    "version": "0.6.7",
+    "apis": {
+      ".": [
+        "acceptedActiveMs",
+        "accountHealth",
+        "activeIntervalMs",
+        "comparePeriods",
+        "conversionInterval",
+        "defineTrackingCatalog",
+        "experimentEvidence",
+        "experimentVariant",
+        "funnelSteps",
+        "nextSummaryAt",
+        "resolveVisitSession",
+        "retentionCell",
+        "trackingCoverage",
+        "trackingSignals",
+        "validateTrackingEvent"
+      ],
+      "./health": [
+        "createProductAnalyticsHealthChecks"
+      ],
+      "./client": [
+        "startProductAnalytics",
+        "startWorkflowTracking"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "quickbooks",
+    "version": "0.2.1",
+    "apis": {
+      ".": [
+        "QuickBooksError",
+        "billPayload",
+        "createQuickBooksClient"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "rapier3d",
+    "version": "0.22.1",
+    "apis": {
+      ".": [
+        "Ball",
+        "BroadPhase",
+        "CCDSolver",
+        "Capsule",
+        "CharacterCollision",
+        "Collider",
+        "ColliderDesc",
+        "ColliderSet",
+        "ColliderShapeCastHit",
+        "Compound",
+        "Cone",
+        "ConvexPolyhedron",
+        "Cuboid",
+        "Cylinder",
+        "DebugRenderBuffers",
+        "DebugRenderPipeline",
+        "DynamicRayCastVehicleController",
+        "EventQueue",
+        "FixedImpulseJoint",
+        "FixedMultibodyJoint",
+        "GenericImpulseJoint",
+        "HalfSpace",
+        "Heightfield",
+        "ImpulseJoint",
+        "ImpulseJointSet",
+        "IntegrationParameters",
+        "IslandManager",
+        "JointData",
+        "KinematicCharacterController",
+        "MultibodyJoint",
+        "MultibodyJointSet",
+        "NarrowPhase",
+        "PhysicsPipeline",
+        "PidController",
+        "PointColliderProjection",
+        "PointProjection",
+        "Polyline",
+        "PrismaticImpulseJoint",
+        "PrismaticMultibodyJoint",
+        "Quaternion",
+        "Ray",
+        "RayColliderHit",
+        "RayColliderIntersection",
+        "RayIntersection",
+        "RevoluteImpulseJoint",
+        "RevoluteMultibodyJoint",
+        "RigidBody",
+        "RigidBodyDesc",
+        "RigidBodySet",
+        "RopeImpulseJoint",
+        "RotationOps",
+        "RoundCone",
+        "RoundConvexPolyhedron",
+        "RoundCuboid",
+        "RoundCylinder",
+        "RoundTriangle",
+        "SdpMatrix3",
+        "SdpMatrix3Ops",
+        "Segment",
+        "SerializationPipeline",
+        "Shape",
+        "ShapeCastHit",
+        "ShapeContact",
+        "SoftBody",
+        "SoftBodyDesc",
+        "SoftBodyMaterial",
+        "SoftBodySet",
+        "SoftBodyTearEvent",
+        "SoftMeshBinding",
+        "SoftRecoverySettings",
+        "SphericalImpulseJoint",
+        "SphericalMultibodyJoint",
+        "SpringImpulseJoint",
+        "TempContactForceEvent",
+        "TempContactManifold",
+        "TriMesh",
+        "Triangle",
+        "UnitImpulseJoint",
+        "UnitMultibodyJoint",
+        "Vector3",
+        "VectorOps",
+        "Voxels",
+        "World",
+        "createPhysicsStepProfiler",
+        "decodePhysicsStepProfile",
+        "encodePhysicsStepProfile",
+        "init",
+        "isSolverScheduleStats",
+        "reserveMemory",
+        "solveQuadraticDragImpulse",
+        "solveQuadraticDragPatches",
+        "version"
+      ],
+      "./build-info": []
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "rendering",
+    "version": "0.15.1",
+    "apis": {
+      ".": [
+        "alphaCoverage",
+        "associateAlphaColor",
+        "bindAlphaToCoverageDestination",
+        "bindViewCamera",
+        "cloneRenderMaterial",
+        "configureAssociatedColorMap",
+        "createCoalescedInvalidation",
+        "createCompactFloatAttribute",
+        "createGroundedSH9Volume",
+        "createInstanceAttributeStream",
+        "createObjectTriplanarMaterial",
+        "createPreparedMipArrayTexture",
+        "createPreparedMipTexture",
+        "createRootedBend",
+        "createThinFoliageMaterial",
+        "createViewCameraState",
+        "destinationIsMultisampled",
+        "downsampleAlphaColor",
+        "leaseGeometryBounds",
+        "readFloatTargetScoped",
+        "readTargetPixelsScoped",
+        "renderTargetScope",
+        "scaleAlphaCoverage",
+        "supportsGroundedSH9Volume",
+        "withIndirectDiffuseVisibility",
+        "withLeafEnvironmentVisibility",
+        "withLeafLighting",
+        "withLeafTransmissionField",
+        "withRootedBend"
+      ],
+      "./spring": [
+        "createFiberSpringHost"
+      ],
+      "./visibility": [
+        "HemisphereVisibilityProbe",
+        "PreparedAlphaVisibility",
+        "PreparedBoundsIndex",
+        "hemisphereVisibilityDirection"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "renown",
+    "version": "0.3.13",
+    "apis": {},
+    "unresolved": [
+      "./package.json"
+    ]
+  },
+  {
+    "pkg": "reports",
+    "version": "0.1.3",
+    "apis": {
+      ".": [
+        "chartValues",
+        "csvCell",
+        "downloadText",
+        "toCsv"
+      ],
+      "./react": [
+        "BarChart",
+        "DonutChart",
+        "TrendChart"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "scoped-state",
+    "version": "0.3.2",
+    "apis": {
+      ".": [
+        "scopedState"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "search",
+    "version": "0.7.0",
+    "apis": {
+      ".": [
+        "assertSearchCapabilities",
+        "boundedQueries",
+        "evidenceText",
+        "searchCacheKey",
+        "searchCompleted",
+        "searchUsable",
+        "sourceSupportsQuote",
+        "unavailableSearch",
+        "withSearchCache",
+        "withSearchCapabilities"
+      ],
+      "./brave": [
+        "createBraveSearch"
+      ],
+      "./health": [
+        "clearSearchHealthLog",
+        "createSearchHealthChecks"
+      ],
+      "./web": [
+        "WebReadError",
+        "createRobotsPolicy",
+        "createWebpageReaderClient",
+        "createWebsiteReaderClient",
+        "extractWebpage",
+        "fetchPublicWebResource",
+        "isPublicWebAddress",
+        "isWebReadError",
+        "mapWebsite",
+        "parseRobots",
+        "parseWebsiteServiceResult",
+        "readWebpage",
+        "readWebsite",
+        "robotsAllows",
+        "robotsProductToken",
+        "validatePublicWebUrl",
+        "webReadDiagnostics",
+        "webReadFailureDetails",
+        "webTransportFailure"
+      ],
+      "./web/playwright": [
+        "createPlaywrightWebRenderer"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "support",
+    "version": "0.2.0-beta.7",
+    "apis": {
+      ".": [
+        "createSupportDesk",
+        "forRequesterMessage",
+        "forRequesterTicket",
+        "toSupportMessage",
+        "toSupportTicket"
+      ],
+      "./drizzle": [],
+      "./health": [
+        "clearSupportHealthLog",
+        "createSupportHealthChecks"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "svg-parts",
+    "version": "0.1.0-beta.4",
+    "apis": {
+      ".": [
+        "applyParts",
+        "availablePaints",
+        "colorMapOf",
+        "colorWord",
+        "defaultColors",
+        "groupPart",
+        "movePart",
+        "nameFromMarkup",
+        "normalizePaint",
+        "oneWholePart",
+        "paintOf",
+        "paletteOf",
+        "parseSvg",
+        "partColor",
+        "partOfNode",
+        "partsFromColors",
+        "recolor",
+        "renamePart",
+        "reorderParts",
+        "stripScripts",
+        "unassignedIn",
+        "ungroupPart",
+        "withPartIds"
+      ],
+      "./react": [
+        "PartCanvas",
+        "nodesInRect",
+        "selectionSummary"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "theme",
+    "version": "0.1.2",
+    "apis": {
+      ".": [
+        "createThemeStore",
+        "parseTheme",
+        "resolveTheme"
+      ],
+      "./react": [
+        "createThemeStore",
+        "parseTheme",
+        "resolveTheme",
+        "useTheme"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "tour",
+    "version": "0.3.0-beta.11",
+    "apis": {
+      ".": [
+        "evaluateTourCondition",
+        "runTourActions",
+        "tourWait",
+        "useSpotlight",
+        "useTourActions",
+        "useTourChecklist",
+        "useTourConditions",
+        "useTourController",
+        "useTourDemo",
+        "useTourGate",
+        "useTourHotspots",
+        "waitForTourCondition"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vue-composables",
+    "version": "0.4.2",
+    "apis": {
+      ".": [
+        "configureAsyncNotifier",
+        "isTextSubmitKey",
+        "runAsyncAction",
+        "useAutoGrowTextarea",
+        "useClickOutside",
+        "useCursorPagination",
+        "useDebouncedAction",
+        "useHydrated",
+        "useOffsetPagination",
+        "useResizeObserver"
+      ]
+    },
+    "unresolved": [
+      "./*"
+    ]
+  },
+  {
+    "pkg": "vulnerabilities",
+    "version": "0.17.10",
+    "apis": {
+      ".": [
+        "VulnerabilityPolicyError",
+        "applyVexDecision",
+        "approveRemediationPlan",
+        "assertVulnerabilityPolicy",
+        "assessVulnerabilityRisk",
+        "cancelRemediationPlan",
+        "canonicalVulnerabilityIds",
+        "compareDebianVersions",
+        "compareNugetVersions",
+        "comparePackageVersions",
+        "completeRemediationExecution",
+        "componentIdentityKey",
+        "correlateVulnerabilityInventory",
+        "createComponentIdentity",
+        "createMemoryFeedStore",
+        "createRemediationPlan",
+        "createStableFindingId",
+        "createVulnerabilityEvidence",
+        "emptyFeedCursor",
+        "emptyVulnerabilityCounts",
+        "endVexApplication",
+        "evaluateAdvisoryComponent",
+        "evaluateDeploymentAdmission",
+        "evaluateVersionConstraints",
+        "evaluateVexDecision",
+        "evaluateVulnerabilityAlerts",
+        "evaluateVulnerabilityPolicy",
+        "isFeedFresh",
+        "mergeFeedRecords",
+        "normalizeFeedDescriptor",
+        "normalizePackageUrl",
+        "normalizeVulnerabilityId",
+        "normalizeVulnerabilitySeverity",
+        "parseGrypeReport",
+        "resolveVulnerabilityAlertAudiences",
+        "selectVexDecision",
+        "startRemediationExecution",
+        "summarizeGrypeReport",
+        "syncFeed",
+        "syncFeedRecorded",
+        "validateVulnerabilityAlertConfiguration",
+        "verifyRemediationExecution",
+        "versionSchemeForEcosystem"
+      ],
+      "./health": [
+        "clearVulnerabilityHealthLog",
+        "createVulnerabilityHealthChecks"
+      ],
+      "./host": [
+        "collectDebianHostInventory",
+        "parseDpkgQuery",
+        "parseOsRelease"
+      ],
+      "./sbom": [
+        "cycloneDxSbomToInventory",
+        "generateCycloneDxSbom",
+        "parseCycloneDxSbom",
+        "signSbomAttestation",
+        "verifySbomAttestation"
+      ],
+      "./intelligence-snapshot": [
+        "admissionIntelligenceCoverageKey",
+        "normalizeAdmissionIntelligencePayload",
+        "signAdmissionIntelligenceSnapshot",
+        "verifyAdmissionIntelligenceSnapshot"
+      ],
+      "./evidence-bundle": [
+        "createEvidenceSigningIdentity",
+        "createEvidenceSigningKeyTransition",
+        "evidenceVerificationKeyFrom",
+        "parseEvidenceSigningIdentity",
+        "parseEvidenceVerificationKey",
+        "signVulnerabilityEvidenceBundle",
+        "verifyEvidenceSigningKeyTransition",
+        "verifyVulnerabilityEvidenceBundle"
+      ],
+      "./evidence-transparency": [
+        "appendEvidenceKeyRevocation",
+        "appendEvidenceKeyRotation",
+        "createEvidenceKeyTransparencyLog",
+        "verifyEvidenceKeyTransparencyLog",
+        "verifyVulnerabilityEvidenceWithTransparency"
+      ],
+      "./evidence-witness": [
+        "createEvidenceWitnessCheckpoint",
+        "createEvidenceWitnessCheckpointForHead",
+        "verifyEvidenceWitnessCheckpoint",
+        "verifyEvidenceWitnessQuorum"
+      ],
+      "./scan": [
+        "advisoryFindings",
+        "checkCommittedEnvFile",
+        "checkPublicFile",
+        "countFindings",
+        "describeSourceStop",
+        "fingerprintOf",
+        "isCredentialFile",
+        "layoutFromConfig",
+        "looksLikePlaceholder",
+        "redact",
+        "scanExitCode",
+        "scanFileText",
+        "scanProject",
+        "scanProjectDirectory"
+      ],
+      "./scan/cli": [
+        "runScanCli"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-epss",
+    "version": "0.1.11",
+    "apis": {
+      ".": [
+        "batchEpssCves",
+        "createEpssAdapter",
+        "normalizeEpssResponse"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-kev",
+    "version": "0.1.11",
+    "apis": {
+      ".": [
+        "createKevAdapter",
+        "normalizeKevCatalog"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-osv",
+    "version": "0.1.14",
+    "apis": {
+      ".": [
+        "createOsvAdapter",
+        "normalizeOsvAdvisory"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-report",
+    "version": "0.1.7",
+    "apis": {
+      ".": [
+        "createReportedIssueFromFinding",
+        "createVulnerabilitySecurityReport",
+        "renderVulnerabilitySecurityReportHtml"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-ubuntu",
+    "version": "0.1.10",
+    "apis": {
+      ".": [
+        "canonicalUbuntuOsvUrl",
+        "createUbuntuAdapter",
+        "normalizeUbuntuOsvAdvisory"
+      ]
+    },
+    "unresolved": []
+  },
+  {
+    "pkg": "vulnerabilities-witness",
+    "version": "0.7.20",
+    "apis": {
+      ".": [
+        "EvidenceWitnessEquivocationError",
+        "EvidenceWitnessRollbackError",
+        "createEvidenceWitnessHttpHandler",
+        "createEvidenceWitnessService",
+        "createEvidenceWitnessSigningState",
+        "createMemoryEvidenceWitnessStore",
+        "encodeEvidenceWitnessSigningState",
+        "evidenceWitnessKeyRegistryFrom",
+        "parseEvidenceWitnessBackupVerification",
+        "parseEvidenceWitnessSigningState",
+        "rotateEvidenceWitnessSigningState",
+        "verifyEvidenceWitnessKeyRegistry"
+      ],
+      "./postgres": [
+        "createPostgresEvidenceWitnessStore",
+        "ensurePostgresEvidenceWitnessSchema"
+      ]
+    },
+    "unresolved": []
+  }
+]
