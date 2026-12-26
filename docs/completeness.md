@@ -4,9 +4,9 @@ Start with [audits in progress](#in-progress). For deeper review of [verified co
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 186
+- [Offline contracts verified](#offline-contracts-verified) — 183
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 79
+- [Signed off](#signed-off) — 82
 
 ## Completion criteria
 
@@ -71,9 +71,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | audit | 0.3.1 | Provider | — | [Scope](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) | Installed provider |
 | audit-postgres | 0.4.0 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L62) · [Test](../tests/census-consumer.mjs) | 2 option checks, `#createPostgresAuditSink` |
 | audit-s3 | 0.2.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L63) · [Test](../tests/census-consumer.mjs) | 9 option checks, `#createS3AuditSink` |
-| auth | 0.119.0 | 16 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L64) · [Test](../tests/census-consumer.mjs) | 117 option checks, `/linked-providers#createLinkedProviderCredentialResolver`, `/linked-providers#createOAuthAccountLinkedProviderCredentialResolver`, `/linked-providers#createOAuthLinkedProviderCredentialResolver`, `/server#auth`, `#auth`, `#createAuthApplications`, `#createLinkedProviderCredentialResolver`, `#createOAuthAccountLinkedProviderCredentialResolver`, `#createOAuthLinkedProviderCredentialResolver`, `#createRedisAuthSessionStore` |
-| auth-expo | 0.0.10 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#createAbsoluteExpoAuthAdapters`, `#createAbsoluteExpoAuthClient` |
-| auth-twilio | 0.4.2 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L74) · [Test](../tests/census-consumer.mjs) | 3 option checks, `#createTwilioVerificationProvider` |
 | autoscaler | 0.4.0 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L75) · [Test](../tests/census-consumer.mjs) | 12 option checks, `#createAutoscaler`, `#createPolicy` |
 | beacon | 0.7.0-beta.60 | 2 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L77) · [Test](../tests/census-consumer.mjs) | 16 option checks, `#createBeacon` |
 | billing | 0.27.0 | 20 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L78) · [Test](../tests/census-consumer.mjs) | 33 option checks, `/checkout-handoff#createPostgresCheckoutHandoffs`, `/credit-work#createPostgresCreditWork`, `/invoices#createHttpsInvoiceDestination`, `/invoices#createInvoiceLedger`, `/ledger#createUsageLedger`, `/paid-work-policy#createPaidWorkPolicy`, `/prepaid-postgres#createCreditReconciliation`, `/prepaid-postgres#createPostgresCreditAccountStore`, `/prepaid#createCreditAccountLedger`, `/provider-budget#createProviderBudget`, `#createPlan` |
@@ -233,6 +230,9 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | audience | 0.0.6 | 2 source entries | — | [Guide](integration-audit.md) · [audience](../src/integrationOptions.ts#L35) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Entity text, posts, signals and generation callbacks |
 | audience-audiense | 0.0.4 | 1 source entry | `audienseSource.affinities`, `audienseSource.getAudience`, `audienseSource.overlap` | [Guide](priority-review.md) · [audiense](../src/serviceOptions.ts#L19) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Source credentials, audience references and baseline overrides |
 | audit-elysia | 0.3.4 | 1 source entry | — | [Guide](priority-review.md) · [auditElysia](../src/serviceOptions.ts#L26) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Plugin hooks, actor, request IDs, exclusions and trace correlation |
+| auth | 0.119.0 | 22 source entries | `createMobileAuthClient.signIn` | [Guide](auth-review.md) · [host](../src/auth.ts#L364) · [Tests](../tests/auth.test.ts) · [Fixture](../tests/auth-security-consumer.mjs) | OAuth and OIDC scopes, agent guides, token stores, cookie policy, session stores, native clients and transport |
+| auth-expo | 0.0.10 | 2 source entries | `createAbsoluteExpoAuthClient.signIn` | [Guide](auth-review.md) · [expo](../src/censusChecks.ts#L48) · [Tests](../tests/auth.test.ts) · [Fixture](../tests/auth-security-consumer.mjs) | Mobile issuer, redirect, allowed origins, storage prefix, native bindings and sign-in parameters |
+| auth-twilio | 0.4.2 | 1 source entry | `createTwilioVerificationProvider.cancel`, `createTwilioVerificationProvider.check`, `createTwilioVerificationProvider.start` | [Guide](auth-review.md) · [twilio](../src/auth.ts#L171) · [Tests](../tests/auth.test.ts) · [Fixture](../tests/auth-security-consumer.mjs) | Verify profile, template and reference SIDs, token validity, start, check and cancel |
 | blog | 0.2.2 | 3 source entries | — | [Guide](integration-audit.md) · [blog](../src/integrationOptions.ts#L49) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Site URLs, paths, authors and post collections |
 | browser-session | 0.2.5 | 6 source entries | `createBrowserSessionPool.close`, `createBrowserSessionPool.create`, `createBrowserSessionPool.inspect`, `createBrowserSessionPool.interact`, `createBrowserSessionPool.verify` | [Guide](integration-depth.md) · [browserSession](../src/browserSession.ts#L4) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Pool, launcher, health, human input and access methods |
 | calendar | 0.5.0 | 4 source entries | `createCalendarPublisher.publish`, `createGoogleCalendarReader.listEvents`, `createGoogleCalendarWatchClient.stop`, `createGoogleCalendarWatchClient.watchEvents` | [Guide](priority-review.md) · [calendar](../src/serviceOptions.ts#L114) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Publication identity, incremental sync, page limits and channel leases |

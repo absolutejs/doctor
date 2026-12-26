@@ -1,3 +1,4 @@
+import { mobileOptions } from "./auth.js";
 import {
   absent,
   unknown,
@@ -44,20 +45,8 @@ function inputs(
   return { ...review, call, arg, integer, check, callbackAt: callback };
 }
 type Input = ReturnType<typeof inputs>;
-function expo({
-  call,
-  api,
-  get,
-  text,
-  check,
-  errors,
-  callback,
-  callbackAt,
-  arg,
-  limit,
-  prod,
-  warnings,
-}: Input) {
+function expo(input: Input) {
+  const { call, api, get, check, errors, callbackAt, arg } = input;
   if (call.invalidOptions) errors.add("Use an Expo Auth options object");
   if (get("storagePrefix") !== absent)
     check(
@@ -82,26 +71,7 @@ function expo({
         (v) => typeof v === "number" && Number.isFinite(v) && v >= 0,
       );
   } else {
-    text("clientId");
-    check(
-      get("issuer"),
-      "an HTTPS issuer without credentials, query or fragment",
-      (v) => {
-        const url = typeof v === "string" ? URL.parse(v) : null;
-        if (!url || url.username || url.password || url.search || url.hash)
-          return false;
-        if (url.protocol === "https:") return true;
-        if (
-          url.protocol !== "http:" ||
-          !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
-        )
-          return false;
-        if (prod) warnings.add("Verify the loopback issuer in production");
-        return true;
-      },
-    );
-    limit("clockSkewMs", 0);
-    for (const key of ["fetch", "now", "beforeSignOut"]) callback(key, true);
+    mobileOptions(call, input);
   }
   if (arg(1) !== absent)
     for (const key of [

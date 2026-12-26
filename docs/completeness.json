@@ -1241,5 +1241,66 @@
     "exercise": "voice-consumer.mjs",
     "imports": ["voice-speechmatics#speechmatics"],
     "methods": []
+  },
+  {
+    "pin": "auth@0.119.0",
+    "handler": "auth.ts",
+    "guide": "auth-review.md",
+    "test": "auth.test.ts",
+    "scope": "OAuth and OIDC scopes, agent guides, token stores, cookie policy, session stores, native clients and transport",
+    "compatibility": "Auth 0.119.0 and 0.122.1, Elysia 2.0.0-rc.1",
+    "limits": "Runtime token rotation, issuer discovery, cookie delivery and persistence",
+    "functionName": "host",
+    "exercise": "auth-security-consumer.mjs",
+    "imports": [
+      "auth#auth",
+      "auth#createAuthApplications",
+      "auth#createInMemoryAuthSessionStore",
+      "auth#createNeonAuthSessionStore",
+      "auth#createPostgresAuthSessionStore",
+      "auth#createRedisAuthSessionStore",
+      "auth#generateAgentOAuthGuide",
+      "auth#providersFromEnv",
+      "auth/agents#generateAgentOAuthGuide",
+      "auth/client#createMobileAuthClient",
+      "auth/client#createMobileAuthTransport",
+      "auth/client/mobile#createMobileAuthClient",
+      "auth/client/mobile#createMobileAuthTransport",
+      "auth/server#auth"
+    ],
+    "methods": ["createMobileAuthClient.signIn"]
+  },
+  {
+    "pin": "auth-expo@0.0.10",
+    "handler": "censusChecks.ts",
+    "guide": "auth-review.md",
+    "test": "auth.test.ts",
+    "scope": "Mobile issuer, redirect, allowed origins, storage prefix, native bindings and sign-in parameters",
+    "compatibility": "Expo 0.0.10 bundles Auth 0.113.3",
+    "limits": "Physical device, secure storage, app links and browser lifecycle",
+    "functionName": "expo",
+    "exercise": "auth-security-consumer.mjs",
+    "imports": [
+      "auth-expo#createAbsoluteExpoAuthAdapters",
+      "auth-expo#createAbsoluteExpoAuthClient"
+    ],
+    "methods": ["createAbsoluteExpoAuthClient.signIn"]
+  },
+  {
+    "pin": "auth-twilio@0.4.2",
+    "handler": "auth.ts",
+    "guide": "auth-review.md",
+    "test": "auth.test.ts",
+    "scope": "Verify profile, template and reference SIDs, token validity, start, check and cancel",
+    "compatibility": "Auth 0.113.3 plus Twilio 6.0.2. Both 0.4.2 and 0.4.3 exclude Auth 0.119.0 and 0.122.1",
+    "limits": "Offline fake Verify service only. Match the configured lifetime in the actual service.",
+    "functionName": "twilio",
+    "exercise": "auth-security-consumer.mjs",
+    "imports": ["auth-twilio#createTwilioVerificationProvider"],
+    "methods": [
+      "createTwilioVerificationProvider.cancel",
+      "createTwilioVerificationProvider.check",
+      "createTwilioVerificationProvider.start"
+    ]
   }
 ]

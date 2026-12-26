@@ -1,3 +1,4 @@
+import { authApis, authMethods, inspectAuth } from "../src/auth.js";
 import { inspectVoiceMethod, voiceMethods } from "../src/voice.js";
 import { alertApis } from "../src/syncAlerts.js";
 import { expect, test } from "bun:test";
@@ -126,9 +127,10 @@ test("each audited client method resolves on its own factory and import", () => 
     for (const name of audit.methods) {
       const [factory, method] = name.split(".");
       const voice = pkg === "@absolutejs/voice";
-      const paths = (voice ? alertApis(pkg) : integrationApis(pkg)).filter(
-        ([, apis]) => apis.includes(factory!),
-      );
+      const auth = authMethods(pkg).length > 0;
+      const paths = (
+        auth ? authApis(pkg) : voice ? alertApis(pkg) : integrationApis(pkg)
+      ).filter(([, apis]) => apis.includes(factory!));
       expect(paths.length).toBeGreaterThan(0);
       for (const [from] of paths) {
         const found: string[] = [];
@@ -144,21 +146,25 @@ test("each audited client method resolves on its own factory and import", () => 
               id: "1",
               label: "test",
             };
-            const result = voice
-              ? inspectVoiceMethod(
-                  call,
-                  loc,
-                  pkg,
-                  true,
-                  audit.pin.split("@")[1],
-                )
-              : inspectIntegration(call, loc, pkg, true);
+            const result = auth
+              ? inspectAuth(call, loc, pkg, true, audit.pin.split("@")[1])
+              : voice
+                ? inspectVoiceMethod(
+                    call,
+                    loc,
+                    pkg,
+                    true,
+                    audit.pin.split("@")[1],
+                  )
+                : inspectIntegration(call, loc, pkg, true);
             if (result) found.push(result.label);
           },
           {
             methods: new Set(
-              voice
-                ? voiceMethods.map((name) => name.split(".")[1]!)
+              voice || auth
+                ? (auth ? authMethods(pkg) : voiceMethods).map(
+                    (name) => name.split(".")[1]!,
+                  )
                 : integrationMethods(pkg),
             ),
             optionsArguments: integrationArguments,

@@ -1,3 +1,4 @@
+import { authMethods, inspectAuth } from "./auth.js";
 import { inspectDeclared } from "./declaredOptions.js";
 import { inspectCensus } from "./censusChecks.js";
 import { integrationMethods, integrationArguments } from "./packageChecks.js";
@@ -206,6 +207,7 @@ export function wiring(
     )
       continue;
     reviewed.add(pkg);
+    for (const name of authMethods(pkg)) methods.add(name.split(".")[1]!);
     if (pkg === "@absolutejs/voice")
       for (const qualified of voiceMethods)
         methods.add(qualified.split(".")[1]!);
@@ -468,6 +470,7 @@ export function wiring(
         sameInstallation(call.importFile ?? loc.file, owner)
       ) {
         const finding =
+          inspectAuth(call, loc, owner, production, versions.get(owner)) ??
           inspectVoiceMethod(
             call,
             loc,

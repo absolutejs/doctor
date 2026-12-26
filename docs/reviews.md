@@ -86,9 +86,9 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | audit-elysia | 0.3.4 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | audit-postgres | 0.4.0 | Source (2) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
 | audit-s3 | 0.2.0 | Source (1) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
-| auth | 0.119.0 | Source (16) | [Guide](auth-review.md) · [Test](../tests/auth-consumer.mjs) |
-| auth-expo | 0.0.10 | Source (2) | [Guide](census-audit.md) · [Test](../tests/census-runtime-consumer.mjs) |
-| auth-twilio | 0.4.2 | Source (1) | [Guide](auth-review.md) · [Test](../tests/auth-consumer.mjs) |
+| auth | 0.119.0 | Source (22) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
+| auth-expo | 0.0.10 | Source (2) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
+| auth-twilio | 0.4.2 | Source (1) | [Guide](auth-review.md) · [Test](../tests/auth-security-consumer.mjs) |
 | autoscaler | 0.4.0 | Source (5) | [Guide](autoscaler-review.md) · [Test](../tests/autoscaler-consumer.mjs) |
 | beacon | 0.7.0-beta.60 | Source (2) | [Guide](observability-review.md) · [Test](../tests/observability-consumer.mjs) |
 | billing | 0.27.0 | Source (20) | [Guide](invoice-review.md) · [Test](../tests/invoices-consumer.mjs) |

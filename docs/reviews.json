@@ -97,7 +97,7 @@
   },
   {
     "guide": "auth-review.md",
-    "test": "auth-consumer.mjs",
+    "test": "auth-security-consumer.mjs",
     "packages": [
       "auth@0.119.0",
       "auth-twilio@0.4.2"
@@ -432,8 +432,8 @@
     "packages": [
       "auth-expo@0.0.10"
     ],
-    "guide": "census-audit.md",
-    "test": "census-runtime-consumer.mjs"
+    "guide": "auth-review.md",
+    "test": "auth-security-consumer.mjs"
   },
   {
     "packages": [

@@ -1188,13 +1188,17 @@
     "implementations": 2,
     "provider": null,
     "source": [
+      "auth()",
       "auth.sessionStore",
       "auth.verificationProvider",
+      "createAuthApplications()",
       "createAuthApplications.sessionStore",
       "createAuthApplications.verificationProvider",
       "createCoordinatedOAuthLinkedProviderCredentialResolver()",
       "createInMemoryAuthSessionStore()",
       "createLinkedProviderCredentialResolver()",
+      "createMobileAuthClient()",
+      "createMobileAuthTransport()",
       "createNeonAuthSessionStore()",
       "createNeonLinkedAccountStore()",
       "createNeonOAuthLinkedProviderCredentialResolver()",
@@ -1203,7 +1207,9 @@
       "createPostgresAuthSessionStore()",
       "createPostgresLinkedAccountStore()",
       "createRedisAuthSessionStore()",
-      "createScopedLinkedResolver()"
+      "createScopedLinkedResolver()",
+      "generateAgentOAuthGuide()",
+      "providersFromEnv()"
     ]
   },
   {

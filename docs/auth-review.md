@@ -1,5 +1,34 @@
 # Auth diagnostics review
 
+## Doctor 0.138 offline sign-off
+
+Use `absolute-doctor --auth --production` for the host and mobile client, `--auth-expo` for the Expo bridge and `--auth-twilio` for Verify. Run `--all` to include installed peer checks. The [tracker](completeness.md) records these three package audits separately. Sign-off covers the selected configuration and client calls below.
+
+**Compatibility warning.** Auth Twilio 0.4.2 and 0.4.3 declare Auth >=0.70.0 and <0.114.0. Neither range includes the Auth 0.119.0 census pin or the additional 0.122.1 test release. The Twilio package needs a compatible peer before using it with a newer host. Expo 0.0.10 depends directly on Auth 0.113.3. Installing it does not change the host's declared version.
+
+| Auth | Auth Twilio | Verified result with Twilio SDK 6.0.2 |
+| --- | --- | --- |
+| 0.113.3 | 0.4.2 | Peer accepted. A fake Verify client exercised start, check and cancel. |
+| 0.119.0 | 0.4.2 | Peer rejected. Host, agent guide, session and mobile tests ran separately. |
+| 0.122.1 | 0.4.3 | Peer rejected. The same host checks ran against the newer APIs. |
+
+### Host security
+
+- On root `auth`, `createAuthApplications` and `/server` `auth`, supply a user resolver and a provider configuration. Keep session cookies secure in production. Review explicit opt-outs from account-linking session binding. The runtime environment still determines cookie defaults.
+- Check positive session durations and device counts. Use shared storage in production. The store checks cover memory, Redis, Neon and Drizzle Postgres. Provide a decoder, and give Redis key enumeration and a namespace without glob characters. Test data retention and cross-replica revocation on the deployed store.
+- Keep API client and OIDC token routes distinct. Push needs OIDC and one of the current or legacy push configurations. Supply a user ID resolver, client, code and refresh-token stores, and a signing identity. Doctor checks visible callback shapes including rotation and revocation. Keep private fields out of the public JWK. Verify key access and atomic token rotation at runtime.
+- Match agent authorization servers with the OIDC issuer. Declare all pre-claim, post-claim and guide scopes. Anonymous registration needs a revocation callback. Choose distinct guide routes and unique protected resource URLs. The `providersFromEnv` check validates scope lists. Existing manifest rules handle selected environment key names.
+- Mobile client checks cover the `/client` and `/client/mobile` entry points. Use an HTTPS issuer, absolute redirect URI and trusted origins. An allowed origin with a path grants the entire origin. Supply secure storage and app-link methods. For native and Expo `signIn`, leave protocol parameters such as state, nonce, client ID and PKCE challenge under client control. Expo also checks storage prefixes, launch timeout and the injected native dependencies.
+- Verify profiles need a VA service ID, a client and a service token lifetime of 120,000–86,400,000 ms. Match the actual service's lifetime. Use HJ template IDs and VE challenge references. Doctor checks visible channel, purpose, destination and method inputs without copying values into findings.
+
+### Evidence and limits
+
+The [host and adapter handlers](../src/auth.ts), [Expo checks](../src/censusChecks.ts), [unit tests](../tests/auth.test.ts) and [runtime fixture](../tests/auth-runtime.mjs) document the boundaries. Static checks defer unresolved expressions and cannot establish external delivery, native storage availability, live identity verification, database durability or remote token policy. The fixture uses a local Redis double, mocked Expo modules and synthetic user data. It runs no sign-in with a real provider.
+
+Run `bun run build`, `bun test tests/auth.test.ts tests/census.test.ts tests/reviews.test.ts`, `bun tests/auth-security-consumer.mjs`, `bun tests/auth-consumer.mjs` and `bun tests/census-runtime-consumer.mjs`. Set `DOCTOR_SPEC` to an exact release to test an npm install. The older consumer retains Auth 0.113.3 for compatible environment and slot tests.
+
+## Historical baseline
+
 Doctor 0.136 adds [Expo client and adapter checks](census-audit.md) for visible options. Confirm the redirect on a device.
 
 The initial snapshot of Auth 0.113.2 detected the root `auth` session
@@ -43,13 +72,3 @@ SMS and device checks separate from this offline source analysis.
 - All 22 Twilio tests passed with Auth 0.112.0 and 0.113.3. Expo's seven
   tests passed. A fresh Expo consumer reported four missing peers before
   linking the matching packages and four successful peer checks afterward.
-
-## Follow-up
-
-Auth's existing runtime checks for push and OIDC combinations, agent
-registration scopes, route conflicts and issuer consistency operate on
-resolved configuration. Extract pure validation before extending static
-analysis to those combinations. Avoid executing user callbacks. The
-Neon connection key is an adapter prerequisite, not evidence the app
-actually uses Neon. Custom OAuth helpers without declared conditions
-remain outside the environment check.
