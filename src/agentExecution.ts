@@ -1,3 +1,4 @@
+import { extensionRules } from "./exchangeExtensions.js";
 import {
   memory,
   inbox,
@@ -22,6 +23,7 @@ type Rule = {
   inspect: (r: Review, c: ImportedCall) => void;
 };
 const rules: Record<string, Rule> = {
+  ...extensionRules,
   "agent-memory": {
     version: "0.3.0",
     names: ["createAgentMemory"],

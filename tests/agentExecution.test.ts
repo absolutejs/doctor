@@ -10,6 +10,7 @@ import inventory from "../docs/census-exports.json";
 const loc = { file: "app.ts", path: "app.ts", line: 1, id: "1", label: "test" };
 for (const row of inventory) {
   const pkg = "@absolutejs/" + row.pkg;
+  if (pkg.startsWith("@absolutejs/agent-exchange-")) continue;
   for (const [from, names] of actionApis(pkg))
     for (const api of [...names, ...actionMethods(pkg)]) {
       const [factory, method] = api.split(".");

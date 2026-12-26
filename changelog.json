@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Review 21 Agent Exchange extensions, including permission store wiring, broker and destination calls, provider eligibility and awaited signer methods."
+				}
+			],
+			"date": "2026-12-26",
+			"version": "0.141.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Review Memory, Inbox, Discovery, Exchange, Trust and Conformance calls and defer unresolved legacy options for manual review."
 				}
 			],

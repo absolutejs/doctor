@@ -466,6 +466,7 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "clipboardServiceProfile()",
       "createLocalCodeRecipient()"
     ]
   },

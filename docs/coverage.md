@@ -25,7 +25,7 @@ All names use the @absolutejs scope. Counts describe checks or declarations, nev
 | agent-exchange-email | 0.7.4 | peers 1 | createEmailVerificationCodeSource() | — |
 | agent-exchange-google | 0.2.3 | manifest | GOOGLE_GMAIL_OAUTH_PROVIDER | — |
 | agent-exchange-http-destination | 0.3.4 | manifest | createAgentExchangeHttpDestination() | — |
-| agent-exchange-local | 0.3.1 | peers 2 | createLocalCodeRecipient() | — |
+| agent-exchange-local | 0.3.1 | peers 2 | clipboardServiceProfile(), createLocalCodeRecipient() | — |
 | agent-exchange-mandate-stores | 0.3.1 | peers 1 | createPostgresAgentExchangeMandateStore(), createRedisAgentExchangeMandateStore() | — |
 | agent-exchange-mandate-webcrypto | 0.3.3 | peers 1 | createWebCryptoMandateJwsSigner(), createWebCryptoMandateJwsVerifier() | — |
 | agent-exchange-microsoft | 0.2.3 | manifest | createMicrosoftGraphOAuthProvider() | — |

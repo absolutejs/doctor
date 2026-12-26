@@ -436,7 +436,11 @@ export function reviewProtocol(
 
       if (has("preparationEndpoint")) {
         url("preparationEndpoint", get("preparationEndpoint"));
-        if (has("prepare")) errors.add("Choose one preparation channel");
+        if (
+          call.callback?.("prepare") === true &&
+          typeof get("preparationEndpoint") === "string"
+        )
+          errors.add("Choose one preparation channel");
       }
       for (const k of ["origin", "preparationEndpoint"]) {
         const value = get(k);

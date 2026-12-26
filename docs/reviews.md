@@ -51,7 +51,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | agent-exchange-email | 0.7.4 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-google | 0.2.3 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-http-destination | 0.3.4 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
-| agent-exchange-local | 0.3.1 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
+| agent-exchange-local | 0.3.1 | Source (2) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-mandate-stores | 0.3.1 | Source (2) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-mandate-webcrypto | 0.3.3 | Source (2) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |
 | agent-exchange-microsoft | 0.2.3 | Source (1) | [Guide](exchange-review.md) · [Test](../tests/exchange-consumer.mjs) |

@@ -623,7 +623,9 @@ function calls(
       ) {
         const prop = callee.get("property");
         if (!prop.isIdentifier() || !scan.methods.has(prop.node.name)) return;
-        const receiver = resolve(callee.get("object"), graph);
+        let receiver = resolve(callee.get("object"), graph);
+        if (receiver && !("from" in receiver) && receiver.isAwaitExpression())
+          receiver = resolve(receiver.get("argument"), graph);
         if (!receiver || "from" in receiver || !receiver.isCallExpression())
           return;
         fn = imported(receiver.get("callee"), graph);

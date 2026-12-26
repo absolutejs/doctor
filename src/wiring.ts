@@ -526,6 +526,8 @@ export function wiring(
           } else if (action.status !== "ok") {
             finding.detail += ". " + action.detail;
             if (action.status === "fail") finding.status = "fail";
+            else if (action.status === "warn" && finding.status === "skip")
+              finding.status = "warn";
           }
         }
         // Preserve domain-specific findings. Add type contradictions even when

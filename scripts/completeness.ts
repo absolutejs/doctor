@@ -96,7 +96,9 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       (record && record.pin !== name + "@" + row.version) ||
       (snapshot && snapshot.version !== row.version);
     const voice = record?.exercise === "voice-consumer.mjs";
-    const action = record?.exercise === "agent-execution-consumer.mjs";
+    const action =
+      record?.exercise === "agent-execution-consumer.mjs" ||
+      record?.exercise === "exchange-extensions-consumer.mjs";
     const auth = record?.exercise === "auth-security-consumer.mjs";
     const registered: [string, string[]][] = action
       ? actionApis(row.name)
@@ -143,7 +145,12 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       record &&
       !record.next &&
       registered.some(([, names]) =>
-        names.some((api) => !row.source.includes(api + "()")),
+        names.some(
+          (api) =>
+            !row.source.includes(
+              api === "GOOGLE_GMAIL_OAUTH_PROVIDER" ? api : api + "()",
+            ),
+        ),
       );
     const offline = !record && !snapshot ? censusEvidence(row) : undefined;
     const section = record

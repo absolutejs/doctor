@@ -1490,5 +1490,301 @@
     "exercise": "agent-execution-consumer.mjs",
     "imports": ["agent-conformance#inspectAgentConformance"],
     "methods": []
+  },
+  {
+    "pin": "agent-exchange-permissions@0.3.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Profile wildcards and bounds, list callback and PostgreSQL client.query plus tenantId",
+    "compatibility": "Root export at 0.3.3 tested with packed Doctor",
+    "limits": "Verify tenant isolation, permission transitions and revocation in the live store.",
+    "functionName": "permissions",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-permissions#createAgentExchangePermissionManager",
+      "agent-exchange-permissions#createPostgresAgentExchangePermissionStore"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-broker@0.5.1",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Clock hook, execute assurance, tenant binding, request identifiers and single use",
+    "compatibility": "Root export at 0.5.1 tested with packed Doctor",
+    "limits": "Verify provider behavior, replay and ledger recovery.",
+    "functionName": "broker",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-broker#createTokenConfinedBroker"],
+    "methods": ["createTokenConfinedBroker.execute"]
+  },
+  {
+    "pin": "agent-exchange-destinations@0.4.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Descriptor IDs, submit assurance and matching origin, operation and secret kind",
+    "compatibility": "Root export at 0.4.3 tested with packed Doctor",
+    "limits": "Confirm live adapter behavior and result handling.",
+    "functionName": "destinations",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-destinations#createAgentExchangeDestinationRegistry"
+    ],
+    "methods": ["createAgentExchangeDestinationRegistry.submit"]
+  },
+  {
+    "pin": "agent-exchange-browser@0.3.6",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Profile and request origin and operation agreement, challenge, assurance and secret kind",
+    "compatibility": "Root export at 0.3.6 tested with packed Doctor",
+    "limits": "Verify navigation, timing and authenticated session state in the browser.",
+    "functionName": "browser",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-browser#createBrowserVerificationDestination"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-http-destination@0.3.4",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Fixed form field syntax, size and reference bounds",
+    "compatibility": "Root export at 0.3.4 tested with packed Doctor",
+    "limits": "Verify the actual endpoint and response.",
+    "functionName": "httpDestination",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-http-destination#createAgentExchangeHttpDestination"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-local@0.3.1",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Source permission and email profile fields for clipboardServiceProfile",
+    "compatibility": "Root export at 0.3.1 tested with packed Doctor",
+    "limits": "Recheck authorization and clipboard isolation on the host.",
+    "functionName": "clipboard",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-local#clipboardServiceProfile"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-discovery@0.1.6",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Mailbox structure and numeric discovery clock alongside origin and candidate limits",
+    "compatibility": "Root export at 0.1.6 tested with packed Doctor",
+    "limits": "Confirm service identity using the real mailbox.",
+    "functionName": "discovery",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-discovery#discoverVerificationService"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-email@0.7.4",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Lookup timeout from 1 to 300000 ms and clock hook",
+    "compatibility": "Root export at 0.7.4 tested with packed Doctor",
+    "limits": "Verify sender and challenge correlation with the chosen adapter.",
+    "functionName": "email",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-email#createEmailVerificationCodeSource"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-mandate-stores@0.3.1",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Redis prefix length and eval callback",
+    "compatibility": "Root export at 0.3.1 tested with packed Doctor",
+    "limits": "Test atomic consumption and revocation in Redis.",
+    "functionName": "mandateStore",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-mandate-stores#createRedisAgentExchangeMandateStore"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-oauth-stores@0.2.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Redis prefix length, clock and session sealer callbacks",
+    "compatibility": "Root export at 0.2.3 tested with packed Doctor",
+    "limits": "Check expiration and single-use consumption in Redis.",
+    "functionName": "sessionStore",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-oauth-stores#createRedisOAuthAuthorizationSessionStore"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-secure-messaging-stores@0.3.0",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Redis prefix, tenant byte limit and receipt codec callbacks",
+    "compatibility": "Root export at 0.3.0 tested with packed Doctor",
+    "limits": "Verify replay behavior and persistence with live storage.",
+    "functionName": "receiptStore",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-secure-messaging-stores#createRedisAgentExchangeReceiptStore"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-postgres@0.4.0",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Tenant identifier length and clock for Exchange stores",
+    "compatibility": "Root export at 0.4.0 tested with packed Doctor",
+    "limits": "Verify migrations, tenant isolation and concurrency in PostgreSQL.",
+    "functionName": "postgres",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-postgres#createPostgresAgentExchangeStores"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-secure-messaging@0.4.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Protected receipt requirement, send timeout and transport hooks",
+    "compatibility": "Root export at 0.4.3 tested with packed Doctor",
+    "limits": "Verify authorized delivery and recovery across devices.",
+    "functionName": "messaging",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-secure-messaging#createAgentExchangeSecureMessagingTransport"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-a2a@0.4.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Advertised Exchange extension, fetch callback and preparation channel",
+    "compatibility": "Root export at 0.4.3 tested with packed Doctor",
+    "limits": "Verify the full remote card and scoped grants.",
+    "functionName": "a2a",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-a2a#createAgentExchangeA2aClient"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-webauthn@0.7.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Approval begin subject, challenge and verifier origin against requester and provider",
+    "compatibility": "Root export at 0.7.3 tested with packed Doctor",
+    "limits": "Exercise authenticators and credential ownership in the deployed origin.",
+    "functionName": "webauthn",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-webauthn#createWebAuthnAgentExchangeApprovalProvider"
+    ],
+    "methods": ["createWebAuthnAgentExchangeApprovalProvider.begin"]
+  },
+  {
+    "pin": "agent-exchange-oauth@0.4.4",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Client clock and begin assurance and resource binding",
+    "compatibility": "Root export at 0.4.4 tested with packed Doctor",
+    "limits": "Complete a provider flow and verify grant persistence.",
+    "functionName": "oauth",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-oauth#createHardenedOAuthAuthorizationClient"],
+    "methods": ["createHardenedOAuthAuthorizationClient.begin"]
+  },
+  {
+    "pin": "agent-exchange-mandate-webcrypto@0.3.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Visible private key metadata and signing usage",
+    "compatibility": "Root export at 0.3.3 tested with packed Doctor",
+    "limits": "Validate actual non-exportable CryptoKey handles at runtime.",
+    "functionName": "mandateSigner",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-mandate-webcrypto#createWebCryptoMandateJwsSigner"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-oauth-webcrypto@0.2.6",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Visible signing key metadata, awaited createProof method, HTTPS target and nonce length",
+    "compatibility": "Root export at 0.2.6 tested with packed Doctor",
+    "limits": "Verify real key custody and provider interoperability.",
+    "functionName": "proofSigner",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-oauth-webcrypto#createWebCryptoDpopProofSigner"
+    ],
+    "methods": ["createWebCryptoDpopProofSigner.createProof"]
+  },
+  {
+    "pin": "agent-exchange-provider-conformance@0.4.4",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Provider identifier bound alongside descriptor and capability checks",
+    "compatibility": "Root export at 0.4.4 tested with packed Doctor",
+    "limits": "Assess the issuer's actual feature support.",
+    "functionName": "conformance",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": [
+      "agent-exchange-provider-conformance#evaluateOAuthProviderConformance"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-google@0.2.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Gmail descriptor value use and pinned capability gaps",
+    "compatibility": "Root export at 0.2.3 tested with packed Doctor",
+    "limits": "Reassess eligibility when provider facts change.",
+    "functionName": "google",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-google#GOOGLE_GMAIL_OAUTH_PROVIDER"],
+    "methods": []
+  },
+  {
+    "pin": "agent-exchange-microsoft@0.2.3",
+    "handler": "exchangeExtensions.ts",
+    "guide": "exchange-extensions-review.md",
+    "test": "exchangeExtensions.test.ts",
+    "scope": "Exact tenant UUID and production eligibility warning",
+    "compatibility": "Root export at 0.2.3 tested with packed Doctor",
+    "limits": "Verify the tenant and provider capabilities independently.",
+    "functionName": "microsoft",
+    "exercise": "exchange-extensions-consumer.mjs",
+    "imports": ["agent-exchange-microsoft#createMicrosoftGraphOAuthProvider"],
+    "methods": []
   }
 ]

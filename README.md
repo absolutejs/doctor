@@ -198,6 +198,10 @@ Do not pass environment values. The library only needs names.
 Run `bun install --frozen-lockfile` and `bun run check:package`.
 See [LICENSE](LICENSE) for the Business Source License 1.1 and additional use grant.
 
+## Agent Exchange extensions in Doctor 0.141
+
+See the [extension review](docs/exchange-extensions-review.md) for 21 package audits, the PostgreSQL permission store correction and Gmail and Graph eligibility findings.
+
 ## Agent diagnostics in Doctor 0.140
 
 The [agent review](docs/agent-contracts-review.md) covers Memory, Inbox, Discovery, Exchange, Trust and Conformance.

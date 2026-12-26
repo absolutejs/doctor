@@ -20,6 +20,7 @@ const pins = {
   scans = [];
 for (const row of inventory) {
   const pkg = "@absolutejs/" + row.pkg;
+  if (pkg.startsWith("@absolutejs/agent-exchange-")) continue;
   for (const [path, names] of actionApis(pkg)) {
     pins[pkg] = row.version;
     for (const api of [...names, ...actionMethods(pkg)])

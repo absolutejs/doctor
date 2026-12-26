@@ -179,7 +179,7 @@ const rules = new Map<string, string[]>([
     base + "-browser",
     ["createBrowserVerificationDestination", "createExtensionVerificationPage"],
   ],
-  [base + "-local", ["createLocalCodeRecipient"]],
+  [base + "-local", ["createLocalCodeRecipient", "clipboardServiceProfile"]],
   [
     base + "-discovery",
     ["discoverVerificationService", "verificationServiceOrigin"],
@@ -288,6 +288,13 @@ export function inspectExchange(
   version?: string,
 ): Check | undefined {
   if (call.method || !rules.get(call.from)?.includes(call.name)) return;
+  // These contracts are fully reviewed by the pinned extension handlers.
+  if (
+    call.name === "clipboardServiceProfile" ||
+    (call.name === "createPostgresAgentExchangePermissionStore" &&
+      version === "0.3.3")
+  )
+    return;
   const review = factoryReview(
     call,
     loc,
