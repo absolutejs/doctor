@@ -950,14 +950,14 @@
     "tag": "latest"
   },
   "devices-capacitor": {
-    "version": "0.8.5",
-    "integrity": "sha512-L5tq49ksRczbPhckWkKJReFU1sNre0NhxnhlWcbMFjJPSQ8GN8oGGjebQFeqcDQ//x/GbWy8MftmFSsFm4sibA==",
+    "version": "0.8.7",
+    "integrity": "sha512-mqY9s7sMkHS5OZP4HfYSkUfzR9ik/JRgz9gE1R1L3762EmfR3l8gyWvuf0tBI62rq2xTfDTkjnZ2XjmVhH3+9w==",
     "repository": "devices",
-    "commit": "4867282e7001c217c9129cc6f227fc887f4adfbb",
-    "run": 52453843014,
+    "commit": "2d325ead61281ece69e7010e3e658d00b78a815c",
+    "run": 52467464656,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "devices-expo": {
     "version": "0.0.16",

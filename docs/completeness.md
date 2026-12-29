@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**156 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**157 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -23,7 +23,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **11** | `dataset-sec-edgar` | 0.0.8 | [Deep audit completed](dataset-sec-edgar-review.md) |
 | **12** | `demo` | 0.0.1-beta.6 | [Deep audit completed](demo-review.md) |
 | **13** | `deploy` | 0.40.3 | [Deep audit completed](deploy-review.md) |
-| **14** | `devices-capacitor` | 0.8.5 | Contract verified |
+| **14** | `devices-capacitor` | 0.8.7 | [Deep audit completed](devices-capacitor-review.md) |
 | **15** | `devices-expo` | 0.0.16 | Contract verified |
 | **16** | `diagnostics` | 0.7.1 | Contract verified |
 | **17** | `discover` | 0.4.2 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 109
+- [Offline contracts verified](#offline-contracts-verified) — 108
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 156
+- [Signed off](#signed-off) — 157
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| devices-capacitor | 0.8.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDevicesCapacitor](https://github.com/absolutejs/devices/blob/4867282e7001c217c9129cc6f227fc887f4adfbb/packages/devices-capacitor/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — registrationTimeoutMs (a positive integer) |
 | devices-expo | 0.0.15 | 1 source entry | — | [Guide](census-providers.md) · [inspectDevicesExpo](https://github.com/absolutejs/devices/blob/4867282e7001c217c9129cc6f227fc887f4adfbb/packages/devices-expo/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — onRegistration, onUnregistration (a callback) |
 | diagnostics | 0.6.3 | 3 source entries | — | [Guide](census-providers.md) · [inspectDiagnostics](https://github.com/absolutejs/diagnostics/blob/b84556d1639f13bbe668e4252dcf4b8cbefef251/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxBytes, maxConsoleEntries, maxNetworkEntries, expiresInMs, maxDurationMs (a positive integer) |
 | discover | 0.3.4 | 2 source entries | — | [Guide](census-providers.md) · [inspectDiscover](https://github.com/absolutejs/discover/blob/d60eccb09e02d4d01192fb65f90a63ec3e8a12fb/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — company, domain (nonblank text) · limit (a positive integer) |
@@ -369,6 +368,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | demo | 0.0.1-beta.3 | 3 source entries | `createDeepgramAuraVoiceover.speak`, `createDemoRunner.run`, `createElevenLabsVoiceover.speak`, `createVoiceTTSVoiceover.speak`, `withRenderCache.speak` | [Guide](demo-review.md) · [inspectDemo](https://github.com/absolutejs/demo/blob/cebfecdcfd7108c025d01d7dcd8a4751bcb7c1c6/diagnostics.mjs) · [Tests](../tests/demo-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Voiceover adapters, render cache, narration payloads, runner drivers and script shape |
 | deploy | 0.40.1 | 8 source entries | `createDeployer.deploy`, `createDeployer.prune`, `createDeployer.readReleaseMeta`, `createDeployer.rollback`, `createVerifiedDeployer.deploy`, `createVerifiedDeployer.migrateCurrent`, `createVerifiedDeployer.retryRecovery`, `createVerifiedDeployer.rollback` | [Guide](deploy-review.md) · [inspectDeploy](https://github.com/absolutejs/deploy/blob/33f299fbe9a37539a19b4ccedd984af2781ecc40/diagnostics.mjs) · [Tests](../tests/deploy-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Archive selection, size and digest contracts, pipeline and verified deployment, retention, approvals and readiness probes |
 | devices | 0.7.4 | 2 source entries | — | [Guide](integration-audit.md) · [devices](../src/integrationOptions.ts#L115) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Push permission and required adapter capabilities |
+| devices-capacitor | 0.8.4 | 1 source entry | `createCapacitorCameraCapability.takePhoto`, `createCapacitorClipboardCapability.writeText`, `createCapacitorDocumentsCapability.export`, `createCapacitorDocumentsCapability.open`, `createCapacitorDocumentsCapability.pick`, `createCapacitorHapticsCapability.impact`, `createCapacitorHapticsCapability.notification`, `createCapacitorKeyboardCapability.onChange`, `createCapacitorLocalNotificationsCapability.cancel`, `createCapacitorLocalNotificationsCapability.onAction`, `createCapacitorLocalNotificationsCapability.onReceived`, `createCapacitorLocalNotificationsCapability.schedule`, `createCapacitorLocationCapability.current`, `createCapacitorLocationCapability.watch`, `createCapacitorPhotosCapability.pick`, `createCapacitorPushNotificationsCapability.onAction`, `createCapacitorPushNotificationsCapability.onReceived`, `createCapacitorSecureStorage.get`, `createCapacitorSecureStorage.remove`, `createCapacitorSecureStorage.set`, `createCapacitorSecureStorage.withLock`, `createCapacitorShareCapability.share`, `createCapacitorSystemBarsCapability.setAppearance`, `createCapacitorSystemBarsCapability.setVisible` | [Guide](devices-capacitor-review.md) · [inspectDevicesCapacitor](https://github.com/absolutejs/devices/blob/2d325ead61281ece69e7010e3e658d00b78a815c/packages/devices-capacitor/diagnostics.mjs) · [Tests](../tests/devices-capacitor-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Native plugin bindings, push lifecycle, vault leases, camera transforms, files, sharing, location timing, notifications, haptics and system bars |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
 | e2ee-webcrypto | 0.3.0 | 2 source entries | — | [Guide](integration-audit.md) · [webcrypto](../src/integrationOptions.ts#L200) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Key resolver, export flags and plaintext bounds |

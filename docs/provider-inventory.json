@@ -460,10 +460,89 @@
   },
   {
     "pkg": "devices-capacitor",
-    "version": "0.8.5",
+    "version": "0.8.7",
     "callables": 15,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "devices-capacitor#createCapacitorSecureStorage": [
+        "capability",
+        "clear",
+        "get",
+        "keys",
+        "remove",
+        "set",
+        "withLock"
+      ],
+      "devices-capacitor/camera#createCapacitorCameraCapability": [
+        "capability",
+        "queryPermission",
+        "requestPermission",
+        "takePhoto"
+      ],
+      "devices-capacitor/camera#createCapacitorPhotosCapability": [
+        "capability",
+        "pick"
+      ],
+      "devices-capacitor/clipboard#createCapacitorClipboardCapability": [
+        "capability",
+        "readText",
+        "writeText"
+      ],
+      "devices-capacitor/documents#createCapacitorDocumentsCapability": [
+        "capability",
+        "export",
+        "open",
+        "pick"
+      ],
+      "devices-capacitor/haptics#createCapacitorHapticsCapability": [
+        "capability",
+        "impact",
+        "notification",
+        "selectionChanged",
+        "vibrate"
+      ],
+      "devices-capacitor/keyboard#createCapacitorKeyboardCapability": [
+        "capability",
+        "dismiss",
+        "getState",
+        "onChange"
+      ],
+      "devices-capacitor/local-notifications#createCapacitorLocalNotificationsCapability": [
+        "cancel",
+        "capability",
+        "onAction",
+        "onReceived",
+        "pending",
+        "queryPermission",
+        "requestPermission",
+        "schedule"
+      ],
+      "devices-capacitor/location#createCapacitorLocationCapability": [
+        "capability",
+        "current",
+        "queryPermission",
+        "requestPermission",
+        "watch"
+      ],
+      "devices-capacitor/push-notifications#createCapacitorPushNotificationsCapability": [
+        "capability",
+        "disable",
+        "enable",
+        "onAction",
+        "onReceived",
+        "queryPermission",
+        "requestPermission"
+      ],
+      "devices-capacitor/share#createCapacitorShareCapability": [
+        "capability",
+        "share"
+      ],
+      "devices-capacitor/system-bars#createCapacitorSystemBarsCapability": [
+        "capability",
+        "setAppearance",
+        "setVisible"
+      ]
+    }
   },
   {
     "pkg": "devices-expo",
