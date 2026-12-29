@@ -1674,14 +1674,14 @@
     "provenance": true
   },
   "rag-postgres": {
-    "version": "0.2.3",
-    "integrity": "sha512-zemCzIe7FHeGPsxidkjuJPU8Ctr3fVWT6jBo48YzoWK+isJiluq/pMdbYHpGjrNfQkIi2hAExDgtnGlCCvKaFw==",
+    "version": "0.2.5",
+    "integrity": "sha512-lUgbH73g814gud1+96j67dYo1+vMdSvS9XaXVjM5npNnoRnb+HWnWSVCyDjWHfsuU8u8qTmavf8caOQxaJKScA==",
     "repository": "rag-adapters",
-    "commit": "1ade2115cd4f5444ec53afda32f748f66007b411",
-    "run": 52453893535,
+    "commit": "34b3f99126477ba951eaa858cd3486630dc745de",
+    "run": 52509062497,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "rag-sqlite": {
     "version": "0.1.1",

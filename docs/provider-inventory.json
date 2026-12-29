@@ -2119,10 +2119,43 @@
   },
   {
     "pkg": "rag-postgres",
-    "version": "0.2.3",
-    "callables": 4,
+    "version": "0.2.5",
+    "callables": 6,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "rag-postgres#createPostgreSQLRAG": [
+        "getCapabilities",
+        "getStatus"
+      ],
+      "rag-postgres#createPostgresRAG": [
+        "getCapabilities",
+        "getStatus"
+      ],
+      "rag-postgres#createPostgresRAGCollection": [
+        "clear",
+        "getCapabilities",
+        "getStatus",
+        "ingest",
+        "ingestSource",
+        "removeSource",
+        "search",
+        "searchWithTrace"
+      ],
+      "rag-postgres#createPostgresRAGStore": [
+        "analyze",
+        "clear",
+        "close",
+        "count",
+        "delete",
+        "embed",
+        "getCapabilities",
+        "getStatus",
+        "query",
+        "queryLexical",
+        "rebuildNativeIndex",
+        "upsert"
+      ]
+    }
   },
   {
     "pkg": "rag-sqlite",

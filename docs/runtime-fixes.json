@@ -460,5 +460,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "rag-postgres": {
+    "version": "0.2.4",
+    "integrity": "sha512-1jxKfCHD15CvyTLOsQrwOSZwz06OvQldcbs/o3mNCZo0dBIKSfdI5OGdUqGEgTCb2LuhGI117+PrkCxF86iHbA==",
+    "repository": "rag-adapters",
+    "commit": "8f674d7a81442f24065e1b79e32dde5ac49724e6",
+    "run": 52508696814,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
