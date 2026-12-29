@@ -1660,7 +1660,7 @@
   },
   {
     "pkg": "onchain-base",
-    "version": "0.0.6",
+    "version": "0.0.8",
     "callables": 1,
     "unresolved": [],
     "methods": {}

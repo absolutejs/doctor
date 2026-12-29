@@ -4160,17 +4160,18 @@
   },
   {
     "pin": "onchain-base@0.0.4",
-    "handler": "https://github.com/absolutejs/onchain-adapters/blob/d87d2abfbdb93f5f79973abc6ed15ef12d5dfc1a/base/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/onchain-adapters/blob/9b1ba8d2cb755409dbee925ca0724a9ade1828f6/base/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "rpcUrl, contract, attesterPrivateKey (nonblank text)",
-    "compatibility": "Contract 1 at 0.0.6 and 0 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "onchain-base-consumer.mjs",
+    "scope": "Base adapter scaffold, GitHub lookup transport, endpoints, contract address, literal credentials and unavailable chain operations.",
+    "compatibility": "Base 0.0.8 with Onchain 0.2.1. Installed lookup and manifest regressions also checked on 0.0.7.",
+    "limits": "Injected HTTP responses only. A successful lookup cannot establish authorship. Chain operations remain unavailable.",
     "functionName": "inspectOnchainBase",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["onchain-base#baseAdapter"],
     "methods": [],
-    "releaseIntegrity": "sha512-Y+PDFd+mlQIRD3SZ+93KXBj9o3o0bMU/Ply16ktHOBHAt1Ek2Hhs5FMsJI8fBsxT3gwXl5bLy+mPBBG2zuMfhA=="
+    "releaseIntegrity": "sha512-9bNgVlX312fgdd+RHvkOgq2c1tWQG76B3mUCtmmDWtWLzcRQMP5KdeB0IgQfHIG1aqdql8h0/FE5F2HaLXSQAw==",
+    "deepGuide": "onchain-base-review.md"
   },
   {
     "pin": "outcomes@0.4.1",

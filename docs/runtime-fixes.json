@@ -390,5 +390,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "onchain-base": {
+    "version": "0.0.7",
+    "integrity": "sha512-f+r5+ZWkQ8tgvoLpX3lINSR/H8PDx23gQkW9MzK2cGIye49oYtDpSWu3Si8CDsA/0/OlYbODMLIcH9ZWGpXK6w==",
+    "repository": "onchain-adapters",
+    "commit": "511daee24cb86f73857b918fe7691b8c2cb9fd70",
+    "run": 52501355579,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

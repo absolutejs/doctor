@@ -1540,14 +1540,14 @@
     "provenance": true
   },
   "onchain-base": {
-    "version": "0.0.6",
-    "integrity": "sha512-Y+PDFd+mlQIRD3SZ+93KXBj9o3o0bMU/Ply16ktHOBHAt1Ek2Hhs5FMsJI8fBsxT3gwXl5bLy+mPBBG2zuMfhA==",
+    "version": "0.0.8",
+    "integrity": "sha512-9bNgVlX312fgdd+RHvkOgq2c1tWQG76B3mUCtmmDWtWLzcRQMP5KdeB0IgQfHIG1aqdql8h0/FE5F2HaLXSQAw==",
     "repository": "onchain-adapters",
-    "commit": "d87d2abfbdb93f5f79973abc6ed15ef12d5dfc1a",
-    "run": 52454787683,
+    "commit": "9b1ba8d2cb755409dbee925ca0724a9ade1828f6",
+    "run": 52501755915,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "outcomes": {
     "version": "0.5.1",
