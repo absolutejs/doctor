@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**150 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**151 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -17,7 +17,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **5** | `commerce-operations-procurement` | 0.2.3 | [Deep audit completed](commerce-operations-procurement-review.md) |
 | **6** | `commerce-resend` | 0.19.19-beta.10 | [Deep audit completed](commerce-resend-review.md) |
 | **7** | `commerce-square` | 0.1.0-beta.8 | [Deep audit completed](commerce-square-review.md) |
-| **8** | `crm` | 0.0.10-alpha.19 | Contract verified |
+| **8** | `crm` | 0.0.10-alpha.20 | [Deep audit completed](crm-review.md) |
 | **9** | `dataset-github` | 0.0.5 | Contract verified |
 | **10** | `dataset-gleif` | 0.0.6 | Contract verified |
 | **11** | `dataset-sec-edgar` | 0.0.6 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 115
+- [Offline contracts verified](#offline-contracts-verified) — 114
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 150
+- [Signed off](#signed-off) — 151
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| crm | 0.0.10-alpha.14 | 9 source entries | — | [Guide](census-providers.md) · [inspectCrm](https://github.com/absolutejs/crm/blob/d05583739fb153d95450f9a0bcf6bca8b1894712/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — tableName (nonblank text) · defaultMaxAttempts (a positive integer) |
 | dataset-github | 0.0.3 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetGithub](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/github/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — userAgent (nonblank text) · maxMembers, timeoutMs (a positive integer) |
 | dataset-gleif | 0.0.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetGleif](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/gleif/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — snapshotPath (nonblank text) · timeoutMs (a positive integer) |
 | dataset-sec-edgar | 0.0.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetSecEdgar](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/sec-edgar/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — userAgent (nonblank text) · maxFilings, timeoutMs (a positive integer) |
@@ -367,6 +366,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | compliance | 0.14.0 | Provider | `createMessagingConsentLedger.grant`, `createMessagingConsentLedger.revoke`, `createMessagingConsentLedger.decision`, `createMessagingConsentLedger.history`, `createNotificationPreferences.record`, `createNotificationPreferences.adopt` | [Guide](platform-contracts-review.md) · [compliance](../src/platformContracts.ts#L265) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/platform-consumer.mjs) | Classification overrides, messaging ledger scopes and evidence, dispatch decisions and notification record and adoption inputs |
 | compute | 0.13.1 | Provider | `createPool.run`, `createPool.stream` | [Guide](platform-contracts-review.md) · [compute](../src/platformContracts.ts#L456) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/platform-consumer.mjs) | Worker budgets, task declarations, process isolation and controls, binary ceilings and stream chunks |
 | consent | 0.3.1 | Provider | `createConsentStore.decide`, `createConsentStore.setRegion`, `createConsentStore.setGpc`, `createConsentStore.applyRemote` | [Guide](platform-contracts-review.md) · [consent](../src/platformContracts.ts#L344) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/platform-consumer.mjs) | Region rules, GPC and category subsets, store updates, remote provenance and guard wiring |
+| crm | 0.0.10-alpha.14 | 9 source entries | `createCRMOAuthHandler.fromAbsoluteAuthCallback`, `createCRMOAuthHandler.persist`, `createCRMReconciler.processPending`, `createCRMReconciler.reconcileChange`, `createCRMReconciler.subscribe`, `createCRMRuntime.getContact`, `createCRMRuntime.listContacts`, `createCRMRuntime.processInboundChanges`, `createCRMRuntime.recordInboundChange`, `createCRMRuntime.subscribe`, `createCRMWebhookReceiver.handle`, `createCRMWebhookReceiver.register`, `createCRMWebhookReceiver.vendors`, `createInMemoryCRMSyncQueue.cancel`, `createInMemoryCRMSyncQueue.claimNext`, `createInMemoryCRMSyncQueue.enqueue`, `createInMemoryCRMSyncQueue.list`, `createInMemoryCRMSyncQueue.markCompleted`, `createInMemoryCRMSyncQueue.markFailed`, `createInMemoryCRMSyncQueue.recordChange`, `createInMemoryCRMSyncQueue.subscribe`, `createRedisCRMSyncQueue.list`, `createSqliteCRMSyncQueue.claimNext` | [Guide](crm-review.md) · [inspectCrm](https://github.com/absolutejs/crm/blob/fc5164ce47901c389139cebfbdeca0abb58ba30d/diagnostics.mjs) · [Tests](../tests/crm-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Eight vendors, OAuth and webhook factories, queue lifecycle, persistence, inbound reconciliation, contact export, Voice capture and health thresholds |
 | dbml | 0.5.2 | 1 source entry | — | [Guide](integration-audit.md) · [dbml](../src/integrationInputs.ts#L239) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Prefix grouping, table names and minimum group size |
 | devices | 0.7.4 | 2 source entries | — | [Guide](integration-audit.md) · [devices](../src/integrationOptions.ts#L115) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Push permission and required adapter capabilities |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |

@@ -146,6 +146,11 @@ if (providerInventory) {
   const releases = JSON.parse(
     fs.readFileSync("docs/provider-releases.json", "utf8"),
   );
+  const baseline = new Map(
+    JSON.parse(fs.readFileSync("docs/census-exports.json", "utf8")).map(
+      ({ pkg, apis }) => [pkg, apis],
+    ),
+  );
   const inventory = reviews
     .filter((r) => r.guide === "census-providers.md")
     .map((review) => {
@@ -159,9 +164,16 @@ if (providerInventory) {
       )
         throw Error("Missing provider declarations for " + name);
       const methods = {};
+      const added = [];
       for (const target of review.imports) {
         if (!Object.hasOwn(returned, target)) throw Error("Missing " + target);
         if (returned[target].length) methods[target] = returned[target];
+        const [entry, fn] = target.split("#");
+        if (
+          review.deepGuide &&
+          !baseline.get(name)?.["." + entry.slice(name.length)]?.includes(fn)
+        )
+          added.push(target);
       }
       return {
         pkg: name,
@@ -169,6 +181,7 @@ if (providerInventory) {
         callables: Object.values(item.apis).flat().length,
         unresolved: item.unresolved.filter((k) => k !== "./diagnostics"),
         methods,
+        ...(added.length ? { additionalImports: added } : {}),
       };
     });
   fs.writeFileSync(

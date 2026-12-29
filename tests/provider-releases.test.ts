@@ -45,7 +45,12 @@ test("each census contract maps to an exported call or installed provider", () =
     for (const target of audit.imports) {
       const [path, fn] = target.split("#");
       expect(path!.split("/")[0]).toBe(name);
-      expect(api["." + path!.slice(name.length)]).toContain(fn!);
+      if (!api["." + path!.slice(name.length)]?.includes(fn!)) {
+        const current = providerInventory.find((entry) => entry.pkg === name)!;
+        expect(audit.deepGuide).toBeTruthy();
+        expect(current.version).toBe(version.version);
+        expect(current.additionalImports).toContain(target);
+      }
     }
     if (audit.exercise !== "provider-releases-consumer.mjs") continue;
     if (Object.hasOwn(installations, name)) {

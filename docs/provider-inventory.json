@@ -179,10 +179,97 @@
   },
   {
     "pkg": "crm",
-    "version": "0.0.10-alpha.19",
+    "version": "0.0.10-alpha.20",
     "callables": 92,
     "unresolved": [],
     "methods": {
+      "crm#createAttioCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createCRMOAuthHandler": [
+        "fromAbsoluteAuthCallback",
+        "isEnabledVendor",
+        "persist"
+      ],
+      "crm#createCRMReconciler": [
+        "processPending",
+        "reconcileChange",
+        "subscribe"
+      ],
+      "crm#createCRMRuntime": [
+        "adapterFor",
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "enqueueOutboundCreate",
+        "enqueueOutboundDelete",
+        "enqueueOutboundLogActivity",
+        "enqueueOutboundUpdate",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "invalidateAdapter",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "processInboundChanges",
+        "processOutboundJobs",
+        "recordInboundChange",
+        "resolver",
+        "searchContacts",
+        "subscribe",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
+      "crm#createCRMWebhookReceiver": [
+        "handle",
+        "register",
+        "vendors"
+      ],
+      "crm#createCloseCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createGoHighLevelCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createHubSpotCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createInMemoryCRMLocalEntityStore": [
+        "get",
+        "list",
+        "put",
+        "remove"
+      ],
       "crm#createInMemoryCRMSyncQueue": [
         "cancel",
         "claimNext",
@@ -192,8 +279,83 @@
         "markFailed",
         "recordChange",
         "subscribe"
+      ],
+      "crm#createInMemoryCRMTokenStore": [
+        "get",
+        "listUsersForVendor",
+        "listVendorsForUser",
+        "put",
+        "remove",
+        "withRefreshLock"
+      ],
+      "crm#createMondayCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createPipedriveCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createRedisCRMLocalEntityStore": [
+        "get",
+        "list",
+        "put",
+        "remove"
+      ],
+      "crm#createRedisCRMSyncQueue": [
+        "cancel",
+        "claimNext",
+        "enqueue",
+        "list",
+        "markCompleted",
+        "markFailed",
+        "recordChange",
+        "subscribe"
+      ],
+      "crm#createRedisCRMTokenStore": [
+        "get",
+        "listUsersForVendor",
+        "listVendorsForUser",
+        "put",
+        "remove",
+        "withRefreshLock"
+      ],
+      "crm#createSalesforceCRMWebhookConfig": [
+        "normalize",
+        "verify"
+      ],
+      "crm#createSqliteCRMLocalEntityStore": [
+        "get",
+        "list",
+        "put",
+        "remove"
+      ],
+      "crm#createSqliteCRMSyncQueue": [
+        "cancel",
+        "claimNext",
+        "enqueue",
+        "list",
+        "markCompleted",
+        "markFailed",
+        "recordChange",
+        "subscribe"
+      ],
+      "crm#createSqliteCRMTokenStore": [
+        "get",
+        "listUsersForVendor",
+        "listVendorsForUser",
+        "put",
+        "remove",
+        "withRefreshLock"
+      ],
+      "crm#createZohoCRMWebhookConfig": [
+        "normalize",
+        "verify"
       ]
-    }
+    },
+    "additionalImports": [
+      "crm/health#createCRMHealthChecks"
+    ]
   },
   {
     "pkg": "dataset-github",
