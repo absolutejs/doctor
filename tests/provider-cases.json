@@ -718,12 +718,79 @@
     ]
   },
   "commerce-resend": {
-    "code": "import { createResendEmailProvider as f0 } from \"@absolutejs/commerce-resend\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createResendEmailProvider as email,createStrictResendSender as strict} from \"@absolutejs/commerce-resend\";\nemail({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\"});\nemail({apiKey:\" \"});\nemail({apiKey:dynamic,from:\"a@example.org\"});",
+    "statuses": ["ok", "fail", "skip"],
+    "more": [
+      {
+        "code": "import {createResendEmailProvider as email,createStrictResendSender as strict} from \"@absolutejs/commerce-resend\";\nconst provider=email({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",client:{emails:{send:async()=>response}},replyTo:[\"to@example.org\"],onError:()=>{}});\nprovider.send({to:\"test@example.org\",subject:\"s\",html:\"PRIVATE_MARKER\"});\nprovider.send({to:\"\",subject:\"s\",html:\"h\"});\nprovider.send({to:dynamic,subject:\"s\",html:\"h\"});\nprovider.send({to:\"x@example.org\",subject:\"s\",html:\"h\",idempotencyKey:\"ignored\"});\nprovider.send({to:\"t@example.org\",html:\"test\"});\nemail({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\"});\nstrict({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",client:{emails:{send:async()=>response}}});\nstrict({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",client:{emails:{send:async()=>response}},onError:()=>{}});\nstrict({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",client:{emails:{}}});\nstrict({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",client:{emails:{send:async()=>response}},replyTo:[]});\nemail({apiKey:\"PRIVATE_MARKER\",from:\"Shop <team@example.org>\",replyTo:\"bad\\naddress\"});\nstrict({apiKey:key,from:sender});",
+        "statuses": [
+          "ok",
+          "ok",
+          "fail",
+          "skip",
+          "warn",
+          "fail",
+          "warn",
+          "ok",
+          "warn",
+          "fail",
+          "fail",
+          "fail",
+          "skip"
+        ],
+        "production": true
+      }
+    ]
   },
   "commerce-square": {
-    "code": "import { createSquareOAuth as f0 } from \"@absolutejs/commerce-square\";\nf0({applicationId:\"PRIVATE_MARKER\"});\nf0({applicationId:\"  \"});\nf0({applicationId:dynamicValue});\nimport { createSquareTerminal as f1 } from \"@absolutejs/commerce-square\";\nf1({webhookSignatureKey:\"PRIVATE_MARKER\"});\nf1({webhookSignatureKey:\"  \"});\nf1({webhookSignatureKey:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+    "code": "import {createSquareOAuth as auth,createSquareTerminal as terminal,createSquarePayments as payments,refreshingAccessToken as renew} from \"@absolutejs/commerce-square\";\nconst oauth=auth({applicationId:\"app\",applicationSecret:\"PRIVATE_MARKER\",environment:\"sandbox\"});\nauth({applicationId:\"app\"});\nauth({applicationId:\"app\",applicationSecret:secret});\noauth.authorizeUrl({state:\"test\",scopes:[\"PAYMENTS_READ\"]});\noauth.authorizeUrl({state:\"\",scopes:[]});\noauth.exchangeCode({code:\"test\"});\noauth.revoke({});\noauth.refresh(\"PRIVATE_MARKER\");\noauth.locations(token);\nrenew({oauth,refreshToken:\"test\",renewAfterMs:120000});\nrenew({oauth:{},refreshToken:\"\"});\nconst t=terminal({accessToken:\"PRIVATE_MARKER\",webhookSignatureKey:\"secret\"});\nterminal({webhookUrl:\"https://example.org/hooks\"});\nt.startCheckout({amountCents:1,idempotencyKey:\"stable\",deviceId:\"d\"});\nt.startCheckout({amountCents:0,idempotencyKey:\"stable\",deviceId:\"d\"});\nt.listDevices();\nt.cancelCheckout(\"\");\nt.getCheckout(\"id\");\nt.verifyWebhook(\"raw\",\"signature\",\"https://example.org/hooks\");\nt.verifyWebhook(\"raw\",\"signature\");",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "skip",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "ok",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import {createSquareOAuth as auth,createSquareTerminal as terminal,createSquarePayments as payments,refreshingAccessToken as renew} from \"@absolutejs/commerce-square\";\nconst pay=payments({accessToken:async()=>value,locationId:\"shop\",store:{create(){},read(){},readByOrder(){},update(){}},webhookSignatureKey:\"secret\",webhookUrl:\"https://example.org/hooks\"});\npayments({accessToken:\"PRIVATE_MARKER\",locationId:\"shop\",store:{read(){}}});\nterminal({accessToken:\"PRIVATE_MARKER\",environment:\"sandbox\"});\nterminal({accessToken:token});\npay.createCheckout({uiMode:\"elements\",lineItems:[{name:\"book\",quantity:1,amountCents:100}]});\npay.createCheckout({mode:\"subscription\",lineItems:[]});\npay.createCheckout({uiMode:\"embedded\",lineItems:[{name:\"n\",quantity:0,amountCents:1}]});\npay.createCheckout({automaticTax:true,lineItems:[{name:\"book\",quantity:1,amountCents:100}]});\npay.createCoupon({amountOffCents:20,percentOff:25});\npay.createCoupon({percentOff:100});\npay.refundBySession(\"s\",\"id\",-1);\npay.retrieveCheckout(\"session\");\npay.retrieveRefund(\"refund\");\npay.verifyWebhook(\"raw\",\"sig\");\npay.payCheckout(\"s\",{sourceId:\"\",email:\"x@example.org\"});\npay.priceCheckout(\"s\");\npay.retrieveFees(session);",
+        "statuses": [
+          "ok",
+          "fail",
+          "warn",
+          "skip",
+          "ok",
+          "fail",
+          "fail",
+          "warn",
+          "fail",
+          "ok",
+          "fail",
+          "ok",
+          "ok",
+          "ok",
+          "fail",
+          "ok",
+          "skip"
+        ],
+        "production": true
+      }
+    ]
   },
   "crm": {
     "code": "import { createInMemoryCRMSyncQueue as f0 } from \"@absolutejs/crm\";\nf0({defaultMaxAttempts:1});\nf0({defaultMaxAttempts:0});\nf0({defaultMaxAttempts:dynamicValue});\nimport { createPostgresCRMLocalEntityStore as f1 } from \"@absolutejs/crm\";\nf1({tableName:\"PRIVATE_MARKER\"});\nf1({tableName:\"  \"});\nf1({tableName:dynamicValue});\nimport { createPostgresCRMSyncQueue as f2 } from \"@absolutejs/crm\";\nf2({defaultMaxAttempts:1});\nf2({defaultMaxAttempts:0});\nf2({defaultMaxAttempts:dynamicValue});\nimport { createPostgresCRMTokenStore as f3 } from \"@absolutejs/crm\";\nf3({tableName:\"PRIVATE_MARKER\"});\nf3({tableName:\"  \"});\nf3({tableName:dynamicValue});\n",

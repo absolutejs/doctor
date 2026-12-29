@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**148 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**150 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -15,8 +15,8 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **3** | `chat-slack` | 0.2.2 | [Deep audit completed](chat-slack-review.md) |
 | **4** | `cli` | 0.3.0-beta.6 | [Deep audit completed](cli-review.md) |
 | **5** | `commerce-operations-procurement` | 0.2.3 | [Deep audit completed](commerce-operations-procurement-review.md) |
-| **6** | `commerce-resend` | 0.19.19-beta.9 | Contract verified |
-| **7** | `commerce-square` | 0.1.0-beta.7 | Contract verified |
+| **6** | `commerce-resend` | 0.19.19-beta.10 | [Deep audit completed](commerce-resend-review.md) |
+| **7** | `commerce-square` | 0.1.0-beta.8 | [Deep audit completed](commerce-square-review.md) |
 | **8** | `crm` | 0.0.10-alpha.19 | Contract verified |
 | **9** | `dataset-github` | 0.0.5 | Contract verified |
 | **10** | `dataset-gleif` | 0.0.6 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 117
+- [Offline contracts verified](#offline-contracts-verified) — 115
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 148
+- [Signed off](#signed-off) — 150
 
 ## Completion criteria
 
@@ -157,8 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| commerce-resend | 0.19.19-beta.6 | 1 source entry | — | [Guide](census-providers.md) · [inspectCommerceResend](https://github.com/absolutejs/commerce-adapters/blob/6357809fe08bfb4d413c1e616691387e99fc7668/resend/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, from (nonblank text) |
-| commerce-square | 0.1.0-beta.5 | 3 source entries | — | [Guide](census-providers.md) · [inspectCommerceSquare](https://github.com/absolutejs/commerce-adapters/blob/6357809fe08bfb4d413c1e616691387e99fc7668/square/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — applicationId, applicationSecret, webhookSignatureKey (nonblank text) |
 | crm | 0.0.10-alpha.14 | 9 source entries | — | [Guide](census-providers.md) · [inspectCrm](https://github.com/absolutejs/crm/blob/d05583739fb153d95450f9a0bcf6bca8b1894712/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — tableName (nonblank text) · defaultMaxAttempts (a positive integer) |
 | dataset-github | 0.0.3 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetGithub](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/github/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — userAgent (nonblank text) · maxMembers, timeoutMs (a positive integer) |
 | dataset-gleif | 0.0.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetGleif](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/gleif/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — snapshotPath (nonblank text) · timeoutMs (a positive integer) |
@@ -361,6 +359,8 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | commerce-operations-procurement | 0.2.0 | 2 source entries | `createHttpProcurementAdapter.inspect`, `createHttpProcurementAdapter.transmit` | [Guide](commerce-operations-procurement-review.md) · [inspectCommerceOperationsProcurement](https://github.com/absolutejs/commerce-operations/blob/2aaaa0b532b5900173726e957b23567aac0955ea/procurement/diagnostics.mjs) · [Tests](../tests/commerce-operations-procurement-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Submission and receipt origins, document identity, content type, recovery support, cXML item fields and X12 segment boundaries |
 | commerce-operations-promostandards | 0.3.0 | 1 source entry | `createPromoStandardsAdapter.stock` | [Guide](integration-audit.md) · [promoStandards](../src/integrationOptions.ts#L96) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Supplier credentials, SOAP endpoints, mapper pairs and stock filters |
 | commerce-programs | 0.2.0-beta.1 | 1 source entry | — | [Guide](integration-audit.md) · [programs](../src/integrationInputs.ts#L186) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Kit line identity, quantity and cent allocation |
+| commerce-resend | 0.19.19-beta.6 | 1 source entry | `createResendEmailProvider.send` | [Guide](commerce-resend-review.md) · [inspectCommerceResend](https://github.com/absolutejs/commerce-adapters/blob/7fe45435aab47c22fc024f3e39410122bb36d476/resend/diagnostics.mjs) · [Tests](../tests/commerce-resend-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Reply routing, credential and client shape, best-effort message fields, ignored overrides, failure tracking and strict acceptance |
+| commerce-square | 0.1.0-beta.5 | 3 source entries | `createSquareOAuth.authorizeUrl`, `createSquareOAuth.exchangeCode`, `createSquareOAuth.locations`, `createSquareOAuth.refresh`, `createSquareOAuth.revoke`, `createSquarePayments.createCheckout`, `createSquarePayments.createCoupon`, `createSquarePayments.payCheckout`, `createSquarePayments.priceCheckout`, `createSquarePayments.refundBySession`, `createSquarePayments.retrieveCheckout`, `createSquarePayments.retrieveFees`, `createSquarePayments.retrieveRefund`, `createSquarePayments.verifyWebhook`, `createSquareTerminal.cancelCheckout`, `createSquareTerminal.getCheckout`, `createSquareTerminal.listDevices`, `createSquareTerminal.startCheckout`, `createSquareTerminal.verifyWebhook` | [Guide](commerce-square-review.md) · [inspectCommerceSquare](https://github.com/absolutejs/commerce-adapters/blob/c1be91ee419930deb43bb7c8268a4e4f9dda41b9/square/diagnostics.mjs) · [Tests](../tests/commerce-square-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | OAuth and renewal, terminal amounts, webhook wiring, checkout store, line items, payment and refund calls |
 | commerce-stores | 0.4.0-beta.5 | 1 source entry | — | [Guide](integration-audit.md) · [stores](../src/integrationInputs.ts#L207) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Earnings modes, basis points, costs and refunds |
 | commerce-stripe | 0.25.1-beta.29 | Provider | `createStripePayment.readSubscription`, `createStripePayment.refundBySession`, `createStripeWebhookEndpointManager.create` | [Guide](commerce-providers.md) · [provider](https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/stripe/diagnostics.ts) · [Tests](../tests/commerce-providers-consumer.mjs) · [Fixture](../tests/commerce-providers-runtime.mjs) | Webhook rotation, endpoint creation, subscriptions and refund arguments |
 | commerce-wishes | 0.2.0-beta.2 | 2 source entries | `createWishesPayment.createTokenizedCheckout`, `createWishesPayment.refundTransaction`, `createWishesPayment.verifyDecline`, `createWishesPayment.verifySale` | [Guide](priority-review.md) · [commerceWishes](../src/serviceOptions.ts#L8) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Webhook inputs, token checkout, refund and reconciliation calls |

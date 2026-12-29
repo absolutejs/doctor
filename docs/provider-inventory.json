@@ -131,7 +131,7 @@
   },
   {
     "pkg": "commerce-resend",
-    "version": "0.19.19-beta.9",
+    "version": "0.19.19-beta.10",
     "callables": 4,
     "unresolved": [],
     "methods": {
@@ -142,7 +142,7 @@
   },
   {
     "pkg": "commerce-square",
-    "version": "0.1.0-beta.7",
+    "version": "0.1.0-beta.8",
     "callables": 8,
     "unresolved": [],
     "methods": {
@@ -152,6 +152,28 @@
         "locations",
         "refresh",
         "revoke"
+      ],
+      "commerce-square#createSquarePayments": [
+        "createCheckout",
+        "createCoupon",
+        "payCheckout",
+        "priceCheckout",
+        "readDispute",
+        "reconcileDisputeEvidence",
+        "refundBySession",
+        "retrieveCheckout",
+        "retrieveFees",
+        "retrieveRefund",
+        "submitDisputeEvidence",
+        "verifyEvent",
+        "verifyWebhook"
+      ],
+      "commerce-square#createSquareTerminal": [
+        "cancelCheckout",
+        "getCheckout",
+        "listDevices",
+        "startCheckout",
+        "verifyWebhook"
       ]
     }
   },

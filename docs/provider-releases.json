@@ -814,24 +814,24 @@
     "tag": "beta"
   },
   "commerce-resend": {
-    "version": "0.19.19-beta.9",
-    "integrity": "sha512-V2ZFMh6R+wXQxoUenguPBtleOHDBA40VmfInulHISWCdoGfwjU6D8abY/fjci53rN3PM/IcCPkxXwr2VwKbZmw==",
+    "version": "0.19.19-beta.10",
+    "integrity": "sha512-4RE7LOoVYcKxnYodLcM4HDMIL2ydY8aY8wlFf2E5Tzl+QoP28QJwOl3Ml7MQVAjgIYT3bio1MYmacj+Y5G3HKg==",
     "repository": "commerce-adapters",
-    "commit": "6357809fe08bfb4d413c1e616691387e99fc7668",
-    "run": 52453900975,
+    "commit": "7fe45435aab47c22fc024f3e39410122bb36d476",
+    "run": 52461518909,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "commerce-square": {
-    "version": "0.1.0-beta.7",
-    "integrity": "sha512-+CR77FBGFe6yV1jKCj/DZNm2qx76QFVZ+FdNkY920rHM/iTJdrp+rjtqOK+B9x6gzSrvFMcBl63IOAbdyGEP7A==",
+    "version": "0.1.0-beta.8",
+    "integrity": "sha512-31+miCfH4dOAjrAM+RZVUgpWPeIqTevaAYRwmCUoMlcXExkCvcMI4ALi9sqKD0eFpQolw0l2E0eucYclfrXZhA==",
     "repository": "commerce-adapters",
-    "commit": "6357809fe08bfb4d413c1e616691387e99fc7668",
-    "run": 52453900975,
+    "commit": "c1be91ee419930deb43bb7c8268a4e4f9dda41b9",
+    "run": 52461998777,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "commerce-stores": {
     "version": "0.4.0-beta.6",

@@ -65,7 +65,8 @@ if __name__ == "__main__":
         list(pool.map(extract, rows))
     if sys.argv[1:] == ["--provider-inventory"]:
         # Resolve returned interfaces only inside verified declaration trees.
-        peers = {"chat-slack": "chat", "commerce-resend": "commerce"}
+        peers = {"chat-slack": "chat", "commerce-resend": "commerce",
+                 "commerce-square": "commerce"}
         for adapter, peer in peers.items():
             extract({"name": "@absolutejs/" + peer, **releases[peer]},
                     root / adapter / "node_modules" / "@absolutejs")
