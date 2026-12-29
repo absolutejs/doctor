@@ -1539,7 +1539,7 @@
   },
   {
     "pkg": "meeting-recall",
-    "version": "0.0.1-beta.18",
+    "version": "0.0.1-beta.20",
     "callables": 5,
     "unresolved": [],
     "methods": {
@@ -1553,6 +1553,17 @@
         "outputAudioMp3",
         "sendChatMessage",
         "stopOutputAudio"
+      ],
+      "meeting-recall#createRecallMeetingSource": [
+        "ingest",
+        "notifySocketClosed",
+        "notifySocketOpen",
+        "on",
+        "sendChat",
+        "speak",
+        "start",
+        "stop",
+        "stopSpeaking"
       ]
     }
   },

@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**186 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**187 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -56,7 +56,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **42** | `media` | 0.0.1-beta.33 | [Deep audit completed](media-review.md) |
 | **43** | `meeting` | 0.0.1-beta.22 | [Deep audit completed](meeting-review.md) |
 | **44** | `meeting-discord` | 0.0.1-beta.23 | [Deep audit completed](meeting-discord-review.md) |
-| **45** | `meeting-recall` | 0.0.1-beta.18 | Contract verified |
+| **45** | `meeting-recall` | 0.0.1-beta.20 | [Deep audit completed](meeting-recall-review.md) |
 | **46** | `metering` | 0.10.1 | Contract verified |
 | **47** | `metrics` | 0.8.2 | Contract verified |
 | **48** | `observability` | 0.10.1 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 78
+- [Offline contracts verified](#offline-contracts-verified) — 77
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 186
+- [Signed off](#signed-off) — 187
 
 ## Completion criteria
 
@@ -169,7 +169,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | isolated-jsc | 0.16.1 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/isolated-jsc/blob/c03dd56c2e3b7d6dc941f303edb24188c3329ae5/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Availability of an installed isolation backend |
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
-| meeting-recall | 0.0.1-beta.17 | 1 source entry | — | [Guide](census-providers.md) · [inspectMeetingRecall](https://github.com/absolutejs/meeting-adapters/blob/a0cf1aca378376daaa139b0493a6daf3db16a356/recall/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey (nonblank text) · requestTimeoutMs (a positive integer) |
 | metering | 0.10.0 | 6 source entries | — | [Guide](census-providers.md) · [inspectMetering](https://github.com/absolutejs/metering/blob/37d53888d8005341e578c730b34f7e0fd036954c/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — sourceId (nonblank text) · batchSize, maxPending, timeoutMs (a positive integer) |
 | metrics | 0.8.1 | 3 source entries | — | [Guide](census-providers.md) · [inspectMetrics](https://github.com/absolutejs/metrics/blob/670df74034a316871a16ae464580e59f152e13e6/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxReplyBytes, maxSamples, maxSources, memoryMiB, maxTasks (a positive integer) |
 | observability | 0.10.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectObservability](https://github.com/absolutejs/observability/blob/fe0d086b56a6b185c81da0c31c9cc14a1bc7b0a0/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — project (nonblank text) · timeoutMs, maxBatch (a positive integer) · sampleRate (a ratio from 0 to 1) |
@@ -388,6 +387,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | media | 0.0.1-beta.30 | 1 source entry | `composeNoiseSuppressors.process`, `createEnergyGateNoiseSuppressor.process`, `createFFmpegNoiseSuppressor.process`, `createFrameProcessorNoiseSuppressor.process`, `createKrispNoiseSuppressor.process`, `createMediaFrameTransformPipeline.push`, `createMediaFrameTransformPipeline.pushMany`, `createMediaProcessorGraph.process`, `createMediaProcessorGraph.processMany`, `createMediaTransport.onFrame`, `createMediaTransport.receive`, `createMediaTransport.send`, `createPassThroughNoiseSuppressor.process`, `createTelephonyMediaSerializer.parse`, `createTelephonyMediaSerializer.serialize` | [Guide](media-review.md) · [inspectMedia](https://github.com/absolutejs/media/blob/da12efa059814876ca39ea6275a70bafcf6fe926/diagnostics.mjs) · [Tests](../tests/media-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Noise suppression, audio redaction, report privacy, frame transforms, processor graphs, telephony, transport and health. |
 | meeting | 0.0.1-beta.18 | 3 source entries | `createBufferMeetingSource.on`, `createBufferMeetingSource.stop`, `createMeetingManager.get`, `createMeetingManager.start`, `createMeetingManager.stop` | [Guide](meeting-review.md) · [inspectMeeting](https://github.com/absolutejs/meeting/blob/341e08efc051d605344fe41b4224eb55ec02effd/diagnostics.mjs) · [Tests](../tests/meeting-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Buffer cadence and format, source factories, speech adapter wiring, meeting targets, language settings, roster, events and health. |
 | meeting-discord | 0.0.1-beta.19 | 1 source entry | `createDiscordMeetingSource.on`, `createDiscordMeetingSource.sendChat`, `createDiscordMeetingSource.setLeaveWhenAloneMs`, `createDiscordMeetingSource.speak`, `createDiscordMeetingSource.stop` | [Guide](meeting-discord-review.md) · [inspectMeetingDiscord](https://github.com/absolutejs/meeting-adapters/blob/931158a5aff797d7de2566b210e9392f12b26ead/discord/diagnostics.mjs) · [Tests](../tests/meeting-discord-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Discord guild and channel identity, credentials, automatic leave, source events, playback, chat and stereo input. |
+| meeting-recall | 0.0.1-beta.17 | 1 source entry | `createRecallClient.createBot`, `createRecallClient.deleteBot`, `createRecallClient.deleteBotMedia`, `createRecallClient.getBot`, `createRecallClient.leaveBot`, `createRecallClient.listBots`, `createRecallClient.outputAudioMp3`, `createRecallClient.sendChatMessage`, `createRecallClient.stopOutputAudio`, `createRecallMeetingSource.ingest`, `createRecallMeetingSource.notifySocketClosed`, `createRecallMeetingSource.on`, `createRecallMeetingSource.sendChat`, `createRecallMeetingSource.speak`, `createRecallMeetingSource.stop` | [Guide](meeting-recall-review.md) · [inspectMeetingRecall](https://github.com/absolutejs/meeting-adapters/blob/d2bc92726c4c67aac53ba31ab7d09db4f9a6c2fd/recall/diagnostics.mjs) · [Tests](../tests/meeting-recall-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Recall client requests, bot targets, realtime streams, heartbeat limits, output modes, source events and playback. |
 | partnership | 0.32.1 | 1 source entry | `createCandidateLedger.entriesFor` | [Guide](integration-audit.md) · [partnership](../src/integrationOptions.ts#L325) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Candidate store, policy versions, clock and entry scope |
 | performance | 0.1.1-beta.6 | 4 source entries | — | [Guide](priority-review.md) · [performance](../src/trackingOptions.ts#L15) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Route shapes, resource endpoints, timing and rollup callbacks |
 | policy | 0.6.0 | 8 source entries | `createAarpClient.submit`, `createAarpClient.status` | [Guide](protocol-contracts-review.md) · [policy](../src/protocolContracts.ts#L423) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | COAZ mapping lengths and expressions, evaluator and verification hooks, AARP trusted origins and submit and status endpoints |

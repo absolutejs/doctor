@@ -340,5 +340,15 @@
     "localMatch": true,
     "tag": "beta",
     "provenance": true
+  },
+  "meeting-recall": {
+    "version": "0.0.1-beta.19",
+    "integrity": "sha512-b6xufA0BLlIfQAsPJy+1J7dijqFaIi5GnhKh2KaveVg4y5o8H2hu03z0YrVhNdmKwli5079zqp2b3Cgg/CNH4Q==",
+    "repository": "meeting-adapters",
+    "commit": "798f50beb978eac794aa26b17c492dbb4b41bf22",
+    "run": 52497319403,
+    "localMatch": true,
+    "tag": "beta",
+    "provenance": true
   }
 }

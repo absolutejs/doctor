@@ -82,6 +82,7 @@ if __name__ == "__main__":
                  "engagement-apollo": "engagement",
                  "errors-postgres": "errors",
                  "meeting-discord": "meeting",
+                 "meeting-recall": "meeting",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

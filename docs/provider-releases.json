@@ -1490,14 +1490,14 @@
     "provenance": true
   },
   "meeting-recall": {
-    "version": "0.0.1-beta.18",
-    "integrity": "sha512-z9j2Q9e6snttB4849bqQY1A2H+NvoGUtvRM0mDvH6X0bFCeJjzNfHPYcdcL+87z73nFQCaoo6XlQyP5/E2PSvA==",
+    "version": "0.0.1-beta.20",
+    "integrity": "sha512-6Qcp+h6a4b62qiJ/GzdYQVaoGR02Mi6B0mHyG6oC2OJVVzz2o8Z/I3qFt5wpIuJNj+3P9tI8OqWhoeh764VmLQ==",
     "repository": "meeting-adapters",
-    "commit": "a0cf1aca378376daaa139b0493a6daf3db16a356",
-    "run": 52454735616,
+    "commit": "d2bc92726c4c67aac53ba31ab7d09db4f9a6c2fd",
+    "run": 52497856893,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "metering": {
     "version": "0.10.1",

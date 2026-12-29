@@ -3992,17 +3992,39 @@
   },
   {
     "pin": "meeting-recall@0.0.1-beta.17",
-    "handler": "https://github.com/absolutejs/meeting-adapters/blob/a0cf1aca378376daaa139b0493a6daf3db16a356/recall/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/meeting-adapters/blob/d2bc92726c4c67aac53ba31ab7d09db4f9a6c2fd/recall/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey (nonblank text) · requestTimeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.1-beta.18 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "meeting-recall-consumer.mjs",
+    "scope": "Recall client requests, bot targets, realtime streams, heartbeat limits, output modes, source events and playback.",
+    "compatibility": "Recall beta.20 with Meeting beta.21. Runtime regression replayed against Recall beta.19.",
+    "limits": "Injected HTTP and offline realtime frames. No platform join, credentials, live recording, chat or native audio playback.",
     "functionName": "inspectMeetingRecall",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["meeting-recall#createRecallClient"],
-    "methods": [],
-    "releaseIntegrity": "sha512-z9j2Q9e6snttB4849bqQY1A2H+NvoGUtvRM0mDvH6X0bFCeJjzNfHPYcdcL+87z73nFQCaoo6XlQyP5/E2PSvA=="
+    "imports": [
+      "meeting-recall#createRecallClient",
+      "meeting-recall#createRecallMeetingSource",
+      "meeting-recall#createRecallMeetingSourceFactory",
+      "meeting-recall#estimateMp3DurationMs"
+    ],
+    "methods": [
+      "createRecallClient.createBot",
+      "createRecallClient.deleteBot",
+      "createRecallClient.deleteBotMedia",
+      "createRecallClient.getBot",
+      "createRecallClient.leaveBot",
+      "createRecallClient.listBots",
+      "createRecallClient.outputAudioMp3",
+      "createRecallClient.sendChatMessage",
+      "createRecallClient.stopOutputAudio",
+      "createRecallMeetingSource.ingest",
+      "createRecallMeetingSource.notifySocketClosed",
+      "createRecallMeetingSource.on",
+      "createRecallMeetingSource.sendChat",
+      "createRecallMeetingSource.speak",
+      "createRecallMeetingSource.stop"
+    ],
+    "releaseIntegrity": "sha512-6Qcp+h6a4b62qiJ/GzdYQVaoGR02Mi6B0mHyG6oC2OJVVzz2o8Z/I3qFt5wpIuJNj+3P9tI8OqWhoeh764VmLQ==",
+    "deepGuide": "meeting-recall-review.md"
   },
   {
     "pin": "metering@0.10.0",
