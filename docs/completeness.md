@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**180 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**181 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -50,7 +50,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **36** | `errors` | 0.14.4 | [Deep audit completed](errors-review.md) |
 | **37** | `errors-postgres` | 0.6.4 | [Deep audit completed](errors-postgres-review.md) |
 | **38** | `esign` | 0.1.3 | [Deep audit completed](esign-review.md) |
-| **39** | `git` | 0.33.1 | Contract verified |
+| **39** | `git` | 0.33.3 | [Deep audit completed](git-review.md) |
 | **40** | `http` | 0.2.1 | Contract verified |
 | **41** | `linked-providers` | 0.1.1 | Contract verified |
 | **42** | `media` | 0.0.1-beta.31 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 84
+- [Offline contracts verified](#offline-contracts-verified) — 83
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 180
+- [Signed off](#signed-off) — 181
 
 ## Completion criteria
 
@@ -164,7 +164,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | doctor | 0.147.0 | CLI | — | [Guide](census-providers.md) · [inspectDoctor](https://github.com/absolutejs/doctor/blob/3bb263d102501a8d7eedef9a94763b715a9fbfb4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Contract version, check callback, selection, timeout and build flags |
 | eden | 0.3.3 | 5 source entries | — | [Guide](census-providers.md) · [inspectEden](https://github.com/absolutejs/eden/blob/4bdc494c4d7ba22b1a74790e13ad75f42068d74b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Pagination limits and indices, response deadlines and HTTP methods |
 | engagement | 0.0.14 | 4 source entries | — | [Guide](census-providers.md) · [inspectEngagement](https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/core/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Nonblank company name and website arguments |
-| git | 0.32.2 | 5 source entries | — | [Guide](census-providers.md) · [inspectGit](https://github.com/absolutejs/git/blob/15fcd6942da1fb94c8bf7bb6f9d312802f2b334d/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — baseUrl (nonblank text) · minTokenValidityMs (a nonnegative integer) |
 | health | 0.7.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/health/blob/2e482dcacbb663abbbda1ad489f709e17c15bb6e/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Nonpositive default health timeout |
 | http | 0.1.0 | 8 source entries | — | [Guide](census-providers.md) · [inspectHttp](https://github.com/absolutejs/http/blob/6c7b6601a4d295902216f38acb199d40e6378c64/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — origin (nonblank text) · timeoutMs, maxResponseBytes (a positive integer) |
 | incidents | 0.3.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/incidents/blob/8168b0124456fa8a00b12d269d2bdc645d42a3a8/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Delivery worker store and delivery callbacks |
@@ -378,6 +377,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | esign-docusign | 0.0.6 | 2 source entries | `docusignOAuth.accounts`, `docusignOAuth.authorizationUrl`, `docusignOAuth.exchangeCode`, `docusignOAuth.refresh` | [Guide](integration-audit.md) · [docusign](../src/integrationOptions.ts#L242) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Account origin, signing secrets, OAuth redirects and token calls |
 | esign-dropbox-sign | 0.0.6 | 2 source entries | `dropboxSignOAuth.account`, `dropboxSignOAuth.authorizationUrl`, `dropboxSignOAuth.exchangeCode`, `dropboxSignOAuth.refresh` | [Guide](integration-audit.md) · [dropboxSign](../src/integrationOptions.ts#L263) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | API key and token precedence, test mode and OAuth calls |
 | execution | 0.18.0 | 13 source entries | — | [Guide](agent-execution-review.md) · [executor](../src/agentExecution.ts#L220) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | Runtime executor store durability flag, get, enqueue, updateDispatch, authorization callback and polling interval |
+| git | 0.32.2 | 5 source entries | `createAzureDevOpsUserClient.getRepository`, `createAzureDevOpsUserClient.listRepositories`, `createBitbucketUserClient.getRepository`, `createBitbucketUserClient.listRepositories`, `createGitHubAppUserClient.createPullRequest`, `createGitHubAppUserClient.createRepository`, `createGitHubAppUserClient.getRepository`, `createGitHubAppUserClient.listRepositories`, `createGitHubAppUserClient.reviewPullRequest`, `createGitHubIssueReceiver.lookup`, `createGitHubIssueReceiver.submit`, `createGitLabUserClient.getRepository`, `createGitLabUserClient.listRepositories`, `createGiteaUserClient.getRepository`, `createGiteaUserClient.listRepositories` | [Guide](git-review.md) · [inspectGit](https://github.com/absolutejs/git/blob/6290ed1957d7800e00899dc2deec3b3266ee2e01/diagnostics.mjs) · [Tests](../tests/git-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Five linked clients, direct provider operations, repository and revision scope, checkout, GitHub App check runs, pull requests, issue receipts and health. |
 | handoff | 0.2.1 | 1 source entry | `createHandoffRecorder.record`, `createHandoffRecorder.summary` | [Guide](integration-audit.md) · [handoff](../src/integrationOptions.ts#L271) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Evidence storage, observations, summaries and record fields |
 | hcss | 0.1.1 | 1 source entry | `createHcssClient.costCodes`, `createHcssClient.jobMaterials`, `createHcssClient.jobs`, `createHcssClient.materialBudgets` | [Guide](integration-depth.md) · [hcss](../src/businessClients.ts#L4) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | HeavyJob client, request limits and four UUID methods |
 | hotkeys | 0.1.2 | 2 source entries | `createHotkeyRegistry.popScope`, `createHotkeyRegistry.pushScope`, `createHotkeyRegistry.register` | [Guide](integration-audit.md) · [hotkeys](../src/packageChecks.ts#L92) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Keyboard target, registry clock, bindings and scopes |

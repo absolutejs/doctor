@@ -280,5 +280,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "git": {
+    "version": "0.33.2",
+    "integrity": "sha512-BTm1y0Os8aysrUeSBwUQF/U4PGYNTOrvfBiyYDCIhKxFTqGCLcRQDeX94fxGFKyHlJ/1b/Zk9V0+MAmEzb3fCg==",
+    "repository": "git",
+    "commit": "cb0a6e82affa4b1342e0b0d1caac13912b7b81fc",
+    "run": 52491155021,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

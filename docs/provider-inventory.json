@@ -1267,7 +1267,7 @@
   },
   {
     "pkg": "git",
-    "version": "0.33.1",
+    "version": "0.33.3",
     "callables": 82,
     "unresolved": [],
     "methods": {
@@ -1282,6 +1282,10 @@
       "git/gitea-user#createGiteaUserClient": [
         "getRepository",
         "listRepositories"
+      ],
+      "git/github-app#createGitHubIssueReceiver": [
+        "lookup",
+        "submit"
       ],
       "git/github-app-user#createGitHubAppUserClient": [
         "createPullRequest",

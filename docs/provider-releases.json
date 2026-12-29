@@ -1310,14 +1310,14 @@
     "tag": "latest"
   },
   "git": {
-    "version": "0.33.1",
-    "integrity": "sha512-fvnpRvIT6AqSdzYO26oCsJIw2yQDnH4jw2BOyAlHca02zsJS+mfqCdyIG/ghyfOeV75ujEWssmkzM5fw0B7/xw==",
+    "version": "0.33.3",
+    "integrity": "sha512-BPeyH6yAVEaoW6YF7wSQMpvpJj/Zlg3SXJ23ybDneO8shFM36b+VJg60VEzjtwX3p17taWO75IdwoYEBk366ZA==",
     "repository": "git",
-    "commit": "15fcd6942da1fb94c8bf7bb6f9d312802f2b334d",
-    "run": 52454502027,
+    "commit": "6290ed1957d7800e00899dc2deec3b3266ee2e01",
+    "run": 52491706306,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "handoff": {
     "version": "0.2.2",
