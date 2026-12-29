@@ -71,6 +71,7 @@ if __name__ == "__main__":
                  "dispatch-aws-end-user-messaging": "dispatch",
                  "dispatch-fcm": "dispatch",
                  "dispatch-infobip": "dispatch",
+                 "dispatch-postmark": "dispatch",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

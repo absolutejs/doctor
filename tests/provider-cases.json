@@ -1798,8 +1798,47 @@
     ]
   },
   "dispatch-postmark": {
-    "code": "import { createPostmarkAdapter as f0 } from \"@absolutejs/dispatch-postmark\";\nf0({defaultFrom:\"PRIVATE_MARKER\"});\nf0({defaultFrom:\"  \"});\nf0({defaultFrom:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createPostmarkAdapter as make} from \"@absolutejs/dispatch-postmark\";\nconst adapter=make({client:{sendEmail:async()=>({})},defaultFrom:\"Sender <alerts@example.test>\",messageStream:\"outbound\"});\nmake({client:{sendEmail:false}});\nmake(dynamic);\nmake({client:{sendEmail:async()=>({})}});\nmake({client:{sendEmail:async()=>({})},defaultFrom:\"  \"});\nmake({client:{sendEmail:async()=>({})},messageStream:\"bad\\nstream\"});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Tag:\"notice\",Metadata:{id:\"PRIVATE_MARKER\"}})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Tag:4})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Metadata:{counter:1}})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Metadata:[\"A\"]})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({tag:\"notice\"})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>null});\nmake({client:{sendEmail:async()=>({})},mapMetadata:m=>({Tag:m.tag})});\nadapter.send({to:\"a@example.test\",subject:\"hello\",text:\"notice\"});\nadapter.send({to:\"a@example.test,b@example.test\",headers:{Bcc:\"PRIVATE_MARKER\"}});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "fail",
+      "warn",
+      "fail",
+      "skip",
+      "fail",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import {createPostmarkAdapter as make} from \"@absolutejs/dispatch-postmark\";\nconst adapter=make({client:{sendEmail:async()=>({})},defaultFrom:\"Sender <alerts@example.test>\",messageStream:\"outbound\"});\nmake({client:{sendEmail:false}});\nmake(dynamic);\nmake({client:{sendEmail:async()=>({})}});\nmake({client:{sendEmail:async()=>({})},defaultFrom:\"  \"});\nmake({client:{sendEmail:async()=>({})},messageStream:\"bad\\nstream\"});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Tag:\"notice\",Metadata:{id:\"PRIVATE_MARKER\"}})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Tag:4})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Metadata:{counter:1}})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({Metadata:[\"A\"]})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>({tag:\"notice\"})});\nmake({client:{sendEmail:async()=>({})},mapMetadata:()=>null});\nmake({client:{sendEmail:async()=>({})},mapMetadata:m=>({Tag:m.tag})});\nadapter.send({to:\"a@example.test\",subject:\"hello\",text:\"notice\"});\nadapter.send({to:\"a@example.test,b@example.test\",headers:{Bcc:\"PRIVATE_MARKER\"}});",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "fail",
+          "ok",
+          "fail",
+          "fail",
+          "fail",
+          "warn",
+          "fail",
+          "skip",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      }
+    ]
   },
   "dispatch-push-postgres": {
     "code": "import { inventoryLegacyDispatch as f0 } from \"@absolutejs/dispatch-push-postgres\";\nf0(runner,'cursor',1);\nf0(runner,'cursor',0);\nf0(runner,cursor,limit);\n",

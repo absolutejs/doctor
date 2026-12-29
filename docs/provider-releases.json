@@ -1040,14 +1040,14 @@
     "provenance": true
   },
   "dispatch-postmark": {
-    "version": "0.3.1",
-    "integrity": "sha512-9ClwtelFy+NdL5N3O3RIUkLugZjrcqGrPtG1sB7bYtsRCA7aFyfZGwaIdROKVPLhDfmnjn3WDGIXezdoAFnhwA==",
+    "version": "0.3.3",
+    "integrity": "sha512-GEVHfG6aZrUn4/otg9uaotAs71S+/OVKyXpOzlbsxDsuXFTmtcA9tuHo9k26dxNRT+mlXf+8Qnm0Fr79LCBOwQ==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "c7f04dfe4b88e3f3e9dfff2675fad574e492647c",
+    "run": 52475259453,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-push-postgres": {
     "version": "0.7.1",

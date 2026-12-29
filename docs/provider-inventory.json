@@ -794,10 +794,14 @@
   },
   {
     "pkg": "dispatch-postmark",
-    "version": "0.3.1",
+    "version": "0.3.3",
     "callables": 2,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-postmark#createPostmarkAdapter": [
+        "send"
+      ]
+    }
   },
   {
     "pkg": "dispatch-push-postgres",
