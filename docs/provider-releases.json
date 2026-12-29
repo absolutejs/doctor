@@ -1704,14 +1704,14 @@
     "tag": "latest"
   },
   "rate-limit": {
-    "version": "0.10.6",
-    "integrity": "sha512-oSiSGdDVCPNQmrrerthfHlYXJSb/OpPR5jijZGNGTNDht+wcGr12CV8Btd3TVftvU1LNTWUz4dn6EbWdCXcrxQ==",
+    "version": "0.10.7",
+    "integrity": "sha512-7oj0xRbmXGq+taNp3yyr2xtwttW/yaShX2U1fJPY9bdIM+YaxoPJa08O0c655xGfJTmbvhQQgpCKh3JPruDRzQ==",
     "repository": "rate-limit",
-    "commit": "4f6d4ae2a4d2b6c909fcb12d9045a440d8840772",
-    "run": 52455010277,
+    "commit": "4225b58284b4d676e955180a49f732cdeb0960b0",
+    "run": 52510877963,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "recovery": {
     "version": "0.5.1",

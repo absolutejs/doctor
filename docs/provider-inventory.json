@@ -2201,10 +2201,87 @@
   },
   {
     "pkg": "rate-limit",
-    "version": "0.10.6",
+    "version": "0.10.7",
     "callables": 28,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "rate-limit#combined": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit#fixedWindow": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit#gcra": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit#memoryStore": [
+        "clear",
+        "delete",
+        "metrics",
+        "update"
+      ],
+      "rate-limit#slidingWindow": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit#tokenBucket": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/core#combined": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/core#fixedWindow": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/core#gcra": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/core#memoryStore": [
+        "clear",
+        "delete",
+        "metrics",
+        "update"
+      ],
+      "rate-limit/core#slidingWindow": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/core#tokenBucket": [
+        "check",
+        "peek",
+        "reset"
+      ],
+      "rate-limit/postgres#postgresStore": [
+        "activeEntries",
+        "clear",
+        "delete",
+        "metrics",
+        "pruneExpired",
+        "update"
+      ],
+      "rate-limit/postgres#sqlStore": [
+        "clear",
+        "delete",
+        "metrics",
+        "update"
+      ]
+    }
   },
   {
     "pkg": "recovery",
