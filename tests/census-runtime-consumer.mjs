@@ -23,5 +23,9 @@ withConsumer("--doctor", pins, ({ root, run }) => {
     join(import.meta.dir, "census-runtime.mjs"),
     join(root, "exercise.mjs"),
   );
+  copyFileSync(
+    join(import.meta.dir, "census-provider-cases.json"),
+    join(root, "census-provider-cases.json"),
+  );
   console.log(run(root, ["exercise.mjs"]).trim());
 });

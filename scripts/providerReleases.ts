@@ -1,3 +1,4 @@
+import installations from "../tests/provider-installations.json";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import audits from "../docs/completeness.json";
@@ -19,6 +20,7 @@ type Release = {
   tag?: string;
   localMatch?: boolean;
   provenance?: boolean;
+  platforms?: Record<string, { integrity: string; sha256: string }>;
 };
 const published: Record<string, Release> = releases;
 const pins = new Map(
@@ -30,8 +32,9 @@ const updated = names.filter((name) => !original.get(name)?.provider);
 if (Object.keys(published).some((name) => !pins.has(name)))
   throw Error("Unexpected release");
 if (
-  JSON.stringify([...Object.keys(cases), "renown"].sort()) !==
-  JSON.stringify(updated)
+  JSON.stringify(
+    [...Object.keys(cases), ...Object.keys(installations)].sort(),
+  ) !== JSON.stringify(updated)
 )
   throw Error("Provider cases differ from migration inventory");
 const rows = names.map((name) => {
@@ -73,6 +76,22 @@ const rows = names.map((name) => {
     )
       throw Error("Incomplete evidence for " + name);
     const repo = "https://github.com/absolutejs/" + repository;
+    const native = name === "bvm" || name === "vue-check";
+    if (native) {
+      const assets = release.platforms;
+      if (!assets || Object.keys(assets).length !== 6)
+        throw Error("Missing native assets for " + name);
+      for (const os of ["darwin", "linux", "windows"])
+        for (const arch of ["x64", "arm64"]) {
+          const asset = assets[name + "-" + os + "-" + arch];
+          if (
+            !asset ||
+            !/^sha512-[A-Za-z0-9+/]{86}==$/.test(asset.integrity) ||
+            !/^[a-f0-9]{64}$/.test(asset.sha256)
+          )
+            throw Error("Invalid native evidence for " + name);
+        }
+    }
     evidence =
       "[source](" +
       repo +
@@ -83,6 +102,9 @@ const rows = names.map((name) => {
       "/actions/runs/" +
       run +
       ")" +
+      (native
+        ? " · [six binaries](" + repo + "/releases/tag/v" + version + ")"
+        : "") +
       (localMatch ? "" : " · local archive differs") +
       (provenance ? "" : " · no npm provenance");
   }
@@ -117,11 +139,13 @@ export const providerReport = [
   "",
   `The [original integration group](integration-exports.json) has ${integrations.filter(({ pkg }) => published[pkg]).length} of ${integrations.length} verified provider releases. The [Voice consumer suite](../tests/voice-providers-consumer.mjs) covers the host and all 17 adapters.`,
   "",
-  "Use Doctor 0.147.0 or later for the shared static source reader. Each migrated package exports its own checks through `./diagnostics`. Doctor retains shared and compatibility checks for existing installations. Renown checks the installed launcher directly.",
+  "Use Doctor 0.147.0 or later for the shared static source reader. Each migrated package exports its own checks through `./diagnostics`. Doctor retains shared and compatibility checks for existing installations. The CLI installation fixtures check the shipped files and repeat the check after removing a required file.",
   "",
-  "The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) also includes packages outside the signed-off group.",
+  "The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) preserves the earlier snapshots.",
   "",
-  "The [release index](provider-releases.json) pins npm archive integrity. For the migrated packages, the linked CI archive matched npm byte for byte. Exceptions to local build equality and missing npm provenance are marked below. Run `bun run build` and `bun tests/provider-releases-consumer.mjs` to exercise these pinned providers with offline examples after downloading the archives. Append a short package name for one provider. The test executes reviewed provider code in the Doctor worker and never runs install scripts.",
+  "The [release index](provider-releases.json) pins npm archive integrity. For workflow publications we compare the linked CI archive with npm byte for byte. BVM and Vue Check use native release scripts. Each npm platform binary was compared to the release SHA-256 list. BVM signs that list with its release key. Exceptions to local build equality and missing npm provenance are marked below. Run `bun run build` and `bun tests/provider-releases-consumer.mjs` to exercise these pinned providers with offline examples after downloading the archives. Append a short package name for one provider. The test executes reviewed provider code in the Doctor worker and never runs install scripts.",
+  "",
+  "BVM 0.1.8 used the repository root LICENSE as specified in scripts/release.sh. The first local pack used npm/bvm/LICENSE. Repacking with the root license reproduced the npm archive byte for byte. Run `bun tests/provider-native.mjs` to check the BVM signature and compare both packages’ platform binaries against the release lists.",
   "",
   "For the framework, [PR 550](https://github.com/absolutejs/absolutejs/pull/550) carries the signed source commit. The release receipt is in Git note `refs/notes/npm-package-3648bbb0b53587957dd2634d7a8cea9cb7454d5b` in that repository. The squash merge has the same Git tree. CI rebuilt the archive on main. The signature was checked against the npm bytes.",
   "",
@@ -130,9 +154,51 @@ export const providerReport = [
   ...rows,
   "",
 ].join("\n");
+export const censusGuide = join(import.meta.dir, "../docs/census-providers.md");
+export const censusTable = [
+  "| Package | Provider version | Reviewed calls or files | Specific checks |",
+  "| --- | --- | --- | --- |",
+  ...audits
+    .filter((record) => record.guide === "census-providers.md")
+    .map((record) => {
+      const name = record.pin.split("@")[0]!;
+      const version = published[name]!.version;
+      const calls =
+        record.imports
+          .map((path) => "`" + path.slice(name.length) + "`")
+          .join(", ") ||
+        (record.command ? "`" + record.command + "`" : "Installed provider");
+      return (
+        "| [" +
+        name +
+        "](" +
+        record.handler +
+        ") | " +
+        version +
+        " | " +
+        calls +
+        " | " +
+        record.scope +
+        " |"
+      );
+    }),
+  "",
+].join("\n");
+
 if (import.meta.main) {
+  const guide = readFileSync(censusGuide, "utf8");
+  const start = guide.indexOf("| Package |");
+  if (start < 0) throw Error("Missing census table");
   if (process.argv.includes("--check")) {
-    if (readFileSync(providerTable, "utf8") !== providerReport)
-      throw Error("Refresh provider-releases.md");
-  } else writeFileSync(providerTable, providerReport);
+    if (
+      readFileSync(providerTable, "utf8") !== providerReport ||
+      guide.slice(start) !== censusTable
+    )
+      throw Error(
+        "Run bun scripts/providerReleases.ts to refresh the provider tables",
+      );
+  } else {
+    writeFileSync(providerTable, providerReport);
+    writeFileSync(censusGuide, guide.slice(0, start) + censusTable);
+  }
 }

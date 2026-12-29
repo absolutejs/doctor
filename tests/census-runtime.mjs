@@ -1,3 +1,4 @@
+import providerCases from "./census-provider-cases.json" with { type: "json" };
 // Runs only in an isolated consumer. Native Expo dependencies are test doubles.
 import { mock } from "bun:test";
 import { runDiagnostics, diagnose } from "@absolutejs/doctor";
@@ -55,16 +56,7 @@ const cases = [
     "{classifications:{pii:{id:'wrong',retentionMs:-1}}}",
   ],
   ["consent", "createConsentStore", "{categories:[],region}"],
-  ["health", "createHealthChecker", "{defaultTimeoutMs:0}"],
-  ["incidents", "createIncidentDeliveryWorker", "{deliver(){},store:{}}"],
-  ["logs", "createLogger", "{sinks:[]}"],
-  ["queue", "createQueueWorker", "{registry,store,concurrency:0}"],
-  ["reliability", "createPostgresTransactionRunner", "{query(){}}"],
-  [
-    "slo",
-    "evaluateSlo",
-    "{id:'demo',windowMs:100,objective:0.99,minimumSamples:0},{complete:true,good:99,total:100,start:0,end:100}",
-  ],
+  ...providerCases,
 ];
 for (const [name, api, input] of cases) {
   writeFileSync(

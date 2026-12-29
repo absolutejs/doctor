@@ -1,0 +1,1712 @@
+[
+  {
+    "pkg": "angular-check",
+    "version": "0.1.4",
+    "callables": 0,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "autoscaler",
+    "version": "0.5.1",
+    "callables": 10,
+    "unresolved": [],
+    "methods": {
+      "autoscaler#createAutoscaler": [
+        "applyDecision",
+        "evaluate",
+        "metrics",
+        "reconcile",
+        "running",
+        "start",
+        "state",
+        "step",
+        "stop"
+      ]
+    }
+  },
+  {
+    "pkg": "beacon",
+    "version": "0.7.0-beta.70",
+    "callables": 33,
+    "unresolved": [],
+    "methods": {
+      "beacon#createBeacon": [
+        "addBreadcrumb",
+        "captureException",
+        "captureMessage",
+        "close",
+        "flush",
+        "observeCapability",
+        "setTags",
+        "setUser"
+      ]
+    }
+  },
+  {
+    "pkg": "bvm",
+    "version": "0.1.8",
+    "callables": 0,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "changelog",
+    "version": "0.10.6",
+    "callables": 48,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "chat-slack",
+    "version": "0.2.1",
+    "callables": 2,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "cli",
+    "version": "0.3.0-beta.5",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "commerce-operations-procurement",
+    "version": "0.2.2",
+    "callables": 5,
+    "unresolved": [],
+    "methods": {
+      "commerce-operations-procurement#createHttpProcurementAdapter": [
+        "inspect",
+        "transmit"
+      ]
+    }
+  },
+  {
+    "pkg": "commerce-resend",
+    "version": "0.19.19-beta.9",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "commerce-square",
+    "version": "0.1.0-beta.7",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "commerce-square#createSquareOAuth": [
+        "authorizeUrl",
+        "exchangeCode",
+        "locations",
+        "refresh",
+        "revoke"
+      ]
+    }
+  },
+  {
+    "pkg": "crm",
+    "version": "0.0.10-alpha.19",
+    "callables": 92,
+    "unresolved": [],
+    "methods": {
+      "crm#createInMemoryCRMSyncQueue": [
+        "cancel",
+        "claimNext",
+        "enqueue",
+        "list",
+        "markCompleted",
+        "markFailed",
+        "recordChange",
+        "subscribe"
+      ]
+    }
+  },
+  {
+    "pkg": "dataset-github",
+    "version": "0.0.5",
+    "callables": 2,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "dataset-gleif",
+    "version": "0.0.6",
+    "callables": 3,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "dataset-sec-edgar",
+    "version": "0.0.6",
+    "callables": 2,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "demo",
+    "version": "0.0.1-beta.4",
+    "callables": 75,
+    "unresolved": [],
+    "methods": {
+      "demo#createDeepgramAuraVoiceover": [
+        "speak"
+      ],
+      "demo#createElevenLabsVoiceover": [
+        "speak"
+      ],
+      "demo#createVoiceTTSVoiceover": [
+        "speak"
+      ],
+      "demo/voiceover#createDeepgramAuraVoiceover": [
+        "speak"
+      ],
+      "demo/voiceover#createElevenLabsVoiceover": [
+        "speak"
+      ],
+      "demo/voiceover#createVoiceTTSVoiceover": [
+        "speak"
+      ]
+    }
+  },
+  {
+    "pkg": "deploy",
+    "version": "0.40.2",
+    "callables": 137,
+    "unresolved": [],
+    "methods": {
+      "deploy#createDeployer": [
+        "deploy",
+        "dispose",
+        "listReleases",
+        "prune",
+        "readReleaseMeta",
+        "rollback",
+        "status",
+        "stop"
+      ],
+      "deploy/verified#createVerifiedDeployer": [
+        "deploy",
+        "migrateCurrent",
+        "retryRecovery",
+        "rollback"
+      ]
+    }
+  },
+  {
+    "pkg": "devices-capacitor",
+    "version": "0.8.5",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "devices-expo",
+    "version": "0.0.16",
+    "callables": 16,
+    "unresolved": [
+      "./package.json"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "diagnostics",
+    "version": "0.7.1",
+    "callables": 61,
+    "unresolved": [],
+    "methods": {
+      "diagnostics#createBrowserDiagnostics": [
+        "active",
+        "start"
+      ],
+      "diagnostics/browser#createBrowserDiagnostics": [
+        "active",
+        "start"
+      ],
+      "diagnostics/ui#createSupportModeController": [
+        "discard",
+        "download",
+        "mark",
+        "send",
+        "snapshot",
+        "start",
+        "stop",
+        "subscribe"
+      ]
+    }
+  },
+  {
+    "pkg": "discover",
+    "version": "0.4.2",
+    "callables": 14,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch",
+    "version": "0.14.4",
+    "callables": 35,
+    "unresolved": [],
+    "methods": {
+      "dispatch#createDispatcher": [
+        "email",
+        "messaging",
+        "metrics",
+        "push"
+      ],
+      "dispatch#createPostgresDispatchInbox": [
+        "admit",
+        "drain",
+        "pending",
+        "resolve"
+      ],
+      "dispatch#createPushLifecycle": [
+        "register",
+        "registerInstallation",
+        "remove",
+        "removeInstallation",
+        "send"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-apns",
+    "version": "0.5.2",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-aws-end-user-messaging",
+    "version": "0.5.1",
+    "callables": 6,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-fcm",
+    "version": "0.5.1",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-infobip",
+    "version": "0.5.1",
+    "callables": 6,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-postmark",
+    "version": "0.3.1",
+    "callables": 2,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-push-postgres",
+    "version": "0.7.1",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-resend",
+    "version": "0.10.2",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "dispatch-resend#createVerifiedResendAdapter": [
+        "lookup",
+        "retriesDisabled",
+        "verifyAcceptance"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-sinch",
+    "version": "0.7.2",
+    "callables": 18,
+    "unresolved": [],
+    "methods": {
+      "dispatch-sinch#createSinchWebhookIntake": [
+        "process"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-smsboosting",
+    "version": "0.5.2",
+    "callables": 7,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "dispatch-telnyx",
+    "version": "0.7.5",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {
+      "dispatch-telnyx#createTelnyxWebhookProcessor": [
+        "process"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-twilio",
+    "version": "0.10.4",
+    "callables": 30,
+    "unresolved": [],
+    "methods": {
+      "dispatch-twilio#createVerifiedTwilioAdapter": [
+        "lookup",
+        "retriesDisabled",
+        "verifyAcceptance"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-vonage",
+    "version": "0.6.2",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {
+      "dispatch-vonage#createVonageWebhookProcessor": [
+        "process"
+      ]
+    }
+  },
+  {
+    "pkg": "dispatch-whatsapp-cloud",
+    "version": "0.3.1",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "doctor",
+    "version": "0.148.0",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {
+      "doctor#defineDiagnostics": [
+        "check"
+      ]
+    }
+  },
+  {
+    "pkg": "documents",
+    "version": "0.3.1",
+    "callables": 54,
+    "unresolved": [],
+    "methods": {
+      "documents#createImageOCRExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createMediaFileExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createPDFOCRExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createPagedPDFExtractor": [
+        "extract",
+        "supports"
+      ]
+    }
+  },
+  {
+    "pkg": "eden",
+    "version": "0.3.4",
+    "callables": 11,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "egress",
+    "version": "0.4.3",
+    "callables": 12,
+    "unresolved": [],
+    "methods": {
+      "egress#createEgressPolicy": [
+        "authorize"
+      ]
+    }
+  },
+  {
+    "pkg": "email",
+    "version": "0.15.2",
+    "callables": 54,
+    "unresolved": [],
+    "methods": {
+      "email#createGmailClient": [
+        "getMessage",
+        "listHistory",
+        "searchMessages",
+        "watch"
+      ],
+      "email#createImapVerificationMessageLookup": [
+        "find"
+      ],
+      "email#createMicrosoftGraphEmailClient": [
+        "createOrRenewSubscription",
+        "getMessage",
+        "listDelta",
+        "searchMessages"
+      ],
+      "email#createPostgresEmailPageStore": [
+        "commit",
+        "inspect",
+        "reset"
+      ],
+      "email/mailbox#createGmailMailboxReader": [
+        "listMessages"
+      ],
+      "email/mailbox#createGraphMailboxReader": [
+        "listMessages"
+      ],
+      "email/mailbox#createIMAPMailboxReader": [
+        "listMessages"
+      ],
+      "email/verification/imap#createImapVerificationMessageLookup": [
+        "find"
+      ]
+    }
+  },
+  {
+    "pkg": "engagement",
+    "version": "0.0.16",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "engagement-apollo",
+    "version": "0.0.22",
+    "callables": 2,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "engagement-moltsets",
+    "version": "0.0.5",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {
+      "engagement-moltsets#moltsetsSource": [
+        "enrichCompany",
+        "enrichPerson",
+        "searchCompanies",
+        "searchPeople"
+      ]
+    }
+  },
+  {
+    "pkg": "errors",
+    "version": "0.14.1",
+    "callables": 52,
+    "unresolved": [],
+    "methods": {
+      "errors#createMemoryIssueStore": [
+        "assign",
+        "getIssue",
+        "listEvents",
+        "listIssues",
+        "record",
+        "recordCoalesced",
+        "setState"
+      ]
+    }
+  },
+  {
+    "pkg": "errors-postgres",
+    "version": "0.6.2",
+    "callables": 5,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "esign",
+    "version": "0.1.1",
+    "callables": 18,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "git",
+    "version": "0.33.1",
+    "callables": 82,
+    "unresolved": [],
+    "methods": {
+      "git/azure-devops-user#createAzureDevOpsUserClient": [
+        "getRepository",
+        "listRepositories"
+      ],
+      "git/bitbucket-user#createBitbucketUserClient": [
+        "getRepository",
+        "listRepositories"
+      ],
+      "git/gitea-user#createGiteaUserClient": [
+        "getRepository",
+        "listRepositories"
+      ],
+      "git/github-app-user#createGitHubAppUserClient": [
+        "createPullRequest",
+        "createRepository",
+        "getRepository",
+        "listRepositories",
+        "reviewPullRequest"
+      ],
+      "git/gitlab-user#createGitLabUserClient": [
+        "getRepository",
+        "listRepositories"
+      ]
+    }
+  },
+  {
+    "pkg": "health",
+    "version": "0.7.0",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "health#createHealthChecker": [
+        "describe",
+        "names",
+        "register",
+        "run",
+        "unregister"
+      ]
+    }
+  },
+  {
+    "pkg": "http",
+    "version": "0.2.1",
+    "callables": 12,
+    "unresolved": [],
+    "methods": {
+      "http#createAbsoluteHttpClient": [
+        "delete",
+        "fetch",
+        "get",
+        "json",
+        "origin",
+        "patch",
+        "post",
+        "put",
+        "request",
+        "text"
+      ],
+      "http#createAbsoluteHttpTransport": [
+        "fetch"
+      ],
+      "http/ssr#createSsrHttpTransport": [
+        "fetch"
+      ],
+      "http/web#createWebHttpTransport": [
+        "fetch"
+      ]
+    }
+  },
+  {
+    "pkg": "incidents",
+    "version": "0.3.0",
+    "callables": 10,
+    "unresolved": [],
+    "methods": {
+      "incidents#createIncidentDeliveryWorker": [
+        "dispose",
+        "drain",
+        "metrics",
+        "runOnce",
+        "start"
+      ]
+    }
+  },
+  {
+    "pkg": "isolated-jsc",
+    "version": "0.16.1",
+    "callables": 45,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "linked-providers",
+    "version": "0.1.1",
+    "callables": 10,
+    "unresolved": [],
+    "methods": {
+      "linked-providers#createScopedLinkedResolver": [
+        "getAccessToken",
+        "listBindings",
+        "reportFailure",
+        "resolveCredential"
+      ]
+    }
+  },
+  {
+    "pkg": "logs",
+    "version": "0.4.0",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "logs#createLogger": [
+        "child",
+        "close",
+        "debug",
+        "error",
+        "fatal",
+        "flush",
+        "info",
+        "metrics",
+        "setLevel",
+        "trace",
+        "warn"
+      ]
+    }
+  },
+  {
+    "pkg": "manifest",
+    "version": "0.10.2",
+    "callables": 16,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "media",
+    "version": "0.0.1-beta.31",
+    "callables": 48,
+    "unresolved": [],
+    "methods": {
+      "media#createFFmpegNoiseSuppressor": [
+        "close",
+        "process"
+      ]
+    }
+  },
+  {
+    "pkg": "meeting",
+    "version": "0.0.1-beta.20",
+    "callables": 6,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "meeting-discord",
+    "version": "0.0.1-beta.21",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "meeting-recall",
+    "version": "0.0.1-beta.18",
+    "callables": 5,
+    "unresolved": [],
+    "methods": {
+      "meeting-recall#createRecallClient": [
+        "createBot",
+        "deleteBot",
+        "deleteBotMedia",
+        "getBot",
+        "leaveBot",
+        "listBots",
+        "outputAudioMp3",
+        "sendChatMessage",
+        "stopOutputAudio"
+      ]
+    }
+  },
+  {
+    "pkg": "metering",
+    "version": "0.10.1",
+    "callables": 14,
+    "unresolved": [],
+    "methods": {
+      "metering#createMeter": [
+        "allow",
+        "budget",
+        "dispose",
+        "drain",
+        "issues",
+        "pending",
+        "reconcile",
+        "record",
+        "reset",
+        "reviewDelivery",
+        "reviewUsage",
+        "rollingFor",
+        "rollingSum",
+        "seal",
+        "tripped",
+        "usage"
+      ],
+      "metering/reporter#createWorkloadMeterReporter": [
+        "dispose",
+        "flush",
+        "handlerMetrics",
+        "record"
+      ]
+    }
+  },
+  {
+    "pkg": "metrics",
+    "version": "0.8.2",
+    "callables": 23,
+    "unresolved": [],
+    "methods": {
+      "metrics#createMetricsRegistry": [
+        "collect",
+        "register",
+        "render",
+        "sources",
+        "unregister"
+      ],
+      "metrics/isolated#createIsolatedCollector": [
+        "close"
+      ]
+    }
+  },
+  {
+    "pkg": "observability",
+    "version": "0.10.1",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "observability#createManagedObservability": [
+        "close",
+        "flushReplay"
+      ]
+    }
+  },
+  {
+    "pkg": "onchain",
+    "version": "0.2.1",
+    "callables": 11,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "onchain-base",
+    "version": "0.0.6",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "outcomes",
+    "version": "0.5.1",
+    "callables": 16,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "pwa",
+    "version": "0.21.3",
+    "callables": 33,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "queue",
+    "version": "0.16.2",
+    "callables": 49,
+    "unresolved": [],
+    "methods": {
+      "queue#createQueueWorker": [
+        "diagnostics",
+        "drain",
+        "metrics",
+        "resume",
+        "runOnce",
+        "start",
+        "stop"
+      ]
+    }
+  },
+  {
+    "pkg": "queue-postgres",
+    "version": "0.3.5",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "queue-postgres#createPostgresJobJournal": [
+        "commit",
+        "read",
+        "scan"
+      ]
+    }
+  },
+  {
+    "pkg": "queue-redis",
+    "version": "0.2.4",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "rag",
+    "version": "0.42.1",
+    "callables": 634,
+    "unresolved": [],
+    "methods": {
+      "rag#createCohereRAGReranker": [
+        "rerank"
+      ],
+      "rag#createHeuristicRAGReranker": [
+        "rerank"
+      ],
+      "rag#createInMemoryRAGStore": [
+        "analyze",
+        "clear",
+        "close",
+        "count",
+        "delete",
+        "embed",
+        "getCapabilities",
+        "getStatus",
+        "query",
+        "queryLexical",
+        "rebuildNativeIndex",
+        "upsert"
+      ],
+      "rag#createJinaRAGReranker": [
+        "rerank"
+      ],
+      "rag#createRAGLinkedConnectorSyncSource": [
+        "sync"
+      ],
+      "rag#createRAGLinkedGmailEmailSyncClient": [
+        "listMessages"
+      ],
+      "rag#createVoyageRAGReranker": [
+        "rerank"
+      ]
+    }
+  },
+  {
+    "pkg": "rag-pinecone",
+    "version": "0.2.1",
+    "callables": 9,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "rag-postgres",
+    "version": "0.2.3",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "rag-sqlite",
+    "version": "0.1.1",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "rate-limit",
+    "version": "0.10.6",
+    "callables": 28,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "recovery",
+    "version": "0.5.1",
+    "callables": 8,
+    "unresolved": [
+      "./linux/*"
+    ],
+    "methods": {
+      "recovery#createRecoveryAuthority": [
+        "inspect"
+      ],
+      "recovery#managedRecovery": [
+        "inspect"
+      ]
+    }
+  },
+  {
+    "pkg": "reliability",
+    "version": "0.2.4",
+    "callables": 15,
+    "unresolved": [],
+    "methods": {
+      "reliability#createPostgresTransactionRunner": [
+        "transaction"
+      ]
+    }
+  },
+  {
+    "pkg": "replay",
+    "version": "0.7.1",
+    "callables": 24,
+    "unresolved": [],
+    "methods": {
+      "replay#createRecorder": [
+        "flush",
+        "manifest",
+        "stop"
+      ],
+      "replay#createReplayController": [
+        "flush",
+        "flushOnUnload",
+        "flushThrottled",
+        "getReplayId",
+        "stop"
+      ],
+      "replay/recorder#createRecorder": [
+        "flush",
+        "manifest",
+        "stop"
+      ],
+      "replay/recorder#createReplayController": [
+        "flush",
+        "flushOnUnload",
+        "flushThrottled",
+        "getReplayId",
+        "stop"
+      ]
+    }
+  },
+  {
+    "pkg": "router",
+    "version": "0.12.4",
+    "callables": 7,
+    "unresolved": [],
+    "methods": {
+      "router#createRouter": [
+        "acquire",
+        "addShard",
+        "admit",
+        "dispose",
+        "drainShard",
+        "isDraining",
+        "isHealthy",
+        "markHealthy",
+        "markUnhealthy",
+        "metrics",
+        "removeShard",
+        "restore",
+        "route",
+        "shards",
+        "snapshot"
+      ],
+      "router/bun#createBunGateway": [
+        "fetch"
+      ]
+    }
+  },
+  {
+    "pkg": "rules",
+    "version": "0.2.1",
+    "callables": 14,
+    "unresolved": [],
+    "methods": {
+      "rules#createRuleEngine": [
+        "fire"
+      ]
+    }
+  },
+  {
+    "pkg": "runtime",
+    "version": "0.9.1",
+    "callables": 13,
+    "unresolved": [],
+    "methods": {
+      "runtime#createRuntime": [
+        "adopt",
+        "clearBackoff",
+        "dispose",
+        "drain",
+        "ensure",
+        "kill",
+        "metrics",
+        "outstanding",
+        "reconcile",
+        "restart",
+        "stats",
+        "touch"
+      ]
+    }
+  },
+  {
+    "pkg": "secrets",
+    "version": "0.13.2",
+    "callables": 30,
+    "unresolved": [],
+    "methods": {
+      "secrets#createCredentialOperationBroker": [
+        "request",
+        "resume"
+      ],
+      "secrets#createSecretBroker": [
+        "dispose",
+        "drain",
+        "fingerprint",
+        "invalidate",
+        "metrics",
+        "onRotate",
+        "redact",
+        "redactStream",
+        "resolve",
+        "rotate"
+      ],
+      "secrets/agent#createCredentialOperationBroker": [
+        "request",
+        "resume"
+      ],
+      "secrets/broker#createSecretBroker": [
+        "dispose",
+        "drain",
+        "fingerprint",
+        "invalidate",
+        "metrics",
+        "onRotate",
+        "redact",
+        "redactStream",
+        "resolve",
+        "rotate"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-messaging",
+    "version": "0.11.1",
+    "callables": 28,
+    "unresolved": [],
+    "methods": {
+      "secure-messaging#createMessagingDirectory": [
+        "check",
+        "claim",
+        "dispatch",
+        "enroll",
+        "finish",
+        "inspect",
+        "lookup",
+        "publish",
+        "recheck",
+        "revoke"
+      ],
+      "secure-messaging#createSecureMessagingClient": [
+        "acceptInvitation",
+        "closeConversation",
+        "createConversation",
+        "flushOutbox",
+        "inspectConversation",
+        "invite",
+        "loadConversation",
+        "publishKeyPackage",
+        "receiveAndHandle",
+        "recoverMember",
+        "rejectInvitation",
+        "removeMembers",
+        "reviewConversation",
+        "reviewOutbox",
+        "sealConversation",
+        "selfUpdate",
+        "send"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-messaging-federation",
+    "version": "0.2.1",
+    "callables": 28,
+    "unresolved": [],
+    "methods": {
+      "secure-messaging-federation#createPostgresFederationStore": [
+        "pending",
+        "review"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-messaging-federation-delivery",
+    "version": "0.2.4",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-messaging-federation-https",
+    "version": "0.1.1",
+    "callables": 10,
+    "unresolved": [],
+    "methods": {
+      "secure-messaging-federation-https#createFederationHttpsPeerDirectory": [
+        "resolve"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-messaging-federation-mimi",
+    "version": "0.0.4",
+    "callables": 2,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-messaging-federation-webcrypto",
+    "version": "0.0.5",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-messaging-postgres",
+    "version": "0.5.3",
+    "callables": 8,
+    "unresolved": [
+      "./migrations/postgres.sql",
+      "./migrations/checkpoint.sql",
+      "./migrations/dispatch.sql",
+      "./migrations/enrollment.sql"
+    ],
+    "methods": {
+      "secure-messaging-postgres#createPostgresMessagingCheckpoints": [
+        "compareAndSet",
+        "read"
+      ],
+      "secure-messaging-postgres/ledger#createPostgresMessagingLedger": [
+        "execute",
+        "pending",
+        "resolve"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-messaging-redis",
+    "version": "0.6.4",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-messaging-store-conformance",
+    "version": "0.3.4",
+    "callables": 5,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-transfer",
+    "version": "0.5.1",
+    "callables": 39,
+    "unresolved": [],
+    "methods": {
+      "secure-transfer#createSecureTransferClient": [
+        "activateReplacement",
+        "adoptDescriptor",
+        "applyRevocation",
+        "beginResumableUpload",
+        "cancelUpload",
+        "confirmUploadStopped",
+        "download",
+        "downloadRange",
+        "drainCleanup",
+        "prepareReplacement",
+        "recoverAttachment",
+        "remove",
+        "resumeUpload",
+        "revoke",
+        "upload"
+      ]
+    }
+  },
+  {
+    "pkg": "secure-transfer-local",
+    "version": "0.4.1",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-transfer-s3",
+    "version": "0.4.1",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "secure-transfer-webcrypto",
+    "version": "0.1.6",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "slo",
+    "version": "0.2.0",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "stock-images",
+    "version": "0.3.1",
+    "callables": 17,
+    "unresolved": [],
+    "methods": {
+      "stock-images#managedStockImages": [
+        "adopt",
+        "get",
+        "inspect",
+        "lookup",
+        "resolve",
+        "search",
+        "select",
+        "status"
+      ],
+      "stock-images#registerStockProvider": [
+        "get",
+        "search",
+        "select"
+      ]
+    }
+  },
+  {
+    "pkg": "stock-images-pexels",
+    "version": "0.2.1",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "stock-images-unsplash",
+    "version": "0.2.1",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync",
+    "version": "4.12.2",
+    "callables": 214,
+    "unresolved": [],
+    "methods": {
+      "sync/client#createCollaborativeText": [
+        "anchorAt",
+        "close",
+        "get",
+        "indexOfAnchor",
+        "setText",
+        "subscribe"
+      ],
+      "sync/client#createSyncClient": [
+        "close",
+        "collection",
+        "discardDeadLetter",
+        "disconnect",
+        "flush",
+        "listDeadLetters",
+        "rebaseDeadLetter",
+        "reconnect",
+        "retryDeadLetter",
+        "status",
+        "subscribeStatus"
+      ],
+      "sync/client#createSyncCollection": [
+        "close",
+        "disconnect",
+        "get",
+        "mutate",
+        "subscribe"
+      ],
+      "sync/engine#createPollingChangeSource": [
+        "probe",
+        "start",
+        "state",
+        "stop"
+      ],
+      "sync/engine#createSyncEngine": [
+        "applyChange",
+        "connectCluster",
+        "connectSource",
+        "exportChangeLog",
+        "exportSnapshot",
+        "fence",
+        "hydrate",
+        "importChangeLog",
+        "importSnapshot",
+        "inspect",
+        "invalidateReactivePermissions",
+        "invalidateSession",
+        "listSchedules",
+        "metrics",
+        "migrate",
+        "onActivity",
+        "probeCluster",
+        "probeSources",
+        "register",
+        "registerCrdt",
+        "registerDocument",
+        "registerGraph",
+        "registerJoin",
+        "registerMutation",
+        "registerPack",
+        "registerPermissions",
+        "registerReactive",
+        "registerReader",
+        "registerSchedule",
+        "registerSchema",
+        "registerSearch",
+        "registerWriter",
+        "replayTo",
+        "runManagedSchedule",
+        "runMutation",
+        "runMutations",
+        "runSchedule",
+        "streamChanges",
+        "subscribe",
+        "subscriptionCount",
+        "verifyRead",
+        "verifySession",
+        "wakeJournal",
+        "watchSession"
+      ],
+      "sync/mysql#createMysqlChangeJournal": [
+        "append",
+        "bounds",
+        "next",
+        "trim"
+      ],
+      "sync/mysql#createPollingChangeSource": [
+        "probe",
+        "start",
+        "state",
+        "stop"
+      ],
+      "sync/platform#createPlatformSyncRuntime": [
+        "dispose",
+        "metrics"
+      ],
+      "sync/postgres#createPostgresChangeJournal": [
+        "append",
+        "bounds",
+        "next",
+        "trim"
+      ],
+      "sync/postgres#createPostgresDocumentStore": [
+        "lock",
+        "read",
+        "save"
+      ],
+      "sync/sqlite#createPollingChangeSource": [
+        "probe",
+        "start",
+        "state",
+        "stop"
+      ],
+      "sync/sqlite#createSqliteChangeJournal": [
+        "append",
+        "bounds",
+        "next",
+        "trim"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-automerge",
+    "version": "0.0.8",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-bus-pg",
+    "version": "0.5.1",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {
+      "sync-bus-pg#createPostgresChannelBus": [
+        "listenerHealth",
+        "metrics",
+        "probeListener",
+        "publish",
+        "subscribe",
+        "vacuum"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-bus-redis",
+    "version": "0.3.1",
+    "callables": 2,
+    "unresolved": [],
+    "methods": {
+      "sync-bus-redis#createRedisChannelBus": [
+        "metrics",
+        "publish",
+        "subscribe"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-capacitor",
+    "version": "0.10.1",
+    "callables": 6,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-expo",
+    "version": "0.1.1",
+    "callables": 16,
+    "unresolved": [],
+    "methods": {
+      "sync-expo#createExpoManagedSyncBridge": [
+        "close",
+        "request"
+      ],
+      "sync-expo#createExpoSyncBridgeHost": [
+        "close",
+        "request"
+      ],
+      "sync-expo/bridge#createExpoManagedSyncBridge": [
+        "close",
+        "request"
+      ],
+      "sync-expo/bridge#createExpoSyncBridgeHost": [
+        "close",
+        "request"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-loro",
+    "version": "0.0.8",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-chat",
+    "version": "0.3.1",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-comments",
+    "version": "0.9.3",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "sync-pack-comments#createManagedComments": [
+        "adopt",
+        "change",
+        "drain",
+        "list",
+        "visibleMention"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-pack-counters",
+    "version": "0.3.2",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-digest",
+    "version": "0.5.2",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-favorites",
+    "version": "0.6.2",
+    "callables": 3,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-mentions",
+    "version": "0.5.2",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-notifications",
+    "version": "0.7.4",
+    "callables": 6,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-presence",
+    "version": "0.8.2",
+    "callables": 4,
+    "unresolved": [],
+    "methods": {
+      "sync-pack-presence#createManagedPresence": [
+        "binding",
+        "list",
+        "send",
+        "sweep"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-pack-triage",
+    "version": "0.7.2",
+    "callables": 9,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-pack-utils",
+    "version": "0.1.9",
+    "callables": 11,
+    "unresolved": [],
+    "methods": {
+      "sync-pack-utils#postgresScopedStore": [
+        "transaction"
+      ]
+    }
+  },
+  {
+    "pkg": "sync-pubsub",
+    "version": "0.2.1",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "sync-yjs",
+    "version": "0.1.4",
+    "callables": 1,
+    "unresolved": [],
+    "methods": {}
+  },
+  {
+    "pkg": "telemetry",
+    "version": "0.5.1",
+    "callables": 20,
+    "unresolved": [],
+    "methods": {
+      "telemetry/otlp-http#createOtlpTracerProvider": [
+        "flush",
+        "getTracer",
+        "metrics",
+        "shutdown"
+      ]
+    }
+  },
+  {
+    "pkg": "voice-tester",
+    "version": "0.0.4-beta.9",
+    "callables": 16,
+    "unresolved": [],
+    "methods": {
+      "voice-tester#twilioWsTransport": [
+        "close",
+        "onFrame",
+        "silence",
+        "speakPcm"
+      ]
+    }
+  },
+  {
+    "pkg": "vue-check",
+    "version": "0.4.2",
+    "callables": 0,
+    "unresolved": [
+      "./*"
+    ],
+    "methods": {}
+  },
+  {
+    "pkg": "vulnerabilities-postgres",
+    "version": "0.10.2",
+    "callables": 9,
+    "unresolved": [],
+    "methods": {
+      "vulnerabilities-postgres#createPostgresVulnerabilityStore": [
+        "ensureSchema",
+        "snapshots"
+      ]
+    }
+  },
+  {
+    "pkg": "vulnerabilities-worker",
+    "version": "0.3.3",
+    "callables": 10,
+    "unresolved": [],
+    "methods": {
+      "vulnerabilities-worker#createVulnerabilityIntelligenceWorker": [
+        "dispose",
+        "health",
+        "metrics",
+        "runOnce",
+        "start"
+      ]
+    }
+  },
+  {
+    "pkg": "wallet",
+    "version": "0.14.2",
+    "callables": 26,
+    "unresolved": [],
+    "methods": {
+      "wallet#createAgentWallet": [
+        "cancelSpend",
+        "captureExternalSpend",
+        "captureSpend",
+        "quoteSpend",
+        "refundExternalSpend",
+        "refundSpend",
+        "requestSpend"
+      ],
+      "wallet#createWallet": [
+        "applyFundingEvent",
+        "captureExternalSpend",
+        "chargeTradeFees",
+        "createAccount",
+        "fund",
+        "history",
+        "listAccounts",
+        "refundExternalSpend",
+        "refundSale",
+        "reserve",
+        "reviewAccountStatus",
+        "settleSale",
+        "snapshot"
+      ]
+    }
+  },
+  {
+    "pkg": "wallet-stripe",
+    "version": "0.7.2",
+    "callables": 8,
+    "unresolved": [],
+    "methods": {
+      "wallet-stripe#createStripeWalletReconciler": [
+        "receive",
+        "reconcile"
+      ]
+    }
+  }
+]

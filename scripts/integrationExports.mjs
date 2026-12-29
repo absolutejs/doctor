@@ -7,8 +7,13 @@ if (!base)
   throw Error(
     "Pass the verified package directory from integrationArchives.py",
   );
-const census = process.argv.includes("--remaining");
+const census =
+  process.argv.includes("--remaining") ||
+  process.argv.includes("--provider-inventory");
+const providerInventory = process.argv.includes("--provider-inventory");
 const data = [];
+const returned = {};
+const pins = JSON.parse(fs.readFileSync(base + "/pins.json"));
 const signatures = [];
 function shape(checker, type, node) {
   if (
@@ -41,9 +46,7 @@ function shape(checker, type, node) {
   }
   return Object.keys(kinds).length ? kinds : undefined;
 }
-for (const { name, version } of JSON.parse(
-  fs.readFileSync(base + "/pins.json"),
-)) {
+for (const { name, version } of pins) {
   const pkg = name.slice(12),
     dir = base + "/" + pkg,
     info = JSON.parse(fs.readFileSync(dir + "/package.json"));
@@ -104,6 +107,19 @@ for (const { name, version } of JSON.parse(
             : sym;
         if (!(target.flags & ts.SymbolFlags.Value)) return false;
         const type = checker.getTypeOfSymbolAtLocation(target, source);
+        if (providerInventory && type.getCallSignatures().length) {
+          const methods = new Set();
+          for (const sig of type.getCallSignatures()) {
+            const result = checker.getReturnTypeOfSignature(sig);
+            for (const prop of result.getProperties()) {
+              const member = checker.getNonNullableType(
+                checker.getTypeOfSymbolAtLocation(prop, source),
+              );
+              if (member.getCallSignatures().length) methods.add(prop.name);
+            }
+          }
+          returned[pkg + sub.slice(1) + "#" + sym.name] = [...methods].sort();
+        }
         if (census && type.getCallSignatures().length === 1) {
           const sig = type.getCallSignatures()[0];
           const param = sig.parameters[0];
@@ -124,6 +140,42 @@ for (const { name, version } of JSON.parse(
       .sort();
   }
   data.push({ pkg, version, apis, unresolved });
+}
+if (providerInventory) {
+  const reviews = JSON.parse(fs.readFileSync("docs/completeness.json", "utf8"));
+  const releases = JSON.parse(
+    fs.readFileSync("docs/provider-releases.json", "utf8"),
+  );
+  const inventory = reviews
+    .filter((r) => r.guide === "census-providers.md")
+    .map((review) => {
+      const name = review.pin.split("@")[0];
+      const item = data.find((row) => row.pkg === name);
+      if (
+        !item ||
+        item.version !== releases[name].version ||
+        pins.find((p) => p.name === "@absolutejs/" + name)?.integrity !==
+          releases[name].integrity
+      )
+        throw Error("Missing provider declarations for " + name);
+      const methods = {};
+      for (const target of review.imports) {
+        if (!Object.hasOwn(returned, target)) throw Error("Missing " + target);
+        if (returned[target].length) methods[target] = returned[target];
+      }
+      return {
+        pkg: name,
+        version: item.version,
+        callables: Object.values(item.apis).flat().length,
+        unresolved: item.unresolved.filter((k) => k !== "./diagnostics"),
+        methods,
+      };
+    });
+  fs.writeFileSync(
+    "docs/provider-inventory.json",
+    JSON.stringify(inventory, null, 2) + "\n",
+  );
+  process.exit(0);
 }
 fs.writeFileSync(
   census ? "docs/census-exports.json" : "docs/integration-exports.json",

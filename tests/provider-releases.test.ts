@@ -1,14 +1,29 @@
+import providerInventory from "../docs/provider-inventory.json";
+import census from "../docs/census-exports.json";
+import coverage from "../docs/coverage.json";
+import { renderCompleteness } from "../scripts/completeness";
+import installations from "./provider-installations.json";
+
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { providerReport, providerTable } from "../scripts/providerReleases";
+import {
+  censusGuide,
+  censusTable,
+  providerReport,
+  providerTable,
+} from "../scripts/providerReleases";
 import releases from "../docs/provider-releases.json";
 import audits from "../docs/completeness.json";
 import fixtures from "./provider-cases.json";
 
 test("the provider release index covers the signed-off inventory", () => {
   expect(Object.keys(releases).sort()).toEqual(
+    coverage.map((row) => row.name.slice(12)).sort(),
+  );
+  expect(Object.keys(releases).sort()).toEqual(
     audits.map(({ pin }) => pin.slice(0, pin.indexOf("@"))).sort(),
   );
+  expect(readFileSync(censusGuide, "utf8").endsWith(censusTable)).toBe(true);
   expect(providerReport).toBe(readFileSync(providerTable, "utf8"));
 });
 
@@ -16,5 +31,67 @@ test("each migrated source provider exercises a rejected input", () => {
   for (const [name, { code, statuses }] of Object.entries(fixtures)) {
     expect(code).toContain("@absolutejs/" + name);
     expect(statuses).toContain("fail");
+  }
+});
+
+test("each census sign-off maps to an exported call or installed provider", () => {
+  for (const audit of audits) {
+    if (audit.guide !== "census-providers.md") continue;
+    const name = audit.pin.split("@")[0]!;
+    const item = census.find((row) => row.pkg === name)!;
+    const api = item.apis as Record<string, string[]>;
+    const version = releases[name as keyof typeof releases];
+    expect(audit.releaseIntegrity).toBe(version.integrity);
+    for (const target of audit.imports) {
+      const [path, fn] = target.split("#");
+      expect(path!.split("/")[0]).toBe(name);
+      expect(api["." + path!.slice(name.length)]).toContain(fn!);
+    }
+    if (audit.exercise !== "provider-releases-consumer.mjs") continue;
+    if (Object.hasOwn(installations, name)) {
+      expect(audit.command).toBe(name);
+      expect(audit.imports).toEqual([]);
+      continue;
+    }
+    const fixture: { statuses: string[]; more?: { statuses: string[] }[] } =
+      fixtures[name as keyof typeof fixtures];
+    for (const { statuses } of [fixture, ...(fixture.more ?? [])]) {
+      expect(statuses.length).toBeLessThan(48);
+      expect(statuses).toContain("ok");
+      expect(statuses).toContain("fail");
+      expect(statuses).toContain("skip");
+    }
+  }
+});
+
+test("release integrity, baseline evidence and recorded calls can reopen a census review", () => {
+  const row = coverage.find((r) => r.name === "@absolutejs/doctor")!;
+  const audit = audits.find((a) => a.pin.startsWith("doctor@"))!;
+  expect(renderCompleteness([row], [audit])).toContain(
+    "[Signed off](#signed-off) — 1",
+  );
+  for (const changed of [
+    { ...audit, releaseIntegrity: "changed" },
+    { ...audit, imports: ["doctor#removed"] },
+  ]) {
+    expect(renderCompleteness([row], [changed])).toContain(
+      "[In progress](#in-progress) — 1",
+    );
+  }
+  expect(
+    renderCompleteness([{ ...row, integrity: "changed" }], [audit]),
+  ).toContain("[In progress](#in-progress) — 1");
+});
+
+test("release inventory follows the reviewed package pins and return types", () => {
+  const records = audits.filter((a) => a.guide === "census-providers.md");
+  expect(providerInventory.map((row) => row.pkg)).toEqual(
+    records.map((a) => a.pin.split("@")[0]!),
+  );
+  for (const [index, entry] of providerInventory.entries()) {
+    const release = releases[entry.pkg as keyof typeof releases];
+    expect(entry.version).toBe(release.version);
+    for (const target of Object.keys(entry.methods))
+      expect(records[index]!.imports).toContain(target);
   }
 });

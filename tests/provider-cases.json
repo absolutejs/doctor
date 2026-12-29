@@ -454,5 +454,875 @@
   "commerce": {
     "code": "import {evaluateSupplierStock as make} from \"@absolutejs/commerce\";\nmake({\"quantity\":1,\"saleEnabled\":true,\"policy\":{\"maxAgeMs\":1,\"uncertain\":\"block\"}});\nmake({\"quantity\":1,\"saleEnabled\":true,\"policy\":{\"maxAgeMs\":0,\"uncertain\":\"block\"}});\nmake(dynamic,dynamic,dynamic);",
     "statuses": ["ok", "fail", "skip"]
+  },
+  "autoscaler": {
+    "code": "import { createAutoscaler as f0 } from \"@absolutejs/autoscaler\";\nf0({fleetId:\"PRIVATE_MARKER\"});\nf0({fleetId:\"  \"});\nf0({fleetId:dynamicValue});\nimport { createPolicy as f1 } from \"@absolutejs/autoscaler\";\nf1({min:1});\nf1({min:null});\nf1({min:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "beacon": {
+    "code": "import { createBeacon as f0 } from \"@absolutejs/beacon\";\nf0({project:\"PRIVATE_MARKER\"});\nf0({project:\"  \"});\nf0({project:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "chat-slack": {
+    "code": "import { createSlackChatAdapter as f0 } from \"@absolutejs/chat-slack\";\nf0({ownerRef:\"PRIVATE_MARKER\"});\nf0({ownerRef:\"  \"});\nf0({ownerRef:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "cli": {
+    "code": "import { defineConfig as f0 } from \"@absolutejs/cli\";\nf0({secrets:{resolve:()=>true,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:null,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:dynamicValue,rotate(){},fingerprint(){}}});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-operations-procurement": {
+    "code": "import { createHttpProcurementAdapter as f0 } from \"@absolutejs/commerce-operations-procurement\";\nf0({id:\"PRIVATE_MARKER\"});\nf0({id:\"  \"});\nf0({id:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-resend": {
+    "code": "import { createResendEmailProvider as f0 } from \"@absolutejs/commerce-resend\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-square": {
+    "code": "import { createSquareOAuth as f0 } from \"@absolutejs/commerce-square\";\nf0({applicationId:\"PRIVATE_MARKER\"});\nf0({applicationId:\"  \"});\nf0({applicationId:dynamicValue});\nimport { createSquareTerminal as f1 } from \"@absolutejs/commerce-square\";\nf1({webhookSignatureKey:\"PRIVATE_MARKER\"});\nf1({webhookSignatureKey:\"  \"});\nf1({webhookSignatureKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "crm": {
+    "code": "import { createInMemoryCRMSyncQueue as f0 } from \"@absolutejs/crm\";\nf0({defaultMaxAttempts:1});\nf0({defaultMaxAttempts:0});\nf0({defaultMaxAttempts:dynamicValue});\nimport { createPostgresCRMLocalEntityStore as f1 } from \"@absolutejs/crm\";\nf1({tableName:\"PRIVATE_MARKER\"});\nf1({tableName:\"  \"});\nf1({tableName:dynamicValue});\nimport { createPostgresCRMSyncQueue as f2 } from \"@absolutejs/crm\";\nf2({defaultMaxAttempts:1});\nf2({defaultMaxAttempts:0});\nf2({defaultMaxAttempts:dynamicValue});\nimport { createPostgresCRMTokenStore as f3 } from \"@absolutejs/crm\";\nf3({tableName:\"PRIVATE_MARKER\"});\nf3({tableName:\"  \"});\nf3({tableName:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dataset-github": {
+    "code": "import { githubSource as f0 } from \"@absolutejs/dataset-github\";\nf0({maxMembers:1});\nf0({maxMembers:0});\nf0({maxMembers:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dataset-gleif": {
+    "code": "import { gleifSource as f0 } from \"@absolutejs/dataset-gleif\";\nf0({snapshotPath:\"PRIVATE_MARKER\"});\nf0({snapshotPath:\"  \"});\nf0({snapshotPath:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dataset-sec-edgar": {
+    "code": "import { secEdgarSource as f0 } from \"@absolutejs/dataset-sec-edgar\";\nf0({userAgent:\"PRIVATE_MARKER\"});\nf0({userAgent:\"  \"});\nf0({userAgent:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "demo": {
+    "code": "import { createDeepgramAuraVoiceover as f0 } from \"@absolutejs/demo/voiceover\";\nf0({sampleRateHz:1});\nf0({sampleRateHz:0});\nf0({sampleRateHz:dynamicValue});\nimport { createElevenLabsVoiceover as f1 } from \"@absolutejs/demo/voiceover\";\nf1({apiKey:\"PRIVATE_MARKER\"});\nf1({apiKey:\"  \"});\nf1({apiKey:dynamicValue});\nimport { createVoiceTTSVoiceover as f2 } from \"@absolutejs/demo/voiceover\";\nf2({outputDir:\"PRIVATE_MARKER\"});\nf2({outputDir:\"  \"});\nf2({outputDir:dynamicValue});\nimport { createDeepgramAuraVoiceover as f3 } from \"@absolutejs/demo\";\nf3({sampleRateHz:1});\nf3({sampleRateHz:0});\nf3({sampleRateHz:dynamicValue});\nimport { createElevenLabsVoiceover as f4 } from \"@absolutejs/demo\";\nf4({apiKey:\"PRIVATE_MARKER\"});\nf4({apiKey:\"  \"});\nf4({apiKey:dynamicValue});\nimport { createVoiceTTSVoiceover as f5 } from \"@absolutejs/demo\";\nf5({outputDir:\"PRIVATE_MARKER\"});\nf5({outputDir:\"  \"});\nf5({outputDir:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "deploy": {
+    "code": "import { createReleaseArtifact as f0 } from \"@absolutejs/deploy/release-artifact\";\nf0({releaseId:\"PRIVATE_MARKER\"});\nf0({releaseId:\"  \"});\nf0({releaseId:dynamicValue});\nimport { createVerifiedDeployer as f1 } from \"@absolutejs/deploy/verified\";\nf1({rootPath:\"PRIVATE_MARKER\"});\nf1({rootPath:\"  \"});\nf1({rootPath:dynamicValue});\nimport { createDeployer as f2 } from \"@absolutejs/deploy\";\nf2({rootPath:\"PRIVATE_MARKER\"});\nf2({rootPath:\"  \"});\nf2({rootPath:dynamicValue});\nimport { createReleaseArtifact as f3 } from \"@absolutejs/deploy\";\nf3({releaseId:\"PRIVATE_MARKER\"});\nf3({releaseId:\"  \"});\nf3({releaseId:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "devices-capacitor": {
+    "code": "import { createCapacitorPushNotificationsCapability as f0 } from \"@absolutejs/devices-capacitor/push-notifications\";\nf0({registrationTimeoutMs:1});\nf0({registrationTimeoutMs:0});\nf0({registrationTimeoutMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "devices-expo": {
+    "code": "import { createExpoPushNotificationsCapability as f0 } from \"@absolutejs/devices-expo/push-notifications\";\nf0({onRegistration:()=>true});\nf0({onRegistration:null});\nf0({onRegistration:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "diagnostics": {
+    "code": "import { createBrowserDiagnostics as f0 } from \"@absolutejs/diagnostics/browser\";\nf0({maxBytes:1});\nf0({maxBytes:0});\nf0({maxBytes:dynamicValue});\nimport { createSupportModeController as f1 } from \"@absolutejs/diagnostics/ui\";\nf1({expiresInMs:1});\nf1({expiresInMs:0});\nf1({expiresInMs:dynamicValue});\nimport { createBrowserDiagnostics as f2 } from \"@absolutejs/diagnostics\";\nf2({maxBytes:1});\nf2({maxBytes:0});\nf2({maxBytes:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "discover": {
+    "code": "import { discoverContacts as f0 } from \"@absolutejs/discover\";\nf0({limit:1});\nf0({limit:0});\nf0({limit:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dispatch": {
+    "code": "import { createDispatcher as f0 } from \"@absolutejs/dispatch\";\nf0({synthetic:true});\nf0({synthetic:null});\nf0({synthetic:dynamicValue});\nimport { createPostgresDispatchInbox as f1 } from \"@absolutejs/dispatch\";\nf1({recordStop:()=>true});\nf1({recordStop:null});\nf1({recordStop:dynamicValue});\nimport { createPushLifecycle as f2 } from \"@absolutejs/dispatch\";\nf2({concurrency:1});\nf2({concurrency:0});\nf2({concurrency:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dispatch-apns": {
+    "code": "import { createApnsAdapter as f0 } from \"@absolutejs/dispatch-apns\";\nf0({bundleId:\"PRIVATE_MARKER\"});\nf0({bundleId:\"  \"});\nf0({bundleId:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dispatch-aws-end-user-messaging": {
+    "code": "import { createAwsEndUserMessagingAdapter as f0 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf0({originationIdentity:\"PRIVATE_MARKER\"});\nf0({originationIdentity:\"  \"});\nf0({originationIdentity:dynamicValue});\nimport { createAwsEndUserMessagingEventHandler as f1 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "dispatch-fcm": {
+    "code": "import { createFcmAdapter as f0 } from \"@absolutejs/dispatch-fcm\";\nf0({projectId:\"PRIVATE_MARKER\"});\nf0({projectId:\"  \"});\nf0({projectId:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dispatch-infobip": {
+    "code": "import { createInfobipAdapter as f0 } from \"@absolutejs/dispatch-infobip\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\nimport { createInfobipWebhookHandler as f1 } from \"@absolutejs/dispatch-infobip\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "dispatch-postmark": {
+    "code": "import { createPostmarkAdapter as f0 } from \"@absolutejs/dispatch-postmark\";\nf0({defaultFrom:\"PRIVATE_MARKER\"});\nf0({defaultFrom:\"  \"});\nf0({defaultFrom:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dispatch-push-postgres": {
+    "code": "import { inventoryLegacyDispatch as f0 } from \"@absolutejs/dispatch-push-postgres\";\nf0(runner,'cursor',1);\nf0(runner,'cursor',0);\nf0(runner,cursor,limit);\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dispatch-resend": {
+    "code": "import { createResendAdapter as f0 } from \"@absolutejs/dispatch-resend\";\nf0({defaultFrom:\"PRIVATE_MARKER\"});\nf0({defaultFrom:\"  \"});\nf0({defaultFrom:dynamicValue});\nimport { createVerifiedResendAdapter as f1 } from \"@absolutejs/dispatch-resend\";\nf1({account:\"PRIVATE_MARKER\"});\nf1({account:null});\nf1({account:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "dispatch-sinch": {
+    "code": "import { createSinchAdapter as f0 } from \"@absolutejs/dispatch-sinch\";\nf0({appId:\"PRIVATE_MARKER\"});\nf0({appId:\"  \"});\nf0({appId:dynamicValue});\nimport { createSinchWebhookHandler as f1 } from \"@absolutejs/dispatch-sinch\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\nimport { createSinchWebhookIntake as f2 } from \"@absolutejs/dispatch-sinch\";\nf2({synthetic:true});\nf2({synthetic:null});\nf2({synthetic:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dispatch-smsboosting": {
+    "code": "import { createSmsBoostingAdapter as f0 } from \"@absolutejs/dispatch-smsboosting\";\nf0({account:\"PRIVATE_MARKER\"});\nf0({account:\"  \"});\nf0({account:dynamicValue});\nimport { createSmsBoostingReportHandler as f1 } from \"@absolutejs/dispatch-smsboosting\";\nf1({account:\"PRIVATE_MARKER\"});\nf1({account:\"  \"});\nf1({account:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "dispatch-telnyx": {
+    "code": "import { createTelnyxAdapter as f0 } from \"@absolutejs/dispatch-telnyx\";\nf0({accountId:\"PRIVATE_MARKER\"});\nf0({accountId:\"  \"});\nf0({accountId:dynamicValue});\nimport { createTelnyxWebhookHandler as f1 } from \"@absolutejs/dispatch-telnyx\";\nf1({handler:()=>true});\nf1({handler:null});\nf1({handler:dynamicValue});\nimport { createTelnyxWebhookProcessor as f2 } from \"@absolutejs/dispatch-telnyx\";\nf2({handler:()=>true});\nf2({handler:null});\nf2({handler:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dispatch-twilio": {
+    "code": "import { createTwilioAdapter as f0 } from \"@absolutejs/dispatch-twilio\";\nf0({accountSid:\"PRIVATE_MARKER\"});\nf0({accountSid:\"  \"});\nf0({accountSid:dynamicValue});\nimport { createTwilioEventStreamHandler as f1 } from \"@absolutejs/dispatch-twilio\";\nf1({maxBodyBytes:1});\nf1({maxBodyBytes:0});\nf1({maxBodyBytes:dynamicValue});\nimport { createTwilioEventStreamProcessor as f2 } from \"@absolutejs/dispatch-twilio\";\nf2({maxBodyBytes:1});\nf2({maxBodyBytes:0});\nf2({maxBodyBytes:dynamicValue});\nimport { createTwilioWebhookHandler as f3 } from \"@absolutejs/dispatch-twilio\";\nf3({maxBodyBytes:1});\nf3({maxBodyBytes:0});\nf3({maxBodyBytes:dynamicValue});\nimport { createTwilioWebhookProcessor as f4 } from \"@absolutejs/dispatch-twilio\";\nf4({maxBodyBytes:1});\nf4({maxBodyBytes:0});\nf4({maxBodyBytes:dynamicValue});\nimport { createVerifiedTwilioAdapter as f5 } from \"@absolutejs/dispatch-twilio\";\nf5({account:\"PRIVATE_MARKER\"});\nf5({account:null});\nf5({account:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dispatch-vonage": {
+    "code": "import { createVonageAdapter as f0 } from \"@absolutejs/dispatch-vonage\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\nimport { createVonageWebhookHandler as f1 } from \"@absolutejs/dispatch-vonage\";\nf1({handler:()=>true});\nf1({handler:null});\nf1({handler:dynamicValue});\nimport { createVonageWebhookProcessor as f2 } from \"@absolutejs/dispatch-vonage\";\nf2({handler:()=>true});\nf2({handler:null});\nf2({handler:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "dispatch-whatsapp-cloud": {
+    "code": "import { createWhatsAppCloudAdapter as f0 } from \"@absolutejs/dispatch-whatsapp-cloud\";\nf0({phoneNumberId:\"PRIVATE_MARKER\"});\nf0({phoneNumberId:\"  \"});\nf0({phoneNumberId:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "doctor": {
+    "code": "import { defineDiagnostics as f0 } from \"@absolutejs/doctor\";\nf0({contract:1,check(){}});\nf0({contract:2,check(){}});\nf0(options);\nimport { diagnose as f1 } from \"@absolutejs/doctor\";\nf1({root:'.'});\nf1({root:0});\nf1(options);\nimport { listPackages as f2 } from \"@absolutejs/doctor\";\nf2({packages:['@absolutejs/voice']});\nf2({packages:[false]});\nf2(options);\nimport { runDiagnostics as f3 } from \"@absolutejs/doctor\";\nf3({build:true,packages:['@absolutejs/compute']});\nf3({build:true,metadataOnly:true,packages:['@absolutejs/compute']});\nf3(options);\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "documents": {
+    "code": "import { createImageOCRExtractor as f0 } from \"@absolutejs/documents\";\nf0({name:\"PRIVATE_MARKER\"});\nf0({name:\"  \"});\nf0({name:dynamicValue});\nimport { createMediaFileExtractor as f1 } from \"@absolutejs/documents\";\nf1({name:\"PRIVATE_MARKER\"});\nf1({name:\"  \"});\nf1({name:dynamicValue});\nimport { createPDFOCRExtractor as f2 } from \"@absolutejs/documents\";\nf2({minExtractedTextLength:1});\nf2({minExtractedTextLength:-1});\nf2({minExtractedTextLength:dynamicValue});\nimport { createPagedPDFExtractor as f3 } from \"@absolutejs/documents\";\nf3({trust:\"local\"});\nf3({trust:null});\nf3({trust:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "eden": {
+    "code": "import { normalizeOffsetPage as f0 } from \"@absolutejs/eden\";\nf0({limit:100},{defaultLimit:1,maxLimit:10});\nf0({},{maxLimit:0});\nf0(request,bounds);\nimport { withResponseDeadline as f1 } from \"@absolutejs/eden\";\nf1(fetcher=>fetcher,{ms:1,methods:['GET']});\nf1(false,{ms:1});\nf1(fetcher,options);\nimport { clampPageIndex as f2 } from \"@absolutejs/eden\";\nf2(0,1,1);\nf2(0,1,0);\nf2(index,total,size);\nimport { getPageCount as f3 } from \"@absolutejs/eden\";\nf3(0,1);\nf3(0,0);\nf3(total,size);\nimport { getPageRange as f4 } from \"@absolutejs/eden\";\nf4(0,1,0,0);\nf4(0,1,-1,0);\nf4(index,size,rows,total);\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "egress": {
+    "code": "import { createEgressFetch as f0 } from \"@absolutejs/egress\";\nf0({maxRedirects:1});\nf0({maxRedirects:-1});\nf0({maxRedirects:dynamicValue});\nimport { createEgressPolicy as f1 } from \"@absolutejs/egress\";\nf1({now:()=>true});\nf1({now:null});\nf1({now:dynamicValue});\nimport { createPinnedHttpsTransport as f2 } from \"@absolutejs/egress\";\nf2({maxResponseBytes:1});\nf2({maxResponseBytes:0});\nf2({maxResponseBytes:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "email": {
+    "code": "import { createGmailMailboxReader as f0 } from \"@absolutejs/email/mailbox\";\nf0({maxResults:1});\nf0({maxResults:0});\nf0({maxResults:dynamicValue});\nimport { createGraphMailboxReader as f1 } from \"@absolutejs/email/mailbox\";\nf1({top:1});\nf1({top:0});\nf1({top:dynamicValue});\nimport { createIMAPMailboxReader as f2 } from \"@absolutejs/email/mailbox\";\nf2({host:\"PRIVATE_MARKER\"});\nf2({host:\"  \"});\nf2({host:dynamicValue});\nimport { createImapVerificationMessageLookup as f3 } from \"@absolutejs/email/verification/imap\";\nf3({maxCandidates:1});\nf3({maxCandidates:0});\nf3({maxCandidates:dynamicValue});\nimport { createGmailClient as f4 } from \"@absolutejs/email\";\nf4({tenant:\"PRIVATE_MARKER\"});\nf4({tenant:null});\nf4({tenant:dynamicValue});\nimport { createImapVerificationMessageLookup as f5 } from \"@absolutejs/email\";\nf5({maxCandidates:1});\nf5({maxCandidates:0});\nf5({maxCandidates:dynamicValue});\nimport { createMicrosoftGraphEmailClient as f6 } from \"@absolutejs/email\";\nf6({tenant:\"PRIVATE_MARKER\"});\nf6({tenant:null});\nf6({tenant:dynamicValue});\nimport { createPostgresEmailPageStore as f7 } from \"@absolutejs/email\";\nf7({authorize:()=>true});\nf7({authorize:null});\nf7({authorize:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "engagement": {
+    "code": "import { selectCompanyIdentity as f0 } from \"@absolutejs/engagement\";\nf0([],'A','example.org');\nf0([],'','example.org');\nf0(companies,name,website);\nimport { companyIdentityMatch as f1 } from \"@absolutejs/engagement\";\nf1(null,'A','example.org');\nf1(null,'A',false);\nf1(company,name,website);\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "engagement-apollo": {
+    "code": "import { apolloSource as f0 } from \"@absolutejs/engagement-apollo\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "engagement-moltsets": {
+    "code": "import { moltsetsSource as f0 } from \"@absolutejs/engagement-moltsets\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "errors": {
+    "code": "import { createMemoryIssueStore as f0 } from \"@absolutejs/errors\";\nf0({maxIssues:1});\nf0({maxIssues:0});\nf0({maxIssues:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "errors-postgres": {
+    "code": "import { createPostgresIssueStore as f0 } from \"@absolutejs/errors-postgres\";\nf0({tablePrefix:\"PRIVATE_MARKER\"});\nf0({tablePrefix:\"  \"});\nf0({tablePrefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "esign": {
+    "code": "import { createESignHealthChecks as f0 } from \"@absolutejs/esign/health\";\nf0({windowMs:1});\nf0({windowMs:0});\nf0({windowMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "git": {
+    "code": "import { createAzureDevOpsUserClient as f0 } from \"@absolutejs/git/azure-devops-user\";\nf0({minTokenValidityMs:1});\nf0({minTokenValidityMs:-1});\nf0({minTokenValidityMs:dynamicValue});\nimport { createBitbucketUserClient as f1 } from \"@absolutejs/git/bitbucket-user\";\nf1({minTokenValidityMs:1});\nf1({minTokenValidityMs:-1});\nf1({minTokenValidityMs:dynamicValue});\nimport { createGiteaUserClient as f2 } from \"@absolutejs/git/gitea-user\";\nf2({minTokenValidityMs:1});\nf2({minTokenValidityMs:-1});\nf2({minTokenValidityMs:dynamicValue});\nimport { createGitHubAppUserClient as f3 } from \"@absolutejs/git/github-app-user\";\nf3({minTokenValidityMs:1});\nf3({minTokenValidityMs:-1});\nf3({minTokenValidityMs:dynamicValue});\nimport { createGitLabUserClient as f4 } from \"@absolutejs/git/gitlab-user\";\nf4({minTokenValidityMs:1});\nf4({minTokenValidityMs:-1});\nf4({minTokenValidityMs:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "http": {
+    "code": "import { createSsrHttpTransport as f0 } from \"@absolutejs/http/ssr\";\nf0({origin:\"PRIVATE_MARKER\"});\nf0({origin:\"  \"});\nf0({origin:dynamicValue});\nimport { createWebHttpTransport as f1 } from \"@absolutejs/http/web\";\nf1({origin:\"PRIVATE_MARKER\"});\nf1({origin:\"  \"});\nf1({origin:dynamicValue});\nimport { createAbsoluteHttpClient as f2 } from \"@absolutejs/http\";\nf2({timeoutMs:1});\nf2({timeoutMs:0});\nf2({timeoutMs:dynamicValue});\nimport { createAbsoluteHttpTransport as f3 } from \"@absolutejs/http\";\nf3({origin:\"PRIVATE_MARKER\"});\nf3({origin:\"  \"});\nf3({origin:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "linked-providers": {
+    "code": "import { createScopedLinkedResolver as f0 } from \"@absolutejs/linked-providers\";\nf0({maxLeaseMs:1});\nf0({maxLeaseMs:0});\nf0({maxLeaseMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "media": {
+    "code": "import { createFFmpegNoiseSuppressor as f0 } from \"@absolutejs/media\";\nf0({binary:\"PRIVATE_MARKER\"});\nf0({binary:\"  \"});\nf0({binary:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "meeting": {
+    "code": "import { createBufferMeetingSourceFactory as f0 } from \"@absolutejs/meeting\";\nf0({chunkMs:1});\nf0({chunkMs:0});\nf0({chunkMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "meeting-discord": {
+    "code": "import { createDiscordMeetingSource as f0 } from \"@absolutejs/meeting-discord\";\nf0({guildId:\"PRIVATE_MARKER\"});\nf0({guildId:\"  \"});\nf0({guildId:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "meeting-recall": {
+    "code": "import { createRecallClient as f0 } from \"@absolutejs/meeting-recall\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "metering": {
+    "code": "import { createWorkloadMeterReporter as f0 } from \"@absolutejs/metering/reporter\";\nf0({batchSize:1});\nf0({batchSize:0});\nf0({batchSize:dynamicValue});\nimport { createMeter as f1 } from \"@absolutejs/metering\";\nf1({deliveryTimeoutMs:1});\nf1({deliveryTimeoutMs:null});\nf1({deliveryTimeoutMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "metrics": {
+    "code": "import { createIsolatedCollector as f0 } from \"@absolutejs/metrics/isolated\";\nf0({maxReplyBytes:1});\nf0({maxReplyBytes:0});\nf0({maxReplyBytes:dynamicValue});\nimport { createMetricsRegistry as f1 } from \"@absolutejs/metrics\";\nf1({maxSamples:1});\nf1({maxSamples:0});\nf1({maxSamples:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "observability": {
+    "code": "import { createManagedObservabilityRelay as f0 } from \"@absolutejs/observability/elysia\";\nf0({project:\"PRIVATE_MARKER\"});\nf0({project:\"  \"});\nf0({project:dynamicValue});\nimport { createManagedObservability as f1 } from \"@absolutejs/observability\";\nf1({project:\"PRIVATE_MARKER\"});\nf1({project:\"  \"});\nf1({project:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "onchain": {
+    "code": "import { localAdapter as f0 } from \"@absolutejs/onchain\";\nf0({file:\"PRIVATE_MARKER\"});\nf0({file:\"  \"});\nf0({file:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "onchain-base": {
+    "code": "import { baseAdapter as f0 } from \"@absolutejs/onchain-base\";\nf0({rpcUrl:\"PRIVATE_MARKER\"});\nf0({rpcUrl:\"  \"});\nf0({rpcUrl:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "outcomes": {
+    "code": "import { compareOutcomeSlices as f0 } from \"@absolutejs/outcomes\";\nf0({sampleSize:1});\nf0({sampleSize:-1});\nf0({sampleSize:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "pwa": {
+    "code": "import { configurePwaPush as f0 } from \"@absolutejs/pwa/client\";\nf0({applicationServerKey:\"PRIVATE_MARKER\"});\nf0({applicationServerKey:\"  \"});\nf0({applicationServerKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "queue-postgres": {
+    "code": "import { createPostgresJobJournal as f0 } from \"@absolutejs/queue-postgres\";\nf0({query:()=>true});\nf0({query:null});\nf0({query:dynamicValue});\nf0({});\n",
+    "statuses": ["ok", "fail", "skip", "fail"]
+  },
+  "queue-redis": {
+    "code": "import { createRedisJobStore as f0 } from \"@absolutejs/queue-redis\";\nf0({keyPrefix:\"PRIVATE_MARKER\"});\nf0({keyPrefix:\"  \"});\nf0({keyPrefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "rag": {
+    "code": "import { createCohereRAGReranker as f0 } from \"@absolutejs/rag\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\nimport { createHeuristicRAGReranker as f1 } from \"@absolutejs/rag\";\nf1({defaultModel:\"PRIVATE_MARKER\"});\nf1({defaultModel:null});\nf1({defaultModel:dynamicValue});\nimport { createInMemoryRAGStore as f2 } from \"@absolutejs/rag\";\nf2({dimensions:1});\nf2({dimensions:0});\nf2({dimensions:dynamicValue});\nimport { createJinaRAGReranker as f3 } from \"@absolutejs/rag\";\nf3({apiKey:\"PRIVATE_MARKER\"});\nf3({apiKey:\"  \"});\nf3({apiKey:dynamicValue});\nimport { createManagedRAGTask as f4 } from \"@absolutejs/rag\";\nf4({sourceId:\"PRIVATE_MARKER\"});\nf4({sourceId:null});\nf4({sourceId:dynamicValue});\nimport { createRAGLinkedConnectorSyncSource as f5 } from \"@absolutejs/rag\";\nf5({id:\"PRIVATE_MARKER\"});\nf5({id:null});\nf5({id:dynamicValue});\nimport { createRAGLinkedGmailEmailSyncClient as f6 } from \"@absolutejs/rag\";\nf6({tenant:\"PRIVATE_MARKER\"});\nf6({tenant:null});\nf6({tenant:dynamicValue});\nimport { createRAGSourceSchedule as f7 } from \"@absolutejs/rag\";\nf7({name:\"PRIVATE_MARKER\"});\nf7({name:null});\nf7({name:dynamicValue});\nimport { createRAGSyncManager as f8 } from \"@absolutejs/rag\";\nf8({deleteDocument:()=>true});\nf8({deleteDocument:null});\nf8({deleteDocument:dynamicValue});\nimport { createVoyageRAGReranker as f9 } from \"@absolutejs/rag\";\nf9({apiKey:\"PRIVATE_MARKER\"});\nf9({apiKey:\"  \"});\nf9({apiKey:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "rag-pinecone": {
+    "code": "import { createPineconeStore as f0 } from \"@absolutejs/rag-pinecone\";\nf0({indexName:\"PRIVATE_MARKER\"});\nf0({indexName:\"  \"});\nf0({indexName:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "rag-postgres": {
+    "code": "import { createPostgresRAGStore as f0 } from \"@absolutejs/rag-postgres\";\nf0({dimensions:1});\nf0({dimensions:0});\nf0({dimensions:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "rag-sqlite": {
+    "code": "import { createSQLiteRAGStore as f0 } from \"@absolutejs/rag-sqlite\";\nf0({dimensions:1});\nf0({dimensions:0});\nf0({dimensions:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "rate-limit": {
+    "code": "import { rateLimit as f0 } from \"@absolutejs/rate-limit\";\nf0({ipv6Prefix:1});\nf0({ipv6Prefix:129});\nf0({ipv6Prefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "recovery": {
+    "code": "import { binding as f0 } from \"@absolutejs/recovery\";\nf0({tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'});\nf0({tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'invalid',vault:'vault'});\nf0(plan);\nimport { createRecoveryAuthority as f1 } from \"@absolutejs/recovery\";\nf1({plan:{tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'},writerPublicKey:'one',drillPublicKey:'two',read(){}});\nf1({plan:{tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'},writerPublicKey:'one',drillPublicKey:'one',read(){}});\nf1(options);\nimport { managedRecovery as f2 } from \"@absolutejs/recovery\";\nf2({plan:{tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'},writerPublicKey:'one',drillPublicKey:'two',read(){}});\nf2({plan:{tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'},writerPublicKey:'one',drillPublicKey:'two',read:false});\nf2(options);\nimport { recoverySchedule as f3 } from \"@absolutejs/recovery/schedules\";\nf3({kind:'daily',agency:{tenant:'org',executor:'demo',durable:true,actor:actor,client:client,effects:['recover']},plan:{tenant:'org',project:'app',environment:'prod',target:'db',revision:'v1',engine:'postgres',vault:'vault'},lookup(){},run(){},authorize(){},verifyReview(){},store:{durable:true,read(){},commit(){}}});\nf3({kind:'hourly'});\nf3(options);\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "replay": {
+    "code": "import { createRecorder as f0 } from \"@absolutejs/replay/recorder\";\nf0({maxPendingChunks:1});\nf0({maxPendingChunks:0});\nf0({maxPendingChunks:dynamicValue});\nimport { createReplayController as f1 } from \"@absolutejs/replay/recorder\";\nf1({project:\"PRIVATE_MARKER\"});\nf1({project:\"  \"});\nf1({project:dynamicValue});\nimport { createRecorder as f2 } from \"@absolutejs/replay\";\nf2({maxPendingChunks:1});\nf2({maxPendingChunks:0});\nf2({maxPendingChunks:dynamicValue});\nimport { createReplayController as f3 } from \"@absolutejs/replay\";\nf3({project:\"PRIVATE_MARKER\"});\nf3({project:\"  \"});\nf3({project:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "router": {
+    "code": "import { createBunGateway as f0 } from \"@absolutejs/router/bun\";\nf0({upstreamOpenTimeoutMs:1});\nf0({upstreamOpenTimeoutMs:0});\nf0({upstreamOpenTimeoutMs:dynamicValue});\nimport { createRouter as f1 } from \"@absolutejs/router\";\nf1({maxTenants:1});\nf1({maxTenants:null});\nf1({maxTenants:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "rules": {
+    "code": "import { createRuleEngine as f0 } from \"@absolutejs/rules\";\nf0({executeAction:()=>true});\nf0({executeAction:null});\nf0({executeAction:dynamicValue});\nf0({});\n",
+    "statuses": ["ok", "fail", "skip", "fail"]
+  },
+  "runtime": {
+    "code": "import { createRuntime as f0 } from \"@absolutejs/runtime\";\nf0({maxConcurrent:1});\nf0({maxConcurrent:0});\nf0({maxConcurrent:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secrets": {
+    "code": "import { createCredentialOperationBroker as f0 } from \"@absolutejs/secrets/agent\";\nf0({emit:()=>true});\nf0({emit:null});\nf0({emit:dynamicValue});\nimport { createSecretBroker as f1 } from \"@absolutejs/secrets/broker\";\nf1({cacheTtlMs:1});\nf1({cacheTtlMs:-1});\nf1({cacheTtlMs:dynamicValue});\nimport { createCredentialOperationBroker as f2 } from \"@absolutejs/secrets\";\nf2({emit:()=>true});\nf2({emit:null});\nf2({emit:dynamicValue});\nimport { createSecretBroker as f3 } from \"@absolutejs/secrets\";\nf3({cacheTtlMs:1});\nf3({cacheTtlMs:-1});\nf3({cacheTtlMs:dynamicValue});\nimport { defineSecretOverlapRotation as f4 } from \"@absolutejs/secrets\";\nf4({currentVersion:1});\nf4({currentVersion:null});\nf4({currentVersion:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "secure-messaging": {
+    "code": "import { createSecureMessagingHealthChecks as f0 } from \"@absolutejs/secure-messaging/health\";\nf0({windowMs:1});\nf0({windowMs:0});\nf0({windowMs:dynamicValue});\nimport { createMessagingDirectory as f1 } from \"@absolutejs/secure-messaging\";\nf1({tenantId:\"PRIVATE_MARKER\"});\nf1({tenantId:\"  \"});\nf1({tenantId:dynamicValue});\nimport { createSecureMessagingClient as f2 } from \"@absolutejs/secure-messaging\";\nf2({idFactory:()=>true});\nf2({idFactory:null});\nf2({idFactory:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "secure-messaging-federation": {
+    "code": "import { createPostgresFederationStore as f0 } from \"@absolutejs/secure-messaging-federation\";\nf0({localDomain:\"PRIVATE_MARKER\"});\nf0({localDomain:\"  \"});\nf0({localDomain:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-messaging-federation-delivery": {
+    "code": "import { createFederatedDeliveryService as f0 } from \"@absolutejs/secure-messaging-federation-delivery\";\nf0({localDomain:\"PRIVATE_MARKER\"});\nf0({localDomain:\"  \"});\nf0({localDomain:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-messaging-federation-https": {
+    "code": "import { createFederationHttpsPeerDirectory as f0 } from \"@absolutejs/secure-messaging-federation-https\";\nf0({maximumAdvertisementBytes:1});\nf0({maximumAdvertisementBytes:0});\nf0({maximumAdvertisementBytes:dynamicValue});\nimport { createHttpsFederationTransportAdapter as f1 } from \"@absolutejs/secure-messaging-federation-https\";\nf1({now:()=>true});\nf1({now:null});\nf1({now:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "secure-messaging-federation-mimi": {
+    "code": "import { createMimiDraftProfile as f0 } from \"@absolutejs/secure-messaging-federation-mimi\";\nf0({maximumFrameBytes:1});\nf0({maximumFrameBytes:0});\nf0({maximumFrameBytes:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-messaging-federation-webcrypto": {
+    "code": "import { createWebCryptoFederationSignatureProvider as f0 } from \"@absolutejs/secure-messaging-federation-webcrypto\";\nf0({keyId:\"PRIVATE_MARKER\"});\nf0({keyId:\"  \"});\nf0({keyId:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-messaging-postgres": {
+    "code": "import { createPostgresMessagingLedger as f0 } from \"@absolutejs/secure-messaging-postgres/ledger\";\nf0({tenantId:\"PRIVATE_MARKER\"});\nf0({tenantId:\"  \"});\nf0({tenantId:dynamicValue});\nimport { createCheckpointedEnrollmentStore as f1 } from \"@absolutejs/secure-messaging-postgres\";\nf1({maxEntries:1});\nf1({maxEntries:0});\nf1({maxEntries:dynamicValue});\nimport { createPostgresMessagingCheckpoints as f2 } from \"@absolutejs/secure-messaging-postgres\";\nf2({durability:\"local-wal\"});\nf2({durability:null});\nf2({durability:dynamicValue});\nimport { createPostgresSecureMessagingStore as f3 } from \"@absolutejs/secure-messaging-postgres\";\nf3({tenantId:\"PRIVATE_MARKER\"});\nf3({tenantId:\"  \"});\nf3({tenantId:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "secure-messaging-redis": {
+    "code": "import { createRedisSecureMessagingStore as f0 } from \"@absolutejs/secure-messaging-redis\";\nf0({maximumOutboxBytes:1});\nf0({maximumOutboxBytes:0});\nf0({maximumOutboxBytes:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-messaging-store-conformance": {
+    "code": "import { runSecureMessagingDurabilityUncertaintyConformance as f0 } from \"@absolutejs/secure-messaging-store-conformance\";\nf0({commitWithLostAcknowledgement:()=>true,resolveAuthoritativeStore:()=>true});\nf0({commitWithLostAcknowledgement:null,resolveAuthoritativeStore:()=>true});\nf0({commitWithLostAcknowledgement:dynamicValue,resolveAuthoritativeStore:()=>true});\nf0({});\n",
+    "statuses": ["ok", "fail", "skip", "fail"]
+  },
+  "secure-transfer": {
+    "code": "import { createSecureTransferClient as f0 } from \"@absolutejs/secure-transfer\";\nf0({transferIdFactory:()=>true,access:{},cryptoProvider:{},policy:{},store:{},revocations:{}});\nf0({transferIdFactory:null,access:{},cryptoProvider:{},policy:{},store:{},revocations:{}});\nf0({transferIdFactory:dynamicValue,access:{},cryptoProvider:{},policy:{},store:{},revocations:{}});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-transfer-local": {
+    "code": "import { localProtectedReceiptStore as f0 } from \"@absolutejs/secure-transfer-local\";\nf0({root:\"PRIVATE_MARKER\"});\nf0({root:\"  \"});\nf0({root:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-transfer-s3": {
+    "code": "import { s3ProtectedReceiptStore as f0 } from \"@absolutejs/secure-transfer-s3\";\nf0({bucket:\"PRIVATE_MARKER\"});\nf0({bucket:\"  \"});\nf0({bucket:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "secure-transfer-webcrypto": {
+    "code": "import { createSecureTransferWebcryptoReceiptProtector as f0 } from \"@absolutejs/secure-transfer-webcrypto\";\nf0({id:\"PRIVATE_MARKER\"});\nf0({id:\"  \"});\nf0({id:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "stock-images": {
+    "code": "import { managedStockImages as f0 } from \"@absolutejs/stock-images\";\nf0({route:\"PRIVATE_MARKER\"});\nf0({route:\"  \"});\nf0({route:dynamicValue});\nimport { registerStockProvider as f1 } from \"@absolutejs/stock-images\";\nf1({apiKey:\"PRIVATE_MARKER\"});\nf1({apiKey:\"  \"});\nf1({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "stock-images-pexels": {
+    "code": "import { createPexelsProvider as f0 } from \"@absolutejs/stock-images-pexels\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "stock-images-unsplash": {
+    "code": "import { createUnsplashProvider as f0 } from \"@absolutejs/stock-images-unsplash\";\nf0({appName:\"PRIVATE_MARKER\"});\nf0({appName:\"  \"});\nf0({appName:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync": {
+    "code": "import { createCollaborativeText as f0 } from \"@absolutejs/sync/client\";\nf0({collection:\"PRIVATE_MARKER\"});\nf0({collection:\"  \"});\nf0({collection:dynamicValue});\nimport { createSyncClient as f1 } from \"@absolutejs/sync/client\";\nf1({reconnectMs:1});\nf1({reconnectMs:-1});\nf1({reconnectMs:dynamicValue});\nimport { createSyncCollection as f2 } from \"@absolutejs/sync/client\";\nf2({collection:\"PRIVATE_MARKER\"});\nf2({collection:\"  \"});\nf2({collection:dynamicValue});\nimport { createCdcHandler as f3 } from \"@absolutejs/sync/engine\";\nf3({intervalMs:1});\nf3({intervalMs:0});\nf3({intervalMs:dynamicValue});\nimport { createJournalConsumer as f4 } from \"@absolutejs/sync/engine\";\nf4({tenant:\"PRIVATE_MARKER\"});\nf4({tenant:null});\nf4({tenant:dynamicValue});\nimport { createManagedSyncTask as f5 } from \"@absolutejs/sync/engine\";\nf5({tenant:\"PRIVATE_MARKER\"});\nf5({tenant:null});\nf5({tenant:dynamicValue});\nimport { createPollingChangeSource as f6 } from \"@absolutejs/sync/engine\";\nf6({intervalMs:1});\nf6({intervalMs:0});\nf6({intervalMs:dynamicValue});\nimport { createSyncCheckpoint as f7 } from \"@absolutejs/sync/engine\";\nf7({synthetic:true});\nf7({synthetic:null});\nf7({synthetic:dynamicValue});\nimport { createSyncEngine as f8 } from \"@absolutejs/sync/engine\";\nf8({syntheticCollaboration:true});\nf8({syntheticCollaboration:null});\nf8({syntheticCollaboration:dynamicValue});\nimport { createTransactionalCdc as f9 } from \"@absolutejs/sync/engine\";\nf9({schemaRevision:\"PRIVATE_MARKER\"});\nf9({schemaRevision:null});\nf9({schemaRevision:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ],
+    "more": [
+      {
+        "code": "import { defineDocument as f10 } from \"@absolutejs/sync/engine\";\nf10({collection:\"PRIVATE_MARKER\"});\nf10({collection:\"  \"});\nf10({collection:dynamicValue});\nimport { createMysqlChangeJournal as f11 } from \"@absolutejs/sync/mysql\";\nf11({transaction:()=>true});\nf11({transaction:null});\nf11({transaction:dynamicValue});\nimport { createPollingChangeSource as f12 } from \"@absolutejs/sync/mysql\";\nf12({intervalMs:1});\nf12({intervalMs:0});\nf12({intervalMs:dynamicValue});\nimport { createPlatformSyncRuntime as f13 } from \"@absolutejs/sync/platform\";\nf13({onSlow:()=>true});\nf13({onSlow:null});\nf13({onSlow:dynamicValue});\nimport { createPostgresChangeJournal as f14 } from \"@absolutejs/sync/postgres\";\nf14({transaction:()=>true});\nf14({transaction:null});\nf14({transaction:dynamicValue});\nimport { createPostgresDocumentStore as f15 } from \"@absolutejs/sync/postgres\";\nf15({transaction:()=>true});\nf15({transaction:null});\nf15({transaction:dynamicValue});\nimport { createPostgresMutationRunner as f16 } from \"@absolutejs/sync/postgres\";\nf16({transaction:()=>true});\nf16({transaction:null});\nf16({transaction:dynamicValue});\nimport { createPostgresSessionFence as f17 } from \"@absolutejs/sync/postgres\";\nf17({transaction:()=>true});\nf17({transaction:null});\nf17({transaction:dynamicValue});\nimport { createPollingChangeSource as f18 } from \"@absolutejs/sync/sqlite\";\nf18({intervalMs:1});\nf18({intervalMs:0});\nf18({intervalMs:dynamicValue});\nimport { createSqliteChangeJournal as f19 } from \"@absolutejs/sync/sqlite\";\nf19({transaction:()=>true});\nf19({transaction:null});\nf19({transaction:dynamicValue});\n",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip"
+        ]
+      }
+    ]
+  },
+  "sync-automerge": {
+    "code": "import { createAutomergeText as f0 } from \"@absolutejs/sync-automerge\";\nf0('a','');\nf0('a',false);\nf0(replica);\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync-bus-pg": {
+    "code": "import { createPostgresChannelBus as f0 } from \"@absolutejs/sync-bus-pg\";\nf0({channel:\"PRIVATE_MARKER\"});\nf0({channel:\"  \"});\nf0({channel:dynamicValue});\nimport { createPostgresClusterBus as f1 } from \"@absolutejs/sync-bus-pg\";\nf1({channel:\"PRIVATE_MARKER\"});\nf1({channel:\"  \"});\nf1({channel:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "sync-bus-redis": {
+    "code": "import { createRedisChannelBus as f0 } from \"@absolutejs/sync-bus-redis\";\nf0({channel:\"PRIVATE_MARKER\"});\nf0({channel:\"  \"});\nf0({channel:dynamicValue});\nimport { createRedisClusterBus as f1 } from \"@absolutejs/sync-bus-redis\";\nf1({channel:\"PRIVATE_MARKER\"});\nf1({channel:\"  \"});\nf1({channel:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "sync-capacitor": {
+    "code": "import { createNativeSyncBroker as f0 } from \"@absolutejs/sync-capacitor/server\";\nf0({origin:\"PRIVATE_MARKER\"});\nf0({origin:\"  \"});\nf0({origin:dynamicValue});\nimport { configureCapacitorBackgroundSync as f1 } from \"@absolutejs/sync-capacitor\";\nf1({clientId:\"PRIVATE_MARKER\"});\nf1({clientId:\"  \"});\nf1({clientId:dynamicValue});\nimport { createCapacitorSyncLocalStore as f2 } from \"@absolutejs/sync-capacitor\";\nf2({databaseName:\"PRIVATE_MARKER\"});\nf2({databaseName:null});\nf2({databaseName:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "sync-expo": {
+    "code": "import { createExpoManagedSyncBridge as f0 } from \"@absolutejs/sync-expo/bridge\";\nf0({origin:\"PRIVATE_MARKER\"});\nf0({origin:\"  \"});\nf0({origin:dynamicValue});\nimport { createExpoSyncBridgeHost as f1 } from \"@absolutejs/sync-expo/bridge\";\nf1({transactionTimeoutMs:1});\nf1({transactionTimeoutMs:0});\nf1({transactionTimeoutMs:dynamicValue});\nimport { createExpoManagedSyncBridge as f2 } from \"@absolutejs/sync-expo\";\nf2({origin:\"PRIVATE_MARKER\"});\nf2({origin:\"  \"});\nf2({origin:dynamicValue});\nimport { createExpoSyncBridgeHost as f3 } from \"@absolutejs/sync-expo\";\nf3({transactionTimeoutMs:1});\nf3({transactionTimeoutMs:0});\nf3({transactionTimeoutMs:dynamicValue});\nimport { createExpoSyncLocalStore as f4 } from \"@absolutejs/sync-expo\";\nf4({databaseName:\"PRIVATE_MARKER\"});\nf4({databaseName:null});\nf4({databaseName:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "sync-loro": {
+    "code": "import { createLoroText as f0 } from \"@absolutejs/sync-loro\";\nf0('a','text');\nf0(false);\nf0(replica);\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync-pack-chat": {
+    "code": "import { createChatPack as f0 } from \"@absolutejs/sync-pack-chat\";\nf0({resolveAccount:()=>true});\nf0({resolveAccount:null});\nf0({resolveAccount:dynamicValue});\nf0({});\nimport { createManagedChat as f1 } from \"@absolutejs/sync-pack-chat\";\nf1({authorize:()=>true});\nf1({authorize:null});\nf1({authorize:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "fail", "ok", "fail", "skip"]
+  },
+  "sync-pack-comments": {
+    "code": "import { createCommentsPack as f0 } from \"@absolutejs/sync-pack-comments\";\nf0({maxDepth:1});\nf0({maxDepth:-1});\nf0({maxDepth:dynamicValue});\nimport { createManagedComments as f1 } from \"@absolutejs/sync-pack-comments\";\nf1({topK:1});\nf1({topK:0});\nf1({topK:dynamicValue});\nimport { createPersistentCommentsPack as f2 } from \"@absolutejs/sync-pack-comments\";\nf2({table:\"PRIVATE_MARKER\"});\nf2({table:\"  \"});\nf2({table:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "sync-pack-counters": {
+    "code": "import { createCountersPack as f0 } from \"@absolutejs/sync-pack-counters\";\nf0({prefix:\"PRIVATE_MARKER\"});\nf0({prefix:\"  \"});\nf0({prefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync-pack-digest": {
+    "code": "import { createDigestPack as f0 } from \"@absolutejs/sync-pack-digest\";\nf0({cron:\"PRIVATE_MARKER\"});\nf0({cron:\"  \"});\nf0({cron:dynamicValue});\nimport { createManagedDigest as f1 } from \"@absolutejs/sync-pack-digest\";\nf1({kind:\"PRIVATE_MARKER\"});\nf1({kind:null});\nf1({kind:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "sync-pack-favorites": {
+    "code": "import { createFavoritesPack as f0 } from \"@absolutejs/sync-pack-favorites\";\nf0({prefix:\"PRIVATE_MARKER\"});\nf0({prefix:\"  \"});\nf0({prefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync-pack-mentions": {
+    "code": "import { createManagedMentions as f0 } from \"@absolutejs/sync-pack-mentions\";\nf0({verifySource:()=>true});\nf0({verifySource:null});\nf0({verifySource:dynamicValue});\nimport { createMentionsPack as f1 } from \"@absolutejs/sync-pack-mentions\";\nf1({snippetRadius:1});\nf1({snippetRadius:-1});\nf1({snippetRadius:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "sync-pack-notifications": {
+    "code": "import { createManagedNotificationsPack as f0 } from \"@absolutejs/sync-pack-notifications\";\nf0({table:\"PRIVATE_MARKER\"});\nf0({table:\"  \"});\nf0({table:dynamicValue});\nimport { createNotificationsPack as f1 } from \"@absolutejs/sync-pack-notifications\";\nf1({autoArchiveAfterDays:1});\nf1({autoArchiveAfterDays:0});\nf1({autoArchiveAfterDays:dynamicValue});\nimport { createPersistentNotificationsPack as f2 } from \"@absolutejs/sync-pack-notifications\";\nf2({table:\"PRIVATE_MARKER\"});\nf2({table:\"  \"});\nf2({table:dynamicValue});\n",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip"
+    ]
+  },
+  "sync-pack-presence": {
+    "code": "import { createManagedPresence as f0 } from \"@absolutejs/sync-pack-presence\";\nf0({maxRows:1});\nf0({maxRows:0});\nf0({maxRows:dynamicValue});\nimport { createPresencePack as f1 } from \"@absolutejs/sync-pack-presence\";\nf1({heartbeatTtlSec:1});\nf1({heartbeatTtlSec:0});\nf1({heartbeatTtlSec:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "sync-pack-triage": {
+    "code": "import { createTriagePack as f0 } from \"@absolutejs/sync-pack-triage\";\nf0({maxBulkSize:1});\nf0({maxBulkSize:0});\nf0({maxBulkSize:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "sync-pack-utils": {
+    "code": "import { postgresScopedStore as f0 } from \"@absolutejs/sync-pack-utils\";\nf0({transaction:()=>true});\nf0({transaction:null});\nf0({transaction:dynamicValue});\nf0({});\n",
+    "statuses": ["ok", "fail", "skip", "fail"]
+  },
+  "sync-pubsub": {
+    "code": "import { createPubSubReaction as f0 } from \"@absolutejs/sync-pubsub\";\nf0({process:()=>true});\nf0({process:null});\nf0({process:dynamicValue});\nf0({});\n",
+    "statuses": ["ok", "fail", "skip", "fail"]
+  },
+  "sync-yjs": {
+    "code": "import { createYjsText as f0 } from \"@absolutejs/sync-yjs\";\nf0('a','text');\nf0('a',0);\nf0(replica);\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "telemetry": {
+    "code": "import { createOtlpTracerProvider as f0 } from \"@absolutejs/telemetry/otlp-http\";\nf0({sampleRatio:1});\nf0({sampleRatio:1.01});\nf0({sampleRatio:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "voice-tester": {
+    "code": "import { twilioWsTransport as f0 } from \"@absolutejs/voice-tester\";\nf0({wsUrl:\"wss://example.org\"});\nf0({wsUrl:\"  \"});\nf0({wsUrl:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "vulnerabilities-postgres": {
+    "code": "import { createPostgresVulnerabilityStore as f0 } from \"@absolutejs/vulnerabilities-postgres\";\nf0({tablePrefix:\"PRIVATE_MARKER\"});\nf0({tablePrefix:\"  \"});\nf0({tablePrefix:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "vulnerabilities-worker": {
+    "code": "import { createVulnerabilityIntelligenceWorker as f0 } from \"@absolutejs/vulnerabilities-worker\";\nf0({intervalMs:1});\nf0({intervalMs:0});\nf0({intervalMs:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "wallet": {
+    "code": "import { createAgentWallet as f0 } from \"@absolutejs/wallet\";\nf0({revenueAccountId:\"PRIVATE_MARKER\"});\nf0({revenueAccountId:\"  \"});\nf0({revenueAccountId:dynamicValue});\nimport { createWallet as f1 } from \"@absolutejs/wallet\";\nf1({createAccount:()=>true});\nf1({createAccount:null});\nf1({createAccount:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+  },
+  "wallet-stripe": {
+    "code": "import { createStripeWalletReconciler as f0 } from \"@absolutejs/wallet-stripe\";\nf0({webhookSecret:\"PRIVATE_MARKER\"});\nf0({webhookSecret:\"  \"});\nf0({webhookSecret:dynamicValue});\n",
+    "statuses": ["ok", "fail", "skip"]
   }
 }

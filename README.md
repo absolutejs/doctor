@@ -1,6 +1,7 @@
 # @absolutejs/doctor
 
 [Diagnostic completeness and next steps](https://github.com/absolutejs/doctor/blob/main/docs/completeness.md) ·
+[Provider releases](https://github.com/absolutejs/doctor/blob/main/docs/provider-releases.md) ·
 [Package review status](https://github.com/absolutejs/doctor/blob/main/docs/reviews.md) ·
 [Coverage and review procedure](https://github.com/absolutejs/doctor/blob/main/docs/diagnostics.md)
 [AI tool classification and recovery checks](https://github.com/absolutejs/doctor/blob/main/docs/ai-review.md)
@@ -119,6 +120,12 @@ dependencies. Framework dependency alignment requires
 The [coverage tracker](docs/completeness.md) counts packages that ship a
 `./diagnostics` export separately from detailed offline reviews. A package
 can have dedicated checks implemented inside Doctor without shipping a provider.
+Use the [provider release index](docs/provider-releases.md) to find the verified
+package version for each migration. The [census guide](docs/census-providers.md)
+lists the specific calls and configuration checks covered by the latest reviews.
+
+Doctor 0.148.0 also ships its own provider. It checks provider definitions,
+package selection, timeouts and build options in projects that call Doctor.
 
 By default a provider owns its package’s source checks. Starting in 0.146.0,
 set `absolutejs.doctorHostChecks` to the boolean `true` alongside

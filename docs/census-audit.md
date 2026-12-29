@@ -2,6 +2,8 @@
 
 At 0.136 the [tracker](completeness.md) separated the 61 detailed integration audits from 204 packages with verified offline contracts. Follow **Rules** to the implementation for a package. A leading `#` marks a root export and `/client#` marks an export from the client subpath. For existing checks, see the individual [package guides and tests](reviews.md).
 
+The [later package reviews](census-providers.md) and [release index](provider-releases.md) track the subsequent provider rollout. This page records the baseline.
+
 ## What Doctor checks
 
 - **175 packages** share a [validator](../src/declaredOptions.ts) with [individual rules](../src/censusContracts.ts) for 435 public calls and 2,307 option fields. For example, a string timeout on `createA2aClient` fails. Pass a number. Doctor checks visible scalar types, string choices and callbacks at the recorded version. The validator ignores omitted fields and other versions. Unresolved values defer to runtime. Existing semantic checks still apply.

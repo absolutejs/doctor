@@ -1,0 +1,13 @@
+{
+  "angular-check": ["src/worker.mjs", "src/cli.ts", "src/cache.ts"],
+  "bvm": ["bin/bvm.js"],
+  "renown": ["dist/cli.mjs"],
+  "vue-check": [
+    "src/codegen.ts",
+    "src/cli.ts",
+    "src/cache.ts",
+    "src/generate.ts",
+    "src/native.ts",
+    "src/serialize.ts"
+  ]
+}

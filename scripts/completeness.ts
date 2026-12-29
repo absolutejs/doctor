@@ -1,3 +1,8 @@
+import { visitCalls } from "../src/source.js";
+import runtimeCases from "../tests/census-provider-cases.json";
+import releases from "../docs/provider-releases.json";
+import fixtures from "../tests/provider-cases.json";
+import installations from "../tests/provider-installations.json";
 import providerCases from "../tests/commerceProviderCases.json";
 import { actionApis, actionMethods } from "../src/agentExecution.js";
 import { authApis, authMethods } from "../src/auth.js";
@@ -17,6 +22,8 @@ export const completeness = join(docs, "completeness.md");
 type Row = {
   name: string;
   version: string;
+  integrity?: string;
+  peers?: number;
   source: string[];
   command?: string;
   provider: number | null;
@@ -35,7 +42,27 @@ type Audit = {
   command?: string;
   imports?: string[];
   methods?: string[];
+  releaseIntegrity?: string;
 };
+type Fixture = { code: string; more?: { code: string }[] };
+function providerImports(name: string, exercise: string) {
+  if (exercise === "census-runtime.mjs") {
+    return runtimeCases
+      .filter(([pkg]) => pkg === name)
+      .map(([, api]) => name + "#" + api)
+      .sort();
+  }
+  if (Object.hasOwn(installations, name)) return [];
+  const fixture = (fixtures as Record<string, Fixture>)[name];
+  if (!fixture) throw Error("Missing source fixture for " + name);
+  const calls = new Set<string>();
+  for (const { code } of [fixture, ...(fixture.more ?? [])]) {
+    visitCalls("fixture.ts", code, (call) => {
+      calls.add(call.from.slice(12) + "#" + call.name);
+    });
+  }
+  return [...calls].sort();
+}
 export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   const byName = new Map(rows.map((r) => [r.name.slice(12), r]));
   if (byName.size !== rows.length) throw Error("Duplicate census package");
@@ -50,9 +77,38 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       records.has(name)
     )
       throw Error("Invalid completeness record " + audit.pin);
-    const external = audit.exercise === "commerce-providers-runtime.mjs";
+    const census = audit.guide === "census-providers.md";
+    if (census) {
+      const release = releases[name as keyof typeof releases];
+      const existing = release && !("repository" in release);
+      const prefix = existing
+        ? "https://github.com/absolutejs/" + name + "/blob/"
+        : release && "repository" in release
+          ? "https://github.com/absolutejs/" +
+            release.repository +
+            "/blob/" +
+            release.commit +
+            "/"
+          : "";
+      if (
+        !release ||
+        !prefix ||
+        !audit.handler.startsWith(prefix) ||
+        !(
+          existing
+            ? /^[0-9a-f]{40}\/src\/diagnostics\.ts$/
+            : /^(?:[\w-]+\/)*diagnostics\.mjs$/
+        ).test(audit.handler.slice(prefix.length)) ||
+        audit.exercise !==
+          (existing ? "census-runtime.mjs" : "provider-releases-consumer.mjs")
+      )
+        throw Error("Invalid census provider " + audit.pin);
+    }
+    const external =
+      census || audit.exercise === "commerce-providers-runtime.mjs";
     if (
       external &&
+      !census &&
       (!Object.hasOwn(providerCases, name) ||
         !/^https:\/\/github\.com\/absolutejs\/commerce-adapters\/blob\/[0-9a-f]{40}\//.test(
           audit.handler,
@@ -76,7 +132,12 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         (s) => s?.trim(),
       ) ||
         (!audit.imports?.length &&
-          !(audit.command === name && audit.imports?.length === 0)) ||
+          !(
+            (audit.command === name ||
+              (census &&
+                ["manifest", "changelog", "isolated-jsc"].includes(name))) &&
+            audit.imports?.length === 0
+          )) ||
         !audit.methods)
     )
       throw Error("Incomplete sign-off " + audit.pin);
@@ -149,23 +210,33 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
               : voiceFactories
                   .filter(([path]) => path === name)
                   .map(([, api]) => [row.name, [api]]);
-    const imports = registered
-      .flatMap(([path, apis]) => apis.map((api) => path.slice(12) + "#" + api))
-      .sort();
-    const methods = provider
-      ? examples.filter((key) => key.includes(".")).sort()
-      : action
-        ? actionMethods(row.name)
-        : auth
-          ? authMethods(row.name)
-          : voice && name === "voice"
-            ? voiceMethods
-            : clientMethodNames(row.name);
+    const census = record?.guide === "census-providers.md";
+    const imports = census
+      ? providerImports(name, record.exercise!)
+      : registered
+          .flatMap(([path, apis]) =>
+            apis.map((api) => path.slice(12) + "#" + api),
+          )
+          .sort();
+    const methods = census
+      ? []
+      : provider
+        ? examples.filter((key) => key.includes(".")).sort()
+        : action
+          ? actionMethods(row.name)
+          : auth
+            ? authMethods(row.name)
+            : voice && name === "voice"
+              ? voiceMethods
+              : clientMethodNames(row.name);
     const changed =
       record &&
       !record.next &&
-      (((provider || voice) && row.provider !== 1) ||
-        ((voice || auth || action || provider) &&
+      ((census &&
+        record.releaseIntegrity !==
+          releases[name as keyof typeof releases]?.integrity) ||
+        ((provider || voice) && row.provider !== 1) ||
+        ((voice || auth || action || provider || census) &&
           !censusEvidence(row)?.verified) ||
         record.command !== row.command ||
         JSON.stringify(imports) !== JSON.stringify(record.imports) ||
@@ -174,6 +245,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       record &&
       !record.next &&
       !provider &&
+      !census &&
       registered.some(([, names]) =>
         names.some(
           (api) =>
@@ -236,7 +308,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
             : "https://github.com/absolutejs/voice-adapters/blob/91892d71c163a05eb375abfd050a90b531bbd48f/" +
               name.slice(6) +
               "/diagnostics.ts"
-          : provider
+          : provider || census
             ? record.handler
             : "../src/" + record.handler + "#L" + record.line) +
         ") · [Tests](../tests/" +
@@ -287,15 +359,19 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   return [
     "# Diagnostic completeness",
     "",
-    "See [package-owned releases](provider-releases.md) for the versions that ship each signed-off package’s provider. The counts below describe the original review pins.",
-    "",
     "**" +
-      owned.length +
+      sections["Signed off"].length +
       " of " +
       rows.length +
-      " pinned packages export their own `./diagnostics` provider.** The other " +
+      " packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.",
+    "",
+    "## Original review pins",
+    "",
+    "At the original pins, " +
+      owned.length +
+      " packages exported `./diagnostics`. The other " +
       (rows.length - owned.length) +
-      " have no provider export at these pins. Detailed offline reviews count checks implemented in either repository. See [coverage](coverage.md) for shared source checks and [Commerce providers](commerce-providers.md) for examples of both working together.",
+      " relied on Doctor for their checks. The tables below preserve those versions so that the [original coverage](coverage.md) remains reproducible.",
     "",
     ...groups
       .filter(([, pins]) => pins.length)
@@ -310,7 +386,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           " ship providers",
       ),
     "",
-    "- Signed-off pins without providers — " +
+    "- Packages reviewed at a pin predating its provider — " +
       [...records.entries()].filter(
         ([name, r]) =>
           !r.next &&
@@ -318,11 +394,13 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           r.pin === name + "@" + byName.get(name)?.version,
       ).length,
     "",
-    "Packages with providers include " +
+    "Packages with providers at their original pins include " +
       owned.map((name) => "`" + name + "`").join(", ") +
       ".",
     "",
-    "Start with [audits in progress](#in-progress). For deeper review of [verified contracts](#offline-contracts-verified), see the [scope and outstanding work](census-audit.md). The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
+    "## Review status",
+    "",
+    "See the [package-specific audit](census-providers.md) for reviewed calls and limits and the [original census](census-audit.md) for baseline checks. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
     "",
     ...Object.entries(sections).map(
       ([title, items]) =>

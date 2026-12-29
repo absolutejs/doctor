@@ -14,10 +14,13 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { runDiagnostics } from "../dist/index.js";
 import releases from "../docs/provider-releases.json" with { type: "json" };
+import audits from "../docs/completeness.json" with { type: "json" };
 import cases from "./provider-cases.json" with { type: "json" };
 
+import { interactions, rejectedFields } from "./provider-fields.mjs";
+import installations from "./provider-installations.json" with { type: "json" };
 const selected = process.argv.slice(2);
-const targets = [...Object.keys(cases), "renown"];
+const targets = [...Object.keys(cases), ...Object.keys(installations)];
 for (const name of selected) assert(targets.includes(name), name);
 for (const name of selected.length ? selected : targets) {
   const pkg = "@absolutejs/" + name;
@@ -49,7 +52,7 @@ for (const name of selected.length ? selected : targets) {
     writeFileSync(archive, bytes);
     const copy = (path) => {
       assert(
-        /^(package\.json|diagnostics\.mjs|(?:dist\/)?manifest\.json|dist\/cli\.mjs)$/.test(
+        /^(package\.json|diagnostics\.mjs|(?:dist\/)?manifest\.json|dist\/cli\.mjs|bin\/bvm\.js|src\/(?:worker\.mjs|(?:cli|cache|generate|native|codegen|serialize)\.ts))$/.test(
           path,
         ),
         path,
@@ -68,22 +71,24 @@ for (const name of selected.length ? selected : targets) {
     assert.equal(meta.version, version);
     assert.equal(meta.absolutejs.doctorContract, 1);
     assert.equal(meta.exports["./diagnostics"], "./diagnostics.mjs");
-    copy("diagnostics.mjs");
+    const source = copy("diagnostics.mjs");
+    const audit = audits.find((a) => a.pin.startsWith(name + "@"));
+    if (audit?.guide === "census-providers.md") {
+      assert.equal(meta.absolutejs.doctorHostChecks, true, pkg);
+      assert(source.includes("function " + audit.functionName + "("), pkg);
+    }
     copy(meta.exports["./manifest.json"].replace(/^\.\//, ""));
-    if (name === "renown") copy("dist/cli.mjs");
+    const files = installations[name];
+    for (const path of files ?? []) copy(path);
     writeFileSync(
       join(root, "package.json"),
       JSON.stringify({ private: true, dependencies: { [pkg]: version } }),
     );
-    const { code, statuses } = cases[name] ?? { code: "", statuses: ["ok"] };
-    writeFileSync(
-      join(root, "index.ts"),
-      code + ";throw Error('NEVER_EXECUTE')",
-    );
-    const verify = async (expected) => {
+    const verify = async (expected, production = false) => {
       const report = await runDiagnostics({
         root,
         packages: [pkg],
+        production,
         envKeys: [],
         timeoutMs: 30000,
       });
@@ -96,12 +101,49 @@ for (const name of selected.length ? selected : targets) {
         expected,
         pkg,
       );
+      return own;
     };
-    await verify(statuses);
-    if (name === "renown") {
-      rmSync(join(dir, "dist/cli.mjs"));
+    const fixture = cases[name];
+    if (files) {
+      await verify(["ok"]);
+      rmSync(join(dir, files[0]));
       await verify(["fail"]);
-    } else assert(statuses.includes("fail"), pkg);
+    } else {
+      // Keep each independent batch below the provider's 48-finding cap.
+      for (const { code, statuses } of [fixture, ...(fixture.more ?? [])]) {
+        assert(statuses.includes("fail"), pkg);
+        writeFileSync(
+          join(root, "index.ts"),
+          code + ";throw Error('NEVER_EXECUTE')",
+        );
+        await verify(statuses);
+      }
+    }
+    if (audit?.guide === "census-providers.md") {
+      if (interactions[name]) {
+        const [path, api, args, status] = interactions[name];
+        writeFileSync(
+          join(root, "index.ts"),
+          `import { ${api} } from "@absolutejs/${path}"; ${api}(${args});`,
+        );
+        await verify([status], true);
+      }
+      const fields = rejectedFields(name);
+      for (let start = 0; start < fields.length; start += 36) {
+        const batch = fields.slice(start, start + 36);
+        writeFileSync(
+          join(root, "index.ts"),
+          batch.map((probe) => probe.code).join("\n"),
+        );
+        const rejected = await verify(batch.map(() => "fail"));
+        for (const [index, probe] of batch.entries()) {
+          assert(
+            rejected[index].detail.includes(probe.key),
+            pkg + " " + probe.key + " " + rejected[index].detail,
+          );
+        }
+      }
+    }
     console.log(pkg, version, "provider passed");
   } finally {
     rmSync(root, { recursive: true, force: true });

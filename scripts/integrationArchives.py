@@ -46,9 +46,16 @@ if __name__ == "__main__":
     }
     if sys.argv[1:] == ["--remaining"]:
         names = {r["name"] for r in json.loads(Path("docs/coverage.json").read_text())} - names
-    elif sys.argv[1:]:
-        raise ValueError("Expected --remaining or no arguments")
-    rows = [r for r in json.loads(Path("docs/coverage.json").read_text()) if r["name"] in names]
+    if sys.argv[1:] == ["--provider-inventory"]:
+        reviews = json.loads(Path("docs/completeness.json").read_text())
+        releases = json.loads(Path("docs/provider-releases.json").read_text())
+        names = {"@absolutejs/" + r["pin"].split("@")[0] for r in reviews
+                 if r["guide"] == "census-providers.md"}
+        rows = [{"name": name, **releases[name.split("/")[1]]} for name in sorted(names)]
+    elif sys.argv[1:] in ([], ["--remaining"]):
+        rows = [r for r in json.loads(Path("docs/coverage.json").read_text()) if r["name"] in names]
+    else:
+        raise ValueError("Expected --remaining, --provider-inventory or no arguments")
     if len(rows) != len(names):
         raise ValueError("Missing census entry")
     root = Path(tempfile.mkdtemp(prefix="doctor-integrations-", dir="/tmp"))
