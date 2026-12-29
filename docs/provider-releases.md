@@ -156,7 +156,7 @@ For the framework, [PR 550](https://github.com/absolutejs/absolutejs/pull/550) c
 | hcss | 0.1.1 | [0.1.2](https://www.npmjs.com/package/@absolutejs/hcss/v/0.1.2) · latest | [source](https://github.com/absolutejs/hcss/commit/99cf832d5b28e8b47f16a6f50bd202493ab0a4d4) · [build](https://github.com/absolutejs/hcss/actions/runs/52445375774) |
 | health | 0.7.0 | [0.7.0](https://www.npmjs.com/package/@absolutejs/health/v/0.7.0) | At review pin |
 | hotkeys | 0.1.2 | [0.1.3](https://www.npmjs.com/package/@absolutejs/hotkeys/v/0.1.3) · latest | [source](https://github.com/absolutejs/hotkeys/commit/e982c21b4863f07787c9fe03899fffebb7894dbd) · [build](https://github.com/absolutejs/hotkeys/actions/runs/52445587195) |
-| http | 0.1.0 | [0.2.1](https://www.npmjs.com/package/@absolutejs/http/v/0.2.1) · latest | [source](https://github.com/absolutejs/http/commit/6c7b6601a4d295902216f38acb199d40e6378c64) · [build](https://github.com/absolutejs/http/actions/runs/52454441237) |
+| http | 0.1.0 | [0.2.3](https://www.npmjs.com/package/@absolutejs/http/v/0.2.3) · latest | [source](https://github.com/absolutejs/http/commit/0b983fd7d496302f9baf1bd54bfe8a86a138b7c1) · [build](https://github.com/absolutejs/http/actions/runs/52492704935) |
 | incidents | 0.3.0 | [0.3.0](https://www.npmjs.com/package/@absolutejs/incidents/v/0.3.0) | At review pin |
 | insights | 0.1.0-beta.8 | [0.1.0-beta.10](https://www.npmjs.com/package/@absolutejs/insights/v/0.1.0-beta.10) · beta | [source](https://github.com/absolutejs/insights/commit/e4c78fb32510d157ad41ee6e34d301bc1a58660d) · [build](https://github.com/absolutejs/insights/actions/runs/52445251744) |
 | isolated-jsc | 0.16.1 | [0.16.1](https://www.npmjs.com/package/@absolutejs/isolated-jsc/v/0.16.1) | At review pin |

@@ -290,5 +290,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "http": {
+    "version": "0.2.2",
+    "integrity": "sha512-dyMF9RIu9Bpyy2nvCUnUN0qrildqcXfjmKkHs3evYSrXi6G2vqNIXHjhPnNcf0gLxGiSBLZ3nJ3IjGpVcomFYw==",
+    "repository": "http",
+    "commit": "aa5aebd72f5fabf3a306c1406ce85c616297c984",
+    "run": 52492179329,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

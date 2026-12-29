@@ -1317,7 +1317,7 @@
   },
   {
     "pkg": "http",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "callables": 12,
     "unresolved": [],
     "methods": {
@@ -1337,6 +1337,9 @@
         "fetch"
       ],
       "http/ssr#createSsrHttpTransport": [
+        "fetch"
+      ],
+      "http/testing#createTestHttpTransport": [
         "fetch"
       ],
       "http/web#createWebHttpTransport": [

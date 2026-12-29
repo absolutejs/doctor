@@ -1354,14 +1354,14 @@
     "tag": "latest"
   },
   "http": {
-    "version": "0.2.1",
-    "integrity": "sha512-7yqdfE2aNR5TCjF5JCDQrIWFfCIkRRBpmGdce3l6QnXcvOYwWOFJ7z1gtDPgZwUtBZuxYuDCal5ccjXJpiXhEA==",
+    "version": "0.2.3",
+    "integrity": "sha512-PoUoz94dBKaxkCxMDsIHgLaAkiMIRwJyK38MDcYb2KUNXuU+PTYbAY6x91PK7PKhObsxdq6GOE5uqVLy/mt7fQ==",
     "repository": "http",
-    "commit": "6c7b6601a4d295902216f38acb199d40e6378c64",
-    "run": 52454441237,
+    "commit": "0b983fd7d496302f9baf1bd54bfe8a86a138b7c1",
+    "run": 52492704935,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "incidents": {
     "version": "0.3.0",
