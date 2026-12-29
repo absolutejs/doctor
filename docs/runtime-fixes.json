@@ -218,5 +218,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "engagement-apollo": {
+    "version": "0.0.23",
+    "integrity": "sha512-APuvpR5boNeD/h54Jq6qdP8Ux7w8h22PlXfmwBobJeT78X6udwKx4mQPi37ZMIbCtBP+WZP5ASgdsQ3dZ/83Tw==",
+    "repository": "engagement-adapters",
+    "commit": "ee7b355ba234ecf0c3a645fb3f703ac1ce2fb465",
+    "run": 52486276372,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

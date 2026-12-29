@@ -3481,17 +3481,24 @@
   },
   {
     "pin": "engagement-apollo@0.0.20",
-    "handler": "https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/apollo/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/engagement-adapters/blob/201ba3cb4361d3fb9cde0eb099672be25971ed2e/apollo/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey, baseUrl (nonblank text)",
-    "compatibility": "Contract 1 at 0.0.22 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "engagement-apollo-consumer.mjs",
+    "scope": "Apollo credentials and transport, company and person selectors, paid reveal limits, employer matching and dated activity reads.",
+    "compatibility": "Apollo 0.0.24 with Engagement 0.0.15 and Health 0.7.0 in an isolated Bun consumer.",
+    "limits": "Synthetic responses only. No live quota, billing, plan access, data quality or account checks.",
     "functionName": "inspectEngagementApollo",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["engagement-apollo#apolloSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-SY3lzdWMZbqbjz5ZMU8fpImEM5Gkmdn6r7vUv/yiHZacU1B3oHNiP2vitNlvJiGxoTDEWK4tuEyHZGjrpgx2pg=="
+    "methods": [
+      "apolloSource.enrichCompany",
+      "apolloSource.enrichPerson",
+      "apolloSource.listActivities",
+      "apolloSource.searchCompanies",
+      "apolloSource.searchPeople"
+    ],
+    "releaseIntegrity": "sha512-iA3+qrRO33WOE8PBHIbUv8UL9Sc2K2wrpVVNkWjU16hoEisF6qylPpMmwR1fHCUAxn6Jz3tsbpuaZgEyXX/aKw==",
+    "deepGuide": "engagement-apollo-review.md"
   },
   {
     "pin": "engagement-moltsets@0.0.3",

@@ -1137,10 +1137,18 @@
   },
   {
     "pkg": "engagement-apollo",
-    "version": "0.0.22",
+    "version": "0.0.24",
     "callables": 2,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "engagement-apollo#apolloSource": [
+        "enrichCompany",
+        "enrichPerson",
+        "listActivities",
+        "searchCompanies",
+        "searchPeople"
+      ]
+    }
   },
   {
     "pkg": "engagement-moltsets",
