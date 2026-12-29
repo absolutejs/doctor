@@ -1829,10 +1829,49 @@
   },
   {
     "pkg": "queue-redis",
-    "version": "0.2.4",
+    "version": "0.2.6",
     "callables": 3,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "queue-redis#adaptIORedis": [
+        "del",
+        "eval",
+        "get",
+        "hdel",
+        "hgetall",
+        "hset",
+        "sadd",
+        "scard",
+        "set",
+        "smembers",
+        "srem",
+        "zadd",
+        "zcard",
+        "zrangebyscore",
+        "zrem"
+      ],
+      "queue-redis#createRedisJobJournal": [
+        "commit",
+        "read",
+        "scan"
+      ],
+      "queue-redis#createRedisJobStore": [
+        "cancel",
+        "claimDue",
+        "complete",
+        "completeClaim",
+        "countByStatus",
+        "enqueue",
+        "fail",
+        "failClaim",
+        "get",
+        "list",
+        "listByKind",
+        "oldestDue",
+        "reapStuck",
+        "retry"
+      ]
+    }
   },
   {
     "pkg": "rag",

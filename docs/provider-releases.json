@@ -1634,14 +1634,14 @@
     "provenance": true
   },
   "queue-redis": {
-    "version": "0.2.4",
-    "integrity": "sha512-BqJl6ErVkA/Bjxf2JH8YtyLktxG3aipSyabYJNW301XjNLR4J6BzPXi+Sm6J7gAuwTuRdblNFqHZIDXrJqZWAw==",
+    "version": "0.2.6",
+    "integrity": "sha512-s8jmgWx1FaH9RdQ/0FDvqVMID6yzbsGi9ZQUceRwDSsbIjqNMzMVerX/2ni0afF6fFUw6gy1oIfb4CYyefG/lw==",
     "repository": "queue-adapters",
-    "commit": "f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723",
-    "run": 52453885651,
+    "commit": "88863da1d0ca7ab8c505645717f434509d3129ce",
+    "run": 52505211476,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "quickbooks": {
     "version": "0.3.1",

@@ -4326,17 +4326,35 @@
   },
   {
     "pin": "queue-redis@0.2.2",
-    "handler": "https://github.com/absolutejs/queue-adapters/blob/f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723/redis/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/queue-adapters/blob/88863da1d0ca7ab8c505645717f434509d3129ce/redis/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "keyPrefix (nonblank text)",
-    "compatibility": "Contract 1 at 0.2.4 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "queue-redis-consumer.mjs",
+    "scope": "ioredis translation, queue prefixes, claim limits, lifecycle calls and journal persistence, buckets, scan limits and deadlines.",
+    "compatibility": "Queue Redis 0.2.6 with Queue 0.16.2 and Redis 7. State regressions also tested on 0.2.5.",
+    "limits": "Disposable standalone Redis and installed command recorder. No production keys, Redis Cluster, failover or persistence verification.",
     "functionName": "inspectQueueRedis",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["queue-redis#createRedisJobStore"],
-    "methods": [],
-    "releaseIntegrity": "sha512-BqJl6ErVkA/Bjxf2JH8YtyLktxG3aipSyabYJNW301XjNLR4J6BzPXi+Sm6J7gAuwTuRdblNFqHZIDXrJqZWAw=="
+    "imports": [
+      "queue-redis#adaptIORedis",
+      "queue-redis#createRedisJobJournal",
+      "queue-redis#createRedisJobStore"
+    ],
+    "methods": [
+      "adaptIORedis.eval",
+      "adaptIORedis.zrangebyscore",
+      "createRedisJobJournal.commit",
+      "createRedisJobJournal.read",
+      "createRedisJobJournal.scan",
+      "createRedisJobStore.claimDue",
+      "createRedisJobStore.complete",
+      "createRedisJobStore.enqueue",
+      "createRedisJobStore.fail",
+      "createRedisJobStore.get",
+      "createRedisJobStore.oldestDue",
+      "createRedisJobStore.reapStuck"
+    ],
+    "releaseIntegrity": "sha512-s8jmgWx1FaH9RdQ/0FDvqVMID6yzbsGi9ZQUceRwDSsbIjqNMzMVerX/2ni0afF6fFUw6gy1oIfb4CYyefG/lw==",
+    "deepGuide": "queue-redis-review.md"
   },
   {
     "pin": "rag@0.40.1",

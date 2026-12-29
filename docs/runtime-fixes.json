@@ -430,5 +430,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "queue-redis": {
+    "version": "0.2.5",
+    "integrity": "sha512-gx1fjmOquhjcx1YuGSjvz/VNpedQxkVaMIk7D1txSFPjx06htbjj1RzlRNUyb7TtMUpWaOBbDzNXCUuGg0au3A==",
+    "repository": "queue-adapters",
+    "commit": "b4c9b1f7d5aba078e954852b37b6c57e04580e69",
+    "run": 52504698823,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
