@@ -2402,17 +2402,22 @@
   },
   {
     "pin": "chat-slack@0.2.0",
-    "handler": "https://github.com/absolutejs/chat-adapters/blob/914492bcd87ce2a97d6361d67f64da14b39fcf5d/slack/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/chat-adapters/blob/cbc52c75fd854441be0a118918ea3dfdd61e420d/slack/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "ownerRef, bindingId (nonblank text) · timeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.2.1 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "chat-slack-consumer.mjs",
+    "scope": "Grant scope, durable resolver callbacks, conversation types, request timeout, history pagination and unsupported change feeds",
+    "compatibility": "Chat Slack 0.2.2 with Doctor 0.147.0 or later. Chat peer ^0.1.0 tested with 0.1.3. Linked Providers 0.1.0.",
+    "limits": "Static checks cannot confirm a live grant, workspace access, current membership, rate limits or the validity of opaque server tokens.",
     "functionName": "inspectChatSlack",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["chat-slack#createSlackChatAdapter"],
-    "methods": [],
-    "releaseIntegrity": "sha512-Kb1MmD4tqNwYdBHuvQtek/MWFiUmk7YsWajzQkUu+7TxJmT8XDwgqDkkEEMAzK8XDjnU78za1v2epFkJLBM0Bg=="
+    "methods": [
+      "createSlackChatAdapter.listConversations",
+      "createSlackChatAdapter.listMessages",
+      "createSlackChatAdapter.readChanges"
+    ],
+    "releaseIntegrity": "sha512-rcs2+JBBZ/DN7ulAJxATBp18hAmEt6VV0hLsXo0GpxOPUYj1eXjE+z+8sLRdM7TFOJErllkYv+YngVR6zPuWrA==",
+    "deepGuide": "chat-slack-review.md"
   },
   {
     "pin": "cli@0.3.0-beta.4",

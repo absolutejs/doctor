@@ -668,14 +668,14 @@
     "tag": "latest"
   },
   "chat-slack": {
-    "version": "0.2.1",
-    "integrity": "sha512-Kb1MmD4tqNwYdBHuvQtek/MWFiUmk7YsWajzQkUu+7TxJmT8XDwgqDkkEEMAzK8XDjnU78za1v2epFkJLBM0Bg==",
+    "version": "0.2.2",
+    "integrity": "sha512-rcs2+JBBZ/DN7ulAJxATBp18hAmEt6VV0hLsXo0GpxOPUYj1eXjE+z+8sLRdM7TFOJErllkYv+YngVR6zPuWrA==",
     "repository": "chat-adapters",
-    "commit": "914492bcd87ce2a97d6361d67f64da14b39fcf5d",
-    "run": 52454022634,
+    "commit": "cbc52c75fd854441be0a118918ea3dfdd61e420d",
+    "run": 52460351372,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "cli": {
     "version": "0.3.0-beta.5",

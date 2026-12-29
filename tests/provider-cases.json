@@ -610,8 +610,41 @@
     ]
   },
   "chat-slack": {
-    "code": "import { createSlackChatAdapter as f0 } from \"@absolutejs/chat-slack\";\nf0({ownerRef:\"PRIVATE_MARKER\"});\nf0({ownerRef:\"  \"});\nf0({ownerRef:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createSlackChatAdapter as slack} from \"@absolutejs/chat-slack\";\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\"});\nslack({ownerRef:dynamic,bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});",
+    "statuses": ["ok", "fail", "skip"],
+    "more": [
+      {
+        "code": "import {createSlackChatAdapter as slack} from \"@absolutejs/chat-slack\";\nconst adapter=slack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},timeoutMs:0});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},conversationTypes:[]});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},conversationTypes:[\"public\"]});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},conversationTypes:[\"public_channel\",\"public_channel\"]});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},conversationTypes:[\"private_channel\",\"im\",\"mpim\"]});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},conversationTypes:[kind]});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null},fetch:async()=>response,timeoutMs:30000});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slack\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"interactive_test\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"synthetic\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"other\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:()=>null,getAccessToken:()=>null}});\nslack({ownerRef:\"PRIVATE_MARKER\",bindingId:\"b\",resolver:{mode:\"durable\",scope:{tenant:\"t\",connectorProvider:\"slackuser\",purpose:\"background_sync\",bindingId:\"b\"},resolveCredential:false,getAccessToken:()=>null}});\nadapter.listConversations(null);\nadapter.listConversations(\"opaque\");\nadapter.listConversations(3);\nadapter.listMessages(\"C\",null);\nadapter.listMessages(\"C\");\nadapter.listMessages(\"C\",cursor);\nadapter.listMessages(\"\",null);\nadapter.readChanges(null);\nadapter.listMessages(\"C\",\"{\\\"channel\\\": \\\"C\\\", \\\"threads\\\": [\\\"123.4\\\"], \\\"history\\\": null, \\\"replies\\\": \\\"next\\\"}\");\nadapter.listMessages(\"C\",\"{\\\"channel\\\": \\\"D\\\", \\\"threads\\\": [\\\"123.4\\\"], \\\"history\\\": null, \\\"replies\\\": \\\"next\\\"}\");\nadapter.listMessages(\"C\",\"{\\\"channel\\\": \\\"C\\\", \\\"threads\\\": [\\\"PRIVATE_MARKER\\\"], \\\"history\\\": null, \\\"replies\\\": \\\"next\\\"}\");",
+        "statuses": [
+          "ok",
+          "fail",
+          "fail",
+          "fail",
+          "warn",
+          "warn",
+          "skip",
+          "ok",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "ok",
+          "ok",
+          "fail",
+          "ok",
+          "fail",
+          "skip",
+          "fail",
+          "fail",
+          "ok",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      }
+    ]
   },
   "cli": {
     "code": "import { defineConfig as f0 } from \"@absolutejs/cli\";\nf0({secrets:{resolve:()=>true,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:null,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:dynamicValue,rotate(){},fingerprint(){}}});\n",

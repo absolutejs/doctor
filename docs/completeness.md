@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**145 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**146 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -12,7 +12,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | --- | --- | --- | --- |
 | **1** | `autoscaler` | 0.5.2 | [Deep audit completed](autoscaler-review.md) |
 | **2** | `beacon` | 0.7.0-beta.72 | [Deep audit completed](beacon-review.md) |
-| **3** | `chat-slack` | 0.2.1 | Contract verified |
+| **3** | `chat-slack` | 0.2.2 | [Deep audit completed](chat-slack-review.md) |
 | **4** | `cli` | 0.3.0-beta.5 | Contract verified |
 | **5** | `commerce-operations-procurement` | 0.2.2 | Contract verified |
 | **6** | `commerce-resend` | 0.19.19-beta.9 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 120
+- [Offline contracts verified](#offline-contracts-verified) — 119
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 145
+- [Signed off](#signed-off) — 146
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| chat-slack | 0.2.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectChatSlack](https://github.com/absolutejs/chat-adapters/blob/914492bcd87ce2a97d6361d67f64da14b39fcf5d/slack/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — ownerRef, bindingId (nonblank text) · timeoutMs (a positive integer) |
 | cli | 0.3.0-beta.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectCli](https://github.com/absolutejs/cli/blob/5337e6ba771d9cfc5bc33d1386a7c48055f2cb08/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — secrets.resolve, secretAdapter.fetch (a callback) |
 | commerce-operations-procurement | 0.2.0 | 2 source entries | — | [Guide](census-providers.md) · [inspectCommerceOperationsProcurement](https://github.com/absolutejs/commerce-operations/blob/250beaad21b8265481bc0b565b7578cad59cd69f/procurement/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — id, url, token, statusUrl (nonblank text) |
 | commerce-resend | 0.19.19-beta.6 | 1 source entry | — | [Guide](census-providers.md) · [inspectCommerceResend](https://github.com/absolutejs/commerce-adapters/blob/6357809fe08bfb4d413c1e616691387e99fc7668/resend/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, from (nonblank text) |
@@ -347,6 +346,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | calendar | 0.5.0 | 4 source entries | `createCalendarPublisher.publish`, `createGoogleCalendarReader.listEvents`, `createGoogleCalendarWatchClient.stop`, `createGoogleCalendarWatchClient.watchEvents` | [Guide](priority-review.md) · [calendar](../src/serviceOptions.ts#L114) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Publication identity, incremental sync, page limits and channel leases |
 | chat | 0.1.2 | 1 source entry | — | [Guide](integration-audit.md) · [chat](../src/integrationOptions.ts#L81) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Delta adapter, checkpoint reads and commits |
 | chat-matrix | 0.1.2 | 1 source entry | `createMatrixChatAdapter.listConversations`, `createMatrixChatAdapter.listMessages`, `createMatrixChatAdapter.readChanges` | [Guide](integration-audit.md) · [matrix](../src/integrationOptions.ts#L91) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Matrix origins, cursors and room IDs |
+| chat-slack | 0.2.0 | 1 source entry | `createSlackChatAdapter.listConversations`, `createSlackChatAdapter.listMessages`, `createSlackChatAdapter.readChanges` | [Guide](chat-slack-review.md) · [inspectChatSlack](https://github.com/absolutejs/chat-adapters/blob/cbc52c75fd854441be0a118918ea3dfdd61e420d/slack/diagnostics.mjs) · [Tests](../tests/chat-slack-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Grant scope, durable resolver callbacks, conversation types, request timeout, history pagination and unsupported change feeds |
 | collectibles | 0.1.4 | 1 source entry | — | [Guide](integration-audit.md) · [collectibles](../src/integrationInputs.ts#L124) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Seeded edition catalogs, weights, supply and attempts |
 | commerce | 0.40.1-beta.85 | 43 source entries | — | [Guide](commerce-contracts-review.md) · [commerce](../src/commerceContracts.ts#L208) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/commerce-contracts-consumer.mjs) | Cart size, active listings, combined demand, currency and safe totals, stock freshness, observations and refresh callbacks |
 | commerce-barcode-adapter-browser | 0.1.1 | 2 source entries | `createBrowserPrintAdapter.render`, `createBrowserPrintAdapter.print` | [Guide](commerce-contracts-review.md) · [browser](../src/commerceContracts.ts#L467) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/commerce-contracts-consumer.mjs) | Browser transport, render and print request structure, dimensions, copies, field values and barcode data |
