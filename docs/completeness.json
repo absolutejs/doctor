@@ -2682,22 +2682,36 @@
   },
   {
     "pin": "deploy@0.40.1",
-    "handler": "https://github.com/absolutejs/deploy/blob/eba423edb883b37e35b3eae389fcd8eeccaa9cbf/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/deploy/blob/33f299fbe9a37539a19b4ccedd984af2781ecc40/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "releaseId, sourceRoot, rootPath, appName (nonblank text)",
-    "compatibility": "Contract 1 at 0.40.2 and 3 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "deploy-consumer.mjs",
+    "scope": "Archive selection, size and digest contracts, pipeline and verified deployment, retention, approvals and readiness probes",
+    "compatibility": "Deploy 0.40.3 with Doctor 0.147.0 or later. Verified entry tested with Attest 0.3.0.",
+    "limits": "Cannot attest artifacts, verify migration or backup evidence, establish remote host trust, or prove activation and rollback safety.",
     "functionName": "inspectDeploy",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "deploy#createDeployer",
       "deploy#createReleaseArtifact",
+      "deploy#extractReleaseArtifact",
+      "deploy#receiveReleaseArtifact",
       "deploy/release-artifact#createReleaseArtifact",
+      "deploy/release-artifact#extractReleaseArtifact",
+      "deploy/release-artifact#receiveReleaseArtifact",
       "deploy/verified#createVerifiedDeployer"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-+z/k7YiNN80Fqaa9avhb0jW007dZGiq3z8o5NIFmAc0n58sEBzWdJWCslWe03/SKCcr9lSmaNd4hHgXRpkpgfw=="
+    "methods": [
+      "createDeployer.deploy",
+      "createDeployer.prune",
+      "createDeployer.readReleaseMeta",
+      "createDeployer.rollback",
+      "createVerifiedDeployer.deploy",
+      "createVerifiedDeployer.migrateCurrent",
+      "createVerifiedDeployer.retryRecovery",
+      "createVerifiedDeployer.rollback"
+    ],
+    "releaseIntegrity": "sha512-CZSnykAvPw8Qvk5D04oqw/5FPhpszF2KEqKlSPE9W00n3TB31Gj6/vBW+NifwTv+mwSitx/evWI3IrJZDSKgzg==",
+    "deepGuide": "deploy-review.md"
   },
   {
     "pin": "devices-capacitor@0.8.4",

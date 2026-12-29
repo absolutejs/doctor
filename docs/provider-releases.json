@@ -930,14 +930,14 @@
     "provenance": true
   },
   "deploy": {
-    "version": "0.40.2",
-    "integrity": "sha512-+z/k7YiNN80Fqaa9avhb0jW007dZGiq3z8o5NIFmAc0n58sEBzWdJWCslWe03/SKCcr9lSmaNd4hHgXRpkpgfw==",
+    "version": "0.40.3",
+    "integrity": "sha512-CZSnykAvPw8Qvk5D04oqw/5FPhpszF2KEqKlSPE9W00n3TB31Gj6/vBW+NifwTv+mwSitx/evWI3IrJZDSKgzg==",
     "repository": "deploy",
-    "commit": "eba423edb883b37e35b3eae389fcd8eeccaa9cbf",
-    "run": 52454196469,
+    "commit": "33f299fbe9a37539a19b4ccedd984af2781ecc40",
+    "run": 52466536222,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "devices": {
     "version": "0.7.5",

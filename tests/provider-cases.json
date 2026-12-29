@@ -1080,7 +1080,7 @@
     ]
   },
   "deploy": {
-    "code": "import { createReleaseArtifact as f0 } from \"@absolutejs/deploy/release-artifact\";\nf0({releaseId:\"PRIVATE_MARKER\"});\nf0({releaseId:\"  \"});\nf0({releaseId:dynamicValue});\nimport { createVerifiedDeployer as f1 } from \"@absolutejs/deploy/verified\";\nf1({rootPath:\"PRIVATE_MARKER\"});\nf1({rootPath:\"  \"});\nf1({rootPath:dynamicValue});\nimport { createDeployer as f2 } from \"@absolutejs/deploy\";\nf2({rootPath:\"PRIVATE_MARKER\"});\nf2({rootPath:\"  \"});\nf2({rootPath:dynamicValue});\nimport { createReleaseArtifact as f3 } from \"@absolutejs/deploy\";\nf3({releaseId:\"PRIVATE_MARKER\"});\nf3({releaseId:\"  \"});\nf3({releaseId:dynamicValue});\n",
+    "code": "import { createReleaseArtifact as create } from \"@absolutejs/deploy\";\ncreate({sourceRoot:\"src\",compressionLevel:9,excludeNames:[\".env\"],exclude:[\"dist\"]});\ncreate({sourceRoot:\"src\",excludeNames:[\"src/.env\"]});\ncreate(dynamic);\nimport { receiveReleaseArtifact as receive } from \"@absolutejs/deploy\";\nreceive({stream:{getReader:()=>{}},destination:\"a\",expectedBytes:4,expectedSha256:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"});\nreceive({expectedBytes:5,maxBytes:4,expectedSha256:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",stream:{getReader:()=>{}},destination:\"a\"});\nreceive(dynamic);\nimport { extractReleaseArtifact as extract } from \"@absolutejs/deploy\";\nextract({archivePath:\"a\",destination:\"releases/1\"});\nextract({archivePath:\"a\",destination:\".\"});\nextract(dynamic);\nimport { createDeployer as make } from \"@absolutejs/deploy\";\nconst client=make({appName:\"app\",target:{exec:async()=>{},upload:async()=>{}},source:{kind:\"directory\",root:\".\"},verify:{kind:\"tcp\",host:\"localhost\",port:3000}});\nmake({appName:\"app\",target:{exec:async()=>{},upload:async()=>{}},source:{kind:\"directory\",root:\".\"},verify:{kind:\"tcp\",host:\"localhost\",port:3000},processManager:{reload:5}});\nmake(dynamic);\nclient.rollback(\"release-1\");\nclient.rollback(\"../PRIVATE_MARKER\");\nclient.rollback(dynamic,dynamic);\nclient.deploy({dryRun:true});\nclient.deploy({resumeReleaseId:\"../bad\"});\nclient.deploy(dynamic,dynamic);\nclient.readReleaseMeta(\"v1\");\nclient.readReleaseMeta(\"..\");\nclient.readReleaseMeta(dynamic,dynamic);\nclient.prune({keep:0});\nclient.prune({keep:-1});\nclient.prune(dynamic,dynamic);",
     "statuses": [
       "ok",
       "fail",
@@ -1093,7 +1093,51 @@
       "skip",
       "ok",
       "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
       "skip"
+    ],
+    "more": [
+      {
+        "code": "import { createReleaseArtifact as create } from \"@absolutejs/deploy/release-artifact\";\ncreate({sourceRoot:\"src\",compressionLevel:9,excludeNames:[\".env\"],exclude:[\"dist\"]});\ncreate({sourceRoot:\"src\",excludeNames:[\"src/.env\"]});\ncreate(dynamic);\nimport { receiveReleaseArtifact as receive } from \"@absolutejs/deploy/release-artifact\";\nreceive({stream:{getReader:()=>{}},destination:\"a\",expectedBytes:4,expectedSha256:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"});\nreceive({expectedBytes:5,maxBytes:4,expectedSha256:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",stream:{getReader:()=>{}},destination:\"a\"});\nreceive(dynamic);\nimport { extractReleaseArtifact as extract } from \"@absolutejs/deploy/release-artifact\";\nextract({archivePath:\"a\",destination:\"releases/1\"});\nextract({archivePath:\"a\",destination:\".\"});\nextract(dynamic);\nimport { createVerifiedDeployer as make } from \"@absolutejs/deploy/verified\";\nconst client=make({appName:\"app\",target:{exec:async()=>{},upload:async()=>{}},rootPath:\"/srv/demo\",environment:\"prod\",organization:\"org\",repository:\"org/repo\",targetId:\"test\",processManager:{reload:async()=>{},stop:async()=>{}},resolve:async()=>{},healthyRelease:async()=>{}});\nmake({appName:\"app\",target:{exec:async()=>{},upload:async()=>{}},rootPath:\"/srv/demo\",environment:\"prod\",organization:\"org\",repository:\"org/repo\",targetId:\"test\",processManager:{reload:async()=>{},stop:async()=>{}},resolve:async()=>{},healthyRelease:async()=>{},migrationAuthority:{verify:()=>{}}});\nmake(dynamic);\nclient.rollback(\"release-1\");\nclient.rollback(\"../PRIVATE_MARKER\");\nclient.rollback(dynamic,dynamic);\nclient.deploy(\"v2\");\nclient.deploy(\"v2\",{firstDeployment:{operator:\"a\",reason:\" \"}});\nclient.deploy(dynamic,dynamic);\nclient.migrateCurrent(\"v2\",{operator:\"test\",reason:\"fixture\"});\nclient.migrateCurrent(\"v1\",{operator:\"a\"});\nclient.migrateCurrent(dynamic,dynamic);\nclient.retryRecovery(\"attempt\",{operator:\"a\",reason:\"retry\"});\nclient.retryRecovery(\"attempt\",{operator:\"\",reason:\"PRIVATE_MARKER\"});\nclient.retryRecovery(dynamic,dynamic);",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip"
+        ],
+        "production": true
+      }
     ]
   },
   "devices-capacitor": {

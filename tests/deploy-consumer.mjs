@@ -6,7 +6,8 @@ import { withConsumer } from "./consumer.mjs";
 withConsumer(
   "--deploy",
   {
-    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.40.1",
+    "@absolutejs/deploy": process.env.DEPLOY_SPEC ?? "0.40.3",
+    "@absolutejs/health": "0.7.0",
     "@absolutejs/attest": "0.3.0",
     "@absolutejs/compliance": "0.13.0",
   },
@@ -182,8 +183,49 @@ withConsumer(
     evidence({ migration: "not-required" }, 0, "no migrations");
     evidence({ signature: "true" }, 1, "valid local report");
     evidence({ observedAt: 1 }, 1, "expired");
+    run(root, [
+      "-e",
+      `
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {createReleaseArtifact, createDeployer} from "@absolutejs/deploy";
+import {receiveReleaseArtifact, extractReleaseArtifact} from "@absolutejs/deploy/release-artifact";
+import {createVerifiedDeployer} from "@absolutejs/deploy/verified";
+await Bun.write("src/package.json","{}");
+await Bun.write("src/app/file.txt","fixture");
+await Bun.write("src/app/.env","excluded");
+const artifact=await createReleaseArtifact({sourceRoot:"src",releaseId:"test-1",excludeNames:[".env"],compressionLevel:1});
+try{
+ const {bytes,sha256}=artifact.metadata;
+ assert.equal(createHash("sha256").update(await artifact.file.bytes()).digest("hex"),sha256);
+ const receive=(expectedSha256)=>receiveReleaseArtifact({destination:"incoming/app.tgz",stream:artifact.file.stream(),expectedBytes:bytes,expectedSha256});
+ await Bun.write("incoming/app.tgz","prior");
+ await assert.rejects(receive("0".repeat(64)),/integrity/);
+ assert.equal(await Bun.file("incoming/app.tgz").text(),"prior");
+ assert.deepEqual(await receive(sha256),{bytes,sha256});
+ await extractReleaseArtifact({archivePath:"incoming/app.tgz",destination:"staged"});
+ assert.equal(await Bun.file("staged/app/file.txt").text(),"fixture");
+ assert.equal(await Bun.file("staged/app/.env").exists(),false);
+}finally{await artifact.dispose()}
+assert.equal(await Bun.file(artifact.path).exists(),false);
+let calls=0;
+const blocked=async()=>{calls++;throw new Error("Target must remain offline")};
+const target={description:"local fixture",exec:blocked,upload:blocked};
+const client=createDeployer({appName:"demo",source:{kind:"directory",root:"src"},target});
+const plan=await client.deploy({dryRun:true});
+assert(plan.steps.length>0&&plan.steps.every(step=>step.skipped));
+await assert.rejects(client.prune({keep:-1}),/retention/);
+await assert.rejects(client.rollback("../bad"),/Release id/);
+await client.dispose();
+await assert.rejects(client.deploy({dryRun:true}),/disposed/);
+const verified=createVerifiedDeployer({appName:"demo",rootPath:"/srv/demo",organization:"org",repository:"org/repo",environment:"production",targetId:"test",target,processManager:{reload:blocked,stop:blocked},resolve:blocked,healthyRelease:blocked});
+await assert.rejects(verified.migrateCurrent("v1",{operator:"fixture",reason:" "}),/operator and reason/);
+await assert.rejects(verified.retryRecovery("../bad",{operator:"fixture",reason:"test"}),/Release id/);
+assert.equal(calls,0);
+`,
+    ]);
     console.log(
-      "Deployment configuration, receipts and rollback checks passed",
+      "Deployment archive, configuration, receipts and rollback checks passed",
     );
   },
 );

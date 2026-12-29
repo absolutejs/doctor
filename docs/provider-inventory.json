@@ -436,7 +436,7 @@
   },
   {
     "pkg": "deploy",
-    "version": "0.40.2",
+    "version": "0.40.3",
     "callables": 137,
     "unresolved": [],
     "methods": {

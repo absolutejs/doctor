@@ -1,8 +1,6 @@
 # Deployment and rollback review
 
-Install `@absolutejs/deploy` 0.37.0 as a direct dependency. With Doctor 0.45
-or an AbsoluteJS CLI using that engine, use `absolute-doctor --deploy --production` or
-`absolute doctor --deploy --production`. The source review contacts no
+Install `@absolutejs/deploy` 0.40.3 as a direct dependency. Run `absolute-doctor --deploy --production` with Doctor 0.147.0 or later. With an AbsoluteJS CLI using that engine, run `absolute doctor --deploy --production`. The source review contacts no
 servers, loads no project modules and changes no deployment state.
 
 ```ts
@@ -116,3 +114,23 @@ Check failure evidence and retry only after reconciling an interrupted attempt.
 Run `bun tests/deploy-consumer.mjs` with the standalone engine. Run with
 `ABSOLUTE_SPEC=0.20.0-beta.567 DOCTOR_OVERRIDE=1` to simulate updating the engine
 pin in an isolated CLI fixture. Omit the override when testing the real update.
+
+## Package-owned checks
+
+The package provider inspects both release artifact entry points, ordinary deployments and the verified deployer. Use `absolute-doctor --deploy --production` for the host's additional readiness checks. An accepted configuration cannot authorize activation.
+
+### Before uploading
+
+- Choose a staged source with a package manifest. Use relative paths in `exclude` and bare names such as `.env` and `.env.*` in `excludeNames` for nested files. Compression levels range from 1 to 9.
+- Bind the transfer to a positive byte count and a lowercase SHA-256 digest from the trusted build. The default receive limit is 2 GiB. Extract into a dedicated directory. A matching digest alone does not identify the builder or satisfy receipt verification.
+- Use release IDs of up to 64 ASCII characters beginning with a letter or digit. Subsequent characters can also include a period, underscore or hyphen. The same constraint applies to resume, rollback and recovery IDs.
+
+### Before activation
+
+An ordinary deployment needs a directory source, target and application name. Configure an HTTP, TCP or custom readiness check. A TCP listener cannot establish application health. A dry run skips pipeline steps. Retention accepts a nonnegative integer, including zero.
+
+The verified deployer needs an absolute dedicated root, target identity, resolver, health readback and process manager with reload and stop. Check the operator and reason on first deployment approvals, migrations and recovery retries. Live evidence must still establish the source, runtime, environment, diagnostics, artifact, migration and recovery state.
+
+### Verification
+
+Run `bun tests/deep-audits.mjs deploy` after building Doctor. The [consumer](../tests/deploy-consumer.mjs) checks configuration, readiness evidence and receipt handling, then creates an archive, independently hashes it, rejects a bad digest without replacing an existing file and extracts the verified transfer. It checks nested environment exclusion, cleanup, dry-run behavior, disposal, retention, release IDs and approval rejection with zero target calls. It performs no production operation. Cloud provisioning, DNS and mobile publishing are outside this review.

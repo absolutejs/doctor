@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**155 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**156 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -22,7 +22,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **10** | `dataset-gleif` | 0.0.8 | [Deep audit completed](dataset-gleif-review.md) |
 | **11** | `dataset-sec-edgar` | 0.0.8 | [Deep audit completed](dataset-sec-edgar-review.md) |
 | **12** | `demo` | 0.0.1-beta.6 | [Deep audit completed](demo-review.md) |
-| **13** | `deploy` | 0.40.2 | Contract verified |
+| **13** | `deploy` | 0.40.3 | [Deep audit completed](deploy-review.md) |
 | **14** | `devices-capacitor` | 0.8.5 | Contract verified |
 | **15** | `devices-expo` | 0.0.16 | Contract verified |
 | **16** | `diagnostics` | 0.7.1 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 110
+- [Offline contracts verified](#offline-contracts-verified) — 109
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 155
+- [Signed off](#signed-off) — 156
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| deploy | 0.40.1 | 8 source entries | — | [Guide](census-providers.md) · [inspectDeploy](https://github.com/absolutejs/deploy/blob/eba423edb883b37e35b3eae389fcd8eeccaa9cbf/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — releaseId, sourceRoot, rootPath, appName (nonblank text) |
 | devices-capacitor | 0.8.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDevicesCapacitor](https://github.com/absolutejs/devices/blob/4867282e7001c217c9129cc6f227fc887f4adfbb/packages/devices-capacitor/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — registrationTimeoutMs (a positive integer) |
 | devices-expo | 0.0.15 | 1 source entry | — | [Guide](census-providers.md) · [inspectDevicesExpo](https://github.com/absolutejs/devices/blob/4867282e7001c217c9129cc6f227fc887f4adfbb/packages/devices-expo/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — onRegistration, onUnregistration (a callback) |
 | diagnostics | 0.6.3 | 3 source entries | — | [Guide](census-providers.md) · [inspectDiagnostics](https://github.com/absolutejs/diagnostics/blob/b84556d1639f13bbe668e4252dcf4b8cbefef251/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxBytes, maxConsoleEntries, maxNetworkEntries, expiresInMs, maxDurationMs (a positive integer) |
@@ -368,6 +367,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dataset-sec-edgar | 0.0.4 | 1 source entry | `secEdgarSource.findCompany`, `secEdgarSource.findPeople` | [Guide](dataset-sec-edgar-review.md) · [inspectDatasetSecEdgar](https://github.com/absolutejs/dataset-adapters/blob/3a3d40c674145bb50c5a86f234bb32994ae29e9a/sec-edgar/diagnostics.mjs) · [Tests](../tests/dataset-sec-edgar-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Ticker name resolution, request headers, timeouts, parallel filing bounds, zero limits and unsupported filters |
 | dbml | 0.5.2 | 1 source entry | — | [Guide](integration-audit.md) · [dbml](../src/integrationInputs.ts#L239) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Prefix grouping, table names and minimum group size |
 | demo | 0.0.1-beta.3 | 3 source entries | `createDeepgramAuraVoiceover.speak`, `createDemoRunner.run`, `createElevenLabsVoiceover.speak`, `createVoiceTTSVoiceover.speak`, `withRenderCache.speak` | [Guide](demo-review.md) · [inspectDemo](https://github.com/absolutejs/demo/blob/cebfecdcfd7108c025d01d7dcd8a4751bcb7c1c6/diagnostics.mjs) · [Tests](../tests/demo-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Voiceover adapters, render cache, narration payloads, runner drivers and script shape |
+| deploy | 0.40.1 | 8 source entries | `createDeployer.deploy`, `createDeployer.prune`, `createDeployer.readReleaseMeta`, `createDeployer.rollback`, `createVerifiedDeployer.deploy`, `createVerifiedDeployer.migrateCurrent`, `createVerifiedDeployer.retryRecovery`, `createVerifiedDeployer.rollback` | [Guide](deploy-review.md) · [inspectDeploy](https://github.com/absolutejs/deploy/blob/33f299fbe9a37539a19b4ccedd984af2781ecc40/diagnostics.mjs) · [Tests](../tests/deploy-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Archive selection, size and digest contracts, pipeline and verified deployment, retention, approvals and readiness probes |
 | devices | 0.7.4 | 2 source entries | — | [Guide](integration-audit.md) · [devices](../src/integrationOptions.ts#L115) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Push permission and required adapter capabilities |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
