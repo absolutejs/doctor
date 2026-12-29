@@ -31,3 +31,9 @@ Verify token handling, job ownership, retries, storage durability and delivery w
 ## Reproduction
 
 Run `bun test tests/agentExecution.test.ts tests/reviews.test.ts`, then `bun run build`, `bun tests/commerce-contracts-consumer.mjs` and `bun tests/commerce-consumer.mjs`. Set `DOCTOR_SPEC=0.145.0` to test npm. The [runtime fixtures](../tests/commerce-contracts-runtime.mjs) use a local catalog, string renderers, an in-memory bridge and a simulated ZPL transport. They make no purchases and contact no equipment.
+
+## Release verification
+
+[Doctor 0.145.0](https://github.com/absolutejs/doctor/commit/b7f977ed6f08b11906d8a052471228c983dd1586) passed 656 local tests and [CI](https://github.com/absolutejs/doctor/actions/runs/52436761852). The [trusted publisher](https://github.com/absolutejs/doctor/actions/runs/52436761952) rebuilt the package and attached [signed provenance](https://search.sigstore.dev/?logIndex=4617661604). The unsigned local archive, CI artifact and public npm download matched byte for byte. The verified SHA-512 digest is in [coverage.json](coverage.json).
+
+Fresh installs passed the five focused CLI and runtime fixtures, 26 Commerce API cases, the historical Commerce consumer and 103 earlier API cases. Regression checks covered 265 manifests, 459 broken calls, four CLIs, 1,167 peer outcomes, 145 import pairs and 39 method pairs.
