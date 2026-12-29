@@ -907,10 +907,25 @@
   },
   {
     "pkg": "dispatch-twilio",
-    "version": "0.10.4",
+    "version": "0.10.6",
     "callables": 30,
     "unresolved": [],
     "methods": {
+      "dispatch-twilio#createTwilioAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-twilio#createTwilioComplianceManager": [
+        "initializeTollFreeEmbeddableInquiry",
+        "inspect",
+        "registerA2PBrand",
+        "registerA2PCampaign",
+        "submitTollFreeVerification"
+      ],
+      "dispatch-twilio#createTwilioScheduledMessageManager": [
+        "cancel",
+        "inspect"
+      ],
       "dispatch-twilio#createVerifiedTwilioAdapter": [
         "lookup",
         "retriesDisabled",

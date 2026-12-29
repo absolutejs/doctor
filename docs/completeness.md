@@ -37,7 +37,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **25** | `dispatch-sinch` | 0.7.4 | [Deep audit completed](dispatch-sinch-review.md) |
 | **26** | `dispatch-smsboosting` | 0.5.4 | [Deep audit completed](dispatch-smsboosting-review.md) |
 | **27** | `dispatch-telnyx` | 0.7.7 | [Deep audit completed](dispatch-telnyx-review.md) |
-| **28** | `dispatch-twilio` | 0.10.4 | Contract verified |
+| **28** | `dispatch-twilio` | 0.10.6 | Recheck evidence |
 | **29** | `dispatch-vonage` | 0.6.2 | Contract verified |
 | **30** | `dispatch-whatsapp-cloud` | 0.3.1 | Contract verified |
 | **31** | `documents` | 0.3.1 | Contract verified |
@@ -128,9 +128,9 @@ Packages with providers at their original pins include `attest`, `audit`, `chang
 
 See the [package-specific audit](census-providers.md) for reviewed calls and limits and the [original census](census-audit.md) for baseline checks. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.
 
-- [In progress](#in-progress) — 0
+- [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 95
+- [Offline contracts verified](#offline-contracts-verified) — 94
 - [Remaining census](#remaining-census) — 0
 - [Signed off](#signed-off) — 170
 
@@ -144,6 +144,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 
 | Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
 | --- | --- | --- | --- | --- | --- |
+| dispatch-twilio | 0.10.0 | 9 source entries | `createTwilioAdapter.send`, `createTwilioComplianceManager.initializeTollFreeEmbeddableInquiry`, `createTwilioComplianceManager.inspect`, `createTwilioComplianceManager.registerA2PBrand`, `createTwilioComplianceManager.registerA2PCampaign`, `createTwilioComplianceManager.submitTollFreeVerification`, `createTwilioScheduledMessageManager.cancel`, `createTwilioScheduledMessageManager.inspect` | [Guide](dispatch-twilio-review.md) · [inspectDispatchTwilio](https://github.com/absolutejs/dispatch-adapters/blob/89fad4622cddfa9ce947202cfcf6901ec8941f9f/twilio/diagnostics.mjs) · [Tests](../tests/dispatch-twilio-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Review changed imports or client methods |
 
 ## Integration queue
 
@@ -158,7 +159,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
 | dispatch-push-postgres | 0.7.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchPushPostgres](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/push-postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Positive legacy inventory page limit |
-| dispatch-twilio | 0.10.0 | 9 source entries | — | [Guide](census-providers.md) · [inspectDispatchTwilio](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/twilio/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — accountSid, messagingServiceSid (nonblank text) · maxBodyBytes (a positive integer) |
 | dispatch-vonage | 0.6.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectDispatchVonage](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/vonage/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, applicationId (nonblank text) · idempotencyLeaseMs (a positive integer) |
 | dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectDispatchWhatsappCloud](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/whatsapp-cloud/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — phoneNumberId, accessToken, graphVersion (nonblank text) |
 | doctor | 0.147.0 | CLI | — | [Guide](census-providers.md) · [inspectDoctor](https://github.com/absolutejs/doctor/blob/3bb263d102501a8d7eedef9a94763b715a9fbfb4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Contract version, check callback, selection, timeout and build flags |

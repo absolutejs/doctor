@@ -1100,14 +1100,14 @@
     "provenance": true
   },
   "dispatch-twilio": {
-    "version": "0.10.4",
-    "integrity": "sha512-20dayR7kPItaxs3y7WedhD00dubZUp8N94Nr9yXxDfUgwmsb8kUNrBU7cXzZMLCDdTj9OU0b21zgZqtmFwZmLg==",
+    "version": "0.10.6",
+    "integrity": "sha512-NqG0eecir/oUCCfa8D2ZWnZcyhUh3pQWcJ4bGRU++E5YiWGzHLI7+Yv1ky1Z+Xgm2jnsJeJFrji/LZHpYS8PdQ==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "89fad4622cddfa9ce947202cfcf6901ec8941f9f",
+    "run": 52480910245,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-vonage": {
     "version": "0.6.2",
