@@ -960,14 +960,14 @@
     "provenance": true
   },
   "devices-expo": {
-    "version": "0.0.16",
-    "integrity": "sha512-utzRWIRa2cogJO2m12fY6qCqGYiZJ5GCUY1Ih0q/f2y2lmiG7NhSQwA2VGvQAcgZ7QI3POELe/3vvvVew+ZxYw==",
+    "version": "0.0.18",
+    "integrity": "sha512-jIyQYVSVBEhey5RzDnAxIWRzf4MlSove6hA0iQ1xd17pkZtlVDBblCnreLtJAob5+m2Fm/iCoAzq+UjipDdi4A==",
     "repository": "devices",
-    "commit": "4867282e7001c217c9129cc6f227fc887f4adfbb",
-    "run": 52453843014,
+    "commit": "55f18cee2682470faa6e6e1afb40eac9c7c18157",
+    "run": 52468229326,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "diagnostics": {
     "version": "0.7.1",

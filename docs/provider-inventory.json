@@ -546,12 +546,86 @@
   },
   {
     "pkg": "devices-expo",
-    "version": "0.0.16",
+    "version": "0.0.18",
     "callables": 16,
     "unresolved": [
       "./package.json"
     ],
-    "methods": {}
+    "methods": {
+      "devices-expo/camera#createExpoCameraCapability": [
+        "__@EXPO_ABANDONED_OPERATION_SOURCE@4519",
+        "__@EXPO_RESTORED_OPERATION_SOURCE@4517",
+        "capability",
+        "queryPermission",
+        "requestPermission",
+        "takePhoto"
+      ],
+      "devices-expo/camera#createExpoPhotosCapability": [
+        "__@EXPO_ABANDONED_OPERATION_SOURCE@4519",
+        "__@EXPO_RESTORED_OPERATION_SOURCE@4517",
+        "capability",
+        "pick"
+      ],
+      "devices-expo/clipboard#createExpoClipboardCapability": [
+        "capability",
+        "readText",
+        "writeText"
+      ],
+      "devices-expo/documents#createExpoDocumentsCapability": [
+        "capability",
+        "export",
+        "open",
+        "pick"
+      ],
+      "devices-expo/haptics#createExpoHapticsCapability": [
+        "capability",
+        "impact",
+        "notification",
+        "selectionChanged",
+        "vibrate"
+      ],
+      "devices-expo/keyboard#createExpoKeyboardCapability": [
+        "capability",
+        "dismiss",
+        "getState",
+        "onChange"
+      ],
+      "devices-expo/local-notifications#createExpoLocalNotificationsCapability": [
+        "cancel",
+        "capability",
+        "onAction",
+        "onReceived",
+        "pending",
+        "queryPermission",
+        "requestPermission",
+        "schedule"
+      ],
+      "devices-expo/location#createExpoLocationCapability": [
+        "capability",
+        "current",
+        "queryPermission",
+        "requestPermission",
+        "watch"
+      ],
+      "devices-expo/push-notifications#createExpoPushNotificationsCapability": [
+        "capability",
+        "disable",
+        "enable",
+        "onAction",
+        "onReceived",
+        "queryPermission",
+        "requestPermission"
+      ],
+      "devices-expo/share#createExpoShareCapability": [
+        "capability",
+        "share"
+      ],
+      "devices-expo/system-bars#createExpoSystemBarsCapability": [
+        "capability",
+        "setAppearance",
+        "setVisible"
+      ]
+    }
   },
   {
     "pkg": "diagnostics",

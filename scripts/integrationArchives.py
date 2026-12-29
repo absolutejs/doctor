@@ -69,7 +69,7 @@ if __name__ == "__main__":
                  "commerce-square": "commerce",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
-                 "devices-capacitor": "devices"}
+                 "devices-capacitor": "devices", "devices-expo": "devices"}
         for adapter, peer in peers.items():
             extract({"name": "@absolutejs/" + peer, **releases[peer]},
                     root / adapter / "node_modules" / "@absolutejs")
