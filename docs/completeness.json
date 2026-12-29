@@ -2603,17 +2603,18 @@
   },
   {
     "pin": "dataset-github@0.0.3",
-    "handler": "https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/github/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dataset-adapters/blob/b72b20891f8aeba868a8465c62cc27219deaee0f/github/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "userAgent (nonblank text) · maxMembers, timeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.5 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dataset-github-consumer.mjs",
+    "scope": "Request headers, deadline and fetch callback, organization lookup fields, single-page member limits and role filtering",
+    "compatibility": "GitHub dataset 0.0.6 with Doctor 0.147.0 or later. Discover peer >=0.0.6 tested with 0.4.2.",
+    "limits": "Cannot confirm live API access, rate budget, membership visibility, inferred role or company identity.",
     "functionName": "inspectDatasetGithub",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["dataset-github#githubSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-yyUxYSYr7Po13bWoNbc2f8YFRUbylUpj8NQVDw8SQvMxJhgFy9U5nodEWattJ5gnh9b/1erRwkYBtSOOb6dH6Q=="
+    "methods": ["githubSource.findCompany", "githubSource.findPeople"],
+    "releaseIntegrity": "sha512-um3MBHgDTqbVHBeK7+z19vXVoGkjLD61bTko8ZIhl/LczstVJrnIWRtUyfc47GqN6zyYgkYFx6s4b/+WnCjTTw==",
+    "deepGuide": "dataset-github-review.md"
   },
   {
     "pin": "dataset-gleif@0.0.4",

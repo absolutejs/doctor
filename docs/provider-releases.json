@@ -880,14 +880,14 @@
     "provenance": true
   },
   "dataset-github": {
-    "version": "0.0.5",
-    "integrity": "sha512-yyUxYSYr7Po13bWoNbc2f8YFRUbylUpj8NQVDw8SQvMxJhgFy9U5nodEWattJ5gnh9b/1erRwkYBtSOOb6dH6Q==",
+    "version": "0.0.6",
+    "integrity": "sha512-um3MBHgDTqbVHBeK7+z19vXVoGkjLD61bTko8ZIhl/LczstVJrnIWRtUyfc47GqN6zyYgkYFx6s4b/+WnCjTTw==",
     "repository": "dataset-adapters",
-    "commit": "51b86ec12ac9e402ad07106547c22d2c79021644",
-    "run": 52453504017,
+    "commit": "b72b20891f8aeba868a8465c62cc27219deaee0f",
+    "run": 52463230144,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dataset-gleif": {
     "version": "0.0.6",

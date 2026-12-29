@@ -359,12 +359,17 @@
   },
   {
     "pkg": "dataset-github",
-    "version": "0.0.5",
+    "version": "0.0.6",
     "callables": 2,
     "unresolved": [
       "./*"
     ],
-    "methods": {}
+    "methods": {
+      "dataset-github#githubSource": [
+        "findCompany",
+        "findPeople"
+      ]
+    }
   },
   {
     "pkg": "dataset-gleif",
@@ -373,7 +378,12 @@
     "unresolved": [
       "./*"
     ],
-    "methods": {}
+    "methods": {
+      "dataset-gleif#gleifSource": [
+        "findCompany",
+        "findPeople"
+      ]
+    }
   },
   {
     "pkg": "dataset-sec-edgar",
@@ -382,7 +392,12 @@
     "unresolved": [
       "./*"
     ],
-    "methods": {}
+    "methods": {
+      "dataset-sec-edgar#secEdgarSource": [
+        "findCompany",
+        "findPeople"
+      ]
+    }
   },
   {
     "pkg": "demo",

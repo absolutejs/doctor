@@ -910,8 +910,27 @@
     ]
   },
   "dataset-github": {
-    "code": "import { githubSource as f0 } from \"@absolutejs/dataset-github\";\nf0({maxMembers:1});\nf0({maxMembers:0});\nf0({maxMembers:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {githubSource as source} from '@absolutejs/dataset-github';\nconst gh=source({maxMembers:2,timeoutMs:350,fetch:async()=>response});\nsource({userAgent:'  '});\nsource({token:key});\ngh.findCompany({domain:'https://shop.example.org'});\ngh.findPeople({company:'test',limit:3});\ngh.findCompany({company:'test'});\ngh.findPeople({name:'test'});\ngh.findPeople({company:'test',limit:0});\ngh.findPeople({domain:'test.co.uk'});\ngh.findPeople({domain:'test.org',roleIntent:'owner'});\ngh.findPeople({domain:'example.org',limit:-1});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "warn",
+      "fail",
+      "fail",
+      "ok",
+      "warn",
+      "warn",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import {githubSource} from '@absolutejs/dataset-github';\nconst gh=githubSource();\ngh.findPeople({company:'test',limit:16});\ngh.findCompany(query);\ngithubSource({token:'PRIVATE_MARKER'});\ngithubSource({fetch:false});\ngithubSource({timeoutMs:0});\ngithubSource({maxMembers:1.5});",
+        "statuses": ["ok", "warn", "skip", "warn", "fail", "fail", "fail"],
+        "production": true
+      }
+    ]
   },
   "dataset-gleif": {
     "code": "import { gleifSource as f0 } from \"@absolutejs/dataset-gleif\";\nf0({snapshotPath:\"PRIVATE_MARKER\"});\nf0({snapshotPath:\"  \"});\nf0({snapshotPath:dynamicValue});\n",
