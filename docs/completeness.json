@@ -2618,17 +2618,21 @@
   },
   {
     "pin": "dataset-gleif@0.0.4",
-    "handler": "https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/gleif/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dataset-adapters/blob/ab7c685337f2002cad7a4f241429221ce3a4f1ad/gleif/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "snapshotPath (nonblank text) · timeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.6 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dataset-gleif-consumer.mjs",
+    "scope": "Company-only lookups, normalization, active status, SQLite snapshot routing, live fallback and input validation",
+    "compatibility": "GLEIF 0.0.8 with Doctor 0.147.0 or later. Discover peer >=0.0.3 tested with 0.4.2. Snapshots require bun:sqlite.",
+    "limits": "Cannot certify legal identity, snapshot availability, registry freshness or network policy.",
     "functionName": "inspectDatasetGleif",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["dataset-gleif#gleifSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-Eia2HFbgASt5cZUvA90Dbnue0sTxKDRUrDQXY0/PFLhexOZNOP6wWitBLEy2ZqJcctq6W0AgG2d++zeYvkaGhw=="
+    "imports": [
+      "dataset-gleif#gleifSource",
+      "dataset-gleif#normalizeCompanyName"
+    ],
+    "methods": ["gleifSource.findCompany", "gleifSource.findPeople"],
+    "releaseIntegrity": "sha512-RWOQFN1u7g7MWiSSPxBmU66mMUKPxVjk5obe9yr0en1GO7IDrSw85AZ62/HrLfYFmwt/XS0mZ/rrdlaurpVByg==",
+    "deepGuide": "dataset-gleif-review.md"
   },
   {
     "pin": "dataset-sec-edgar@0.0.4",

@@ -890,14 +890,14 @@
     "provenance": true
   },
   "dataset-gleif": {
-    "version": "0.0.6",
-    "integrity": "sha512-Eia2HFbgASt5cZUvA90Dbnue0sTxKDRUrDQXY0/PFLhexOZNOP6wWitBLEy2ZqJcctq6W0AgG2d++zeYvkaGhw==",
+    "version": "0.0.8",
+    "integrity": "sha512-RWOQFN1u7g7MWiSSPxBmU66mMUKPxVjk5obe9yr0en1GO7IDrSw85AZ62/HrLfYFmwt/XS0mZ/rrdlaurpVByg==",
     "repository": "dataset-adapters",
-    "commit": "51b86ec12ac9e402ad07106547c22d2c79021644",
-    "run": 52453504017,
+    "commit": "ab7c685337f2002cad7a4f241429221ce3a4f1ad",
+    "run": 52464260053,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dataset-sec-edgar": {
     "version": "0.0.6",

@@ -933,8 +933,26 @@
     ]
   },
   "dataset-gleif": {
-    "code": "import { gleifSource as f0 } from \"@absolutejs/dataset-gleif\";\nf0({snapshotPath:\"PRIVATE_MARKER\"});\nf0({snapshotPath:\"  \"});\nf0({snapshotPath:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {gleifSource as source,normalizeCompanyName as norm} from '@absolutejs/dataset-gleif';\nconst g=source({snapshotPath:'local.db'});\nsource({snapshotPath:'  '});\nsource({snapshotPath:dynamic});\ng.findCompany({name:'Example, Inc.'});\ng.findCompany({domain:'example.org'});\ng.findPeople({company:'Example'});\nnorm('Example Inc');\nnorm('LLC');\nnorm(5);\nnorm(input);",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "fail",
+      "ok",
+      "warn",
+      "fail",
+      "skip"
+    ],
+    "more": [
+      {
+        "code": "import {gleifSource as source} from '@absolutejs/dataset-gleif';\nsource({activeOnly:true,fetch:async()=>response,timeoutMs:300});\nsource({snapshotPath:'PRIVATE_MARKER'});\nsource({snapshotPath:'https://example.org/file'});\nsource({activeOnly:false});\nsource({fetch:3});\nsource({timeoutMs:delay});",
+        "production": true,
+        "statuses": ["ok", "warn", "fail", "warn", "fail", "skip"]
+      }
+    ]
   },
   "dataset-sec-edgar": {
     "code": "import { secEdgarSource as f0 } from \"@absolutejs/dataset-sec-edgar\";\nf0({userAgent:\"PRIVATE_MARKER\"});\nf0({userAgent:\"  \"});\nf0({userAgent:dynamicValue});\n",
