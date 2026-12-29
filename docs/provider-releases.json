@@ -548,14 +548,14 @@
     "provenance": true
   },
   "beacon": {
-    "version": "0.7.0-beta.70",
-    "integrity": "sha512-5xQS8mXh6CBUQ2sAfsH2XnHQ+eUGpCA7d3Mi0FAjv+tdXDNwqgBCnEt9WLIavLejjtIXLIFmhurjctk5hkJL6g==",
+    "version": "0.7.0-beta.72",
+    "integrity": "sha512-Z6pZT4TgieIaa93rmNE49i/j9PiI6IWfKoy6k8HCa5B4BtEq1Ws7s7fAWH8FTTI3HSfzq8vjw23pr17ZZNZEBw==",
     "repository": "beacon",
-    "commit": "621c59075ded44daa8af69d364428f4de9b9a16f",
-    "run": 52455438339,
+    "commit": "44f1bb46e648d0faeae44a1c426f2f0fefa9f213",
+    "run": 52459489075,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "billing": {
     "version": "0.28.5",

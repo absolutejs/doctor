@@ -70,7 +70,17 @@ function deepMethods(name: string) {
       "audit.ts",
       batch.code,
       (call) => {
-        if (call.method) checked.add(call.name + "." + call.method);
+        if (!call.method) return;
+        const factory = call.from.slice(12) + "#" + call.name;
+        const declared = (item.methods as Record<string, string[]>)[factory];
+        if (!declared?.includes(call.method))
+          throw Error(
+            "Missing method on published factory " +
+              factory +
+              "." +
+              call.method,
+          );
+        checked.add(call.name + "." + call.method);
       },
       { methods },
     );
@@ -423,6 +433,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     "These " +
       queue.length +
       " packages started with option checks. A provider release verifies distribution. The offline contract tier verifies the listed probes. Detailed sign-off requires the evidence below. The other census providers remain at contract level until separately reviewed.",
+    "",
+    "After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a completed package or omit the package name to replay all completed entries in order. This runs the provider probes and an installed runtime consumer against the same integrity-checked archive.",
     "",
     "| # | Package | Provider shipped | Audit status |",
     "| --- | --- | --- | --- |",

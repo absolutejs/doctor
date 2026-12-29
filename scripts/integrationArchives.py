@@ -13,13 +13,14 @@ import tempfile
 import archives
 
 
-def extract(row):
+def extract(row, destination=None):
     name, version = row["name"], row["version"]
     if not re.fullmatch(r"@absolutejs/[a-z0-9][a-z0-9._-]*", name):
         raise ValueError(name)
     if not re.fullmatch(r"[A-Za-z0-9.+-]+", version):
         raise ValueError(version)
     short = name.split("/")[1]
+    directory = (destination or root) / short
     data = archives.download(f"{name}/-/{short}-{version}.tgz")
     digest = base64.b64encode(hashlib.sha512(data).digest()).decode()
     if row["integrity"] != "sha512-" + digest:
@@ -30,8 +31,8 @@ def extract(row):
                 continue
             if not re.fullmatch(r"package/[\w./-]+", entry.name) or ".." in entry.name:
                 raise ValueError(entry.name)
-            path = root / short / entry.name.removeprefix("package/")
-            if entry.size > 3_000_000 or not path.is_relative_to(root / short):
+            path = directory / entry.name.removeprefix("package/")
+            if entry.size > 3_000_000 or not path.is_relative_to(directory):
                 raise ValueError(entry.name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(archive.extractfile(entry).read())
@@ -62,4 +63,9 @@ if __name__ == "__main__":
     (root / "pins.json").write_text(json.dumps(rows))
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         list(pool.map(extract, rows))
+    if sys.argv[1:] == ["--provider-inventory"]:
+        # The Slack factory returns ChatAdapter, declared by its Chat peer.
+        # Keep the resolver inside the adapter's verified declaration tree.
+        extract({"name": "@absolutejs/chat", **releases["chat"]},
+                root / "chat-slack" / "node_modules" / "@absolutejs")
     print(root)

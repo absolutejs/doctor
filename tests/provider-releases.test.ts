@@ -114,3 +114,30 @@ test("a shipped provider needs separate deep evidence and matching methods", () 
     renderCompleteness(coverage, audits).match(/^\| \*\*\d+\*\* \|/gm),
   ).toHaveLength(102);
 });
+
+test("deep audits require production probes and match methods to their own factories", () => {
+  const row = coverage.find((r) => r.name === "@absolutejs/beacon")!;
+  const audit = audits.find((a) => a.pin.startsWith("beacon@"))!;
+  const batches = fixtures.beacon.more;
+  const entry = providerInventory.find((r) => r.pkg === "beacon")!;
+  const outbox = entry.methods["beacon/outbox#createOutbox"]!;
+  const saved = [...outbox];
+  const production = batches.map((b) => b.production);
+  try {
+    // flush also exists on Beacon clients. That must not satisfy the outbox.
+    outbox.splice(outbox.indexOf("flush"), 1);
+    expect(() => renderCompleteness([row], [audit])).toThrow(
+      "beacon/outbox#createOutbox.flush",
+    );
+    outbox.splice(0, outbox.length, ...saved);
+    for (const b of batches) b.production = false;
+    expect(() => renderCompleteness([row], [audit])).toThrow(
+      "Missing production",
+    );
+  } finally {
+    outbox.splice(0, outbox.length, ...saved);
+    batches.forEach((batch, i) => {
+      batch.production = production[i]!;
+    });
+  }
+});

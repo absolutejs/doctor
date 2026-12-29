@@ -1,15 +1,17 @@
 # Diagnostic completeness
 
-**144 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**145 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
 These 102 packages started with option checks. A provider release verifies distribution. The offline contract tier verifies the listed probes. Detailed sign-off requires the evidence below. The other census providers remain at contract level until separately reviewed.
 
+After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a completed package or omit the package name to replay all completed entries in order. This runs the provider probes and an installed runtime consumer against the same integrity-checked archive.
+
 | # | Package | Provider shipped | Audit status |
 | --- | --- | --- | --- |
 | **1** | `autoscaler` | 0.5.2 | [Deep audit completed](autoscaler-review.md) |
-| **2** | `beacon` | 0.7.0-beta.70 | Contract verified |
+| **2** | `beacon` | 0.7.0-beta.72 | [Deep audit completed](beacon-review.md) |
 | **3** | `chat-slack` | 0.2.1 | Contract verified |
 | **4** | `cli` | 0.3.0-beta.5 | Contract verified |
 | **5** | `commerce-operations-procurement` | 0.2.2 | Contract verified |
@@ -128,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 121
+- [Offline contracts verified](#offline-contracts-verified) — 120
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 144
+- [Signed off](#signed-off) — 145
 
 ## Completion criteria
 
@@ -153,7 +155,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
 | --- | --- | --- | --- | --- | --- |
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
-| beacon | 0.7.0-beta.60 | 2 source entries | — | [Guide](census-providers.md) · [inspectBeacon](https://github.com/absolutejs/beacon/blob/621c59075ded44daa8af69d364428f4de9b9a16f/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — project (nonblank text) · maxBatch, maxQueuedEvents, maxBreadcrumbs (a positive integer) · sampleRate (a ratio from 0 to 1) |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
 | chat-slack | 0.2.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectChatSlack](https://github.com/absolutejs/chat-adapters/blob/914492bcd87ce2a97d6361d67f64da14b39fcf5d/slack/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — ownerRef, bindingId (nonblank text) · timeoutMs (a positive integer) |
@@ -338,6 +339,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | auth-expo | 0.0.10 | 2 source entries | `createAbsoluteExpoAuthClient.signIn` | [Guide](auth-review.md) · [expo](../src/censusChecks.ts#L48) · [Tests](../tests/auth.test.ts) · [Fixture](../tests/auth-security-consumer.mjs) | Mobile issuer, redirect, allowed origins, storage prefix, native bindings and sign-in parameters |
 | auth-twilio | 0.4.2 | 1 source entry | `createTwilioVerificationProvider.cancel`, `createTwilioVerificationProvider.check`, `createTwilioVerificationProvider.start` | [Guide](auth-review.md) · [twilio](../src/auth.ts#L171) · [Tests](../tests/auth.test.ts) · [Fixture](../tests/auth-security-consumer.mjs) | Verify profile, template and reference SIDs, token validity, start, check and cancel |
 | autoscaler | 0.4.0 | 5 source entries | `createAutoscaler.applyDecision`, `createAutoscaler.evaluate`, `createAutoscaler.metrics`, `createAutoscaler.reconcile`, `createAutoscaler.running`, `createAutoscaler.start`, `createAutoscaler.state`, `createAutoscaler.step`, `createAutoscaler.stop`, `createMemoryFleetStore.compareAndSet`, `createMemoryFleetStore.read`, `createSqliteFleetStore.compareAndSet`, `createSqliteFleetStore.read`, `ratioSignal.read` | [Guide](autoscaler-review.md) · [inspectAutoscaler](https://github.com/absolutejs/autoscaler/blob/81bdbf8210e166e6b2513d57635957914868b898/diagnostics.mjs) · [Tests](../tests/autoscaler-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Scaling bands, weighted observations, actuator callbacks, revision changes, saved decisions, reconciliation and eight readiness checks |
+| beacon | 0.7.0-beta.60 | 2 source entries | `createBeacon.addBreadcrumb`, `createBeacon.captureException`, `createBeacon.captureMessage`, `createBeacon.close`, `createBeacon.flush`, `createBeacon.observeCapability`, `createBeacon.setTags`, `createBeacon.setUser`, `createIndexedDBOutboxStore.list`, `createIndexedDBOutboxStore.put`, `createIndexedDBOutboxStore.remove`, `createMemoryOutboxStore.list`, `createMemoryOutboxStore.put`, `createMemoryOutboxStore.remove`, `createOutbox.enqueue`, `createOutbox.flush`, `createOutbox.stats`, `initBeacon.addBreadcrumb`, `initBeacon.captureException`, `initBeacon.captureMessage`, `initBeacon.close`, `initBeacon.flush`, `initBeacon.observeCapability`, `initBeacon.setTags`, `initBeacon.setUser` | [Guide](beacon-review.md) · [inspectBeacon](https://github.com/absolutejs/beacon/blob/44f1bb46e648d0faeae44a1c426f2f0fefa9f213/diagnostics.mjs) · [Tests](../tests/beacon-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Capture levels, breadcrumbs, release probes, browser instrumentation, vitals, policy switches, outbox limits and record sizes |
 | billing | 0.27.0 | 21 source entries | — | [Guide](platform-contracts-review.md) · [billing](../src/platformContracts.ts#L81) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/platform-consumer.mjs) | Plan and invoice identifiers, dimension labels, metadata, balance credentials and usage snapshots |
 | blob | 0.10.2 | 8 source entries | — | [Guide](platform-contracts-review.md) · [blob](../src/platformContracts.ts#L159) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/platform-consumer.mjs) | Relative blob keys, UTF-8 body limits, ignored and unsatisfiable ranges |
 | blog | 0.2.2 | 3 source entries | — | [Guide](integration-audit.md) · [blog](../src/integrationOptions.ts#L49) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Site URLs, paths, authors and post collections |

@@ -40,7 +40,7 @@
   },
   {
     "pkg": "beacon",
-    "version": "0.7.0-beta.70",
+    "version": "0.7.0-beta.72",
     "callables": 33,
     "unresolved": [],
     "methods": {
@@ -53,6 +53,31 @@
         "observeCapability",
         "setTags",
         "setUser"
+      ],
+      "beacon#initBeacon": [
+        "addBreadcrumb",
+        "captureException",
+        "captureMessage",
+        "close",
+        "flush",
+        "observeCapability",
+        "setTags",
+        "setUser"
+      ],
+      "beacon/outbox#createIndexedDBOutboxStore": [
+        "list",
+        "put",
+        "remove"
+      ],
+      "beacon/outbox#createMemoryOutboxStore": [
+        "list",
+        "put",
+        "remove"
+      ],
+      "beacon/outbox#createOutbox": [
+        "enqueue",
+        "flush",
+        "stats"
       ]
     }
   },
@@ -77,7 +102,13 @@
     "version": "0.2.1",
     "callables": 2,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "chat-slack#createSlackChatAdapter": [
+        "listConversations",
+        "listMessages",
+        "readChanges"
+      ]
+    }
   },
   {
     "pkg": "cli",
