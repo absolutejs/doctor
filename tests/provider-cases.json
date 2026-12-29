@@ -1629,8 +1629,47 @@
     ]
   },
   "dispatch-aws-end-user-messaging": {
-    "code": "import { createAwsEndUserMessagingAdapter as f0 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf0({originationIdentity:\"PRIVATE_MARKER\"});\nf0({originationIdentity:\"  \"});\nf0({originationIdentity:dynamicValue});\nimport { createAwsEndUserMessagingEventHandler as f1 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip", "ok", "fail", "skip"]
+    "code": "import {createAwsEndUserMessagingAdapter as make, createAwsEndUserMessagingRegistrationManager as register, createAwsEndUserMessagingEventHandler as handler, inspectAwsEndUserMessagingReadiness as ready, drainAwsEndUserMessagingEventInbox as drain} from \"@absolutejs/dispatch-aws-end-user-messaging\";\nconst adapter=make({client:{send:()=>{}}});\nadapter.send({extensions:{aws:{}}});\nmake(dynamic);\nmake({client:{send:3}});\nmake({client:{send:()=>{}},socialClient:{send:()=>{}},whatsappPhoneNumberId:\"p\"});\nmake({client:{send:()=>{}},whatsappPhoneNumberId:\"p\"});\nmake({client:{send:()=>{}},dryRun:true});\nconst manager=register({send:()=>{}});\nmanager.create({RegistrationType:\"t\"});\nmanager.create({});\nmanager.inspect(\"r\");\nmanager.inspect(\"\");\nmanager.submit(\"r\",false);\nmanager.submit(\"r\",1);\nmanager.putFields(\"r\",{a:{choices:[\"A\"]},b:{attachmentId:\"a\"},c:{text:\"PRIVATE_MARKER\"}});\nmanager.putFields(\"r\",{a:{choices:[]}});\nmanager.putFields(\"r\",{a:{text:\"x\",attachmentId:\"y\"}});\nmanager.putFields(\"r\",inputs);\nready({client:{send:()=>{}},configurationSetName:\"c\",originationIdentity:\"i\",protectConfigurationId:\"p\"});\nready({client:{send:()=>{}}});\nhandler({verify:()=>true,synthetic:true,inbox:{enqueue:()=>{}}});\nhandler({verify:()=>true,synthetic:true,managed});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>account});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>true});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>\"PRIVATE_MARKER\"});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},inline:true,verify:()=>account});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{tenant:\"t\",stream:\"s\",account:\"a\",provider:\"wrong\"}},verify:()=>account});\ndrain({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},onEvent:()=>{},limit:500});\ndrain({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},onEvent:()=>{},limit:501});\ndrain({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}}});\ndrain(dynamic);",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "fail",
+      "ok",
+      "fail",
+      "warn",
+      "ok",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "warn",
+      "fail",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "skip"
+    ],
+    "more": [
+      {
+        "production": true,
+        "code": "import {createAwsEndUserMessagingAdapter as make, createAwsEndUserMessagingRegistrationManager as register, createAwsEndUserMessagingEventHandler as handler, inspectAwsEndUserMessagingReadiness as ready, drainAwsEndUserMessagingEventInbox as drain} from \"@absolutejs/dispatch-aws-end-user-messaging\";\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>account});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>true});\nhandler({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},verify:()=>\"PRIVATE_MARKER\"});\nhandler({synthetic:true,verify:()=>true,inbox:{enqueue:()=>{}}});\nhandler(dynamic);\ndrain({managed:{admit:()=>{},drain:()=>{},scope:{provider:\"aws-end-user-messaging\",tenant:\"t\",account:\"PRIVATE_MARKER\",stream:\"s\"}},onEvent:()=>{}});\ndrain({synthetic:true,inbox:{claimPending:()=>{},complete:()=>{}},onEvent:()=>{}});",
+        "statuses": ["ok", "fail", "warn", "fail", "skip", "ok", "fail"]
+      }
+    ]
   },
   "dispatch-fcm": {
     "code": "import { createFcmAdapter as f0 } from \"@absolutejs/dispatch-fcm\";\nf0({projectId:\"PRIVATE_MARKER\"});\nf0({projectId:\"  \"});\nf0({projectId:dynamicValue});\n",

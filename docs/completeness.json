@@ -2933,20 +2933,30 @@
   },
   {
     "pin": "dispatch-aws-end-user-messaging@0.5.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/aws-end-user-messaging/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/2502898b539d3e568bf6482b6512139f6a3d164d/aws-end-user-messaging/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "originationIdentity, whatsappPhoneNumberId, configurationSetName (nonblank text)",
-    "compatibility": "Contract 1 at 0.5.1 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-aws-end-user-messaging-consumer.mjs",
+    "scope": "Protected messaging, WhatsApp dependencies, scoped verification and drains, registration field variants and readiness inputs",
+    "compatibility": "AWS End User Messaging 0.5.3 with Doctor 0.147.0 or later. Installed checks use Dispatch 0.14.6 and offline SDK clients.",
+    "limits": "Cannot authenticate a callback, confirm AWS registration, prove durability or establish live message delivery.",
     "functionName": "inspectDispatchAwsEndUserMessaging",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "dispatch-aws-end-user-messaging#createAwsEndUserMessagingAdapter",
-      "dispatch-aws-end-user-messaging#createAwsEndUserMessagingEventHandler"
+      "dispatch-aws-end-user-messaging#createAwsEndUserMessagingEventHandler",
+      "dispatch-aws-end-user-messaging#createAwsEndUserMessagingRegistrationManager",
+      "dispatch-aws-end-user-messaging#drainAwsEndUserMessagingEventInbox",
+      "dispatch-aws-end-user-messaging#inspectAwsEndUserMessagingReadiness"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-8D4nHORX0526WfcvUYvM6R6yKaFU6wqs3zl8YdYNPpSwgCi3w7P4XyCHyEdj5e7O77vrJzcEJKB81de5gRxW+Q=="
+    "methods": [
+      "createAwsEndUserMessagingAdapter.send",
+      "createAwsEndUserMessagingRegistrationManager.create",
+      "createAwsEndUserMessagingRegistrationManager.inspect",
+      "createAwsEndUserMessagingRegistrationManager.putFields",
+      "createAwsEndUserMessagingRegistrationManager.submit"
+    ],
+    "releaseIntegrity": "sha512-/KA3OevNNqtg7WrYab82KLHiB01ZELE8PXqEeH6n/vdszUR2N7KJTJ62AdpkeOw2p7GMYPsfnKOEjI7W189XOw==",
+    "deepGuide": "dispatch-aws-end-user-messaging-review.md"
   },
   {
     "pin": "dispatch-fcm@0.5.0",

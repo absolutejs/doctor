@@ -744,10 +744,21 @@
   },
   {
     "pkg": "dispatch-aws-end-user-messaging",
-    "version": "0.5.1",
+    "version": "0.5.3",
     "callables": 6,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-aws-end-user-messaging#createAwsEndUserMessagingAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-aws-end-user-messaging#createAwsEndUserMessagingRegistrationManager": [
+        "create",
+        "inspect",
+        "putFields",
+        "submit"
+      ]
+    }
   },
   {
     "pkg": "dispatch-fcm",

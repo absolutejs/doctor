@@ -68,6 +68,7 @@ if __name__ == "__main__":
         peers = {"chat-slack": "chat", "commerce-resend": "commerce",
                  "commerce-square": "commerce",
                  "dispatch-apns": "dispatch",
+                 "dispatch-aws-end-user-messaging": "dispatch",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}
