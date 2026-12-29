@@ -980,14 +980,14 @@
     "provenance": true
   },
   "discover": {
-    "version": "0.4.2",
-    "integrity": "sha512-J8CQqmdO5RyBUElBmiQ1Mgu/SFEUIGlxlPZ4it3ONvTHsgS19AbUyFh1bxFAPFS28FDVKG5fUEg0QbuaGArNyQ==",
+    "version": "0.4.4",
+    "integrity": "sha512-+pOWRxH8J8mYc/pWbDG0mUEVnxPEFn5aLVq24MDAuxxcDfLFIrAzgtY5KRD5KT6rAJxYdaujqCc7Xig79FyNWg==",
     "repository": "discover",
-    "commit": "d60eccb09e02d4d01192fb65f90a63ec3e8a12fb",
-    "run": 52454370511,
+    "commit": "6fc1355649388abaa1b89cb372e31f3f6c6d3dd4",
+    "run": 52469742864,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch": {
     "version": "0.14.4",

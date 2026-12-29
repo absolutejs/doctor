@@ -675,10 +675,15 @@
   },
   {
     "pkg": "discover",
-    "version": "0.4.2",
+    "version": "0.4.4",
     "callables": 14,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "discover#withCache": [
+        "findCompany",
+        "findPeople"
+      ]
+    }
   },
   {
     "pkg": "dispatch",

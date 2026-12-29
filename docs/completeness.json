@@ -2858,17 +2858,26 @@
   },
   {
     "pin": "discover@0.3.4",
-    "handler": "https://github.com/absolutejs/discover/blob/d60eccb09e02d4d01192fb65f90a63ec3e8a12fb/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/discover/blob/6fc1355649388abaa1b89cb372e31f3f6c6d3dd4/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "company, domain (nonblank text) · limit (a positive integer)",
-    "compatibility": "Contract 1 at 0.4.2 and 0 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "discover-consumer.mjs",
+    "scope": "Company queries, people source capability, search and extraction budgets, evidence partitioning, cache contracts and lookup calls",
+    "compatibility": "Discover 0.4.4 with Doctor 0.147.0 or later. Installed fixtures use synthetic sources without paid services.",
+    "limits": "Cannot validate live evidence, provider quotas, account permissions, freshness or the relevance of extracted contacts.",
     "functionName": "inspectDiscover",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["discover#discoverContacts"],
-    "methods": [],
-    "releaseIntegrity": "sha512-J8CQqmdO5RyBUElBmiQ1Mgu/SFEUIGlxlPZ4it3ONvTHsgS19AbUyFh1bxFAPFS28FDVKG5fUEg0QbuaGArNyQ=="
+    "imports": [
+      "discover#deduplicateDiscoveryEvidence",
+      "discover#discoverContacts",
+      "discover#discoverContactsWithEvidence",
+      "discover#discoveryQueries",
+      "discover#mergeDiscoveredContacts",
+      "discover#partitionDiscoveryEvidence",
+      "discover#withCache"
+    ],
+    "methods": ["withCache.findCompany", "withCache.findPeople"],
+    "releaseIntegrity": "sha512-+pOWRxH8J8mYc/pWbDG0mUEVnxPEFn5aLVq24MDAuxxcDfLFIrAzgtY5KRD5KT6rAJxYdaujqCc7Xig79FyNWg==",
+    "deepGuide": "discover-review.md"
   },
   {
     "pin": "dispatch@0.14.1",

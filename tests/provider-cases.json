@@ -1476,8 +1476,52 @@
     ]
   },
   "discover": {
-    "code": "import { discoverContacts as f0 } from \"@absolutejs/discover\";\nf0({limit:1});\nf0({limit:0});\nf0({limit:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import { withCache,discoveryQueries,partitionDiscoveryEvidence,deduplicateDiscoveryEvidence,mergeDiscoveredContacts } from \"@absolutejs/discover\";\ndiscoveryQueries({company:\"Fixture\"});\ndiscoveryQueries({domain:\"PRIVATE_MARKER\"});\ndiscoveryQueries(dynamic,dynamic);\npartitionDiscoveryEvidence([{url:\"https://example.org\",excerpts:[\"test\"]}],async()=>true);\npartitionDiscoveryEvidence([],false);\npartitionDiscoveryEvidence(dynamic,dynamic);\ndeduplicateDiscoveryEvidence([{url:\"a\",excerpts:[\"test\"]}]);\ndeduplicateDiscoveryEvidence([{url:\"a\",excerpts:[4]}]);\ndeduplicateDiscoveryEvidence(dynamic,dynamic);\nmergeDiscoveredContacts([{fullName:\"Fixture\",source:\"sample\",confidence:0}]);\nmergeDiscoveredContacts([{fullName:\"PRIVATE_MARKER\",source:\"sample\",confidence:101}]);\nmergeDiscoveredContacts(dynamic,dynamic);\nconst cache=withCache({name:\"fixture\",findPeople:()=>[],findCompany:()=>null},{capacity:1,ttlMs:0});\nwithCache({name:\"fixture\",findPeople:()=>[]},{capacity:0});\nwithCache(dynamic,dynamic);\ncache.findPeople({company:\"Fixture\",limit:0});\ncache.findPeople({company:\"Fixture\",limit:-1});\ncache.findPeople(dynamic,dynamic);\ncache.findCompany({name:\"Example\"});\ncache.findCompany({name:\" \"});\ncache.findCompany(dynamic,dynamic);\nconst org=withCache({name:\"fixture\",findCompany:()=>null});\norg.findPeople({company:\"test\"});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import { discoverContactsWithEvidence as run, discoverContacts as search } from \"@absolutejs/discover\";\nrun({company:\"Fixture\"},{searchEvidence:async()=>{},extract:async()=>\"\",maxQueries:5});\nrun({company:\"Fixture\"},{extract:42,maxQueries:6});\nrun({company:\"Fixture\"},dynamic);\nrun({company:\"Fixture\"},{sources:[{name:\"org\",findCompany:()=>null}]});\nrun({company:\"Fixture\"},{sources:[{name:\"people\",findPeople:async()=>[]}]});\nrun({company:\"Fixture\"},{research:async()=>{},extract:async()=>\"\",alwaysExtract:true});\nsearch({company:\"Fixture\"},{searchEvidence:async()=>{},extract:async()=>\"\",maxQueries:5});\nsearch({company:\"Fixture\"},{extract:42,maxQueries:6});\nsearch({company:\"Fixture\"},dynamic);\nsearch({company:\"Fixture\"},{sources:[{name:\"org\",findCompany:()=>null}]});\nsearch({company:\"Fixture\"},{sources:[{name:\"people\",findPeople:async()=>[]}]});\nsearch({company:\"Fixture\"},{research:async()=>{},extract:async()=>\"\",alwaysExtract:true});",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "warn",
+          "ok",
+          "warn",
+          "ok",
+          "fail",
+          "skip",
+          "warn",
+          "ok",
+          "warn"
+        ],
+        "production": true
+      }
+    ]
   },
   "dispatch": {
     "code": "import { createDispatcher as f0 } from \"@absolutejs/dispatch\";\nf0({synthetic:true});\nf0({synthetic:null});\nf0({synthetic:dynamicValue});\nimport { createPostgresDispatchInbox as f1 } from \"@absolutejs/dispatch\";\nf1({recordStop:()=>true});\nf1({recordStop:null});\nf1({recordStop:dynamicValue});\nimport { createPushLifecycle as f2 } from \"@absolutejs/dispatch\";\nf2({concurrency:1});\nf2({concurrency:0});\nf2({concurrency:dynamicValue});\n",
