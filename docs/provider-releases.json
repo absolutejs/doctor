@@ -1090,14 +1090,14 @@
     "provenance": true
   },
   "dispatch-telnyx": {
-    "version": "0.7.5",
-    "integrity": "sha512-/Bk1xC/p6VvESfN+B+qbbtcNa8DEdPTrw4kb5jpiBFZb6VqiM0kVp+zeV3MHwbmsBK3itr0lFPVVA3SSrBVeoA==",
+    "version": "0.7.7",
+    "integrity": "sha512-HxvdUJy6SPQ1zmy3qGcpwOwgGTCKTDT0Tn1RpNcZ5W1F0dA6c11TIjPdwwNwuKMW/ofQ2LsAEHn8y3Rvdg6A6A==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "a6143fd83011a5fafb8fb2269f9ee860d9c96c36",
+    "run": 52479293097,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-twilio": {
     "version": "0.10.4",

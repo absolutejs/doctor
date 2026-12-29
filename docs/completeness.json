@@ -3130,21 +3130,38 @@
   },
   {
     "pin": "dispatch-telnyx@0.7.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/telnyx/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/a6143fd83011a5fafb8fb2269f9ee860d9c96c36/telnyx/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "accountId, messagingProfileId (nonblank text) · idempotencyLeaseMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.7.5 and 4 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-telnyx-consumer.mjs",
+    "scope": "Messaging profile and agent binding, scheduled message operations, registration evidence, signed callback processing, scoped drains and readiness",
+    "compatibility": "Dispatch Telnyx 0.7.7 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.6, Telnyx 7.35.0 and PostgreSQL 17.",
+    "limits": "Cannot validate live RCS approval, sender ownership, customer consent, webhook authenticity, persistent storage or delivery.",
     "functionName": "inspectDispatchTelnyx",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
+      "dispatch-telnyx#checkTelnyxMessagingReadiness",
+      "dispatch-telnyx#checkTelnyxRcsCapabilities",
       "dispatch-telnyx#createTelnyxAdapter",
+      "dispatch-telnyx#createTelnyxComplianceManager",
+      "dispatch-telnyx#createTelnyxScheduledMessageManager",
       "dispatch-telnyx#createTelnyxWebhookHandler",
-      "dispatch-telnyx#createTelnyxWebhookProcessor"
+      "dispatch-telnyx#createTelnyxWebhookProcessor",
+      "dispatch-telnyx#drainTelnyxWebhookInbox",
+      "dispatch-telnyx#inspectTelnyxMessagingReadiness",
+      "dispatch-telnyx/health#createTelnyxReadinessHealthCheck"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-/Bk1xC/p6VvESfN+B+qbbtcNa8DEdPTrw4kb5jpiBFZb6VqiM0kVp+zeV3MHwbmsBK3itr0lFPVVA3SSrBVeoA=="
+    "methods": [
+      "createTelnyxAdapter.send",
+      "createTelnyxComplianceManager.inspect",
+      "createTelnyxComplianceManager.submitA2P",
+      "createTelnyxComplianceManager.submitTollFree",
+      "createTelnyxComplianceManager.updateRejectedTollFree",
+      "createTelnyxScheduledMessageManager.cancel",
+      "createTelnyxScheduledMessageManager.inspect",
+      "createTelnyxWebhookProcessor.process"
+    ],
+    "releaseIntegrity": "sha512-HxvdUJy6SPQ1zmy3qGcpwOwgGTCKTDT0Tn1RpNcZ5W1F0dA6c11TIjPdwwNwuKMW/ofQ2LsAEHn8y3Rvdg6A6A==",
+    "deepGuide": "dispatch-telnyx-review.md"
   },
   {
     "pin": "dispatch-twilio@0.10.0",

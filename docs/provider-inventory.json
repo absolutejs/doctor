@@ -882,10 +882,24 @@
   },
   {
     "pkg": "dispatch-telnyx",
-    "version": "0.7.5",
+    "version": "0.7.7",
     "callables": 15,
     "unresolved": [],
     "methods": {
+      "dispatch-telnyx#createTelnyxAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-telnyx#createTelnyxComplianceManager": [
+        "inspect",
+        "submitA2P",
+        "submitTollFree",
+        "updateRejectedTollFree"
+      ],
+      "dispatch-telnyx#createTelnyxScheduledMessageManager": [
+        "cancel",
+        "inspect"
+      ],
       "dispatch-telnyx#createTelnyxWebhookProcessor": [
         "process"
       ]

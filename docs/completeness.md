@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**169 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**170 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -36,7 +36,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **24** | `dispatch-resend` | 0.10.4 | [Deep audit completed](dispatch-resend-review.md) |
 | **25** | `dispatch-sinch` | 0.7.4 | [Deep audit completed](dispatch-sinch-review.md) |
 | **26** | `dispatch-smsboosting` | 0.5.4 | [Deep audit completed](dispatch-smsboosting-review.md) |
-| **27** | `dispatch-telnyx` | 0.7.5 | Contract verified |
+| **27** | `dispatch-telnyx` | 0.7.7 | [Deep audit completed](dispatch-telnyx-review.md) |
 | **28** | `dispatch-twilio` | 0.10.4 | Contract verified |
 | **29** | `dispatch-vonage` | 0.6.2 | Contract verified |
 | **30** | `dispatch-whatsapp-cloud` | 0.3.1 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 96
+- [Offline contracts verified](#offline-contracts-verified) — 95
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 169
+- [Signed off](#signed-off) — 170
 
 ## Completion criteria
 
@@ -158,7 +158,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
 | dispatch-push-postgres | 0.7.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchPushPostgres](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/push-postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Positive legacy inventory page limit |
-| dispatch-telnyx | 0.7.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectDispatchTelnyx](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/telnyx/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — accountId, messagingProfileId (nonblank text) · idempotencyLeaseMs (a positive integer) |
 | dispatch-twilio | 0.10.0 | 9 source entries | — | [Guide](census-providers.md) · [inspectDispatchTwilio](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/twilio/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — accountSid, messagingServiceSid (nonblank text) · maxBodyBytes (a positive integer) |
 | dispatch-vonage | 0.6.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectDispatchVonage](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/vonage/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, applicationId (nonblank text) · idempotencyLeaseMs (a positive integer) |
 | dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectDispatchWhatsappCloud](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/whatsapp-cloud/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — phoneNumberId, accessToken, graphVersion (nonblank text) |
@@ -369,6 +368,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dispatch-resend | 0.10.0 | 4 source entries | `createResendAdapter.send`, `createResendEffectAdapterDriver.execute`, `createResendEffectAdapterDriver.reconciliationReference`, `createResendEffectQueryDriver.query`, `createVerifiedResendAdapter.lookup`, `createVerifiedResendAdapter.retriesDisabled`, `createVerifiedResendAdapter.verifyAcceptance` | [Guide](dispatch-resend-review.md) · [inspectDispatchResend](https://github.com/absolutejs/dispatch-adapters/blob/c28642df089794b74422f58bbca3f7f016fe8d41/resend/diagnostics.mjs) · [Tests](../tests/dispatch-resend-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | SDK mail mapping, protected and verified delivery, execution context, retained references, exact query binding and outbound webhook evidence |
 | dispatch-sinch | 0.7.0 | 4 source entries | `createSinchAdapter.send`, `createSinchCapabilityManager.lookup`, `createSinchRegistrationManager.inspect`, `createSinchRegistrationManager.linkNumber`, `createSinchRegistrationManager.qualifyCampaign`, `createSinchRegistrationManager.registerBrand`, `createSinchRegistrationManager.registerCampaign`, `createSinchRegistrationManager.registerTollFree`, `createSinchWebhookIntake.process` | [Guide](dispatch-sinch-review.md) · [inspectDispatchSinch](https://github.com/absolutejs/dispatch-adapters/blob/c47955ad138c43f8bf4f72504f8d01a2f7a1e42c/sinch/diagnostics.mjs) · [Tests](../tests/dispatch-sinch-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Project and app binding, transport capabilities, registration inputs, signed webhook intake, scoped draining, launch assertions and cached health |
 | dispatch-smsboosting | 0.5.0 | 3 source entries | `createSmsBoostingAdapter.isFailoverEligible`, `createSmsBoostingAdapter.send`, `createSmsBoostingClient.createJob`, `createSmsBoostingClient.getBalance`, `createSmsBoostingClient.getReports`, `createSmsBoostingClient.receive`, `createSmsBoostingClient.send`, `createSmsBoostingClient.sendBatch` | [Guide](dispatch-smsboosting-review.md) · [inspectDispatchSmsboosting](https://github.com/absolutejs/dispatch-adapters/blob/af305b6d1ea6bd33473d149cdef4e2c70e1f59ea/smsboosting/diagnostics.mjs) · [Tests](../tests/dispatch-smsboosting-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Gateway URLs, sequence callbacks, protected sends, raw submissions, account credit, jobs, report intake and scoped drains |
+| dispatch-telnyx | 0.7.0 | 4 source entries | `createTelnyxAdapter.send`, `createTelnyxComplianceManager.inspect`, `createTelnyxComplianceManager.submitA2P`, `createTelnyxComplianceManager.submitTollFree`, `createTelnyxComplianceManager.updateRejectedTollFree`, `createTelnyxScheduledMessageManager.cancel`, `createTelnyxScheduledMessageManager.inspect`, `createTelnyxWebhookProcessor.process` | [Guide](dispatch-telnyx-review.md) · [inspectDispatchTelnyx](https://github.com/absolutejs/dispatch-adapters/blob/a6143fd83011a5fafb8fb2269f9ee860d9c96c36/telnyx/diagnostics.mjs) · [Tests](../tests/dispatch-telnyx-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Messaging profile and agent binding, scheduled message operations, registration evidence, signed callback processing, scoped drains and readiness |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
 | e2ee-webcrypto | 0.3.0 | 2 source entries | — | [Guide](integration-audit.md) · [webcrypto](../src/integrationOptions.ts#L200) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Key resolver, export flags and plaintext bounds |
