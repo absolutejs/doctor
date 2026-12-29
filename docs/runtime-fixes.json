@@ -360,5 +360,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "metrics": {
+    "version": "0.8.3",
+    "integrity": "sha512-Mvx76m8BVsWNrTo1x1KdngKM6UNx59xCzJY+DY817jujNGVUIpdlPV88NWAKW2JTK+mMtwCvQcBUXIu7CMQ7Vg==",
+    "repository": "metrics",
+    "commit": "5942990f1ed321a94e601cf46986ccd901e2708a",
+    "run": 52498830685,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

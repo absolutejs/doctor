@@ -1510,14 +1510,14 @@
     "provenance": true
   },
   "metrics": {
-    "version": "0.8.2",
-    "integrity": "sha512-OFsQfrPW1a9V1kRLMpfDG5ICUfS2nZg+lnT9a+oJSn5WEs3cjdkwN1mYVQq55Miu/E9SCDVmJTd3k0yxO0sxcw==",
+    "version": "0.8.4",
+    "integrity": "sha512-TLsM5n00GYSzuKyPt/WSwLTSUh7HyY8QGZwjT3aM7w/yd3tuefjrt5IyTnPTL+pr/WijKt+bVwHElNJnCPxI3g==",
     "repository": "metrics",
-    "commit": "670df74034a316871a16ae464580e59f152e13e6",
-    "run": 52455031464,
+    "commit": "c979cbe715b8d6994623290845169c7636eb427d",
+    "run": 52499275852,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "observability": {
     "version": "0.10.1",

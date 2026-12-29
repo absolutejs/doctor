@@ -4070,20 +4070,44 @@
   },
   {
     "pin": "metrics@0.8.1",
-    "handler": "https://github.com/absolutejs/metrics/blob/670df74034a316871a16ae464580e59f152e13e6/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/metrics/blob/c979cbe715b8d6994623290845169c7636eb427d/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "maxReplyBytes, maxSamples, maxSources, memoryMiB, maxTasks (a positive integer)",
-    "compatibility": "Contract 1 at 0.8.2 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "metrics-consumer.mjs",
+    "scope": "Registry bounds, metric samples and histograms, protected scrape and dashboard paths, isolated workers, health and all 14 collector factories.",
+    "compatibility": "Metrics 0.8.4 installed with Elysia 2.0.0-beta.6. Runtime conflict regression also replayed against 0.8.3.",
+    "limits": "Offline collectors and in-process HTTP. No live scraper or delegated Linux cgroup integration.",
     "functionName": "inspectMetrics",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
+      "metrics#counter",
       "metrics#createMetricsRegistry",
-      "metrics/isolated#createIsolatedCollector"
+      "metrics#gauge",
+      "metrics#histogram",
+      "metrics#metricsPlugin",
+      "metrics#renderPrometheus",
+      "metrics/audit#auditCollector",
+      "metrics/compute#computeCollector",
+      "metrics/dispatch#dispatchCollector",
+      "metrics/egress#egressCollector",
+      "metrics/errors#errorsCollector",
+      "metrics/handoff#handoffCollector",
+      "metrics/health#createMetricsHealthChecks",
+      "metrics/isolated#createIsolatedCollector",
+      "metrics/logs#logsCollector",
+      "metrics/queue#queueCollector",
+      "metrics/queue#wakeSchedulerCollector",
+      "metrics/rate-limit#rateLimitCollector",
+      "metrics/router#routerCollector",
+      "metrics/runtime#runtimeCollector",
+      "metrics/secrets#secretsCollector",
+      "metrics/sync#syncCollector"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-OFsQfrPW1a9V1kRLMpfDG5ICUfS2nZg+lnT9a+oJSn5WEs3cjdkwN1mYVQq55Miu/E9SCDVmJTd3k0yxO0sxcw=="
+    "methods": [
+      "createMetricsRegistry.register",
+      "createMetricsRegistry.unregister"
+    ],
+    "releaseIntegrity": "sha512-TLsM5n00GYSzuKyPt/WSwLTSUh7HyY8QGZwjT3aM7w/yd3tuefjrt5IyTnPTL+pr/WijKt+bVwHElNJnCPxI3g==",
+    "deepGuide": "metrics-review.md"
   },
   {
     "pin": "observability@0.10.0",
