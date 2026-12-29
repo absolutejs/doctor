@@ -1642,10 +1642,21 @@
   },
   {
     "pkg": "onchain",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "callables": 11,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "onchain#createOnchain": [
+        "claim",
+        "inventory",
+        "owns",
+        "provenance",
+        "transfer"
+      ]
+    },
+    "additionalImports": [
+      "onchain/health#createOnchainHealthChecks"
+    ]
   },
   {
     "pkg": "onchain-base",

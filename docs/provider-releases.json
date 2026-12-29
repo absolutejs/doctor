@@ -1530,14 +1530,14 @@
     "provenance": true
   },
   "onchain": {
-    "version": "0.2.1",
-    "integrity": "sha512-THMCwu0Q+McB9Sxvi7sdW9NM3l3Kdq3lD29KegsdAIQQ07zdEcL/fSe/+mVLzPl6jflYKryiI+QeUUdGObii3g==",
+    "version": "0.2.3",
+    "integrity": "sha512-pqACPB/dDRyYuXeA+FrzUDPXHUYVReeTJ60QADEJ2+v6wcJcPlExjdosrkWABhPbj0Ov1hw0kfaYtS37zIZuIA==",
     "repository": "onchain",
-    "commit": "b55540e492055f8fdd87a4b02d19ee7ee9d67e54",
-    "run": 52454780301,
+    "commit": "24d9a2bea836dabfca805dfc9006c9f59bcba967",
+    "run": 52501297660,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "onchain-base": {
     "version": "0.0.6",

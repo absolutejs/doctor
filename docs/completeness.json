@@ -4134,17 +4134,29 @@
   },
   {
     "pin": "onchain@0.1.4",
-    "handler": "https://github.com/absolutejs/onchain/blob/b55540e492055f8fdd87a4b02d19ee7ee9d67e54/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/onchain/blob/24d9a2bea836dabfca805dfc9006c9f59bcba967/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "file, attesterKey (nonblank text)",
-    "compatibility": "Contract 1 at 0.2.1 and 0 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "onchain-consumer.mjs",
+    "scope": "Local adapter configuration, custom adapter methods, claims, transfers, inventory, edition bounds, provenance and health.",
+    "compatibility": "Onchain 0.2.3 with Health 0.7.0. File restart and settlement regression also verified on 0.2.2.",
+    "limits": "Synthetic local ledger only. No live network, wallet, transaction or verification of external facts.",
     "functionName": "inspectOnchain",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["onchain#localAdapter"],
-    "methods": [],
-    "releaseIntegrity": "sha512-THMCwu0Q+McB9Sxvi7sdW9NM3l3Kdq3lD29KegsdAIQQ07zdEcL/fSe/+mVLzPl6jflYKryiI+QeUUdGObii3g=="
+    "imports": [
+      "onchain#createOnchain",
+      "onchain#edition",
+      "onchain#localAdapter",
+      "onchain/health#createOnchainHealthChecks"
+    ],
+    "methods": [
+      "createOnchain.claim",
+      "createOnchain.inventory",
+      "createOnchain.owns",
+      "createOnchain.provenance",
+      "createOnchain.transfer"
+    ],
+    "releaseIntegrity": "sha512-pqACPB/dDRyYuXeA+FrzUDPXHUYVReeTJ60QADEJ2+v6wcJcPlExjdosrkWABhPbj0Ov1hw0kfaYtS37zIZuIA==",
+    "deepGuide": "onchain-review.md"
   },
   {
     "pin": "onchain-base@0.0.4",

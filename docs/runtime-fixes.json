@@ -380,5 +380,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "onchain": {
+    "version": "0.2.2",
+    "integrity": "sha512-ebkRzheAh0EDBXIUeSgQPIotp/BdafmKD2Z8Kd7jAngLUVEI8KDqmpP6uVG3X4ohEpCzrNl6Gtjty+ZdVU+yBw==",
+    "repository": "onchain",
+    "commit": "a5de19f5a28503414808dac2b779a03dbea97dd9",
+    "run": 52500668036,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
