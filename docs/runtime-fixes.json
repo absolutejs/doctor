@@ -400,5 +400,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "outcomes": {
+    "version": "0.5.2",
+    "integrity": "sha512-dmocqY6O4N1df8XwV8ZfFRDUpXhuib6fEcXMeaEJnJSXWw2C5775ItdWDUDlwU2pDxBPJmjNMDCSpV8N1tnjxg==",
+    "repository": "outcomes",
+    "commit": "3c196c48cbda8eae2ca7e64dd9ab0971c0f8a935",
+    "run": 52501935890,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

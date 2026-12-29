@@ -4175,17 +4175,37 @@
   },
   {
     "pin": "outcomes@0.4.1",
-    "handler": "https://github.com/absolutejs/outcomes/blob/45e7c075dc40d79c12aba5c6d9a42f70eb56dab2/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/outcomes/blob/60a0da9401883ecf9a4f5f50defd1f87acec6294/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "sampleSize, needed (a nonnegative integer)",
-    "compatibility": "Contract 1 at 0.5.1 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "outcomes-consumer.mjs",
+    "scope": "Vocabulary and feature buckets, memory and Drizzle writes, attribution queries, sample and lift thresholds, evidence and health.",
+    "compatibility": "Outcomes 0.5.3 with Drizzle 1.0.0-rc.6, PGlite 0.3.14 and Health 0.7.0. Both stores also tested on 0.5.2.",
+    "limits": "Isolated memory and PGlite stores. No external service, production migration, owner authorization or statistical significance claim.",
     "functionName": "inspectOutcomes",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["outcomes#compareOutcomeSlices"],
-    "methods": [],
-    "releaseIntegrity": "sha512-0kfqmCFIWft18xTqTWa+HUkYEMVBYPpL1jtbqsjINiWXW+pCUkQU25mSFbvP8yg9aMRJEMSmXnda+j1g8E7E3Q=="
+    "imports": [
+      "outcomes#bucketFeatureValue",
+      "outcomes#compareOutcomeSlices",
+      "outcomes#computeOutcomeStats",
+      "outcomes#createMemoryOutcomeStore",
+      "outcomes#defineOutcomeVocabulary",
+      "outcomes#renderEvidence",
+      "outcomes/drizzle#createDrizzleOutcomeStore",
+      "outcomes/health#createOutcomesHealthChecks",
+      "outcomes/health#watchOutcomeStore"
+    ],
+    "methods": [
+      "createDrizzleOutcomeStore.listAllArtifactsWithOutcomes",
+      "createDrizzleOutcomeStore.listArtifactsWithOutcomes",
+      "createDrizzleOutcomeStore.recordArtifact",
+      "createDrizzleOutcomeStore.recordOutcome",
+      "createMemoryOutcomeStore.listAllArtifactsWithOutcomes",
+      "createMemoryOutcomeStore.listArtifactsWithOutcomes",
+      "createMemoryOutcomeStore.recordArtifact",
+      "createMemoryOutcomeStore.recordOutcome"
+    ],
+    "releaseIntegrity": "sha512-SM37O349SrBk6WOLGlps2MDxu7lTvRfoFPxws7OkFhLcWmOLdH0KuO+BxRWNCvWsfHLML+uSVdxeaYYzDMdb5A==",
+    "deepGuide": "outcomes-review.md"
   },
   {
     "pin": "pwa@0.21.0",

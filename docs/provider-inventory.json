@@ -1667,10 +1667,27 @@
   },
   {
     "pkg": "outcomes",
-    "version": "0.5.1",
+    "version": "0.5.3",
     "callables": 16,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "outcomes#createMemoryOutcomeStore": [
+        "listAllArtifactsWithOutcomes",
+        "listArtifactsWithOutcomes",
+        "recordArtifact",
+        "recordOutcome"
+      ],
+      "outcomes/drizzle#createDrizzleOutcomeStore": [
+        "listAllArtifactsWithOutcomes",
+        "listArtifactsWithOutcomes",
+        "recordArtifact",
+        "recordOutcome"
+      ]
+    },
+    "additionalImports": [
+      "outcomes/health#createOutcomesHealthChecks",
+      "outcomes/health#watchOutcomeStore"
+    ]
   },
   {
     "pkg": "pwa",
