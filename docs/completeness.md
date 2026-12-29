@@ -1,5 +1,7 @@
 # Diagnostic completeness
 
+See [package-owned releases](provider-releases.md) for the versions that ship each signed-off package’s provider. The counts below describe the original review pins.
+
 **37 of 265 pinned packages export their own `./diagnostics` provider.** The other 228 have no provider export at these pins. Detailed offline reviews count checks implemented in either repository. See [coverage](coverage.md) for shared source checks and [Commerce providers](commerce-providers.md) for examples of both working together.
 
 - [Original integration inventory](integration-exports.json) — 0 of 61 ship providers
@@ -71,7 +73,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dispatch-twilio | 0.10.0 | 9 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L157) · [Test](../tests/census-consumer.mjs) | 35 option checks, `#createTwilioAdapter`, `#createTwilioEventStreamHandler`, `#createTwilioEventStreamProcessor`, `#createTwilioWebhookHandler`, `#createTwilioWebhookProcessor`, `#createVerifiedTwilioAdapter` |
 | dispatch-vonage | 0.6.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L163) · [Test](../tests/census-consumer.mjs) | 23 option checks, `#createVonageAdapter`, `#createVonageWebhookHandler`, `#createVonageWebhookProcessor` |
 | dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L166) · [Test](../tests/census-consumer.mjs) | 4 option checks, `#createWhatsAppCloudAdapter` |
-| doctor | 0.146.0 | CLI | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [CLI](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | `#defineDiagnostics`, `#runDiagnostics`, `#diagnose`, `#listPackages`, Installed absolute-doctor |
+| doctor | 0.147.0 | CLI | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [CLI](../src/installedCommands.ts) · [Test](../tests/census-runtime-consumer.mjs) | `#defineDiagnostics`, `#runDiagnostics`, `#diagnose`, `#listPackages`, Installed absolute-doctor |
 | documents | 0.3.0 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L167) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createImageOCRExtractor`, `#createMediaFileExtractor`, `#createPDFOCRExtractor`, `#createPagedPDFExtractor` |
 | eden | 0.3.3 | 5 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusChecks.ts) · [Test](../tests/census-consumer.mjs) | `#normalizeOffsetPage`, `#withResponseDeadline`, `#getPageCount`, `#clampPageIndex`, `#getPageRange` |
 | egress | 0.4.2 | 4 source entries | — | [Scope](census-audit.md) · [Rules](../src/censusContracts.ts#L171) · [Test](../tests/census-consumer.mjs) | 11 option checks, `#createEgressFetch`, `#createEgressPolicy`, `#createPinnedHttpsTransport` |

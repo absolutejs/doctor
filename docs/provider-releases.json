@@ -1,0 +1,1264 @@
+{
+  "a2a": {
+    "version": "0.6.2",
+    "integrity": "sha512-bmQ9R/6MCo8agOSo3Veq6P+WUgP4vjzXqntx3S67qC4OdblyuO5n9c2mcLKNEn/pkpyzShpFgp+WRj+MrCUFAQ==",
+    "repository": "a2a",
+    "commit": "33f44295f1e8d97de872d3faaaccc3cfdc2936bb",
+    "run": 52447416223,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "absolute": {
+    "version": "0.20.0-beta.631",
+    "integrity": "sha512-5AUsJyE+jmj3jEqV92VzEACUSmj3uMQgtEh54eGefqrxzGfagudFiyO6IO08exitKm0JhtgXjMjXu/HL40GlfQ==",
+    "repository": "absolutejs",
+    "commit": "b88e8419eba973c155034a4f12c99e2bde07d8c3",
+    "run": 52449434692,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "admin": {
+    "version": "0.3.3",
+    "integrity": "sha512-rpo+kYgIdJu6xRAZMr72MVwa002a15nUX73x++IC54xQis8kwDU7+Vxa1tX/ssy4JT3twFm0VFfcna8tVBAmmQ==",
+    "repository": "admin",
+    "commit": "3798a493dad3eca5ecdc0fa1e91ceb3ef0b4a682",
+    "run": 52445549622,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agency": {
+    "version": "0.9.4",
+    "integrity": "sha512-ar+1Ftkj5YnxAAV0ACkHB27JhgBl5Nl7PL6RyhwHl0C1F48tOmOADatLYwvj6Bv8OGwanS978EzCzMJW2ERV+g==",
+    "repository": "agency",
+    "commit": "ecbf87c030e5a2ca7051836ee5c664044b30fbce",
+    "run": 52447504278,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent": {
+    "version": "0.53.5",
+    "integrity": "sha512-750tlquQJImHNp7NKdrVTuyD+fy0KIn9hdUwHzncxi9ibL3VQLaF9GRq56X2xJu7VmdFIKQUzQgmS1tSQNWTxQ==",
+    "repository": "agent",
+    "commit": "66f997c8ac6ec670b4d1becb2049be77de761189",
+    "run": 52447529037,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-conformance": {
+    "version": "0.17.1",
+    "integrity": "sha512-lWKiUvBSAJEnRj9NnVqtsAvyyXvDnTYCB/XoLAhCjiYRfHEzgsaX11qFfO+Y5weFAGNmB10ouoOuVZL0Rz2z9Q==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-control": {
+    "version": "0.8.3",
+    "integrity": "sha512-RIb0j4kInznaHybS9Z/d7vcQn+cBATFFuoWPyYBVZgA2784jquZdXXQXGAloEltUajMgwIZAUXQXTdmi2GkSRw==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-discovery": {
+    "version": "0.3.2",
+    "integrity": "sha512-RDSVze9vCixN5xcZOIv0PLFFtz4eXl15FQYvlSPl7NoFA3weDZ4l0acRT6r6BQg2KxsGjWpzGUOJTvGHFO5lAA==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange": {
+    "version": "0.8.1",
+    "integrity": "sha512-Cvl6LmPUuS+3ljUgMN2q2oV3JCHl/ul9RsfbHgENrvf99648KYVf/fINGzgQu0uVQrvFi4UJZ12GrSUPQQnjEw==",
+    "repository": "agent-exchange",
+    "commit": "77e410b4604f6a7d6b9cc87c4ea0e4dcfe09c881",
+    "run": 52447476760,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-a2a": {
+    "version": "0.4.4",
+    "integrity": "sha512-2HhlT3Vwl1ZROwHCm+dL63OLOsYqg3dtaqdLt4pyK8lSdGuRWunQFMlnEofJSkd09rL63LHb6gtwLrjCZSYFoA==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-broker": {
+    "version": "0.5.2",
+    "integrity": "sha512-yBt+OnVNCTmX58Qkhv7TxT+AZPh9vU09MQfcLYeNuL0KvFBG/xb+OYgh0u1Ojefg8TDgzpsf0MMyw3JPD/8ZfA==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-browser": {
+    "version": "0.3.7",
+    "integrity": "sha512-+CsT1p5SwJZB4Rymx6G6KQUzQWZFDw4sb62HqNFM/KLkRXSmu35aL+7mb9NpYuXlgtg836bucgYzxhoGpqrJuQ==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-destinations": {
+    "version": "0.4.4",
+    "integrity": "sha512-5I8/Avxh8+UPLfh4LFwsRPb7M0cLwsGlyzvBttE8N6Z9dbQ56D1txShXmE8e64w7Jhs8XLLGSlrxCqBEfV8gIQ==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-discovery": {
+    "version": "0.1.7",
+    "integrity": "sha512-iSL9O+VknbBXR9Xjli/0O3yBxLArRV8oc/rQMPrFehd522FRR520toHziIlMgOWzcL7tp1fezkMyGZZOaLE1iw==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-email": {
+    "version": "0.7.5",
+    "integrity": "sha512-7V/BQ0TFdcUtPgMLj5aXPx5MnzZbi5DpTjrTEv38Y+1rx0J81hTxkqspXWJNVXg8ktA7Fj77J6YGNQeXP5d/Rw==",
+    "repository": "agent-exchange-sources",
+    "commit": "d5f86a9dfc87472448f920e00b91d832b15e8c70",
+    "run": 52447487480,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-google": {
+    "version": "0.2.4",
+    "integrity": "sha512-KQ3SKJOibQ8mNjKTgyEjdKboLjyckOmUkrp7d/lT6Rx2EqwiM9oyWzUU3g8hulEiN9MLZ0fCxVYpIwaR3VEW+Q==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-http-destination": {
+    "version": "0.3.5",
+    "integrity": "sha512-YvynV5gQHDA6la1BzXh6w5z6STCGbgDnllbTT+7aFfYEq6o6QIl1F0sgcGitPO2S6oeRN5tJyviBFfCVxt2X/w==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-local": {
+    "version": "0.3.2",
+    "integrity": "sha512-GgHRQEi0w71D8ZFLb6cHs/GWsQCSYm/j0efKh06byeniAt3XRLvpG2NG9uTlVOVHjWr414nGgP9bfeiQtoKKng==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-mandate-stores": {
+    "version": "0.3.2",
+    "integrity": "sha512-uP4xzss4vvWS0UwQXIPKaC0Li65jicVeVLuFhXdS3i/Mi8wS5ZY3KeGbUxDmsOMS3sHjnumNzdOKypGc9lJfIw==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-mandate-webcrypto": {
+    "version": "0.3.4",
+    "integrity": "sha512-kR1HnLzc/TQHkTvjkOuekgtgfGzGnD9hAJPbjEaZTyglfvMbI6sIDPxI83IJrBWZELmLbFb+1G6i8CqD/QU97A==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-microsoft": {
+    "version": "0.2.4",
+    "integrity": "sha512-SwGoFvfQS78oExR/4L8arJrKELk6SN8m+15cXM8kfOHytXLrmvEPyBK0bH9rC74asX1nM1+5MuMyaQegg34sbw==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-oauth": {
+    "version": "0.4.5",
+    "integrity": "sha512-yllvkyvQ2uGXATwKAkW5iCGgHomPAu7u+LiIv8QdUzyJDQil9Epg+nn9GTRk8rxIe+nyoOCcuPjR6DJMHC6qSg==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-oauth-stores": {
+    "version": "0.2.4",
+    "integrity": "sha512-FHVhQDvXb5Ib2D9MDddhyt5oj0B3B5VS6YdisGl5hOUALz3IZpm0IileRFYd3g5CLF96Hv1Vq7Onv2RPJy4E/Q==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-oauth-webcrypto": {
+    "version": "0.2.7",
+    "integrity": "sha512-67fJzgQwcqpxkI28nd1iTnOTPy0/GDBxAqS0bpgh+UZ1DZBnToU2mV7Oo8hRZTo2ksj2X4IgWDHiB79Ywh0ivw==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-permissions": {
+    "version": "0.3.4",
+    "integrity": "sha512-hhTkyXuKMIikCee6E9l30YKJDudTu7YJ+2cLJUyAhA6O85znzx0NQYVh0IWcWOZ9C5Pzo7UT5UzUgbz+Oy3hBQ==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-postgres": {
+    "version": "0.4.1",
+    "integrity": "sha512-w/MLbdORtN7NHeqyhxzd44pXbvJ6aF5ndRHQ5QQNq8A88g+ok5l0ic9hCLtmeYxugING7wFaJy8qE0cwEjnqNA==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-provider-conformance": {
+    "version": "0.4.5",
+    "integrity": "sha512-hUX5qXQIqmU+E5Bh9X03pTBusMi3ha927+DwoqzzkseQG4eXCWw57Kihp75GvQYrD/aKtaYP85TtGyFHstLW3w==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-secure-messaging": {
+    "version": "0.4.4",
+    "integrity": "sha512-+7BoqI5GgLfTJyLufxpXxZmVRqMs9pFRfC7R23Dsjg6e9hj24knNUtURU8tChNZdXmUiMOfvjwwjKINXOxvhTA==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-secure-messaging-stores": {
+    "version": "0.3.1",
+    "integrity": "sha512-A93JyMXpxGGElWdmFordzThpulevBpZBxAdrDWSnUkRkmay1WV0igHv81lwS+N5PwncFau/Qz2jiEKKum7YIoA==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-exchange-webauthn": {
+    "version": "0.7.4",
+    "integrity": "sha512-ZJZMK/hVgNFiIW8kQnB3WY2JF7lNK1b6y8j350yKEJClsK6t+PAsgnqjJZ/T1hH+m2L+u3ROTH5wFcqIzKvZaQ==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-inbox": {
+    "version": "0.5.2",
+    "integrity": "sha512-KDJdtj12JIE6xRKZfPhvUbdNH1pKTdVqESwExx6n/rlElJuyPZtFVW7E+RbnokWqdcRppCNDTxr2+uWT//Ip4g==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-memory": {
+    "version": "0.3.2",
+    "integrity": "sha512-WqS/cwGDxTFAf8t6oudrkLfFM/dyVrd9pVeAtgpbVPjYZUw3xiFc9++gJB5LnnxL8SvoM/qRZymeYIYuiDW33A==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-reputation": {
+    "version": "0.5.2",
+    "integrity": "sha512-Y6PMgLvoiEX64gzf631N2by5JLs4+S1H5jdD5K8SOsMdCcEjKkdKUDW0s+qv9qT9epnipi4pyI5UWL1kYf+h6A==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-runtime": {
+    "version": "0.4.2",
+    "integrity": "sha512-aNJQBwg4+G3MTK0yfo7Myyr5RyNjc+yypV5MM9fHFfMJ22rilljpYMuZMCq+yymZrCpdRYhRKFd7EM6P2MvLWw==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-sandbox": {
+    "version": "0.4.2",
+    "integrity": "sha512-Mg57cpkC9fBqVzorzi9xO4tc9B0HAk6bWOCDdq7/Qx86ouPt20le7jZJRS2W2h64nEhV7NmWKJwuTlzmW88z1A==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agent-trust": {
+    "version": "0.3.1",
+    "integrity": "sha512-RiOO+5R6kep/kwE7iZdr0/j9d//JlPH/L56T+nKJn3ckqUiUZ08Ade4HYgjYmvg0pisOF4cVwdEjWFDov3lcfg==",
+    "repository": "agent-modules",
+    "commit": "84d1f40c747f203cacbf8561938ef750f02d5c00",
+    "run": 52447542919,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "agents-mcp": {
+    "version": "0.3.3",
+    "integrity": "sha512-wHJGiDlpjVX9TwmIdH4VT4mvtChSLEKc27LPEcwxKb7l07YthrIzpmDgrjkDNeO/ooHNkhVOfmyhuWyTi4eBLQ==",
+    "repository": "agents-mcp",
+    "commit": "b063f89ea3ea1ada33ecdfe536a1c825bbad2872",
+    "run": 52447427444,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "ai": {
+    "version": "0.16.9",
+    "integrity": "sha512-bE6dttq7JH6Mho2UdscQBualnSpSb55sQg4XlEeFNqM7m2lSioCahNIfO9Egl0V3vk3jDX54ZNQLOHaKz8UPRw==",
+    "repository": "ai",
+    "commit": "2a04c6ce060f14bd8a673b73b32a7bb4d684d6e7",
+    "run": 52447520159,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "ai-gateway": {
+    "version": "0.9.1",
+    "integrity": "sha512-Q2/HldQyd6b08DTyIL6iAPdrbQ8zXS/Wpuwh6bRSwV2PtbMvA52ijF+DRiiAEneaXe3/ExDRB8K1gngrq9iYcQ==",
+    "repository": "ai-gateway",
+    "commit": "32ac37d02e2b6410d9b624a2404665f7d0a3e0fa",
+    "run": 52447378038,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "analytics": {
+    "version": "0.1.4",
+    "integrity": "sha512-3l0/waxChwOu9iyE7y1aRozo8NkLyNtv4ZYeGCBVND8MkpwDFRP5yRr5UOjOp5L/XaIMYVuya00vTa+2pf9D4w==",
+    "repository": "analytics",
+    "commit": "6579aa0d5077b63aa67d1382e8a62678a81169d3",
+    "run": 52445514064,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "arazzo": {
+    "version": "0.1.8",
+    "integrity": "sha512-s7kAir09Q28F95PR/GgbhaerL4SEk/KKU1kpUC1LMDDqUvw0Cm71p0+UcVMt8q/nyjFXOFOEuiZ9JTG71sF6Tw==",
+    "repository": "arazzo",
+    "commit": "a80729df77b610980d312b1a91d02ad293c7b802",
+    "run": 52445143069,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "artifacts": {
+    "version": "0.9.1",
+    "integrity": "sha512-MViSmd4CNc7t9eBxz+xqCk0rKzTdJYvTYhO6BfnNM3msNIF7OuWIJF0FX1w+c/vVgeZFbUGWV1+uQVZmhAQx6g==",
+    "repository": "artifacts",
+    "commit": "6d03f6618d35f37793d86e7fc2556f04198412e9",
+    "run": 52447681582,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "attach": {
+    "version": "0.1.0-beta.4",
+    "integrity": "sha512-1reIo7qF2dFkUcq04wH19PrRUdIfNPDixCcAgpX3HpIYyYNE3ZcZRpvm2QfPvR/f8AK4V0rukU+Qrm9d/z4kYQ==",
+    "repository": "attach",
+    "commit": "31a35e5bfc8370b27b6ee67c156bad1b79a55ddd",
+    "run": 52445153125,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "attest": {
+    "version": "0.3.1",
+    "integrity": "sha512-+GDQwZ0T1GmZvsU02sBXddFiFxNxlfA4kzV039pHNdhG/NLpLRBrbaEF1n7SBI8qywYIIUFUYYvM1W+cft7bcA=="
+  },
+  "attribution": {
+    "version": "0.3.6",
+    "integrity": "sha512-LXKZ7cWHkEy/mHV75aGlD6DF/Fi3nIarPnsk5FfGFoDKilthMY9QOUGqEk0rwmQcMKv2EdcYK17wLsYU2VV4Gw==",
+    "repository": "attribution",
+    "commit": "7b37b38ac5e67f1ddba971c64499facfab9b9fb5",
+    "run": 52445432337,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "audience": {
+    "version": "0.0.8",
+    "integrity": "sha512-zgdBHJf2HYFyqZaL796ixqCyuOKeUkmxwccog1BjwYi9qjchKiMnyBwjEOKqKojwIJKqkah6bEAEJ1toyn34FA==",
+    "repository": "audience",
+    "commit": "0a24eae6d25ec4318fd4443f662800c072b78e71",
+    "run": 52445445197,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "audience-audiense": {
+    "version": "0.0.6",
+    "integrity": "sha512-XsCj1PTZNsYlVW/JYV0+GUy8GYW6EeDxfKrXGxsaSoPXCV7Gqd/JigCHPA+ATlvOnYkGu/KAqO0uA2wcX6KdtA==",
+    "repository": "audience-audiense",
+    "commit": "2e7c99767811da66011df74bf2164f1a24b25733",
+    "run": 52445163200,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "audit": {
+    "version": "0.3.1",
+    "integrity": "sha512-Xl3Ay9fXjwJyAtJtYdOr6gRtRoASWsEkMVx5dbRyI6YVVPe3ahtZFTQJQgnsyC8O8cWla5xo2sX3WtOlrw9leg=="
+  },
+  "audit-elysia": {
+    "version": "0.4.2",
+    "integrity": "sha512-oZJ89vaCo4tID359ueRs5RVTLEaF86NIxb9ZocsHmk5bPGMntvr4Rokx+9dq8brsr2Go+5u0kmBkWIQIWyF/Hg==",
+    "repository": "audit-adapters",
+    "commit": "db14fb97c3499a50bbd7688dafd690db7a8d5763",
+    "run": 52445232550,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "audit-postgres": {
+    "version": "0.5.1",
+    "integrity": "sha512-HI6+v+yc0jKgxbxw/apq9vLVk7z9Kq2aMyBgQXbuS0iwIa4SC3C3w7LvkyZ3zoH474KvBwJUy/7rQE6HZoGnvA==",
+    "repository": "audit-adapters",
+    "commit": "db14fb97c3499a50bbd7688dafd690db7a8d5763",
+    "run": 52445232550,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "audit-s3": {
+    "version": "0.3.1",
+    "integrity": "sha512-M2xAicycg/8gLRgoB9y4eIfSrP3yJSO7uDmCcEBOD8msYH3kLzRqdbOtaK6pqyl+F7roocP/rm0BG7LzePiBTw==",
+    "repository": "audit-adapters",
+    "commit": "db14fb97c3499a50bbd7688dafd690db7a8d5763",
+    "run": 52445232550,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "auth": {
+    "version": "0.122.2",
+    "integrity": "sha512-fLaUGyisw79NlB5GGMrf2gIrTcxgPBhjnDqhdDBc0M6gHf6Fwm+WEkxRGfXx4xYO2RwhJ4kNHSQJ7XVGR7DP3w==",
+    "repository": "absolute-auth",
+    "commit": "b9f6407fce8e4788611b46e468d480617957e33b",
+    "run": 52448997103,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "auth-expo": {
+    "version": "0.0.11",
+    "integrity": "sha512-Puo89rwR055PsYz+JBFWVZgFNVMTEBoDrod41nmyypMKD8ZK8/CiNQybV7nZgdJBTIQEgG6YFcXoMIV8n3FdCg==",
+    "repository": "auth-expo",
+    "commit": "8e8a8042a817777d221eefa6e9b4dec0e63dad6d",
+    "run": 52445716144,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "auth-twilio": {
+    "version": "0.4.4",
+    "integrity": "sha512-DorsyrG8k8pUlVlmPnvwt5GnFkPOZ70MYMqWmS9i7T7r25VpjjB5/uWNMzU8FO6yUOSOkbsQo6jQSfjNJEBCGw==",
+    "repository": "auth-adapters",
+    "commit": "c68e12358fbf8da50370aa14ab848edde7038cf7",
+    "run": 52447290561,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "billing": {
+    "version": "0.28.5",
+    "integrity": "sha512-L00iYvuKGT8rRDvcFZtD6EdD5Zq8GIL87e4WrMHOtPA1kTvz1oIWMoMzFLLvk8O/S9YfTcuT8BKKCIbcAtT+3Q==",
+    "repository": "billing",
+    "commit": "d2fda422cae9f2e3e35a6fac78a414414258a88a",
+    "run": 52447667718,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "blob": {
+    "version": "0.10.3",
+    "integrity": "sha512-hU8sMHVFQe2F7P4dlNpl4pd2ToJgMy4g7K3wxZVRDXwFbz57cUSBh0vA+BEFiIClwWUNcTolKPvyxnQflmhZAQ==",
+    "repository": "blob",
+    "commit": "fd7186740b4f849c1b032cc457efb38cf0733ee6",
+    "run": 52447703984,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "blog": {
+    "version": "0.2.3",
+    "integrity": "sha512-ZTnT3zeu6rYaUupbKoeRkpJGLvfcXCXjtK2i7ufhPngsQKhI648Ljgl8Ffg7Lvzw7kWEJqJZIuFlVnpKjvVADw==",
+    "repository": "blog",
+    "commit": "b54592c9184c09ec473ba2623068cc635d44db4a",
+    "run": 52445457167,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "browser-session": {
+    "version": "0.2.6",
+    "integrity": "sha512-yk704T5cht2Wk1D8ZZ6NL4CB4LBYzCSaFE4aixH7zw02qiblEVxEAFinivzzGcvLptHwalXF+c/2z4YXmKvu8g==",
+    "repository": "agent-exchange-providers",
+    "commit": "f6fc0cb88aad9af420e749c97d97fc33087f2537",
+    "run": 52447529631,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "calendar": {
+    "version": "0.5.1",
+    "integrity": "sha512-T1nSXD65/9JI3d9wpI9ur7Ot9r1L/iiuzgW+MWvYhNu4UlzqpZjRpWUOBdkG023PZ6CZWwNq05M2uKq4vSbrDw==",
+    "repository": "calendar",
+    "commit": "761864d68c7c36d0bd30747721dac0fe79a6e54d",
+    "run": 52445186766,
+    "localMatch": true,
+    "provenance": false,
+    "tag": "latest"
+  },
+  "chat": {
+    "version": "0.1.3",
+    "integrity": "sha512-7aX/E8QkzTAQLcCgmbPK5WD1fu/QMxfjYDeSJp380HnQ7P0aBMfxkoIgMLrsZ3RK9G3v7PmBk2uKz7mgsZLYmQ==",
+    "repository": "chat",
+    "commit": "ba6e7bee3896e9fc77f29ca15c0906447404f0ab",
+    "run": 52446565485,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "chat-matrix": {
+    "version": "0.1.4",
+    "integrity": "sha512-1z1MWpaPLIyQPt5OuezINhPv6xYllFWogdP0faaMXdazjN9xqi89p04G0idMhqNEq7AxklbVV+cu+GA/R4xUlw==",
+    "repository": "chat-adapters",
+    "commit": "f4c1ed67784435698d4668618c7f7280972de2cd",
+    "run": 52445483621,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "collectibles": {
+    "version": "0.1.5",
+    "integrity": "sha512-wsfvn2J8m8W8fyW7wcVkp2Q8Q0EDQAzsFV7eQuicMwY5pdBM3nPWq5tF7LPhu48Ljp64Nx6ZApyCDl/GUbi8Ag==",
+    "repository": "collectibles",
+    "commit": "627d9c53675cfaf5b66cb8e5485e454b206c3ecf",
+    "run": 52445497211,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce": {
+    "version": "0.40.1-beta.92",
+    "integrity": "sha512-SkilwyJ6ZwWNwbrvRry+2wZv24MhwV2DVx4nUrlgJFWnCpt1qIDfnFXXa57Cbp/94c725AH5wq1JAYRFhEAg+g==",
+    "repository": "commerce",
+    "commit": "9dae82b5f14f956fd3d38104daa65c22bd6f7bda",
+    "run": 52448046338,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "commerce-barcode-adapter-browser": {
+    "version": "0.1.3",
+    "integrity": "sha512-2rV+kL6S3Oejndt0+SgSu4pot54nt+EVro4bgkGKj5wfTSJYap/xbRhfDTmxCrRzTsZ5gId5LG7WqGBQ4y7/0w==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-barcode-adapter-zpl": {
+    "version": "0.1.3",
+    "integrity": "sha512-eXe3FkaKW50obetMvzdc3eNfEifzpAuEQojioWf8llioVCjCe6xCVROazIHY3QMJqPMm7hz0L7qp0Vl4xcKWnw==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-barcodes": {
+    "version": "0.1.3",
+    "integrity": "sha512-RSeT1fyQYOlQ81fJR75pdY0D69XifYrxyyB5D9nCJgetzw23jaLtQykASvL0rBl6rE869ceC0x3GI+dzoKa5Gw==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-barcodes-bwip": {
+    "version": "0.1.2",
+    "integrity": "sha512-Hu5cgvM4GbCRRXa2OKTiW2dpZEf+mIKGaN11boyIB+zOL4USoHMjXYVsj7fbQfI8AiK61MoVfnXvVF18Zfel0g==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-customcat": {
+    "version": "0.6.20-beta.12",
+    "integrity": "sha512-dyVmsVDNr3+u8QEemNne0+W4ZRoftHsrgED4QbMNbFLiyACZ6jM8PHs2H1+6pFF3Cg9yO/uJSfuEWRwKbCrSfg=="
+  },
+  "commerce-dubow": {
+    "version": "0.2.0-beta.5",
+    "integrity": "sha512-ui7LbPyPw/aCFNNER8abfSspfOvObQZf+e4yrCK2FwwoZIyDStrWwH9gbwUNhRluFTDQ7pLbojTWcCIGAUy15g=="
+  },
+  "commerce-easypost": {
+    "version": "0.19.19-beta.8",
+    "integrity": "sha512-IZaTYPtJwRWszpNrb7IFuK8YQSZSqxQbi+65RNVewHdIrHUtVXeeGkwIKxfihIfuTVXWw8XxqfQY0CB5v+5UfA=="
+  },
+  "commerce-machines": {
+    "version": "0.3.0-beta.7",
+    "integrity": "sha512-87CkSZRlx89z0u57xu1AwIpDJHhAD+2poOZNxe8xIUF3xSblO2b1XLPppeM63wi82NaQ2qZtSu1wxw4k7fBi6Q==",
+    "repository": "commerce-adapters",
+    "commit": "e617b32681d025a89c2aacc33e50c0e209b1b460",
+    "run": 52447594927,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "commerce-nmi": {
+    "version": "0.1.0-beta.5",
+    "integrity": "sha512-62uK5Fd0vOjkBQnXOcSo8wBh2v7c9z3iQcADC4x+LaYs0YiI2Lb0Y3gP2L8KpIlXovWfC9OVZJg3YOHWzwXcAg=="
+  },
+  "commerce-operations": {
+    "version": "0.1.2",
+    "integrity": "sha512-fmtI4YpY+SBZnVb1qQ+hDxbXmcJ3fcsx5CxoDi75CKTIK0UeJx1fHv42ufdfKbKz19YCJ6EDW4qutFgYWpwpQw==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-operations-promostandards": {
+    "version": "0.4.2",
+    "integrity": "sha512-K2rbhLFUJ1MkmekoxuNWCXFv3d5jbxwwOd3GqD4UR0dvOML2iOxCMM6ajsz4w+scnZdEzsZAGiJOiroru4zaZQ==",
+    "repository": "commerce-operations",
+    "commit": "f48154eb9a4eb93bbc3e69b718fa86b7134a0809",
+    "run": 52445198060,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "commerce-programs": {
+    "version": "0.2.0-beta.2",
+    "integrity": "sha512-QFrS1rQRg6cju+KCsQRzQIc3igISb6f6/zkngKkPvCTksZP41v34PSVBHySJCnvxnEX5kTewF/FcY1Z0BKYv1w==",
+    "repository": "commerce-adapters",
+    "commit": "e617b32681d025a89c2aacc33e50c0e209b1b460",
+    "run": 52447594927,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "commerce-stores": {
+    "version": "0.4.0-beta.6",
+    "integrity": "sha512-9028rud/GVTEm5Yb+ogFdxdrLi9ABWdaKywP2WIpvT5m+e46nUKSNrAhZbzK1rjYu9L2IZoOZNc328oPNh9jTA==",
+    "repository": "commerce-adapters",
+    "commit": "e617b32681d025a89c2aacc33e50c0e209b1b460",
+    "run": 52447594927,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "commerce-stripe": {
+    "version": "0.25.1-beta.29",
+    "integrity": "sha512-xeb3HG6nrLR2rrvmKNnMLsKViicDCMjdhSwDbquWHooYxll+VxfQGB0roY5y+zUVHkcCB0oNZUAXSO0eKA+OtQ=="
+  },
+  "commerce-wishes": {
+    "version": "0.3.0-beta.1",
+    "integrity": "sha512-ncUb5DWPrB1uLX41+oq3ODnv6SPP/feMQnLqCbpRCLHYVwHc3y6Xw/0wwZHV6Xs+v53f4pBFk89TMXD3FXCGvw==",
+    "repository": "commerce-adapters",
+    "commit": "e617b32681d025a89c2aacc33e50c0e209b1b460",
+    "run": 52447594927,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "compliance": {
+    "version": "0.14.0",
+    "integrity": "sha512-aZa+TR49jWncfOVnv/YPIJ4G+XxhSY+V7CF5m4D4ynV7r2WKvim6/xrIS7DN+RdLSZthe5fobR7KQJVUZvFseQ=="
+  },
+  "compute": {
+    "version": "0.13.1",
+    "integrity": "sha512-KHCeTnknX0aUBCSbexjHoTZck1O1rhL2Z9a+/Zwv/e5MMu8Pasug1XA4G3wkUNS4YhVyF0Chn+IjDD4xzwEDRw=="
+  },
+  "consent": {
+    "version": "0.3.1",
+    "integrity": "sha512-xYo4iH0sY++KGsjRMUHP+QaPbH/6uCskddAfn1LPv0IqxLeR+lDGcBxLyb6EuyfKbAseFDlG1wou8tI47/wdtA=="
+  },
+  "dbml": {
+    "version": "0.5.3",
+    "integrity": "sha512-jO5GPwohp/F0F3C+7KWdXhoS2m2G19Z2Ql6mAjbdqudCFnTM3dtcKeJO6DEujAU37zuy3SdcoD7EipbqW2a/iA==",
+    "repository": "dbml",
+    "commit": "ae03e86c9e7292473c84918e6e2c4e42d10da256",
+    "run": 52447858246,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "devices": {
+    "version": "0.7.5",
+    "integrity": "sha512-vTOnf2mdplrz/GVvCydPijInxyoXFGlM5/Z14AyqAp6l98UyYmWKAbUdbnRG2UB1fp6psYqw68ptNUcXqXd3Wg==",
+    "repository": "devices",
+    "commit": "c12cc99b0374cba11779dd3455ef0cf916da3e51",
+    "run": 52445512321,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "e2ee": {
+    "version": "0.8.3",
+    "integrity": "sha512-OXJ6iPtVfsL5i4KVP0rn/7I7moX0mvlkSJvF0m9VqrWwH9LxP4oHfDNTZlcX+/sdO16ujbsQYEMBflX/2peTUg==",
+    "repository": "e2ee",
+    "commit": "47955ec25e77d9f1720c61371c0ab060256af2f0",
+    "run": 52445706978,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "e2ee-mls": {
+    "version": "0.6.2",
+    "integrity": "sha512-gZ5ws9uRZZn/C0GzYI6I9JN3r8YUPinVFoSeh6u3OSE21nw/jx2Z0NTR/IVJBwQQcbVhCxvw9tKlVBnrNAw97Q==",
+    "repository": "e2ee-providers",
+    "commit": "ee62786d7c3ad91a285a57f2dc5870d1f8b61b3f",
+    "run": 52445684889,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "e2ee-webcrypto": {
+    "version": "0.3.1",
+    "integrity": "sha512-00lirc5A6c0K+C38qcQ49xq/3R6MWKjogQr8hglsdAw1ob4mktUaX+JsbqKsFpIqkTXwyB3zdxgZsamVjckxuA==",
+    "repository": "e2ee-providers",
+    "commit": "ee62786d7c3ad91a285a57f2dc5870d1f8b61b3f",
+    "run": 52445684889,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "enrich": {
+    "version": "0.1.10",
+    "integrity": "sha512-8V1IGXFhAJqxGDk2/ndnro2r9/ySFl45WqQvCepo8aoQhJpTkTnmJlfn8ZAoCN67uMoXEtoqV9dYwqMJiPyxog==",
+    "repository": "enrich",
+    "commit": "17129de871e6b94c8578ea4eb760038b6281da9a",
+    "run": 52445554847,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "esign-docusign": {
+    "version": "0.0.7",
+    "integrity": "sha512-RomHzhtEoAASpqqXBnBKdoCKmm9dgsTs77bKSdaoKH8UyC7xzqGAphDpHX0WP8i4qUkRU5LeW3IwA289FP2QcQ==",
+    "repository": "esign-adapters",
+    "commit": "6305d0df0ab7be6f0ad509b53f279795a2fc37a9",
+    "run": 52445566303,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "esign-dropbox-sign": {
+    "version": "0.0.7",
+    "integrity": "sha512-fgqKJHirrKE9AbZQm3kPCs0LinWvKmD283+Y+67op5C45vA2SmECpZ1WsjEXA1x+XyGPOApRhWBBAMUtWt2WmQ==",
+    "repository": "esign-adapters",
+    "commit": "6305d0df0ab7be6f0ad509b53f279795a2fc37a9",
+    "run": 52445566303,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "execution": {
+    "version": "0.18.4",
+    "integrity": "sha512-GqCIvpumN7xdAR+/cek81zfpEuMK+zCWe4/FuMnvW27NgfQuURgIIlbN99YMrKnV3teHvnLZcIcTXeHW4ICybQ==",
+    "repository": "execution",
+    "commit": "a903d8d08598a83cf28159892cb20c326ac3698d",
+    "run": 52447449321,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "handoff": {
+    "version": "0.2.2",
+    "integrity": "sha512-dOWnZ6sIgVQfNDlV9BMcQUpQTwmiUNlBk0/rkDZLsCOCNyWQdobCjZfYw5AeAvk2A2BrUkd19MPYOcFHv1dBEw==",
+    "repository": "handoff",
+    "commit": "ac274cdd70d3d62da54c7e4a150268c026a0d953",
+    "run": 52445576566,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "hcss": {
+    "version": "0.1.2",
+    "integrity": "sha512-cVbiW/ad86F0QiJGNLxjVvangKvfumP6npe2gebvq3cYweGktkmdpEZy4Y8uqYrSizs77R590AF9D5L7qayXww==",
+    "repository": "hcss",
+    "commit": "99cf832d5b28e8b47f16a6f50bd202493ab0a4d4",
+    "run": 52445375774,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "hotkeys": {
+    "version": "0.1.3",
+    "integrity": "sha512-xo3Y2xxveFqG6TuC68dVZnz/c1pXY5qUBFwLXc3euTwFiZ7Q22nmE1FkB2W7EmpWGpu1/inBlQzc/PEpnfGC5A==",
+    "repository": "hotkeys",
+    "commit": "e982c21b4863f07787c9fe03899fffebb7894dbd",
+    "run": 52445587195,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "insights": {
+    "version": "0.1.0-beta.10",
+    "integrity": "sha512-etDq3fvqOIMLqNcA1g/lvTELX5U95iMasEJVqoRugaQr2Dq+URzJhnxqC87CIXYuQNu14YhUxZ2tljpaeexXdw==",
+    "repository": "insights",
+    "commit": "e4c78fb32510d157ad41ee6e34d301bc1a58660d",
+    "run": 52445251744,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "job-sources": {
+    "version": "0.3.1",
+    "integrity": "sha512-PVBPVpH6yKWxs9aZiCD0joOiAyeDZa+yiHnyDQP3H2Aqv6oQHiNrwln4EszJNrKe4Bc7/qIJaaK3/B9spNEFJg==",
+    "repository": "job-sources",
+    "commit": "e918e1552102d8d14a5eb172536a68781182dc90",
+    "run": 52445389126,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "key-transparency": {
+    "version": "0.2.3",
+    "integrity": "sha512-0f5Cwmb45qtglXOMBiH/wOEtY2l9SnFI/4GGG5sJJ4+q6kbDQA+eNiUUUc+8y3W0WpAuzhQ0EvH9tGSaIoENcg==",
+    "repository": "key-transparency",
+    "commit": "08d758bbdbd953a759112245665f227182aa9f10",
+    "run": 52445672167,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "key-transparency-memory": {
+    "version": "0.2.2",
+    "integrity": "sha512-vbIjet8Bp1xM1bjWW5KUvn6fheaX6RkJA/Q12k2orJ/RvqJej4CKSby3d40bGaAaTs77F+THjmK/0tR2/OvMXg==",
+    "repository": "key-transparency-providers",
+    "commit": "14c65a3c1c7e076f32d9eeeeb7fdad5c4e625b2a",
+    "run": 52445662185,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "machines-bridge": {
+    "version": "0.2.0-beta.5",
+    "integrity": "sha512-YePyslHwaUUPLPejz2NPJZ/xXjBxK0Vd9JIoQLKBsVqGb6fcGW5AJqFjTYnQIEbj7qwdlBD9ZWMYXmQrAmOG0Q==",
+    "repository": "commerce-adapters",
+    "commit": "e617b32681d025a89c2aacc33e50c0e209b1b460",
+    "run": 52447594927,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "marketplace": {
+    "version": "0.1.13",
+    "integrity": "sha512-CVXClErI4wL9eukz+Df5J+b4O/a7XCCR+sraEMjciMY/AtBxXNZ1DQsx3TJu6rLaBXN3d7eSabkQSFOEuHwKtQ==",
+    "repository": "marketplace",
+    "commit": "e0484af5f0e17a75698f9d57396a36b8c634fe7f",
+    "run": 52445627055,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "mcp": {
+    "version": "0.38.2",
+    "integrity": "sha512-pain9pDy0oXAFrH9NAqY6mNeRR9jmqdTAfOkYBu1sU8e5X0/0HgNqZZJVOlGe9MUoWhCdOf1Fo/40Seh1vGg3w==",
+    "repository": "mcp",
+    "commit": "d773751c3c9331e426a67ded5957e80df3c9063d",
+    "run": 52447729123,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "partnership": {
+    "version": "0.32.3",
+    "integrity": "sha512-WPq9OXNBe89ZkYw0NfwiqUAtBGXW4c8c+Wbz4POqeupIym5mLJT4TCu0bj3WekR8WL1uteVLSAj00Mzc0IBv1Q==",
+    "repository": "partnership",
+    "commit": "f190436c149e9a0e7f55f3aa78e0d8138c38744c",
+    "run": 52445637073,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "performance": {
+    "version": "0.1.1-beta.8",
+    "integrity": "sha512-VMkvE8lXVuDUH1yY4joZ1i9BQ4R2pbRLB/uyOC8Sew4VM2Z7QaCj2u7dJ4ukptHEo4GI4XWJFubQZIPWpaEggQ==",
+    "repository": "performance",
+    "commit": "75cdf8dc119a53706fb6a3344d4d521cb287769a",
+    "run": 52445376813,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "policy": {
+    "version": "0.6.2",
+    "integrity": "sha512-2h4zt2J8d+XOsCUlrz5E9f8Idis4OllCjVkgFJ+cw9oEhIrLoqCod69Oeags19TAugexCuGm4q33DOIAyPNNbw==",
+    "repository": "policy",
+    "commit": "c3e1dea095c2789a97e37f5f74d91af0e596ac8e",
+    "run": 52447719702,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "procore": {
+    "version": "0.3.1",
+    "integrity": "sha512-xq3WaejtEf+yg2YEneqVcyTbhLs/HT9PMRv9lwpPwmQKUzK+2lO6G0Lq2XfA9UKYOaIacvNxNTIgSwiBT9avpQ==",
+    "repository": "procore",
+    "commit": "58ff81bc7089808fa6b53e05e82d72dca92306cf",
+    "run": 52445349419,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "product-analytics": {
+    "version": "0.6.8",
+    "integrity": "sha512-5y328D+1PicAazN49bGTYwo/QhR092B9ibOY6ZejJfEDUOYC5VUo3HyBvgfq3AkCxA6hk+Fi6Q1fHubBHNcW7g==",
+    "repository": "product-analytics",
+    "commit": "0c8945aa8eba70a1ae69bbb1363fb9129cd71813",
+    "run": 52445248144,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "quickbooks": {
+    "version": "0.3.1",
+    "integrity": "sha512-fVR3P7d3FxbSWjF5LjYQIkO5dCN9fgrxakLNyWgxg2cLv1ZaJU1Jj5VJp5T7/NveqzDX3P7hU8jE04nSpH9SRA==",
+    "repository": "quickbooks",
+    "commit": "3b2a4a1eaa78c55c243afc5dbe4faa10a22fc401",
+    "run": 52445363155,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "rapier3d": {
+    "version": "0.22.2",
+    "integrity": "sha512-rn7TofcAf7vpiW/8aAxlwtuwKOvRRLak2OE2rSC0KGCFrLAmWiEyuokLucGCwKzNXDQni6yHKyrNr3jtWQbUAw==",
+    "repository": "rapier3d",
+    "commit": "b5f26c7f27636cf8d09a1b600f8aa230cf4cdcdb",
+    "run": 52449113028,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "rendering": {
+    "version": "0.15.2",
+    "integrity": "sha512-2XtlSx4qQs1GgiX4+GRVHLivFDhkWTagwMcEaDIkcKMT6O9IoFxwDHbMlUV8FhvmuDlojHJHJq0DhqYKSPpy/Q==",
+    "repository": "rendering",
+    "commit": "c7d09068da00c588f6221e9c12167ed3d060c02f",
+    "run": 52446310651,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "renown": {
+    "version": "0.3.14",
+    "integrity": "sha512-I8NZ4ExVgzKMB0fIfgZ2YObmA1b3ARNqPCSQaQVDM0lxibJjC/zcqYko8lqTPAYEAw6Y6BWwt8dYy7xGTXQI5g==",
+    "repository": "renown",
+    "commit": "bd9fc5dd5f0d202b36584f0209857fea82934424",
+    "run": 52445658429,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "reports": {
+    "version": "0.1.4",
+    "integrity": "sha512-a1WKPDaUCvkIWdwvbmpNEtzrAfrdKmL8YUwD62khL+K6eEnDqUj2tZWAzEy5Wvbz7rqX7AQU45VI35DQvb9qZg==",
+    "repository": "reports",
+    "commit": "a18c3d24bafe97f4c395883eaf8393c4e072c972",
+    "run": 52445668032,
+    "localMatch": true,
+    "provenance": false,
+    "tag": "latest"
+  },
+  "scoped-state": {
+    "version": "0.3.3",
+    "integrity": "sha512-hI7tC2YjUy4r75JlUbpsx9HFSZ7cVsyr9RldcWaLgA9thJUPYtb0ZTy3aRruMM2Y7tcl8p5nH93btEXg9JIlKw==",
+    "repository": "scoped-state",
+    "commit": "f60d66649d7f7bc68377499674c6a7e796afc7b4",
+    "run": 52445677553,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "search": {
+    "version": "0.9.1",
+    "integrity": "sha512-YBX9rZGG5sChB9QCxZECUR4NApXro4e2GzJ5ua+ZtCvZjHg/XAeR/FpjzvXkLG00URbZgwNs1ppThVAN0UTBuQ==",
+    "repository": "search",
+    "commit": "d7b2d68559a5b1e6ff0c09fc3734a6c7b1d4cab1",
+    "run": 52445532626,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "support": {
+    "version": "0.2.0-beta.8",
+    "integrity": "sha512-vXqHa7jkAwgtGtUQpHHqXtqUlq4Bp/3l90jaJ3OGtzaAMtnrr5e8pvLxiRlsyllNZo2bkmV5hyPzjNP+imyoxQ==",
+    "repository": "support",
+    "commit": "abf7227814d01e4a622c2e65f08497a20585b687",
+    "run": 52445399637,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "svg-parts": {
+    "version": "0.1.0-beta.5",
+    "integrity": "sha512-XE1e59crSiOdDEaeggcBpPD99qBYefsB2kJnivGOKUsTsJN4FmaVb2VWlurSbPy/9dm8qDRKdMq6wGDIBfMdvg==",
+    "repository": "svg-parts",
+    "commit": "e06ed42fa017156dee67fa99011f6d5532b8707e",
+    "run": 52445687013,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "theme": {
+    "version": "0.1.3",
+    "integrity": "sha512-RPWsggia+chKygkqxL9SgwFzPo9DJjZTs8plSYLTDRcA0kTvu6ftx558FZWGiaHgQwsYNUxVnlTprBbUmUQwxQ==",
+    "repository": "theme",
+    "commit": "b7e076f09065ab8e21912d06acb8a21073d1842e",
+    "run": 52445697708,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "tour": {
+    "version": "0.3.0-beta.13",
+    "integrity": "sha512-ZvIWtdfZWJZihv72UqTFNfbEqj/+s+N/QkdF769Iiboysdzix54c9QXo/jMzrHTVccpSjNTT+owAwA4THouQ1Q==",
+    "repository": "tour",
+    "commit": "0739e8f2d484925543fcd701d02801af62ca383c",
+    "run": 52445286441,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "beta"
+  },
+  "voice": {
+    "version": "0.17.2",
+    "integrity": "sha512-psA9sY2KzK4bB01rSo9DAv46BZWxQVQ5T4NEPJNi/TlIHuL1T7Z3yReNdBB0JfjrKwKxcs1xnO5HdCTYPIaSjw=="
+  },
+  "voice-assemblyai": {
+    "version": "0.2.9",
+    "integrity": "sha512-EgEC4wseQHAsuS54qlPFzHfhNjbb+k/8OPYwi+g050rLCuc5he5iPLkX/VxUuHEbtLoKZmokrrT/VI4vflq+YA=="
+  },
+  "voice-azure": {
+    "version": "0.2.9",
+    "integrity": "sha512-Y5IAfz0H7mRZ2pDlKCfi5ybtP9eWYDDNbqEAhTHfsMDQTkLmeW1yidk2QFsLJnLBek9Ga7X7uSDFff0vYNf/DA=="
+  },
+  "voice-cartesia": {
+    "version": "0.2.9",
+    "integrity": "sha512-0Jc90DlPlx185tEygs4F2eJyLkK9FvZlPfPgT25Q4hYivifgfXyxW7pnvXf+gee+eIDggxjAtYypF9z1dEDXsg=="
+  },
+  "voice-deepgram": {
+    "version": "0.2.9",
+    "integrity": "sha512-RNeIY3o/I7iOBsFjqwsyEC2zKAC/PiO6+ZNN7K0uZBKd/T7Sisz3NOi3Dz4tKPXrP8ok0rBpSPqW6oc/giXzwg=="
+  },
+  "voice-elevenlabs": {
+    "version": "0.2.9",
+    "integrity": "sha512-T3wNkFNDlNfS8n8k8VlUt0BLBk9sNPttC9KrDACut16nfDh1z/tm/Ue8EmK4qySWBV8V9N7hRnostTTGga1+rw=="
+  },
+  "voice-gemini": {
+    "version": "0.2.9",
+    "integrity": "sha512-/VkmeU+W9ORXH2ZP3XZe88wj4jf9XsaZ+t2UBF1tysCbIR8nOTju1Kngn11cvOf9S8oRoQp0lSgvCSUyiWjwPg=="
+  },
+  "voice-gladia": {
+    "version": "0.2.9",
+    "integrity": "sha512-Qnyy1TiBefnFq/M3YvfYBYlNK5D0RpJLnJXiJzpt+3XOHa5z48125ZNlRczJ3g549kDtRKq2PZc6XSGpzXV6aw=="
+  },
+  "voice-google-speech": {
+    "version": "0.2.9",
+    "integrity": "sha512-mo1ucf02Vi8VVqFTgXGbsnln1wEFcjl7NAre4AjA3wToxbG0/LmjQRUwXFZGqzl7X+kPxFUhEcIiPEVwXvcBOw=="
+  },
+  "voice-lmnt": {
+    "version": "0.2.9",
+    "integrity": "sha512-xqLVBaQbnwBJh0scri88ND1aLsdVlCFOa/BCnLal0G4HHG2WMGudQFkqQAR6IrEg5WF8ZDYtunIhPs84oLiWag=="
+  },
+  "voice-neets": {
+    "version": "0.2.9",
+    "integrity": "sha512-x6vzKdii0RMtGDcVZdMZmCuLnPYuLunS0Z+hi/7rZ/ZBQZIew7HFG6YjcjiCjG/6pDQaUYv8sIYWBByvBM9lYg=="
+  },
+  "voice-openai": {
+    "version": "0.3.9",
+    "integrity": "sha512-4wZcNkB97O7A6L9RqXmBd00zV5C2yOlgdQzr1hyoEj+DG7o0cctPGDIShdvG3DFryrafGhi1XgPdntEQ8SK98Q=="
+  },
+  "voice-openai-whisper": {
+    "version": "0.3.9",
+    "integrity": "sha512-SQDEB+hfNny1VT/0sqKvUqMVlKblJ1VvtgbUW0fMpiq7mVUCDLOD0LwOujKwdnmNm9UMxdRsgPIwPRaXEv4qRg=="
+  },
+  "voice-playht": {
+    "version": "0.2.9",
+    "integrity": "sha512-5VHekQVRllTZ2Fi2/jimv8v2RQgihPljTomz2OTfr6MMxnbeQE890UI1TFaYm2r4P4RX/f74XWfKVH7c4XepZA=="
+  },
+  "voice-rime": {
+    "version": "0.2.9",
+    "integrity": "sha512-r34uqbacEUCNVpVGl5+eOSQZtHjYLYh6Z+dmymloWS/XrlAAHMlGFfJFLza5mYHEK3ZtBk3T9BVBL1P7BKFBKA=="
+  },
+  "voice-smallest": {
+    "version": "0.2.9",
+    "integrity": "sha512-/4FNlxrZmqw9UYTeQT98PKM3vdQgEgByrOSdoqiKCB35pOFp9A3F6VnCFaPfyIYryeifLNjsUAQRHRs2KfF3+w=="
+  },
+  "voice-soniox": {
+    "version": "0.2.9",
+    "integrity": "sha512-xtmaUwLIlxBMVy7RnmUt6Hmi1oBj0uhw8NdyMvzf3zWTeseq1rG24xD1g3T1JYd/5FUYKEbyrIF0FHm3zEde1A=="
+  },
+  "voice-speechmatics": {
+    "version": "0.2.9",
+    "integrity": "sha512-EHqCIPRWoKg1fqyE3zhGrUZea5OVnzsqpWcxrm5OXRXGMp2QboJGmyPN7saJfabXHUGjLXlx28HKfM3sZ+y7aQ=="
+  },
+  "vue-composables": {
+    "version": "0.4.3",
+    "integrity": "sha512-9FqG8jDiP95oE7cQNMTGA/bfn5dt0aoz60SxBR19KHSNVXgAHfv9+Zvy2upDcquj2DZshiPctudT/hLw3QE+Ug==",
+    "repository": "vue-composables",
+    "commit": "69d76ca1af585a1b09db6ffce9894b51800dcc4b",
+    "run": 52445706784,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities": {
+    "version": "0.17.13",
+    "integrity": "sha512-/AkMhRVcsCegzhBwtoKCGBXiY1Af/jBlwYSL1jKHsMduIGEWwFODqykBK88XgvhGS+qPeyJYHaR2URmhlAulyA==",
+    "repository": "vulnerabilities",
+    "commit": "8dc1590a311e7eb08af6930a28bd741f1f39e185",
+    "run": 52445387091,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-epss": {
+    "version": "0.1.13",
+    "integrity": "sha512-TiD0ktc/0+t+4duwvBVyvvq7QgqL/301/aZPD/lFA34GenAstNeAmR453a9G/wU3PnGMygoWYzCoNEt/viB8xg==",
+    "repository": "vulnerabilities-adapters",
+    "commit": "231bb0b0095dd17f85b4551afdaec050e379cb78",
+    "run": 52447642757,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-kev": {
+    "version": "0.1.13",
+    "integrity": "sha512-orJ8FC9zexr/cYPwADDJJ5EEMjUstk+dwhHrxg/SdAJTBkHd+yaB69Oi/uQ+pbh2G2PVj2jLSc14ifkb+B2ydQ==",
+    "repository": "vulnerabilities-adapters",
+    "commit": "231bb0b0095dd17f85b4551afdaec050e379cb78",
+    "run": 52447642757,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-osv": {
+    "version": "0.1.16",
+    "integrity": "sha512-2vFMxg7lELXVzUdJpzmfSkQS3QGpAGCKBffmVQv/Z7FLDQKjlRMU6oAKYEMkZYs98LE0og1F2EqUvb1y6CmlQg==",
+    "repository": "vulnerabilities-adapters",
+    "commit": "231bb0b0095dd17f85b4551afdaec050e379cb78",
+    "run": 52447642757,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-report": {
+    "version": "0.1.8",
+    "integrity": "sha512-0rBXollACyutr5AdGg87SKQCTptF+oQe64mrXCJ/EO9M+ljJq5SQDzJMo7geNnSPoOX/LAI5QeB1cNTakw6E4A==",
+    "repository": "vulnerabilities-modules",
+    "commit": "dbcb5b09904246518e0c97a200d3ea2af234f425",
+    "run": 52445939082,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-ubuntu": {
+    "version": "0.1.11",
+    "integrity": "sha512-oEAvTyhoyDtaCno4ysrvckEXqEZ1O7WHiDcfjQQpAvODGyBHbhY2hrAQ2o0B5+PQlYbfICuyxvmen/jD18v6Cg==",
+    "repository": "vulnerabilities-adapters",
+    "commit": "231bb0b0095dd17f85b4551afdaec050e379cb78",
+    "run": 52447642757,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "vulnerabilities-witness": {
+    "version": "0.7.22",
+    "integrity": "sha512-0YHzMkBbxJLQ4To4DE2g0HPBDoiLDdnqG3vEa6ylcuB903u7ruXzYPkD8IoBTq2r/EHrX0gWaOlGxjd1e6hcpg==",
+    "repository": "vulnerabilities-modules",
+    "commit": "dbcb5b09904246518e0c97a200d3ea2af234f425",
+    "run": 52445939082,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  },
+  "webmcp": {
+    "version": "0.5.2",
+    "integrity": "sha512-8cXgEtKow3Ya5BdvFlBrMv350Fs+lh4gsnnVRsRCgDGoxDc1ajwt5e03jkBjch5v8MD6EpyKLK/YYYEWhYWDNA==",
+    "repository": "webmcp",
+    "commit": "16583fc344401761a63ec0005fe8cffc9d531bc3",
+    "run": 52447450985,
+    "localMatch": true,
+    "provenance": true,
+    "tag": "latest"
+  }
+}

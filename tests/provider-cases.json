@@ -1,0 +1,458 @@
+{
+  "browser-session": {
+    "code": "import {createBrowserSessionHealthChecks as make} from \"@absolutejs/browser-session/health\";\nmake({metrics(){}},{graceMs:0,failAfter:3});\nmake({metrics(){}},{failAfter:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-permissions": {
+    "code": "import {createAgentExchangePermissionManager as make} from \"@absolutejs/agent-exchange-permissions\";make({profiles:[{id:\"p\",label:\"Check\",revision:\"1\",adapterRevision:\"2\",allowAlways:false,grant:{origin:\"https://a.test\",operation:\"check\",provider:\"a\",purpose:\"read\",risk:\"routine\",secretKind:\"kind\"}}],store:{get(){},create(){},transition(){},findReusable(){},list(){}},authority:{issue(){},revoke(){}}});make({profiles:[{id:\"p\",label:\"*\",revision:\"1\",adapterRevision:\"2\",allowAlways:false,grant:{origin:\"https://a.test\",operation:\"check\",provider:\"a\",purpose:\"read\",risk:\"routine\",secretKind:\"kind\"}}],store:{get(){},create(){},transition(){},findReusable(){},list(){}},authority:{issue(){},revoke(){}}});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-broker": {
+    "code": "import {createTokenConfinedBroker as make} from \"@absolutejs/agent-exchange-broker\";make({guard:\"synthetic\",credentials:{resolve(){}},store:{available(){},revoke(){}},providers:{a:{execute(){}}},now:()=>1});make({guard:\"synthetic\",credentials:{resolve(){}},store:{available(){},revoke(){}},providers:{a:{execute(){}}},now:false});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-destinations": {
+    "code": "import {createAgentExchangeDestinationRegistry as make} from \"@absolutejs/agent-exchange-destinations\";make([{descriptor:{id:\"a\",operations:[\"check\"],secretKinds:[\"email-one-time-code\"],origin:\"https://a.test\"},submit(){}}]);make([{descriptor:{id:\" a\",operations:[\"check\"],secretKinds:[\"email-one-time-code\"],origin:\"https://a.test\"},submit(){}}]);make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-browser": {
+    "code": "import {createBrowserVerificationDestination as make} from \"@absolutejs/agent-exchange-browser\";make({page:{evaluate(){}},request:{exchangeId:\"e\",requester:{subject:\"u\"},resource:{origin:\"https://a.test\",operation:\"check\",provider:\"a\",accountRef:\"account\",challengeId:\"c\"},secretKind:\"email-one-time-code\",processingMode:\"tool-confined\",maximumUses:1,assurance:{approval:\"webauthn-verifier-bound\",credential:\"token-confined-broker\",execution:\"purpose-bound\"},expiresAt:1000},tenantId:\"t\",verifySuccess(){},assertAuthorized(){},profile:{id:\"a\",origin:\"https://a.test\",operation:\"check\",formSelector:\"form\",codeSelector:\"input\",submitSelector:\"button\",pathnames:[\"/\"],formActionPathnames:[\"/\"]}});make({page:{evaluate(){}},request:{exchangeId:\"e\",requester:{subject:\"u\"},resource:{origin:\"https://a.test\",operation:\"other\",provider:\"a\",accountRef:\"account\",challengeId:\"c\"},secretKind:\"email-one-time-code\",processingMode:\"tool-confined\",maximumUses:1,assurance:{approval:\"webauthn-verifier-bound\",credential:\"token-confined-broker\",execution:\"purpose-bound\"},expiresAt:1000},tenantId:\"t\",verifySuccess(){},assertAuthorized(){},profile:{id:\"a\",origin:\"https://a.test\",operation:\"check\",formSelector:\"form\",codeSelector:\"input\",submitSelector:\"button\",pathnames:[\"/\"],formActionPathnames:[\"/\"]}});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-http-destination": {
+    "code": "import {createAgentExchangeHttpDestination as make} from \"@absolutejs/agent-exchange-http-destination\";make({endpoint:\"https://a.test/check\",id:\"test\",operations:[\"check\"],secretField:\"field\"});make({endpoint:\"https://a.test/check\",id:\"test\",operations:[\"check\"],secretField:\"bad field\"});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-local": {
+    "code": "import {clipboardServiceProfile as make} from \"@absolutejs/agent-exchange-local\";make({permission:{id:\"p\",label:\"label\",revision:\"1\",adapterRevision:\"2\",grant:{operation:\"x\",purpose:\"y\"}},email:{id:\"e\",operations:[\"x\"]}});make({permission:{id:\"p\",label:\"label\",revision:\"1\",adapterRevision:\"2\",grant:{operation:\"x\",purpose:\"y\"}},email:{id:\"e\",operations:[]}});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-discovery": {
+    "code": "import {discoverVerificationService as make} from \"@absolutejs/agent-exchange-discovery\";make({origin:\"https://example.com\",accountEmail:\"user@example.com\",messages:[]});make({origin:\"https://example.com\",accountEmail:\"PRIVATE_MARKER\",messages:[]});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-mandate-stores": {
+    "code": "import {createRedisAgentExchangeMandateStore as make} from \"@absolutejs/agent-exchange-mandate-stores\";make({client:{eval(){}},keyPrefix:\"key\"});make({client:{eval(){}},keyPrefix:\"\"});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-oauth-stores": {
+    "code": "import {createRedisOAuthAuthorizationSessionStore as make} from \"@absolutejs/agent-exchange-oauth-stores\";make({client:{take(){},putIfAbsent(){}},sealer:{open(){},seal(){}},keyPrefix:\"key\"});make({client:{take(){},putIfAbsent(){}},sealer:{open(){},seal(){}},keyPrefix:\"\"});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-secure-messaging-stores": {
+    "code": "import {createRedisAgentExchangeReceiptStore as make} from \"@absolutejs/agent-exchange-secure-messaging-stores\";make({client:{eval(){},get(){}},tenantId:\"t\",codec:{open(){},seal(){}},keyPrefix:\"key\"});make({client:{eval(){},get(){}},tenantId:\"t\",codec:{open(){},seal(){}},keyPrefix:\"\"});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-postgres": {
+    "code": "import {createPostgresAgentExchangeStores as make} from \"@absolutejs/agent-exchange-postgres\";make({client:{query(){}},tenantId:\"tenant\"});make({client:{query(){}},tenantId:\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-secure-messaging": {
+    "code": "import {createAgentExchangeSecureMessagingTransport as make} from \"@absolutejs/agent-exchange-secure-messaging\";make({client:{send(){}},receipts:{get(){},protected:true},resolveRoute(){},sendTimeoutMs:1});make({client:{send(){}},receipts:{get(){},protected:true},resolveRoute(){},sendTimeoutMs:0});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-a2a": {
+    "code": "import {createAgentExchangeA2aClient as make} from \"@absolutejs/agent-exchange-a2a\";make({agentCard:{capabilities:{extensions:[{uri:\"https://github.com/absolutejs/agent-exchange/extensions/a2a/v1\"}]}},scope:{tenantId:\"t\",callerId:\"c\"},allowedOrigins:[\"https://a.test\"],authorizeWrite:()=>grant,fetch:async()=>response});make({agentCard:{capabilities:{extensions:[{uri:\"https://github.com/absolutejs/agent-exchange/extensions/a2a/v1\"}]}},scope:{tenantId:\"t\",callerId:\"c\"},allowedOrigins:[\"https://a.test\"],authorizeWrite:()=>grant,fetch:false});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-webauthn": {
+    "code": "import {createWebAuthnAgentExchangeApprovalProvider as make} from \"@absolutejs/agent-exchange-webauthn\";make({origin:\"https://a.test\",rpId:\"a.test\",resolveUserId(){},adapter:{createAuthenticationOptions(){},verifyAuthentication(){}},credentialStore:{listCredentialsByUser(){},saveCredential(){}},now:()=>1});make({origin:\"https://a.test\",rpId:\"a.test\",resolveUserId(){},adapter:{createAuthenticationOptions(){},verifyAuthentication(){}},credentialStore:{listCredentialsByUser(){},saveCredential(){}},now:false});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-oauth": {
+    "code": "import {createHardenedOAuthAuthorizationClient as make} from \"@absolutejs/agent-exchange-oauth\";make({profile:{issuer:\"https://a.test\",resource:\"https://a.test/api\",clientId:\"a\",scopes:[\"read\"],authorizationDetails:{type:\"access\",actions:[\"read\"],locations:[\"https://a.test\"]},authorizationEndpoint:\"https://a.test/start\",pushedAuthorizationRequestEndpoint:\"https://a.test/par\",redirectUri:\"https://a.test/end\",tokenEndpoint:\"https://a.test/token\"},sessionStore:{save(){},consume(){}},now:()=>1});make({profile:{issuer:\"https://a.test\",resource:\"https://a.test/api\",clientId:\"a\",scopes:[\"read\"],authorizationDetails:{type:\"access\",actions:[\"read\"],locations:[\"https://a.test\"]},authorizationEndpoint:\"https://a.test/start\",pushedAuthorizationRequestEndpoint:\"https://a.test/par\",redirectUri:\"https://a.test/end\",tokenEndpoint:\"https://a.test/token\"},sessionStore:{save(){},consume(){}},now:false});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-mandate-webcrypto": {
+    "code": "import {createWebCryptoMandateJwsSigner as make} from \"@absolutejs/agent-exchange-mandate-webcrypto\";make({keyId:\"key\",privateKey:{type:\"private\",extractable:false,algorithm:{name:\"ECDSA\",namedCurve:\"P-256\"},usages:[\"sign\"]}});make({keyId:\"key\",privateKey:{type:\"private\",extractable:true,algorithm:{name:\"ECDSA\",namedCurve:\"P-256\"},usages:[\"sign\"]}});make(dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "agent-exchange-oauth-webcrypto": {
+    "code": "import {createWebCryptoDpopProofSigner as make} from \"@absolutejs/agent-exchange-oauth-webcrypto\";make({});make({keyPair:{privateKey:{type:\"private\",extractable:true,algorithm:{name:\"ECDSA\",namedCurve:\"P-256\"},usages:[\"sign\"]},publicKey:{}}});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-provider-conformance": {
+    "code": "import {evaluateOAuthProviderConformance as make} from \"@absolutejs/agent-exchange-provider-conformance\";make({provider:\"local\",authorizationEndpoint:\"https://a.test/auth\",tokenEndpoint:\"https://a.test/token\",documentationUrl:\"https://a.test/doc\",issuer:\"https://a.test\",resource:\"https://a.test\",recommendedScopes:[\"read\"],capabilities:{authorizationCode:\"supported\",issuerIdentification:\"supported\",par:\"supported\",pkceS256:\"supported\",rar:\"supported\",resourceIndicators:\"supported\",senderConstrainedAccessTokens:\"dpop\"}});make({provider:\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",authorizationEndpoint:\"https://a.test/auth\",tokenEndpoint:\"https://a.test/token\",documentationUrl:\"https://a.test/doc\",issuer:\"https://a.test\",resource:\"https://a.test\",recommendedScopes:[\"read\"],capabilities:{authorizationCode:\"supported\",issuerIdentification:\"supported\",par:\"supported\",pkceS256:\"supported\",rar:\"supported\",resourceIndicators:\"supported\",senderConstrainedAccessTokens:\"dpop\"}});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-google": {
+    "code": "import {GOOGLE_GMAIL_OAUTH_PROVIDER as make} from \"@absolutejs/agent-exchange-google\";evaluate(make);make();",
+    "statuses": ["fail"]
+  },
+  "agent-exchange-microsoft": {
+    "code": "import {createMicrosoftGraphOAuthProvider as make} from \"@absolutejs/agent-exchange-microsoft\";make(\"11111111-1111-4111-8111-111111111111\");make(\"common\");make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "arazzo": {
+    "code": "import {createArazzoHttpActionProjection as make} from \"@absolutejs/arazzo\";\nmake({openapiUrl:'https://example.org/spec',title:'t',version:'1',actions:[{operationId:'create',workflowId:'createFlow',path:'/new',inputSchema:{type:'object',properties:{}},outputSchema:{}}]});\nmake({title:'t',version:'1',actions:[{operationId:'create',workflowId:'createFlow',path:'/new',inputSchema:{type:'object',properties:{}},outputSchema:{}}]});\nmake({openapiUrl:'ftp://example.org'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "attach": {
+    "code": "import {checkAttachment as make} from \"@absolutejs/attach\";\nmake({name:\"file.png\",size:50},{extensions:[\".png\"],maxBytes:100});\nmake({name:\"file.png\",size:50},{extensions:[\".png\"],maxBytes:-1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "audience-audiense": {
+    "code": "import {audienseSource as make} from \"@absolutejs/audience-audiense\";\nmake({clientId:'test',clientSecret:'PRIVATE_MARKER'});\nmake({clientId:'x'});\nmake({clientId:'org:client'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "audit-elysia": {
+    "code": "import {auditElysia as make} from \"@absolutejs/audit-elysia\";\nmake({audit:log,actor(){},onAuditFailure(){}});\nmake({audit:log,actor:'PRIVATE_MARKER'});\nmake({audit:{append(){}},correlateOtelTraceId:1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "skip", "fail", "skip"]
+  },
+  "audit-postgres": {
+    "code": "import {auditPostgresMigrationPlan as make} from \"@absolutejs/audit-postgres\";\nmake({table:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"});\nmake({table:\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "audit-s3": {
+    "code": "import {auditObjectKey as make} from \"@absolutejs/audit-s3\";\nmake({tenant:\"t\",destination:\"d\",eventId:\"e\"});\nmake({\"tenant\":\"t\",\"destination\":\"d\",\"eventId\":\"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\"});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "calendar": {
+    "code": "import {createGoogleCalendarReader as make} from \"@absolutejs/calendar/google\";\nmake({accessToken:'PRIVATE_MARKER'});\nmake({});\nmake({signal:{}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "commerce-operations": {
+    "code": "import {createWebhookDeliveryAdapter as make} from \"@absolutejs/commerce-operations\";\nmake({id:'ops',url:'https://example.org/events'});\nmake({url:'PRIVATE_MARKER'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-barcodes-bwip": {
+    "code": "import {renderBarcodeSvg as make} from \"@absolutejs/commerce-barcodes-bwip\";\nmake({value:'A',humanReadable:'A',symbology:'qr'},{scale:1});\nmake({value:'A',humanReadable:'A',symbology:'qr'},{scale:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-operations-promostandards": {
+    "code": "import {createPromoStandardsAdapter as make} from \"@absolutejs/commerce-operations-promostandards\";\nmake({id:'x',credentials:{accountId:'t',password:'PRIVATE_MARKER'},transport:{inventoryEndpoint:'https://example.org/i',purchaseOrderEndpoint:'https://example.org/p'}});\nmake({id:'x',credentials:{},transport:{}});\nmake({transport:{inventoryEndpoint:'ftp://example.org'}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "commerce-barcodes": {
+    "code": "import {buildGs1ElementString as make} from \"@absolutejs/commerce-barcodes\";\nmake([{\"ai\":\"01\",\"value\":\"00012345600012\"},{\"ai\":\"10\",\"value\":\"LOT\"}]);\nmake([{\"ai\":\"01\",\"value\":\"00012345600013\"}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-barcode-adapter-browser": {
+    "code": "import {createBrowserPrintAdapter as make} from \"@absolutejs/commerce-barcode-adapter-browser\";\nmake({id:'local',transport(){}});\nmake({transport:1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-barcode-adapter-zpl": {
+    "code": "import {createZplPrintAdapter as make} from \"@absolutejs/commerce-barcode-adapter-zpl\";\nmake({dpi:300,transport(){}});\nmake({id:''});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-wishes": {
+    "code": "import {createWishesPayment as make} from \"@absolutejs/commerce-wishes\";\nmake({privateKey:'PRIVATE_MARKER',publicKey:'pub'});\nmake({privateKey:'PRIVATE_MARKER'});\nmake({privateKey:'PRIVATE_MARKER',publicKey:'PRIVATE_MARKER'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "commerce-programs": {
+    "code": "import {allocateFixedKitPrice as make} from \"@absolutejs/commerce-programs\";\nmake(10,[{id:'a',quantity:1,unitPriceCents:10}]);\nmake(10,[{id:'a',quantity:0,unitPriceCents:10}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-stores": {
+    "code": "import {calculateStoreEarningsCents as make} from \"@absolutejs/commerce-stores\";\nmake({policy:{mode:'percentage_of_sale',basisPoints:10000},quantity:1,saleCents:5,productionCents:1,paymentFeeCents:0});\nmake({policy:{mode:'percentage_of_sale',basisPoints:10001},quantity:1,saleCents:5,productionCents:1,paymentFeeCents:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "machines-bridge": {
+    "code": "import {connectBridge as make} from \"@absolutejs/machines-bridge\";\nmake({server:'wss://example.org',token:'PRIVATE_MARKER',heartbeatMs:1});\nmake({server:'wss://example.org',token:'PRIVATE_MARKER',heartbeatMs:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce-machines": {
+    "code": "import {createBridgeHandlers as make} from \"@absolutejs/commerce-machines\";\nmake({enqueue(){},claim(){},complete(){},heartbeat(){},status(){},record(){},list(){}},{authenticate(){}});\nmake({enqueue(){},claim(){},complete(){},heartbeat(){},status(){},record(){},list(){}},{authenticate:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "insights": {
+    "code": "import {createInsights as make} from \"@absolutejs/insights\";\nmake({db:connection});\nmake({db:null});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "performance": {
+    "code": "import {startPerformanceRollup as make} from \"@absolutejs/performance\";\nmake(db,{intervalMs:10,warmupMs:0});\nmake(db,{intervalMs:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "product-analytics": {
+    "code": "import {defineTrackingCatalog as make} from \"@absolutejs/product-analytics\";\nmake([{event:'signup',version:1,label:'Sign up',source:'browser',consent:true,owner:'team',meaning:'Started',retentionDays:30,fields:{n:{kind:'number',minimum:1}}}]);\nmake([{event:'PRIVATE_MARKER'}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "search": {
+    "code": "import {withSearchCache as make} from \"@absolutejs/search\";\nmake(provider,{scope:\"org\",capacity:100});\nmake(provider,{scope:\" \"});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "support": {
+    "code": "import {createSupportDesk as make} from \"@absolutejs/support\";\nmake({db:connection,onChange(){}});\nmake({db:connection,onChange:false});\nmake({db:{},database:{db:{}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "skip", "fail", "skip"]
+  },
+  "tour": {
+    "code": "import {useTourDemo as make} from \"@absolutejs/tour\";\nmake({controller:tour,demo:[],live:()=>[]});\nmake({controller:tour,live:()=>[]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "vulnerabilities": {
+    "code": "import {createVulnerabilityEvidence as make} from \"@absolutejs/vulnerabilities\";\nmake({asset:record,scan:summary});\nmake({asset:record});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "vulnerabilities-ubuntu": {
+    "code": "import {createUbuntuAdapter as make} from \"@absolutejs/vulnerabilities-ubuntu\";\nmake({components:[{ecosystem:'Ubuntu:24.04',name:'test',version:'1'}]});\nmake({components:'PRIVATE_MARKER'});\nmake({components:[]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "skip", "fail", "skip"]
+  },
+  "vulnerabilities-epss": {
+    "code": "import {batchEpssCves as make} from \"@absolutejs/vulnerabilities-epss\";\nmake(['CVE-2026-1234'],{maxBatchSize:1});\nmake(['CVE-2026-1234'],{maxBatchSize:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "vulnerabilities-kev": {
+    "code": "import {normalizeKevCatalog as make} from \"@absolutejs/vulnerabilities-kev\";\nmake({count:0,vulnerabilities:[],title:'KEV',dateReleased:'2026-01-01T00:00:00Z',catalogVersion:'1'});\nmake({count:1,vulnerabilities:[],title:'KEV',dateReleased:'2026-01-01T00:00:00Z',catalogVersion:'1'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "vulnerabilities-osv": {
+    "code": "import {normalizeOsvAdvisory as make} from \"@absolutejs/vulnerabilities-osv\";\nmake({id:'OSV-1',modified:'2026-01-01T00:00:00Z'},{fetchedAt:'2026-01-01T00:00:00Z'});\nmake({id:'OSV-1',modified:'bad'},{fetchedAt:'2026-01-01T00:00:00Z'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "vulnerabilities-witness": {
+    "code": "import {createPostgresEvidenceWitnessStore as make} from \"@absolutejs/vulnerabilities-witness/postgres\";\nmake(sql);\nmake(null);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "vulnerabilities-report": {
+    "code": "import {createVulnerabilitySecurityReport as make} from \"@absolutejs/vulnerabilities-report\";\nmake({generatedAt:'2026-01-01T00:00:00Z',issues:[],title:'Test',scope:'demo',reportId:'r',preparedBy:'a',preparedFor:'b',source:{name:'demo',reference:null,assessedAt:null}});\nmake({issues:[],source:{}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "procore": {
+    "code": "import {deliveryLogPayload as make} from \"@absolutejs/procore\";\nmake({contents:'box',trackingNumber:'1',comments:'',deliveryFrom:'',date:'2025-02-28',timeHour:23,timeMinute:59});\nmake({contents:'box',trackingNumber:'1',comments:'',deliveryFrom:'',date:'2025-02-28',timeHour:24,timeMinute:59});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "quickbooks": {
+    "code": "import {billPayload as make} from \"@absolutejs/quickbooks\";\nmake({vendorId:'12',documentNumber:'A4',date:'2024-02-29',currency:'USD',note:'',lines:[{accountId:'1',amount:'1.00',description:''}]});\nmake({vendorId:'12',documentNumber:'A4',date:'2025-02-29',currency:'USD',note:'',lines:[]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "hcss": {
+    "code": "import {createHcssClient as make} from \"@absolutejs/hcss\";\nmake({clientId:'test',clientSecret:'PRIVATE_MARKER'});\nmake({clientId:'id',clientSecret:'PRIVATE_MARKER',maxPages:0});\nmake({clientId:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "ok"]
+  },
+  "job-sources": {
+    "code": "import {jobBoardKey as make} from \"@absolutejs/job-sources\";\nmake({provider:'greenhouse',board:'team_1'});\nmake({provider:'lever',board:'https://example.com'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "absolute": {
+    "code": "import {createApiClient as make} from \"@absolutejs/absolute\";\nmake({baseUrl:'/api',fetch(){}});\nmake({baseUrl:'ftp://example.org'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "admin": {
+    "code": "import {authorizeSiteAdmin as make} from \"@absolutejs/admin\";\nmake('viewer','site.read');\nmake('viewer','site.deploy');\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "analytics": {
+    "code": "import {quantile as make} from \"@absolutejs/analytics\";\nmake([1,2],1);\nmake([1],1.01);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "attribution": {
+    "code": "import {createAttributionStore as make} from \"@absolutejs/attribution\";\nmake({maxAgeMs:1,now(){}});\nmake({storage:{}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "audience": {
+    "code": "import {inferPsychographics as make} from \"@absolutejs/audience\";\nmake({name:'test'},{generateObject(){}});\nmake({},{});\nmake({posts:[false]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "blog": {
+    "code": "import {defineAuthor as make} from \"@absolutejs/blog\";\nmake({id:'a',name:'A',kind:'person'});\nmake({id:'a',name:'A',kind:'bot'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "chat": {
+    "code": "import {syncChatPage as make} from \"@absolutejs/chat\";\nmake(adapter,store);\nmake(adapter,{getCheckpoint(){}});\nmake({listMessages:1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "ok"]
+  },
+  "chat-matrix": {
+    "code": "import {createMatrixChatAdapter as make} from \"@absolutejs/chat-matrix\";\nmake({connectionId:'a',homeserver:'https://example.org',accessToken:'PRIVATE_MARKER'});\nmake({connectionId:'a',homeserver:'https://PRIVATE_MARKER@example.org',accessToken:'token'});\nmake({accessToken:'a\\nb'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "ok"]
+  },
+  "collectibles": {
+    "code": "import {chooseWeightedEdition as make} from \"@absolutejs/collectibles\";\nmake('a',[{key:'a',label:'A',supply:1,weight:0.5}]);\nmake('a',[{key:'a',label:'A',supply:0,weight:1}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "dbml": {
+    "code": "import {groupByPrefix as make} from \"@absolutejs/dbml\";\nmake([],1);\nmake([],0);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "devices": {
+    "code": "import {installDeviceAdapter as make} from \"@absolutejs/devices\";\nmake({runtime:'test',lifecycle:{getState(){},onChange(){}},links:{getLaunchUrl(){},onOpen(){},openExternal(){}},network:{getStatus(){},onChange(){}},platform:{getInfo(){}},storage:{clear(){},get(){},keys(){},remove(){},set(){}}});\nmake({runtime:'web'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "e2ee": {
+    "code": "import {defineE2EEProviderManifest as make} from \"@absolutejs/e2ee\";\nmake({contract:1,costModel:'byo',description:'fixture',id:'provider',packageName:'@absolutejs/e2ee-demo',version:'1',protocols:['demo'],roles:['messaging'],runtimes:['bun'],security:policy});\nmake({security:policy});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "e2ee-mls": {
+    "code": "import {createMlsMessagingProvider as make} from \"@absolutejs/e2ee-mls\";\nmake({authenticationService:authority,stateProtection:{open(){},seal(){}}});\nmake({authenticationService:authority,stateProtection:{open(){}}});\nmake({now:false});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "skip", "fail", "skip"]
+  },
+  "e2ee-webcrypto": {
+    "code": "import {generateWebCryptoRecipientKeyPair as make} from \"@absolutejs/e2ee-webcrypto\";\nmake(false);\nmake('false');\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "enrich": {
+    "code": "import {findEmail as make} from \"@absolutejs/enrich\";\nmake({domain:'example.org',fullName:'Example User'},{maxCandidates:1});\nmake({domain:'example.org'},{verifier:true});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "esign-docusign": {
+    "code": "import {docusign as make} from \"@absolutejs/esign-docusign\";\nmake({accessToken:()=>token,accountId:'test',baseUri:'https://demo.docusign.net',hmacSecrets:['PRIVATE_MARKER']});\nmake({accessToken:'token',accountId:'test',baseUri:'https://demo.docusign.net',hmacSecrets:[]});\nmake({baseUri:'https://example.org'});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "esign-dropbox-sign": {
+    "code": "import {dropboxSign as make} from \"@absolutejs/esign-dropbox-sign\";\nmake({clientId:'x',webhookApiKey:'PRIVATE_MARKER',testMode:false,accessToken:()=>token});\nmake({clientId:'x',apiKey:'PRIVATE_MARKER',testMode:false});\nmake({apiKey:'a',accessToken:''});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "handoff": {
+    "code": "import {createHandoffRecorder as make} from \"@absolutejs/handoff\";\nmake({observer(){}});\nmake({observer:false});\nmake({store:{}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "hotkeys": {
+    "code": "import {createHotkeyRegistry as make} from \"@absolutejs/hotkeys\";\nmake(()=>0);\nmake(false);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "key-transparency": {
+    "code": "import {createKeyTransparencyClient as make} from \"@absolutejs/key-transparency\";\nmake({provider:source,store:db,clockSkewMs:0});\nmake({provider:source});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "key-transparency-memory": {
+    "code": "import {createMemoryKeyTransparencyProvider as make} from \"@absolutejs/key-transparency-memory\";\nmake({logId:'log',verifyUpdateAuthorization(){}});\nmake({logId:'log'});\nmake({now:1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "skip"]
+  },
+  "marketplace": {
+    "code": "import {assertIdempotencyKey as make} from \"@absolutejs/marketplace\";\nmake('order-1');\nmake(' ');\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "partnership": {
+    "code": "import {createCandidateLedger as make} from \"@absolutejs/partnership\";\nmake(store,policy);\nmake(store,{memoryDays:-1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "rapier3d": {
+    "code": "import {reserveMemory as make} from \"@absolutejs/rapier3d\";\nmake(65536);\nmake(-1);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "rendering": {
+    "code": "import {createCoalescedInvalidation as make} from \"@absolutejs/rendering\";\nmake({minimumIntervalMs:60000,invalidate(){}});\nmake({minimumIntervalMs:60001,invalidate(){}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "reports": {
+    "code": "import {toCsv as make} from \"@absolutejs/reports\";\nmake(['A'],[[1]]);\nmake(['A'],[1]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "scoped-state": {
+    "code": "import {scopedState as make} from \"@absolutejs/scoped-state\";\nmake({cart:{value:[],preserve:false}});\nmake({PRIVATE_MARKER:{preserve:'yes'}});\nmake([]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "ok", "fail", "ok"]
+  },
+  "svg-parts": {
+    "code": "import {parseSvg as make} from \"@absolutejs/svg-parts\";\nmake('<svg/>');\nmake('');\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "theme": {
+    "code": "import {createThemeStore as make} from \"@absolutejs/theme\";\nmake(window);\nmake({});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["skip", "fail", "skip"]
+  },
+  "vue-composables": {
+    "code": "import {useOffsetPagination as make} from \"@absolutejs/vue-composables\";\nmake({total:0,initialPage:0,pageSize:1});\nmake({total:1,pageSize:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "auth": {
+    "code": "import {auth as make} from \"@absolutejs/auth\";\nmake({getUser(){},providersConfiguration:{},oidc:{getUserId(){},clientStore:{findClient(){}},authorizationCodeStore:{consumeCode(){},deleteForUserClient(){},saveCode(){}},refreshTokenStore:{consumeToken(){},deleteForUser(){},deleteForUserClient(){},getToken(){},listClientIdsForUser(){},listConnections(){},revokeByConsumedToken(){},rotateToken(){},saveToken(){}},signingKey:{kid:'demo',publicJwk:{},sign(){}},issuer:'https://auth.example'},agentAuth:{authorizationServer:'https://auth.example',scopes:['read'],agentRegistration:{postClaimScopes:['read'],allowAnonymous:true,revokeAccessTokens(){},guideRoute:'/register'},oauthGuide:{serviceName:'Test',authorizationServer:'https://auth.example',resources:[{name:'app',metadataUrl:'https://api.example/meta',resource:'https://api.example',scopes:['read']}]}}});\nmake({getUser(){},providersConfiguration:{},oidc:{getUserId(){},clientStore:{findClient(){}},authorizationCodeStore:{consumeCode(){},deleteForUserClient(){},saveCode(){}},refreshTokenStore:{consumeToken(){},deleteForUser(){},deleteForUserClient(){},getToken(){},listClientIdsForUser(){},listConnections(){},revokeByConsumedToken(){},rotateToken(){},saveToken(){}},signingKey:{kid:'demo',publicJwk:{},sign(){}},issuer:'https://auth.example'},agentAuth:{authorizationServer:'https://auth.example',scopes:['write'],agentRegistration:{postClaimScopes:['read'],allowAnonymous:true,revokeAccessTokens(){},guideRoute:'/register'},oauthGuide:{serviceName:'Test',authorizationServer:'https://auth.example',resources:[{name:'app',metadataUrl:'https://api.example/meta',resource:'https://api.example',scopes:['read']}]}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "auth-expo": {
+    "code": "import {createAbsoluteExpoAuthAdapters as make} from \"@absolutejs/auth-expo\";\nmake({redirectUri:'app://login',storagePrefix:'a',launchUrlTimeoutMs:0});\nmake({redirectUri:'app://login',storagePrefix:'bad prefix',launchUrlTimeoutMs:0});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "auth-twilio": {
+    "code": "import {createTwilioVerificationProvider as make} from \"@absolutejs/auth-twilio\";\nmake({profile:{verifyServiceSid:'VA11111111111111111111111111111111',client:{verify:{v2:{services(){}}}}},serviceTokenTtlMs:120000});\nmake({profile:{verifyServiceSid:'VA11111111111111111111111111111111',client:{verify:{v2:{services(){}}}}},serviceTokenTtlMs:119999});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agency": {
+    "code": "import {createAgentDelegationAuthority as make} from \"@absolutejs/agency\";\nmake({audience:\"local\",store:{get(){},save(){},listForAgent(){},revokeTree(){}}});\nmake({audience:\"local\",store:{get(){},listForAgent(){},revokeTree(){}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "execution": {
+    "code": "import {createAgentRuntimeEffectExecutor as make} from \"@absolutejs/execution\";\nmake({authorize:async()=>({actionId:\"a\",inputDigest:\"d\"}),store:{durable:true,get(){},enqueue(){},updateDispatch(){}}});\nmake({authorize:async()=>({actionId:\"a\",inputDigest:\"d\"}),store:{durable:false,get(){},enqueue(){},updateDispatch(){}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent": {
+    "code": "import {defineAgentStack as make} from \"@absolutejs/agent\";\nmake([{name:\"worker\",capability:\"operations\",instance:{},productionReady:()=>true}]);\nmake([{name:\"worker\",capability:\"operations\",instance:{},productionReady:()=>\"yes\"}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-control": {
+    "code": "import {createAgentPlaygroundHandler as make} from \"@absolutejs/agent-control\";\nmake({authorize(){},authorizeMutation(){},adapter:{catalog(){},plan(){},execute(){}},plans:{get(){},save(){}}});\nmake({authorize(){},authorizeMutation(){},adapter:{catalog(){},plan(){},execute:false},plans:{get(){},save(){}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-runtime": {
+    "code": "import {createAgentRuntime as make} from \"@absolutejs/agent-runtime\";\nmake({store:createMemoryAgentRuntimeStore(),driver:{next(){}},driverSpend(){},effects:{durable:true,submit(){},lookup(){},cancel(){}},leaseMs:2147483647});\nmake({store:createMemoryAgentRuntimeStore(),driver:{next(){}},driverSpend(){},effects:{durable:true,submit(){},lookup(){},cancel(){}},leaseMs:2147483648});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-sandbox": {
+    "code": "import {authorizeAgentSandboxAction as make} from \"@absolutejs/agent-sandbox\";\nmake({id:\"a\",kind:\"http\",methods:[\"GET\"],origins:[\"https://local.test\"],pathPrefixes:[\"/api\"]},{kind:\"http\",requestId:\"r\",capabilityId:\"a\",method:\"GET\",url:\"https://local.test/api/x\"});\nmake({id:\"a\",kind:\"http\",methods:[\"GET\"],origins:[\"https://local.test\"],pathPrefixes:[\"/api\"]},{kind:\"http\",requestId:\"r\",capabilityId:\"a\",method:\"GET\",url:\"https://local.test/apix\"});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-memory": {
+    "code": "import {createAgentMemory as make} from \"@absolutejs/agent-memory\";\nmake({mode:\"synthetic\",store:createMemoryAgentMemoryStore(),verifyActor:()=>true,authorize:()=>true,epoch:\"epoch001\",now:()=>1700000000000});\nmake({mode:\"synthetic\",store:createMemoryAgentMemoryStore(),verifyActor:()=>true,authorize:()=>true,epoch:\"epoch001\",now:false});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-inbox": {
+    "code": "import {createAgentInboxWebhookHandler as make} from \"@absolutejs/agent-inbox\";\nmake(async()=>{}, {source:\"orders\",eventIdHeader:\"x-id\",maxBodyBytes:1048576,timeoutMs:60000});\nmake(async()=>{}, {source:\"orders\",eventIdHeader:\"x-id\",maxBodyBytes:1048577,timeoutMs:60000});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-discovery": {
+    "code": "import {submitAgentDocument as make} from \"@absolutejs/agent-discovery\";\nmake({registryUrl:\"https://registry.test\",fetch:async()=>{},document:{document:{id:\"https://agent.test/card\"},signatures:[{algorithm:\"local\",keyId:\"k\",createdAt:\"2020-01-01T00:00:00Z\",digest:\"d\",value:\"PRIVATE_MARKER\"}]}});\nmake({registryUrl:\"https://registry.test\",fetch:async()=>{},document:{document:{id:\"https://agent.test/card\"},missing:[{algorithm:\"local\",keyId:\"k\",createdAt:\"2020-01-01T00:00:00Z\",digest:\"d\",value:\"PRIVATE_MARKER\"}]}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-trust": {
+    "code": "import {compileGuardedAgentContext as make} from \"@absolutejs/agent-trust\";\nmake({values:[],evidence:{scope:{tenantId:\"t\",userId:\"u\",agentId:\"a\",runId:\"r\"},verifyProof:()=>false},dataPolicy:{sink:\"data\",allowedPurposes:[\"data\"],deniedTaints:[\"secret\"]}});\nmake({values:[],evidence:{scope:{tenantId:\"t\",userId:\"u\",agentId:\"a\",runId:\"r\"},verifyProof:()=>false},dataPolicy:{sink:\"data\",allowedPurposes:[\"data\"],deniedTaints:[\"unknown\"]}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-conformance": {
+    "code": "import {inspectAgentConformance as make} from \"@absolutejs/agent-conformance\";\nmake([{\"observedAt\":1,\"suite\":\"agent-action\",\"passed\":4,\"failed\":0,\"results\":[{\"name\":\"action/single-use-lease\",\"passed\":true},{\"name\":\"action/failed-execution-consumes-lease\",\"passed\":true},{\"name\":\"action/denial-cannot-lease\",\"passed\":true},{\"name\":\"action/approval-input-binding\",\"passed\":true}]}]);\nmake([{\"observedAt\":1,\"suite\":\"agent-action\",\"passed\":3,\"failed\":0,\"results\":[{\"name\":\"action/single-use-lease\",\"passed\":true},{\"name\":\"action/failed-execution-consumes-lease\",\"passed\":true},{\"name\":\"action/denial-cannot-lease\",\"passed\":true},{\"name\":\"action/approval-input-binding\",\"passed\":true}]}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-reputation": {
+    "code": "import {createAgentReputation as make} from \"@absolutejs/agent-reputation\";\nmake({tenantId:\"t\",maxAgeMs:60000,store:{get(){},put(){},list(){},update(){}},verifyEvidence(){},authorize(){},priorStrength:0.1,issuerWeights:{sample:1}});\nmake({tenantId:\"t\",maxAgeMs:60000,store:{get(){},put(){},list(){},update(){}},verifyEvidence(){},authorize(){},priorStrength:0.1,issuerWeights:{sample:2}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "ai": {
+    "code": "import {generateAIWithTools as make} from \"@absolutejs/ai\";\nmake({provider:{},model:\"local\",messages:[],maxTurns:2,tools:{lookup:{execution:\"read-only\",handler:()=>1}}});\nmake({provider:{},model:\"\",messages:[],maxTurns:2,tools:{lookup:{execution:\"read-only\",handler:()=>1}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "ai-gateway": {
+    "code": "import {createAIGateway as make} from \"@absolutejs/ai-gateway\";\nmake({apiKey:\"PRIVATE_MARKER\",organization:\"org\",project:\"project\",client:{query(){},transaction(){}},storage:\"accept-openai-retention\",zeroDataRetention:false,budgetRounding:\"ceil-per-attempt\",price:{version:\"v1\",approvedBy:\"host\",termsId:\"t\",organization:\"org\",project:\"project\",currency:\"USD\",model:\"gpt-5.4-mini-2026-03-17\",tier:\"default\",billing:\"flat-text-only\",inputMicrosPerMillion:2,cachedMicrosPerMillion:1,outputMicrosPerMillion:2,validFrom:1,expiresAt:4102444800000}});\nmake({apiKey:\"PRIVATE_MARKER\",organization:\"org\",project:\"project\",client:{query(){},transaction(){}},storage:\"accept-openai-retention\",zeroDataRetention:false,budgetRounding:\"ceil-per-attempt\",price:{version:\"bad version\",approvedBy:\"host\",termsId:\"t\",organization:\"org\",project:\"project\",currency:\"USD\",model:\"gpt-5.4-mini-2026-03-17\",tier:\"default\",billing:\"flat-text-only\",inputMicrosPerMillion:2,cachedMicrosPerMillion:1,outputMicrosPerMillion:2,validFrom:1,expiresAt:4102444800000}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange": {
+    "code": "import {validateAgentExchangeInput as make} from \"@absolutejs/agent-exchange\";\nmake({\"requester\":{\"agentId\":\"a\",\"subject\":\"s\",\"authority\":\"https://agent.test\"},\"recipient\":{\"agentId\":\"a\",\"subject\":\"s\",\"authority\":\"https://agent.test\"},\"purpose\":\"test\",\"secretKind\":\"token\",\"resource\":{\"accountRef\":\"account\",\"operation\":\"read\",\"provider\":\"local\",\"origin\":\"https://agent.test\"},\"assurance\":{\"approval\":\"policy\",\"credential\":\"bearer\",\"execution\":\"general\"},\"expiresAt\":200},{\"now\":100,\"maxTtlMs\":100,\"allowInsecureLocalhost\":false,\"allowedProcessingModes\":[\"tool-confined\"]});\nmake({\"requester\":{\"agentId\":\"a\",\"subject\":\"s\",\"authority\":\"https://agent.test\"},\"recipient\":{\"agentId\":\"a\",\"subject\":\"s\",\"authority\":\"https://agent.test\"},\"purpose\":\"test\",\"secretKind\":\"token\",\"resource\":{\"accountRef\":\"account\",\"operation\":\"read\",\"provider\":\"local\",\"origin\":\"https://agent.test\"},\"assurance\":{\"approval\":\"standing-mandate\",\"credential\":\"bearer\",\"execution\":\"general\"},\"expiresAt\":200},{\"now\":100,\"maxTtlMs\":100,\"allowInsecureLocalhost\":false,\"allowedProcessingModes\":[\"tool-confined\"]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agent-exchange-email": {
+    "code": "import {createEmailVerificationCodeSource as make} from \"@absolutejs/agent-exchange-email\";make({lookup:{find(){}},resolveAccountEmail(){},profiles:[{operations:[\"read\"],correlation:{mode:\"challenge-text\"}}],lookupTimeoutMs:300000});make({lookup:{find(){}},resolveAccountEmail(){},profiles:[{operations:[\"read\"],correlation:{mode:\"challenge-text\"}}],lookupTimeoutMs:300001});make(dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "a2a": {
+    "code": "import {createA2aClient as make} from \"@absolutejs/a2a\";\nmake({agentCard:{name:\"agent\",version:\"1\",description:\"test\",skills:[],defaultInputModes:[\"text\"],defaultOutputModes:[\"text\"],capabilities:{},supportedInterfaces:[{url:\"https://a.test/rpc\",protocolBinding:\"JSONRPC\",protocolVersion:\"1.0\",tenant:\"t\"}]},scope:{tenantId:\"t\",callerId:\"c\"},execution:{classify:()=>\"read-only\"},allowedOrigins:[\"https://a.test\"],timeoutMs:2147483647});\nmake({agentCard:{name:\"agent\",version:\"1\",description:\"test\",skills:[],defaultInputModes:[\"text\"],defaultOutputModes:[\"text\"],capabilities:{},supportedInterfaces:[{url:\"https://a.test/rpc\",protocolBinding:\"JSONRPC\",protocolVersion:\"1.0\",tenant:\"other\"}]},scope:{tenantId:\"t\",callerId:\"c\"},execution:{classify:()=>\"read-only\"},allowedOrigins:[\"https://a.test\"],timeoutMs:2147483647});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "agents-mcp": {
+    "code": "import {parsePackageRegistryIndex as make} from \"@absolutejs/agents-mcp\";\nmake({\"schema\":\"v1\",\"generatedAt\":\"2020-01-01T00:00:00.000Z\",\"count\":1,\"packages\":[{\"name\":\"@absolutejs/example\",\"category\":\"agent\",\"version\":\"1.0.0\",\"description\":\"test\",\"npm\":\"https://registry.test\",\"repository\":\"https://repo.test\",\"standards\":[\"mcp\"]}]});\nmake({\"schema\":\"v1\",\"generatedAt\":\"2020-01-01T00:00:00.000Z\",\"count\":1,\"packages\":[{\"name\":\"@outside/example\",\"category\":\"agent\",\"version\":\"1.0.0\",\"description\":\"test\",\"npm\":\"https://registry.test\",\"repository\":\"https://repo.test\",\"standards\":[\"mcp\"]}]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "mcp": {
+    "code": "import {budgetedMcpTool as make} from \"@absolutejs/mcp\";\nmake({tool:{name:\"example\",description:\"test\",execution:\"read-only\",handler(){},inputSchema:{type:\"object\"},taskSupport:\"forbidden\"},budgetPolicy:\"explicit\",execute(){}});\nmake({tool:{name:\"example\",description:\"test\",execution:\"read-only\",handler(){},inputSchema:{type:\"object\"},taskSupport:\"required\"},budgetPolicy:\"explicit\",execute(){}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "policy": {
+    "code": "import {createAarpClient as make} from \"@absolutejs/policy\";\nmake({trustedOrigins:[\"https://policy.test\"]});\nmake({trustedOrigins:[\"https://policy.test/path\"]});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "webmcp": {
+    "code": "import {createWebMcpEffectCatalog as make} from \"@absolutejs/webmcp\";\nmake([{\"transportName\":\"lookup\",\"risk\":\"R0\",\"authorization\":{\"effects\":[\"read\"]}},{\"transportName\":\"update\",\"risk\":\"R1\",\"authorization\":{\"effects\":[\"write\"]}}]);\nmake([{\"transportName\":\"lookup\",\"risk\":\"R0\",\"authorization\":{\"effects\":[\"read\"]}},{\"transportName\":\"lookup\",\"risk\":\"R1\",\"authorization\":{\"effects\":[\"write\"]}}]);\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "artifacts": {
+    "code": "import {createArtifactGeneratorRegistry as make} from \"@absolutejs/artifacts\";\nmake({synthetic:true});\nmake({synthetic:false});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "billing": {
+    "code": "import {computeInvoice as make} from \"@absolutejs/billing\";\nmake({\"tenant\":\"local\",\"period\":{\"start\":0,\"end\":1},\"usage\":{\"calls\":0},\"plan\":{\"name\":\"team\",\"metadata\":{\"tier\":\"paid\"},\"pricedDimensions\":{\"calls\":{\"label\":\"Calls\",\"perUnitMicros\":1}}}});\nmake({\"tenant\":\" tenant \",\"period\":{\"start\":0,\"end\":1},\"usage\":{\"calls\":0},\"plan\":{\"name\":\"team\",\"metadata\":{\"tier\":\"paid\"},\"pricedDimensions\":{\"calls\":{\"label\":\"Calls\",\"perUnitMicros\":1}}}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "blob": {
+    "code": "import {collectBody as make} from \"@absolutejs/blob\";\nmake(\"é\",{maxBytes:2});\nmake(\"é\",{maxBytes:1});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  },
+  "commerce": {
+    "code": "import {evaluateSupplierStock as make} from \"@absolutejs/commerce\";\nmake({\"quantity\":1,\"saleEnabled\":true,\"policy\":{\"maxAgeMs\":1,\"uncertain\":\"block\"}});\nmake({\"quantity\":1,\"saleEnabled\":true,\"policy\":{\"maxAgeMs\":0,\"uncertain\":\"block\"}});\nmake(dynamic,dynamic,dynamic);",
+    "statuses": ["ok", "fail", "skip"]
+  }
+}

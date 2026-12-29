@@ -287,6 +287,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
   return [
     "# Diagnostic completeness",
     "",
+    "See [package-owned releases](provider-releases.md) for the versions that ship each signed-off package’s provider. The counts below describe the original review pins.",
+    "",
     "**" +
       owned.length +
       " of " +

@@ -1,5 +1,6 @@
 # Doctor coverage and review queue
 
+Use [package-owned releases](provider-releases.md) to find the npm versions that ship individual Doctor checks.
 Start with [diagnostic completeness](completeness.md) for open audits and [package review status](reviews.md) for baseline decisions, guides and tests.
 Use the [coverage matrix](coverage.md) to look up a package and the
 [machine-readable snapshot](coverage.json) for exact versions, archive
