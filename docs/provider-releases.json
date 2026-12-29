@@ -1260,14 +1260,14 @@
     "provenance": true
   },
   "errors-postgres": {
-    "version": "0.6.2",
-    "integrity": "sha512-/zE22Jq+a1VYbvHFK6Uo7uCFg8J0TOb3M4+Fbf7guUFbDtM2u1QB6JMi21ry1KhcRLHuCfva++iwRBR7ywArqA==",
+    "version": "0.6.4",
+    "integrity": "sha512-jPeeuTr2q6gs9as0cbRoGHbiHUewbAPCOMWYc+RMfezzqJRw9Xbpb4MGyyJkTzJfl5FsF/NG1q/NJeRj1dnzpw==",
     "repository": "errors-adapters",
-    "commit": "b2d502c55321bdd5d9721769ee455d02cac1ed71",
-    "run": 52454930479,
+    "commit": "e5093d75b27fba60e52d855481bddbd46b364d7b",
+    "run": 52490175053,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "esign": {
     "version": "0.1.1",

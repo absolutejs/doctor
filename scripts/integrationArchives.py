@@ -80,6 +80,7 @@ if __name__ == "__main__":
                  "dispatch-vonage": "dispatch",
                  "dispatch-whatsapp-cloud": "dispatch",
                  "engagement-apollo": "engagement",
+                 "errors-postgres": "errors",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

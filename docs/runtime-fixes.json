@@ -260,5 +260,15 @@
         "provenance": true
       }
     ]
+  },
+  "errors-postgres": {
+    "version": "0.6.3",
+    "integrity": "sha512-uxRGW4mUZRvSvfWQ6Va8cCyWAFOaFgbVYB4y+tbuB5qFXMDapRL0WedaaLBax61AWNsArq25NRuzzXXvpelU2w==",
+    "repository": "errors-adapters",
+    "commit": "e953dcb671094f956d78e06d12321940e65eeb48",
+    "run": 52489660953,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

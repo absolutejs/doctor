@@ -1216,10 +1216,38 @@
   },
   {
     "pkg": "errors-postgres",
-    "version": "0.6.2",
+    "version": "0.6.4",
     "callables": 5,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "errors-postgres#createDrizzleIssueStore": [
+        "assign",
+        "getIssue",
+        "listEvents",
+        "listIssues",
+        "record",
+        "recordCoalesced",
+        "setState"
+      ],
+      "errors-postgres#createIssueTriage": [
+        "assign",
+        "get",
+        "list",
+        "occurrences",
+        "releaseStats",
+        "setState",
+        "stateCounts"
+      ],
+      "errors-postgres#createPostgresIssueStore": [
+        "assign",
+        "getIssue",
+        "listEvents",
+        "listIssues",
+        "record",
+        "recordCoalesced",
+        "setState"
+      ]
+    }
   },
   {
     "pkg": "esign",
