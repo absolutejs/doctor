@@ -812,10 +812,21 @@
   },
   {
     "pkg": "dispatch-resend",
-    "version": "0.10.2",
+    "version": "0.10.4",
     "callables": 8,
     "unresolved": [],
     "methods": {
+      "dispatch-resend#createResendAdapter": [
+        "send"
+      ],
+      "dispatch-resend#createResendEffectAdapterDriver": [
+        "compensate",
+        "execute",
+        "reconciliationReference"
+      ],
+      "dispatch-resend#createResendEffectQueryDriver": [
+        "query"
+      ],
       "dispatch-resend#createVerifiedResendAdapter": [
         "lookup",
         "retriesDisabled",

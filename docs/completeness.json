@@ -3035,20 +3035,33 @@
   },
   {
     "pin": "dispatch-resend@0.10.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/resend/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/c28642df089794b74422f58bbca3f7f016fe8d41/resend/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "defaultFrom (nonblank text)",
-    "compatibility": "Contract 1 at 0.10.2 and 8 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-resend-consumer.mjs",
+    "scope": "SDK mail mapping, protected and verified delivery, execution context, retained references, exact query binding and outbound webhook evidence",
+    "compatibility": "Dispatch Resend 0.10.4 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.6, Execution 0.18.2 and Resend 6.18.0.",
+    "limits": "Cannot authenticate live credentials, prove ledger durability, verify a signature statically or establish recipient delivery.",
     "functionName": "inspectDispatchResend",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "dispatch-resend#createResendAdapter",
-      "dispatch-resend#createVerifiedResendAdapter"
+      "dispatch-resend#createResendEffectAdapterDriver",
+      "dispatch-resend#createResendEffectQueryDriver",
+      "dispatch-resend#createVerifiedResendAdapter",
+      "dispatch-resend#normalizeResendEffectWebhook",
+      "dispatch-resend#verifyResendEffectWebhook"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-9aft/08mJvYYRbUc2yUMfKg72rw/s7Q+Dvk26Y1tdk4c1uTPyzlhzvwD20xsF2JF1CJp2Z8VvdEeOR4yxMqZjA=="
+    "methods": [
+      "createResendAdapter.send",
+      "createResendEffectAdapterDriver.execute",
+      "createResendEffectAdapterDriver.reconciliationReference",
+      "createResendEffectQueryDriver.query",
+      "createVerifiedResendAdapter.lookup",
+      "createVerifiedResendAdapter.retriesDisabled",
+      "createVerifiedResendAdapter.verifyAcceptance"
+    ],
+    "releaseIntegrity": "sha512-pYXNhgDYLZhO3w/So3yxJjxO00pkACzOPdF580JQfcwXOm0SxLG03BBO9rt52G0trsE9s3FWIYiz4kydf+Z1Cg==",
+    "deepGuide": "dispatch-resend-review.md"
   },
   {
     "pin": "dispatch-sinch@0.7.0",

@@ -72,10 +72,12 @@ if __name__ == "__main__":
                  "dispatch-fcm": "dispatch",
                  "dispatch-infobip": "dispatch",
                  "dispatch-postmark": "dispatch",
+                 "dispatch-resend": ("dispatch", "execution"),
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}
-        for adapter, peer in peers.items():
-            extract({"name": "@absolutejs/" + peer, **releases[peer]},
-                    root / adapter / "node_modules" / "@absolutejs")
+        for adapter, dependencies in peers.items():
+            for peer in (dependencies,) if isinstance(dependencies, str) else dependencies:
+                extract({"name": "@absolutejs/" + peer, **releases[peer]},
+                        root / adapter / "node_modules" / "@absolutejs")
     print(root)
