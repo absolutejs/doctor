@@ -986,15 +986,59 @@
   },
   {
     "pkg": "documents",
-    "version": "0.3.1",
+    "version": "0.3.3",
     "callables": 54,
     "unresolved": [],
     "methods": {
+      "documents#createArchiveExpander": [
+        "expand"
+      ],
+      "documents#createArchiveFileExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createBuiltinArchiveExpander": [
+        "expand"
+      ],
+      "documents#createEPUBExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createEmailExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createFileExtractor": [
+        "extract",
+        "supports"
+      ],
       "documents#createImageOCRExtractor": [
         "extract",
         "supports"
       ],
+      "documents#createLegacyDocumentExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createMailboxContainerExtractor": [
+        "extract",
+        "supports"
+      ],
       "documents#createMediaFileExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createMediaTranscriber": [
+        "transcribe"
+      ],
+      "documents#createOCRProvider": [
+        "extractText"
+      ],
+      "documents#createOfficeDocumentExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createPDFFileExtractor": [
         "extract",
         "supports"
       ],
@@ -1003,6 +1047,10 @@
         "supports"
       ],
       "documents#createPagedPDFExtractor": [
+        "extract",
+        "supports"
+      ],
+      "documents#createTextFileExtractor": [
         "extract",
         "supports"
       ]

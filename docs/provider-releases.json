@@ -1140,14 +1140,14 @@
     "tag": "latest"
   },
   "documents": {
-    "version": "0.3.1",
-    "integrity": "sha512-zRmDmI6auer3m32wh/9oJS9h7sSvzh+tb3hJuxPKzQmIKws8VQA/PzCjzv4ar1P1oA0GQB8aLgFfsh20JEOAUw==",
+    "version": "0.3.3",
+    "integrity": "sha512-KaDuNmQTGxmdaZ0B/gOJMBlu855Gm0+9Kzj4aZR8mECz/yu+aUt3i1J7DdsmcFtPLtrEjrlEJcKBrGLM8Xfhcw==",
     "repository": "documents",
-    "commit": "0b4886ea1fd8c0e55f44e2bef10d6e7a90aed081",
-    "run": 52454494502,
+    "commit": "8f558c11c805326b1f16b9528d4e45bc13976840",
+    "run": 52484051580,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "e2ee": {
     "version": "0.8.3",
