@@ -440,5 +440,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "rag": {
+    "version": "0.42.2",
+    "integrity": "sha512-CQ1mdWLbIHZVBQMuVgBa1z7ASOPHYOHtb98gO+fS5NYoRVmFJ51K1gMTh6NSt5z7L+K4Vhu5MMatz0rmq1q/1Q==",
+    "repository": "rag",
+    "commit": "3f5dfc3cd74e431bcf368cf29c49f3f6d4d24c05",
+    "run": 52505969919,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

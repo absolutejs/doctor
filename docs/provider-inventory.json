@@ -1922,7 +1922,7 @@
   },
   {
     "pkg": "rag",
-    "version": "0.42.1",
+    "version": "0.42.3",
     "callables": 634,
     "unresolved": [],
     "methods": {
@@ -1955,11 +1955,30 @@
         "prepare",
         "processJob"
       ],
+      "rag#createRAGCollection": [
+        "clear",
+        "getCapabilities",
+        "getStatus",
+        "ingest",
+        "ingestSource",
+        "removeSource",
+        "search",
+        "searchWithTrace"
+      ],
+      "rag#createRAGEmbeddingProvider": [
+        "embed"
+      ],
       "rag#createRAGLinkedConnectorSyncSource": [
         "sync"
       ],
       "rag#createRAGLinkedGmailEmailSyncClient": [
         "listMessages"
+      ],
+      "rag#createRAGQueryTransform": [
+        "transform"
+      ],
+      "rag#createRAGReranker": [
+        "rerank"
       ],
       "rag#createRAGSyncManager": [
         "listSyncSources",
@@ -1968,6 +1987,94 @@
       ],
       "rag#createVoyageRAGReranker": [
         "rerank"
+      ],
+      "rag/client#createRAGClient": [
+        "acknowledgeRetrievalLaneHandoffIncident",
+        "acknowledgeRetrievalReleaseIncident",
+        "adaptiveNativePlannerBenchmark",
+        "analyzeBackend",
+        "approveRetrievalCandidate",
+        "backends",
+        "bulkExecuteRetrievalIncidentRemediations",
+        "clearIndex",
+        "compareRetrievals",
+        "createDocument",
+        "decideRetrievalLaneHandoff",
+        "decideRetrievalLaneHandoffDetailed",
+        "deleteDocument",
+        "documentChunks",
+        "documents",
+        "evaluate",
+        "evaluateStream",
+        "executeRetrievalIncidentRemediation",
+        "ingest",
+        "ingestDocuments",
+        "ingestUploads",
+        "ingestUrls",
+        "nativeBackendComparisonBenchmark",
+        "ops",
+        "previewSearchTracePrune",
+        "promoteRetrievalBaseline",
+        "promoteRetrievalBaselineDetailed",
+        "promoteRetrievalBaselineFromRun",
+        "promoteRetrievalBaselineFromRunDetailed",
+        "promoteRetrievalBaselineToLane",
+        "promoteRetrievalBaselineToLaneDetailed",
+        "pruneSearchTraces",
+        "rebuildNativeIndex",
+        "recordRetrievalIncidentRemediationDecision",
+        "reindexDocument",
+        "reindexSource",
+        "rejectRetrievalCandidate",
+        "reseed",
+        "reset",
+        "resolveRetrievalLaneHandoffIncident",
+        "resolveRetrievalReleaseIncident",
+        "retrievalBaselineDecisions",
+        "retrievalBaselineGatePolicyHistory",
+        "retrievalBaselines",
+        "retrievalComparisonHistory",
+        "retrievalIncidentRemediationDecisions",
+        "retrievalIncidentRemediationExecutions",
+        "retrievalIncidentRemediationStatus",
+        "retrievalLaneHandoffAutoCompletePolicyHistory",
+        "retrievalLaneHandoffDecisions",
+        "retrievalLaneHandoffIncidentHistory",
+        "retrievalLaneHandoffIncidentStatus",
+        "retrievalLaneHandoffIncidents",
+        "retrievalLaneHandoffStatus",
+        "retrievalLaneHandoffs",
+        "retrievalPromotionCandidates",
+        "retrievalReleaseDriftStatus",
+        "retrievalReleaseGroupHistory",
+        "retrievalReleaseIncidentPolicyHistory",
+        "retrievalReleaseIncidentStatus",
+        "retrievalReleaseIncidents",
+        "retrievalReleaseLaneEscalationPolicyHistory",
+        "retrievalReleaseLanePolicyHistory",
+        "retrievalReleaseStatus",
+        "revertRetrievalBaseline",
+        "runAdaptiveNativePlannerBenchmark",
+        "runNativeBackendComparisonBenchmark",
+        "saveAdaptiveNativePlannerBenchmarkSnapshot",
+        "saveNativeBackendComparisonBenchmarkSnapshot",
+        "search",
+        "searchDetailed",
+        "searchTraceGroups",
+        "searchTraceHistory",
+        "searchTracePruneHistory",
+        "searchTraceStats",
+        "searchWithTrace",
+        "status",
+        "statusMaintenance",
+        "syncAllSources",
+        "syncSource",
+        "syncSources",
+        "unacknowledgeRetrievalLaneHandoffIncident",
+        "unacknowledgeRetrievalReleaseIncident"
+      ],
+      "rag/rerank#prepareRanking": [
+        "rank"
       ]
     }
   },

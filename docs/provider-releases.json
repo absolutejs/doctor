@@ -1654,14 +1654,14 @@
     "tag": "latest"
   },
   "rag": {
-    "version": "0.42.1",
-    "integrity": "sha512-L6cZE5WQqpRNWz0Vl011X42JGWZVwCb5nQLOB9DmHBG3uEnJhIAz/2fIBSPwiwOye7i5p+e2+JrRlo66tWWOnQ==",
+    "version": "0.42.3",
+    "integrity": "sha512-hYtVavzEkjGonlgNwqKIm4fUMAULt4OZnPtqyD8EhVGXaFkiLyGxOU+NZXz5aT0yc9ASGikI9ZJ0osAYlkJr9g==",
     "repository": "rag",
-    "commit": "cadf39f25fcba7cb2458e44199af207c285939a4",
-    "run": 52455611733,
+    "commit": "76f554364c2c36a07473ab1e63ab1e829c3530f9",
+    "run": 52506852117,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "rag-pinecone": {
     "version": "0.2.1",
