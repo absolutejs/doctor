@@ -2978,20 +2978,31 @@
   },
   {
     "pin": "dispatch-infobip@0.5.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/infobip/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/ee68c540b3859569b6cda7a48c484f2f872b632f/infobip/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey, baseUrl, deliveryWebhookUrl (nonblank text)",
-    "compatibility": "Contract 1 at 0.5.1 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-infobip-consumer.mjs",
+    "scope": "Infobip origin normalization, sender and channel maps, protected sends, scoped intake and draining, brand, campaign and number operations",
+    "compatibility": "Dispatch Infobip 0.5.3 with Doctor 0.147.0 or later. Installed checks use Dispatch 0.14.6 and an offline HTTP fixture.",
+    "limits": "Cannot authenticate callbacks, verify sender ownership, establish durable admission or prove registration approval or delivery.",
     "functionName": "inspectDispatchInfobip",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "dispatch-infobip#createInfobipAdapter",
-      "dispatch-infobip#createInfobipWebhookHandler"
+      "dispatch-infobip#createInfobipOperationsClient",
+      "dispatch-infobip#createInfobipWebhookHandler",
+      "dispatch-infobip#drainInfobipWebhookInbox"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-rvAyIZUnfTQ7YQBHZHjT+pZzpdCgz4hRX3C08hCMvsptZzwsOdnl2KUvJcR1UenkQuR/GzcbX637eqKRiVDvag=="
+    "methods": [
+      "createInfobipAdapter.send",
+      "createInfobipOperationsClient.createBrand",
+      "createInfobipOperationsClient.createCampaign",
+      "createInfobipOperationsClient.inspectBrand",
+      "createInfobipOperationsClient.inspectCampaign",
+      "createInfobipOperationsClient.registerCampaign",
+      "createInfobipOperationsClient.requestNumber"
+    ],
+    "releaseIntegrity": "sha512-87CXiP6udiDt87HgXXMVD06Zwsx9pomAMZLFxBRbBPObfn7DJnIoAwUpXPKugRH2H3y5O7nTZsZIEmEXQKu3nQ==",
+    "deepGuide": "dispatch-infobip-review.md"
   },
   {
     "pin": "dispatch-postmark@0.3.0",

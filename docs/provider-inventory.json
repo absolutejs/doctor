@@ -774,10 +774,23 @@
   },
   {
     "pkg": "dispatch-infobip",
-    "version": "0.5.1",
+    "version": "0.5.3",
     "callables": 6,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-infobip#createInfobipAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-infobip#createInfobipOperationsClient": [
+        "createBrand",
+        "createCampaign",
+        "inspectBrand",
+        "inspectCampaign",
+        "registerCampaign",
+        "requestNumber"
+      ]
+    }
   },
   {
     "pkg": "dispatch-postmark",
