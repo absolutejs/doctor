@@ -784,11 +784,11 @@
     "tag": "latest"
   },
   "commerce-operations-procurement": {
-    "version": "0.2.3",
-    "integrity": "sha512-SD6+2VIr2j103gIIQsJbwY2dOMooN7hT/qHWcmo1bMUiWU9uSNTaO0vd86nS9uxvXdWF8X0kP7WY7rmc7tlBVQ==",
+    "version": "0.2.4",
+    "integrity": "sha512-F7OazLEpr70tU1i4VTBqpg5ayx97XrdNPMUYnpFLiZzGm2cjd6sVV4x5Y+qs0OPTU/Pe7FIydXRsPjcc8MjRHA==",
     "repository": "commerce-operations",
-    "commit": "2aaaa0b532b5900173726e957b23567aac0955ea",
-    "run": 52461286640,
+    "commit": "6c36f9eb30e344ffab2a34ce960ec6dfdae4303b",
+    "run": 52463643717,
     "localMatch": true,
     "tag": "latest",
     "provenance": true

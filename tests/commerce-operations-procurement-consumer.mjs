@@ -3,7 +3,7 @@ withConsumer(
   "--package",
   {
     "@absolutejs/commerce-operations-procurement":
-      process.env.COMMERCE_OPERATIONS_PROCUREMENT_SPEC ?? "0.2.3",
+      process.env.COMMERCE_OPERATIONS_PROCUREMENT_SPEC ?? "0.2.4",
   },
   ({ run, root }) =>
     run(root, [
@@ -14,7 +14,7 @@ withConsumer(
  const order=xml({buyerCookie:"b",currency:"USD",deliverTo:"A&B",orderId:"order",sharedSecret:"synthetic",supplierDomain:"s",items:[{quantity:2,unitPrice:"2.50",description:"book",supplierPartId:"id"}]});
  assert(order.includes('deploymentMode="test"'));
  assert(order.includes('A&amp;B'));
- assert(order.includes('<Total><Money currency="USD">0</Money></Total>'));
+ assert(order.includes('<Total><Money currency="USD">5.00</Money></Total>'));
  assert.throws(()=>buildX12([]));
  const payload=buildX12([["ST",850,"a*b~"]]);
  assert.equal(payload,"ST*850*ab~");

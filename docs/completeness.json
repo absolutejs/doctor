@@ -2436,12 +2436,12 @@
   },
   {
     "pin": "commerce-operations-procurement@0.2.0",
-    "handler": "https://github.com/absolutejs/commerce-operations/blob/2aaaa0b532b5900173726e957b23567aac0955ea/procurement/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/commerce-operations/blob/6c36f9eb30e344ffab2a34ce960ec6dfdae4303b/procurement/diagnostics.mjs",
     "guide": "census-providers.md",
     "test": "commerce-operations-procurement-consumer.mjs",
     "scope": "Submission and receipt origins, document identity, content type, recovery support, cXML item fields and X12 segment boundaries",
-    "compatibility": "Procurement 0.2.3 with Doctor 0.147.0 or later. No package peers. Runtime consumer requires fetch and Web Crypto.",
-    "limits": "No vendor calls or schema certification. Review the fixed zero cXML order total and partner mapping before use.",
+    "compatibility": "Procurement 0.2.4 with Doctor 0.147.0 or later. No package peers. Runtime consumer requires fetch and Web Crypto.",
+    "limits": "No vendor calls or schema certification. Verify partner mapping and reconcile outstanding earlier orders before regenerating documents.",
     "functionName": "inspectCommerceOperationsProcurement",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
@@ -2454,7 +2454,7 @@
       "createHttpProcurementAdapter.inspect",
       "createHttpProcurementAdapter.transmit"
     ],
-    "releaseIntegrity": "sha512-SD6+2VIr2j103gIIQsJbwY2dOMooN7hT/qHWcmo1bMUiWU9uSNTaO0vd86nS9uxvXdWF8X0kP7WY7rmc7tlBVQ==",
+    "releaseIntegrity": "sha512-F7OazLEpr70tU1i4VTBqpg5ayx97XrdNPMUYnpFLiZzGm2cjd6sVV4x5Y+qs0OPTU/Pe7FIydXRsPjcc8MjRHA==",
     "deepGuide": "commerce-operations-procurement-review.md"
   },
   {

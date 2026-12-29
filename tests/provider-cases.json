@@ -712,8 +712,8 @@
         "production": true
       },
       {
-        "code": "import {createHttpProcurementAdapter as create,buildCxmlOrderRequest as xml,buildX12,procurementDigest as digest} from \"@absolutejs/commerce-operations-procurement\";\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:2,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});\nxml({items:[]});\nxml(order);",
-        "statuses": ["ok", "fail", "skip"]
+        "code": "import {createHttpProcurementAdapter as create,buildCxmlOrderRequest as xml,buildX12,procurementDigest as digest} from \"@absolutejs/commerce-operations-procurement\";\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:2,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});\nxml({items:[]});\nxml(order);\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:2,unitPrice:\"invalid\",description:\"book\",supplierPartId:\"id\"}]});",
+        "statuses": ["ok", "fail", "skip", "fail"]
       }
     ]
   },

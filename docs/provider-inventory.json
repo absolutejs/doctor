@@ -119,7 +119,7 @@
   },
   {
     "pkg": "commerce-operations-procurement",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "callables": 5,
     "unresolved": [],
     "methods": {
