@@ -183,7 +183,8 @@ test("each audited client method resolves on its own factory and import", () => 
                       loc,
                       pkg,
                       true,
-                      audit.pin.split("@")[1],
+                      // Legacy fallback. New providers run in voice-providers-consumer.
+                      "0.16.0",
                     )
                   : inspectIntegration(call, loc, pkg, true);
             if (result) found.push(result.label);

@@ -6913,7 +6913,7 @@
   },
   {
     "pkg": "voice",
-    "version": "0.16.0",
+    "version": "0.17.2",
     "apis": {
       ".": [
         "VoiceFetchHeadersTimeoutError",
@@ -8273,7 +8273,8 @@
         "voiceProviderConfigDigest",
         "voiceProviderGrpc",
         "voiceProviderSocket"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": [
       "./embed/voice-widget.js"
@@ -8281,173 +8282,190 @@
   },
   {
     "pkg": "voice-assemblyai",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "assemblyai"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-azure",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "azureSTT",
         "azureTTS"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-cartesia",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "cartesia"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-deepgram",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "deepgram"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-elevenlabs",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "elevenlabs"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-gemini",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "gemini"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-gladia",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "gladia"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-google-speech",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "googleSpeech",
         "googleSpeechStream"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-lmnt",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "lmnt"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-neets",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "neets"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-openai",
-    "version": "0.3.7",
+    "version": "0.3.9",
     "apis": {
       ".": [
         "openai"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-openai-whisper",
-    "version": "0.3.7",
+    "version": "0.3.9",
     "apis": {
       ".": [
         "openaiWhisper"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-playht",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "playht"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-rime",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "rime"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-smallest",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "smallest"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-soniox",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "soniox"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "voice-speechmatics",
-    "version": "0.2.7",
+    "version": "0.2.9",
     "apis": {
       ".": [
         "speechmatics"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },

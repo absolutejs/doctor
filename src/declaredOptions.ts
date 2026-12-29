@@ -36,10 +36,22 @@ export function inspectDeclared(
 ) {
   if (call.method || call.asValue) return;
   const contract = paths.get(pkg)?.get(call.from)?.get(call.name);
-  if (!contract || contract[2] !== version) return;
+  if (!contract) return;
+  // Preserve the pre-provider Voice declarations for existing installations.
+  const oldVoice = pkg === "@absolutejs/voice" && version === "0.16.0";
+  const oldAdapter =
+    pkg.startsWith("@absolutejs/voice-") &&
+    pkg !== "@absolutejs/voice-tester" &&
+    version ===
+      (pkg.startsWith("@absolutejs/voice-openai") ? "0.3.7" : "0.2.7");
+  if (contract[2] !== version && !oldVoice && !oldAdapter) return;
+  const fields =
+    oldVoice && call.name === "createVoicePostgresSessionStore"
+      ? { ...contract[3], schemaName: "string" as const }
+      : contract[3];
   const r = factoryReview(call, loc, pkg, production, "declared");
   let found = false;
-  for (const [key, kind] of Object.entries(contract[3])) {
+  for (const [key, kind] of Object.entries(fields)) {
     const field = call.argumentField?.(0, key);
     if (!field || field.literal === absent) continue;
     found = true;

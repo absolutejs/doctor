@@ -112,7 +112,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const stale =
       (record && record.pin !== name + "@" + row.version) ||
       (snapshot && snapshot.version !== row.version);
-    const voice = record?.exercise === "voice-consumer.mjs";
+    const voice = record?.exercise === "voice-providers-consumer.mjs";
     const action =
       record?.exercise === "agent-execution-consumer.mjs" ||
       record?.exercise === "commerce-contracts-consumer.mjs" ||
@@ -164,7 +164,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const changed =
       record &&
       !record.next &&
-      ((provider && row.provider !== 1) ||
+      (((provider || voice) && row.provider !== 1) ||
         ((voice || auth || action || provider) &&
           !censusEvidence(row)?.verified) ||
         record.command !== row.command ||
@@ -228,11 +228,17 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       ? "[Guide](" +
         record.guide +
         ") · [" +
-        record.functionName +
+        (voice ? "Provider" : record.functionName) +
         "](" +
-        (provider
-          ? record.handler
-          : "../src/" + record.handler + "#L" + record.line) +
+        (voice
+          ? name === "voice"
+            ? "https://github.com/absolutejs/voice/blob/f2f6ca1a1adb9a4165450505e7e55c14839c5432/diagnostics/diagnostics.ts"
+            : "https://github.com/absolutejs/voice-adapters/blob/91892d71c163a05eb375abfd050a90b531bbd48f/" +
+              name.slice(6) +
+              "/diagnostics.ts"
+          : provider
+            ? record.handler
+            : "../src/" + record.handler + "#L" + record.line) +
         ") · [Tests](../tests/" +
         record.test +
         ")" +
@@ -272,7 +278,9 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     [
       "[Voice host and adapters](voice-review.md)",
       rows.filter(
-        (r) => records.get(r.name.slice(12))?.exercise === "voice-consumer.mjs",
+        (r) =>
+          records.get(r.name.slice(12))?.exercise ===
+          "voice-providers-consumer.mjs",
       ),
     ],
   ] as const;
@@ -299,6 +307,14 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           pins.length +
           " ship providers",
       ),
+    "",
+    "- Signed-off pins without providers — " +
+      [...records.entries()].filter(
+        ([name, r]) =>
+          !r.next &&
+          !byName.get(name)?.provider &&
+          r.pin === name + "@" + byName.get(name)?.version,
+      ).length,
     "",
     "Packages with providers include " +
       owned.map((name) => "`" + name + "`").join(", ") +

@@ -4,11 +4,13 @@ import type { DiagnosticsProvider, ProviderContext } from "./provider.js";
 
 // The host ignores both output streams. Only the bounded result file is read.
 async function main() {
-  const [path, root, scope, timeout, capability] = process.argv.slice(2);
+  const [path, root, scope, timeout, capability, name, environment] =
+    process.argv.slice(2);
   if (
     !path ||
     !root ||
     !timeout ||
+    !name ||
     (scope !== "quick" && scope !== "focused" && scope !== "all")
   )
     throw Error();
@@ -25,6 +27,17 @@ async function main() {
         ? ["local", "build"]
         : ["local"],
     signal: AbortSignal.timeout(Math.max(1, Number(timeout) - 100)),
+  };
+  context.reviewSource = async (targets, inspect) => {
+    const { reviewSource } = await import("./providerSource.js");
+    return reviewSource(
+      context,
+      name,
+      path,
+      environment === "production",
+      targets,
+      inspect,
+    );
   };
   const findings = await provider.check(context);
   if (!Array.isArray(findings) || findings.length > 100) throw Error();

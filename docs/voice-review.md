@@ -1,5 +1,11 @@
 # Voice diagnostics
 
+## Package-owned checks
+
+Voice 0.17.2 ships [managed grant and route checks](https://github.com/absolutejs/voice/blob/f2f6ca1a1adb9a4165450505e7e55c14839c5432/diagnostics/diagnostics.ts). Each [adapter](https://github.com/absolutejs/voice-adapters/tree/91892d71c163a05eb375abfd050a90b531bbd48f) ships transport rules in its own `diagnostics.ts`. The OpenAI packages start at 0.3.9 and the other 15 at 0.2.9. Use Doctor 0.147.0 with `--all --production` to include every installed adapter. A focused `--voice` scan runs the host provider and shared wiring checks. Select `--voice-azure` to run just that adapter. No provider contacts a remote service.
+
+Run `bun tests/voice-providers-consumer.mjs` for these versions and `bun tests/voice-consumer.mjs` for the older host rules. The [Voice release](https://github.com/absolutejs/voice/actions/runs/52442786076) and [adapter releases](https://github.com/absolutejs/voice-adapters/actions/runs/52442754472) matched the local archive builds using the repositories’ pinned Bun 1.4.5+absolute.2. All 119 adapter workspace tests passed with that runtime. Stock Bun 1.4.2 failed four WebSocket and billing fixtures on both the unchanged and updated workspace. The 18 individual release gates passed.
+
 For Voice 0.16.0 use Doctor 0.136.0 for the [380 additional option checks across 74 calls](census-audit.md). The original adapter review used Voice 0.1 with Doctor 0.57. For the framework CLI check the bundled Doctor version. Install the adapters used by the application as direct dependencies. See [verified versions](coverage.md). Use `absolute doctor` or `absolute-doctor` in a standalone Bun project.
 
 ## Doctor 0.137 offline sign-off

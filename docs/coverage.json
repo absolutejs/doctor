@@ -5002,8 +5002,8 @@
   },
   {
     "name": "@absolutejs/voice",
-    "version": "0.16.0",
-    "integrity": "sha512-Pbt4FiytuiXF5DGP2cUI4502j5qRlwF7hnLRLYFBuNRBO5UeYfyndL8g6zmb+zoWxElsx+RdWfwWR9miveTU+A==",
+    "version": "0.17.2",
+    "integrity": "sha512-psA9sY2KzK4bB01rSo9DAv46BZWxQVQ5T4NEPJNi/TlIHuL1T7Z3yReNdBB0JfjrKwKxcs1xnO5HdCTYPIaSjw==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5018,7 +5018,7 @@
       "tts"
     ],
     "implementations": 4,
-    "provider": null,
+    "provider": 1,
     "source": [
       "applyBrowserNoiseSuppression()",
       "applyVoiceDataRetentionPolicy()",
@@ -5238,8 +5238,8 @@
   },
   {
     "name": "@absolutejs/voice-assemblyai",
-    "version": "0.2.7",
-    "integrity": "sha512-lmgkVQ9pIe+toYna46vMp9jWLPwyCuPxNq20LfSs01xtkSObm0/c7XlZ5iDIneIMaKjYYFksQsdf1F75Vg4rDA==",
+    "version": "0.2.9",
+    "integrity": "sha512-EgEC4wseQHAsuS54qlPFzHfhNjbb+k/8OPYwi+g050rLCuc5he5iPLkX/VxUuHEbtLoKZmokrrT/VI4vflq+YA==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5249,15 +5249,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "assemblyai()"
     ]
   },
   {
     "name": "@absolutejs/voice-azure",
-    "version": "0.2.7",
-    "integrity": "sha512-Ptoij80ZZIzROCdCLzicmZ/f4hW+EdAlLXb0m13Mpp3KJWzYUiW1crcEh7ddgzd0S//K/M9DyEWKk3pmvqoaVw==",
+    "version": "0.2.9",
+    "integrity": "sha512-Y5IAfz0H7mRZ2pDlKCfi5ybtP9eWYDDNbqEAhTHfsMDQTkLmeW1yidk2QFsLJnLBek9Ga7X7uSDFff0vYNf/DA==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5267,7 +5267,7 @@
     "services": 0,
     "slots": [],
     "implementations": 2,
-    "provider": null,
+    "provider": 1,
     "source": [
       "azureSTT()",
       "azureTTS()"
@@ -5275,8 +5275,8 @@
   },
   {
     "name": "@absolutejs/voice-cartesia",
-    "version": "0.2.7",
-    "integrity": "sha512-MHPQ1jp/8SUbn1SVFMGb69fKfF3I8ekWzpv8Ryjlbs32JXB42yU21+EPOBcF8WGm4OUVgRNaJUFMwYXYTNF2zg==",
+    "version": "0.2.9",
+    "integrity": "sha512-0Jc90DlPlx185tEygs4F2eJyLkK9FvZlPfPgT25Q4hYivifgfXyxW7pnvXf+gee+eIDggxjAtYypF9z1dEDXsg==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5286,15 +5286,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "cartesia()"
     ]
   },
   {
     "name": "@absolutejs/voice-deepgram",
-    "version": "0.2.7",
-    "integrity": "sha512-CC28RJI1hqgu7ng9RIF2vIAwhPms7TW5h5dJtOhuGlYYw0EjN3Zn+VkvyWua3QP3VA0nkZffJgv6btENVbV20A==",
+    "version": "0.2.9",
+    "integrity": "sha512-RNeIY3o/I7iOBsFjqwsyEC2zKAC/PiO6+ZNN7K0uZBKd/T7Sisz3NOi3Dz4tKPXrP8ok0rBpSPqW6oc/giXzwg==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5304,15 +5304,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "deepgram()"
     ]
   },
   {
     "name": "@absolutejs/voice-elevenlabs",
-    "version": "0.2.7",
-    "integrity": "sha512-89FUxTFaO40BRRnTxO38DJguoTLVOTT/jeztQ/cA0yKnzywsgqRrSujPU54E8CPCtwte3M7nNIbndqeNHDQwrg==",
+    "version": "0.2.9",
+    "integrity": "sha512-T3wNkFNDlNfS8n8k8VlUt0BLBk9sNPttC9KrDACut16nfDh1z/tm/Ue8EmK4qySWBV8V9N7hRnostTTGga1+rw==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5322,15 +5322,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "elevenlabs()"
     ]
   },
   {
     "name": "@absolutejs/voice-gemini",
-    "version": "0.2.7",
-    "integrity": "sha512-PxpkToJM2zDQbllauEk5JIbnU4evbnSxW9y0rFJCWis+dnIjOt+M6tmHVQTWJyOKVWj+gPs6mUETRxnoPnT7VA==",
+    "version": "0.2.9",
+    "integrity": "sha512-/VkmeU+W9ORXH2ZP3XZe88wj4jf9XsaZ+t2UBF1tysCbIR8nOTju1Kngn11cvOf9S8oRoQp0lSgvCSUyiWjwPg==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5340,15 +5340,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "gemini()"
     ]
   },
   {
     "name": "@absolutejs/voice-gladia",
-    "version": "0.2.7",
-    "integrity": "sha512-E0wPkATNmYEJ4rjq+XbLZTELCh0dG277cgqfHvaFLNVm1zawTSA+8aP+awJMcr+Beu8nwwlval8cQL1TVcUd/Q==",
+    "version": "0.2.9",
+    "integrity": "sha512-Qnyy1TiBefnFq/M3YvfYBYlNK5D0RpJLnJXiJzpt+3XOHa5z48125ZNlRczJ3g549kDtRKq2PZc6XSGpzXV6aw==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5358,15 +5358,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "gladia()"
     ]
   },
   {
     "name": "@absolutejs/voice-google-speech",
-    "version": "0.2.7",
-    "integrity": "sha512-dUdo1UWg6+cx+66uB8/bpGSnlXHk/IZfFMcqw0QTlA8r2LbTqM30sV0oyZmofMUqKM8joOxxg+HVtIpDRMT5qA==",
+    "version": "0.2.9",
+    "integrity": "sha512-mo1ucf02Vi8VVqFTgXGbsnln1wEFcjl7NAre4AjA3wToxbG0/LmjQRUwXFZGqzl7X+kPxFUhEcIiPEVwXvcBOw==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5376,7 +5376,7 @@
     "services": 0,
     "slots": [],
     "implementations": 2,
-    "provider": null,
+    "provider": 1,
     "source": [
       "googleSpeech()",
       "googleSpeechStream()"
@@ -5384,8 +5384,8 @@
   },
   {
     "name": "@absolutejs/voice-lmnt",
-    "version": "0.2.7",
-    "integrity": "sha512-YAlzWk8Z+fMuA0QzjMq5Y9xaqH46eoXNDkdLJp2egGzSl6bi6Me3YzIacwtN3pUT5NprLHP/AoaX+v3/71HePQ==",
+    "version": "0.2.9",
+    "integrity": "sha512-xqLVBaQbnwBJh0scri88ND1aLsdVlCFOa/BCnLal0G4HHG2WMGudQFkqQAR6IrEg5WF8ZDYtunIhPs84oLiWag==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5395,15 +5395,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "lmnt()"
     ]
   },
   {
     "name": "@absolutejs/voice-neets",
-    "version": "0.2.7",
-    "integrity": "sha512-cWOTDIAxIvBbOsbfgzxGe2UA/4T7fGRsBlH1D26q448/nwcLgw+oZTcd3eHzJ0+10yjWfHRRcTVBzwD9/Hu/dQ==",
+    "version": "0.2.9",
+    "integrity": "sha512-x6vzKdii0RMtGDcVZdMZmCuLnPYuLunS0Z+hi/7rZ/ZBQZIew7HFG6YjcjiCjG/6pDQaUYv8sIYWBByvBM9lYg==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5413,15 +5413,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "neets()"
     ]
   },
   {
     "name": "@absolutejs/voice-openai",
-    "version": "0.3.7",
-    "integrity": "sha512-BsJLYYpNDmzIOfqBSUBTAZZeFOLHoNoF5xOsTUDgLf9Gvh+8TLv9SNxb6CjhfD3VUd9svYVOrvtePFGK8Nh7Cw==",
+    "version": "0.3.9",
+    "integrity": "sha512-4wZcNkB97O7A6L9RqXmBd00zV5C2yOlgdQzr1hyoEj+DG7o0cctPGDIShdvG3DFryrafGhi1XgPdntEQ8SK98Q==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5431,15 +5431,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "openai()"
     ]
   },
   {
     "name": "@absolutejs/voice-openai-whisper",
-    "version": "0.3.7",
-    "integrity": "sha512-LNDBCCSe2/n/6ag1ZFqkIiPUKYnMHpViEGFI73kaOvDz5Z5SQuKdIdngm/XUAOXGrvQjRGWrpMQGJMckoBWGhA==",
+    "version": "0.3.9",
+    "integrity": "sha512-SQDEB+hfNny1VT/0sqKvUqMVlKblJ1VvtgbUW0fMpiq7mVUCDLOD0LwOujKwdnmNm9UMxdRsgPIwPRaXEv4qRg==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5449,15 +5449,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "openaiWhisper()"
     ]
   },
   {
     "name": "@absolutejs/voice-playht",
-    "version": "0.2.7",
-    "integrity": "sha512-iHeyAQePmzfRO5PgoltFS+VXaTF3vugcXcZDsMSH67TJ6VP+SC4OX+oPmLcUZPh36V5AP8SwYr/i45AVRqrT/w==",
+    "version": "0.2.9",
+    "integrity": "sha512-5VHekQVRllTZ2Fi2/jimv8v2RQgihPljTomz2OTfr6MMxnbeQE890UI1TFaYm2r4P4RX/f74XWfKVH7c4XepZA==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5467,15 +5467,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "playht()"
     ]
   },
   {
     "name": "@absolutejs/voice-rime",
-    "version": "0.2.7",
-    "integrity": "sha512-jf4KIH3Lzn7oSQXzBh/3eIp/TrE110iByJaKRjuyJpglvAISav3rpDIYKNoPrhIN4U88JPFuo5UzgNWpv7xBeQ==",
+    "version": "0.2.9",
+    "integrity": "sha512-r34uqbacEUCNVpVGl5+eOSQZtHjYLYh6Z+dmymloWS/XrlAAHMlGFfJFLza5mYHEK3ZtBk3T9BVBL1P7BKFBKA==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5485,15 +5485,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "rime()"
     ]
   },
   {
     "name": "@absolutejs/voice-smallest",
-    "version": "0.2.7",
-    "integrity": "sha512-TkkhRt7m7qqg6narI9p+CDJ7aqsrftytjA4T4Vkyk4DGfB/61ijQv+317JWDwjmnmyxPuQ4e8q1I0px4FbUxUQ==",
+    "version": "0.2.9",
+    "integrity": "sha512-/4FNlxrZmqw9UYTeQT98PKM3vdQgEgByrOSdoqiKCB35pOFp9A3F6VnCFaPfyIYryeifLNjsUAQRHRs2KfF3+w==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5503,15 +5503,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "smallest()"
     ]
   },
   {
     "name": "@absolutejs/voice-soniox",
-    "version": "0.2.7",
-    "integrity": "sha512-q1tuMTsMO2ninhFnKQYy2pnC9m4BA2QUyx74XtkXKEEPglrjHiFQZrEMidSRq6AbJdBNK6oH2deybEqwq7Yr4w==",
+    "version": "0.2.9",
+    "integrity": "sha512-xtmaUwLIlxBMVy7RnmUt6Hmi1oBj0uhw8NdyMvzf3zWTeseq1rG24xD1g3T1JYd/5FUYKEbyrIF0FHm3zEde1A==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5521,15 +5521,15 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "soniox()"
     ]
   },
   {
     "name": "@absolutejs/voice-speechmatics",
-    "version": "0.2.7",
-    "integrity": "sha512-Pff4n1qQyPdlpTxiEiMTO5LWR/gFRwwASCY3GDnVYkfDWRv12gbOXWWGhgqAZxA0UETq+y+tzzaRW8I/ycss1Q==",
+    "version": "0.2.9",
+    "integrity": "sha512-EHqCIPRWoKg1fqyE3zhGrUZea5OVnzsqpWcxrm5OXRXGMp2QboJGmyPN7saJfabXHUGjLXlx28HKfM3sZ+y7aQ==",
     "category": "voice",
     "contract": 2,
     "bun": false,
@@ -5539,7 +5539,7 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "speechmatics()"
     ]

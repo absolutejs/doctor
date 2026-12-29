@@ -249,3 +249,26 @@ test("only explicit boolean opt-in retains shared checks beside a provider", () 
     expect(providerOwnsSource(entry)).toBe(doctorHostChecks !== true);
   }
 });
+
+test("providers can review only their own installed source calls and methods", async () => {
+  const name = "@vendor/jobs";
+  provider(
+    name,
+    'return arguments[0].reviewSource([{from:"@vendor/jobs",name:"jobs",methods:["send"]},{from:"@vendor/other",name:"other"}],(r,{absent,unknown})=>{ if(r.call.method) r.text("topic");else if(r.get("size")===unknown) r.pending.add("size");else if(r.get("size")!==absent)r.limit("size"); if(r.prod)r.warnings.add("Review production queue") })',
+  );
+  writeFileSync(
+    join(root, "app.ts"),
+    `import {jobs as make} from "@vendor/jobs";import {other} from "@vendor/other";other({size:0});const queue=make({size:1});queue.send({topic:""});make({size:dynamic});throw Error("NEVER_EXECUTE")`,
+  );
+  for (const production of [false, true]) {
+    const report = await runDiagnostics({ root, packages: [name], production });
+    const rows = report.checks.filter((c) =>
+      c.id.startsWith(name + "/provider/"),
+    );
+    expect(rows.map((r) => r.status)).toEqual([
+      production ? "warn" : "ok",
+      "fail",
+      production ? "warn" : "skip",
+    ]);
+  }
+});

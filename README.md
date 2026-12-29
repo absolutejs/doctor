@@ -802,3 +802,15 @@ Pass the fresh JSON output of Recovery 0.4 operator_fleet.py inspect to Doctor w
 ### Return to service
 
 Use --recovery --evidence report.json with a fresh recovery-cutover report from the Recovery 0.5 controller. Doctor checks the reported scope, operation, revision, comparison, single writer and chronology. The duration measures time to verified write service and the snapshot interval measures backup age at incident. Obtain the report from an authenticated controller. Neither duration proves how many rows were lost. Continue to check recovery-readiness independently.
+
+### Provider source checks
+
+From Doctor 0.147.0, a contract 1 provider can call
+`context.reviewSource(targets, inspect)` without bundling a parser or adding a
+runtime dependency. Each target specifies an exact import `from`, factory `name`
+and optional list of returned `methods`. The callback receives a static review
+and the `absent` and `unknown` sentinels. Check dynamic values separately.
+Use constant field names and messages so credentials stay out of reports.
+A provider can return a skip with upgrade guidance when the helper is absent.
+The host limits discovery to the selected package installation and passes
+production mode to the review. See [provider tests](tests/providers.test.ts).

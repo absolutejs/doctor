@@ -1,4 +1,8 @@
-import { inspectVoiceAdapter, pinnedVoiceAdapter } from "./voiceAdapters.js";
+import {
+  inspectVoiceAdapter,
+  pinnedVoiceAdapter,
+  legacyVoiceAdapter,
+} from "./voiceAdapters.js";
 import { inspectPayments } from "./payments.js";
 import { deploymentHost } from "./deploy.js";
 import { notificationHost, dispatchHost, dispatchOptions } from "./dispatch.js";
@@ -740,8 +744,10 @@ export function inspectSelf(
   const voiceAdapter =
     owner.startsWith("@absolutejs/voice-") &&
     rule.contract.startsWith("voice/");
-  const pinned = voiceAdapter && pinnedVoiceAdapter(call, ownerVersion);
-  if (voiceAdapter && pinned && !empty)
+  const legacy = voiceAdapter && legacyVoiceAdapter(call, ownerVersion);
+  const pinned =
+    legacy || (voiceAdapter && pinnedVoiceAdapter(call, ownerVersion));
+  if (legacy && !empty)
     inspectVoiceAdapter(call, invalid, unresolved, warnings);
   if (
     production &&
@@ -780,7 +786,9 @@ export function inspectSelf(
         unresolved.push("transport");
       else invalid.push("Use the built-in gRPC transport");
     }
-    unresolved.push("verify managedVoiceProviders.bind and Voice 0.16");
+    unresolved.push(
+      "verify managedVoiceProviders.bind and Voice peer compatibility",
+    );
   }
   if (
     pkg === "@absolutejs/voice" &&

@@ -14,6 +14,8 @@ export type Finding = {
   proposal?: Proposal;
 };
 export type ProviderContext = {
+  /** Available since Doctor 0.147.0. The host binds the scan to this installation. */
+  reviewSource?: import("./providerSource.js").ReviewSource;
   repairOperations?: readonly Operation["kind"][];
   root: string;
   scope: "quick" | "focused" | "all";
@@ -185,6 +187,8 @@ export async function runProvider(
         scope,
         String(timeout),
         options.build ? "build" : "local",
+        name,
+        options.production ? "production" : "development",
       ],
       {
         cwd: dir,

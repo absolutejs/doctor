@@ -383,30 +383,30 @@
     "guide": "voice-review.md",
     "test": "recording-consumer.mjs",
     "packages": [
-      "voice@0.16.0"
+      "voice@0.17.2"
     ]
   },
   {
     "guide": "voice-review.md",
     "test": "voice-consumer.mjs",
     "packages": [
-      "voice-assemblyai@0.2.7",
-      "voice-azure@0.2.7",
-      "voice-cartesia@0.2.7",
-      "voice-deepgram@0.2.7",
-      "voice-elevenlabs@0.2.7",
-      "voice-gemini@0.2.7",
-      "voice-gladia@0.2.7",
-      "voice-google-speech@0.2.7",
-      "voice-lmnt@0.2.7",
-      "voice-neets@0.2.7",
-      "voice-openai@0.3.7",
-      "voice-openai-whisper@0.3.7",
-      "voice-playht@0.2.7",
-      "voice-rime@0.2.7",
-      "voice-smallest@0.2.7",
-      "voice-soniox@0.2.7",
-      "voice-speechmatics@0.2.7"
+      "voice-assemblyai@0.2.9",
+      "voice-azure@0.2.9",
+      "voice-cartesia@0.2.9",
+      "voice-deepgram@0.2.9",
+      "voice-elevenlabs@0.2.9",
+      "voice-gemini@0.2.9",
+      "voice-gladia@0.2.9",
+      "voice-google-speech@0.2.9",
+      "voice-lmnt@0.2.9",
+      "voice-neets@0.2.9",
+      "voice-openai@0.3.9",
+      "voice-openai-whisper@0.3.9",
+      "voice-playht@0.2.9",
+      "voice-rime@0.2.9",
+      "voice-smallest@0.2.9",
+      "voice-soniox@0.2.9",
+      "voice-speechmatics@0.2.9"
     ]
   },
   {

@@ -265,6 +265,19 @@ export const voiceFactories = contracts.filter(
   ([path, api]) =>
     path.startsWith("voice-") && Object.hasOwn(voiceAdapters, api),
 );
+// Older packages have no diagnostics export. Keep their reviewed wire rules
+// separate from the pins that now ship their own provider.
+export function legacyVoiceAdapter(call: ImportedCall, version?: string) {
+  return voiceFactories.some(
+    ([path, api]) =>
+      call.from === "@absolutejs/" + path &&
+      call.name === api &&
+      version ===
+        (path === "voice-openai" || path === "voice-openai-whisper"
+          ? "0.3.7"
+          : "0.2.7"),
+  );
+}
 export function pinnedVoiceAdapter(call: ImportedCall, version?: string) {
   return voiceFactories.some(
     ([path, api, pin]) =>
