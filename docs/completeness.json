@@ -2915,17 +2915,21 @@
   },
   {
     "pin": "dispatch-apns@0.5.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/apns/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/b63d6e7cf6e518ce3cce9cfdc05b73780b280a0a/apns/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "bundleId, keyId, privateKey, teamId (nonblank text)",
-    "compatibility": "Contract 1 at 0.5.2 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-apns-consumer.mjs",
+    "scope": "Route identifiers, environment selection, provider token timestamps, synthetic transport boundaries and direct send misuse",
+    "compatibility": "Dispatch APNs 0.5.3 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.5 and a mocked HTTP/2 connection.",
+    "limits": "Cannot verify key validity, live Apple service availability, registration ownership, receipt evidence or device delivery.",
     "functionName": "inspectDispatchApns",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["dispatch-apns#createApnsAdapter"],
-    "methods": [],
-    "releaseIntegrity": "sha512-/pP1VvBMKxnRpBavJRRMTxrSL3kmB41MSgilTJFp2iKYzvXyqRdbZ/sGBgdkFGIad8BB7Xv7CqiZ7/JTLAy9ig=="
+    "imports": [
+      "dispatch-apns#createApnsAdapter",
+      "dispatch-apns#createApnsProviderToken"
+    ],
+    "methods": ["createApnsAdapter.send"],
+    "releaseIntegrity": "sha512-dDf5a/+KspniFLxg7kAhAJq5Qk12NHJ1wB0u+7brvhKbQNtL1BuGyXS6fUsP3m7OQwIm+1kRefzYGllojVPfew==",
+    "deepGuide": "dispatch-apns-review.md"
   },
   {
     "pin": "dispatch-aws-end-user-messaging@0.5.0",

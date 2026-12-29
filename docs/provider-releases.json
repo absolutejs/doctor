@@ -1000,14 +1000,14 @@
     "provenance": true
   },
   "dispatch-apns": {
-    "version": "0.5.2",
-    "integrity": "sha512-/pP1VvBMKxnRpBavJRRMTxrSL3kmB41MSgilTJFp2iKYzvXyqRdbZ/sGBgdkFGIad8BB7Xv7CqiZ7/JTLAy9ig==",
+    "version": "0.5.3",
+    "integrity": "sha512-dDf5a/+KspniFLxg7kAhAJq5Qk12NHJ1wB0u+7brvhKbQNtL1BuGyXS6fUsP3m7OQwIm+1kRefzYGllojVPfew==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "b63d6e7cf6e518ce3cce9cfdc05b73780b280a0a",
+    "run": 52471294129,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-aws-end-user-messaging": {
     "version": "0.5.1",

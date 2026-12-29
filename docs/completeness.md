@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**161 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**162 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -28,7 +28,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **16** | `diagnostics` | 0.7.3 | [Deep audit completed](diagnostics-review.md) |
 | **17** | `discover` | 0.4.4 | [Deep audit completed](discover-review.md) |
 | **18** | `dispatch` | 0.14.6 | [Deep audit completed](dispatch-review.md) |
-| **19** | `dispatch-apns` | 0.5.2 | Contract verified |
+| **19** | `dispatch-apns` | 0.5.3 | [Deep audit completed](dispatch-apns-review.md) |
 | **20** | `dispatch-aws-end-user-messaging` | 0.5.1 | Contract verified |
 | **21** | `dispatch-fcm` | 0.5.1 | Contract verified |
 | **22** | `dispatch-infobip` | 0.5.1 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 104
+- [Offline contracts verified](#offline-contracts-verified) — 103
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 161
+- [Signed off](#signed-off) — 162
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| dispatch-apns | 0.5.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectDispatchApns](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/apns/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — bundleId, keyId, privateKey, teamId (nonblank text) |
 | dispatch-aws-end-user-messaging | 0.5.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchAwsEndUserMessaging](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/aws-end-user-messaging/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — originationIdentity, whatsappPhoneNumberId, configurationSetName (nonblank text) |
 | dispatch-fcm | 0.5.0 | 2 source entries | — | [Guide](census-providers.md) · [inspectDispatchFcm](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/fcm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — projectId, origin (nonblank text) |
 | dispatch-infobip | 0.5.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchInfobip](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/infobip/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, baseUrl, deliveryWebhookUrl (nonblank text) |
@@ -369,6 +368,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | diagnostics | 0.6.3 | 3 source entries | `createBrowserDiagnostics.start`, `createDiagnosticResourceBudget.observe`, `createDiagnosticRunLifecycle.exited`, `createDiagnosticRunLifecycle.finish`, `createSupportModeController.mark`, `createSupportModeController.send`, `createSupportModeController.start`, `createSupportModeController.subscribe`, `createWorkerDiagnosticReporter.emit`, `createWorkerDiagnosticReporter.emitTerminal` | [Guide](diagnostics-review.md) · [inspectDiagnostics](https://github.com/absolutejs/diagnostics/blob/3771ccb9df35137dc0b200d531b579deac903fb1/diagnostics.mjs) · [Tests](../tests/diagnostics-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Browser capture policy, support sessions and submission, worker byte reservations, run exit evidence and sampled resource bounds |
 | discover | 0.3.4 | 2 source entries | `withCache.findCompany`, `withCache.findPeople` | [Guide](discover-review.md) · [inspectDiscover](https://github.com/absolutejs/discover/blob/6fc1355649388abaa1b89cb372e31f3f6c6d3dd4/diagnostics.mjs) · [Tests](../tests/discover-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Company queries, people source capability, search and extraction budgets, evidence partitioning, cache contracts and lookup calls |
 | dispatch | 0.14.1 | 26 source entries | `createDispatcher.email`, `createDispatcher.messaging`, `createDispatcher.push`, `createPostgresDispatchInbox.admit`, `createPostgresDispatchInbox.drain`, `createPostgresDispatchInbox.resolve`, `createPushLifecycle.register`, `createPushLifecycle.registerInstallation`, `createPushLifecycle.remove`, `createPushLifecycle.removeInstallation`, `createPushLifecycle.send` | [Guide](dispatch-review.md) · [inspectDispatch](https://github.com/absolutejs/dispatch/blob/511d3605e1471eaf7033cd7eb1a4e4634044cedb/diagnostics.mjs) · [Tests](../tests/dispatch-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Synthetic and protected dispatch, memory retention, message shapes, installation ownership inputs, push fanout and PostgreSQL review operations |
+| dispatch-apns | 0.5.0 | 1 source entry | `createApnsAdapter.send` | [Guide](dispatch-apns-review.md) · [inspectDispatchApns](https://github.com/absolutejs/dispatch-adapters/blob/b63d6e7cf6e518ce3cce9cfdc05b73780b280a0a/apns/diagnostics.mjs) · [Tests](../tests/dispatch-apns-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Route identifiers, environment selection, provider token timestamps, synthetic transport boundaries and direct send misuse |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
 | e2ee-webcrypto | 0.3.0 | 2 source entries | — | [Guide](integration-audit.md) · [webcrypto](../src/integrationOptions.ts#L200) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Key resolver, export flags and plaintext bounds |

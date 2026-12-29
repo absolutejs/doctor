@@ -731,10 +731,16 @@
   },
   {
     "pkg": "dispatch-apns",
-    "version": "0.5.2",
+    "version": "0.5.3",
     "callables": 4,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-apns#createApnsAdapter": [
+        "dispose",
+        "isFailoverEligible",
+        "send"
+      ]
+    }
   },
   {
     "pkg": "dispatch-aws-end-user-messaging",

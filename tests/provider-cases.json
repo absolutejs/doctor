@@ -1591,8 +1591,42 @@
     ]
   },
   "dispatch-apns": {
-    "code": "import { createApnsAdapter as f0 } from \"@absolutejs/dispatch-apns\";\nf0({bundleId:\"PRIVATE_MARKER\"});\nf0({bundleId:\"  \"});\nf0({bundleId:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createApnsAdapter as make,createApnsProviderToken as token} from \"@absolutejs/dispatch-apns\";\nconst adapter=make({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\"});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org example\"});\nmake(dynamic);\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",clock:()=>0});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",synthetic:true,transport:{send:async()=>{}}});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",synthetic:true,transport:{send:2}});\nadapter.send({to:\"PRIVATE_MARKER\",body:\"notice\"});\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:1700000000});\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:-1});\ntoken(dynamic);\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:1700000000000});\nmake({bundleId:\"b\",keyId:\"k\",teamId:\"a\",privateKey:dynamic});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "ok",
+      "fail",
+      "skip",
+      "warn",
+      "skip"
+    ],
+    "more": [
+      {
+        "code": "import {createApnsAdapter as make,createApnsProviderToken as token} from \"@absolutejs/dispatch-apns\";\nconst adapter=make({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\"});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org example\"});\nmake(dynamic);\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",clock:()=>0});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",synthetic:true,transport:{send:async()=>{}}});\nmake({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",bundleId:\"org.example\",synthetic:true,transport:{send:2}});\nadapter.send({to:\"PRIVATE_MARKER\",body:\"notice\"});\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:1700000000});\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:-1});\ntoken(dynamic);\ntoken({keyId:\"key\",teamId:\"team\",privateKey:\"PRIVATE_MARKER\",issuedAt:1700000000000});\nmake({bundleId:\"b\",keyId:\"k\",teamId:\"a\",privateKey:dynamic});\nif(process.env.NODE_ENV!==\"production\")make({synthetic:true,transport:{send:async()=>{}},bundleId:\"fixture\",teamId:\"t\",keyId:\"key\",privateKey:\"fixture\"});",
+        "statuses": [
+          "warn",
+          "fail",
+          "skip",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "warn",
+          "fail",
+          "skip",
+          "warn",
+          "skip",
+          "ok"
+        ],
+        "production": true
+      }
+    ]
   },
   "dispatch-aws-end-user-messaging": {
     "code": "import { createAwsEndUserMessagingAdapter as f0 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf0({originationIdentity:\"PRIVATE_MARKER\"});\nf0({originationIdentity:\"  \"});\nf0({originationIdentity:dynamicValue});\nimport { createAwsEndUserMessagingEventHandler as f1 } from \"@absolutejs/dispatch-aws-end-user-messaging\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\n",
