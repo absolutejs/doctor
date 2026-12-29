@@ -1078,7 +1078,7 @@
   },
   {
     "pkg": "email",
-    "version": "0.15.2",
+    "version": "0.15.4",
     "callables": 54,
     "unresolved": [],
     "methods": {
@@ -1088,6 +1088,9 @@
         "searchMessages",
         "watch"
       ],
+      "email#createGmailVerificationMessageLookup": [
+        "find"
+      ],
       "email#createImapVerificationMessageLookup": [
         "find"
       ],
@@ -1096,6 +1099,9 @@
         "getMessage",
         "listDelta",
         "searchMessages"
+      ],
+      "email#createMicrosoftVerificationMessageLookup": [
+        "find"
       ],
       "email#createPostgresEmailPageStore": [
         "commit",
@@ -1110,6 +1116,12 @@
       ],
       "email/mailbox#createIMAPMailboxReader": [
         "listMessages"
+      ],
+      "email/verification#createGmailVerificationMessageLookup": [
+        "find"
+      ],
+      "email/verification#createMicrosoftVerificationMessageLookup": [
+        "find"
       ],
       "email/verification/imap#createImapVerificationMessageLookup": [
         "find"

@@ -208,5 +208,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "email": {
+    "version": "0.15.3",
+    "integrity": "sha512-X9ZXnqWgQ+4zHv8kYWvFFnfiEVDuWYncrt1HoIb7wjbVvu5XJWqQS5S5Wg8xwD4PAZzW98JHJD2wT6vrwnLPaA==",
+    "repository": "email",
+    "commit": "07c890242d3d132f0fb33abc190c1a49a3bf4b9e",
+    "run": 52485159480,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

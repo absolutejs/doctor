@@ -1200,14 +1200,14 @@
     "provenance": true
   },
   "email": {
-    "version": "0.15.2",
-    "integrity": "sha512-h/zv0eTWW9ZR+fWEMwT5E9apz7JmkX/LB1XTRAgo+HP+i/aXQeE+hQ24ZMEXmCvjK2QZtMDrltfj3wo9wpdTcA==",
+    "version": "0.15.4",
+    "integrity": "sha512-Dkiqg5Gk+eJQd1uS8bGVg58xZAGFLQcu2bVe1drImaRbQzUngUqMnvKolLOF+C95XcFHCN/XFZn3XtjhY82fVg==",
     "repository": "email",
-    "commit": "0f0c36921dd7a8c9c6279835fef705753c3bae7b",
-    "run": 52454479278,
+    "commit": "ff2b412fd41a1c5be6a99c1e5802309d7e4a360f",
+    "run": 52485630871,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "engagement": {
     "version": "0.0.16",
