@@ -3829,17 +3829,35 @@
   },
   {
     "pin": "linked-providers@0.1.0",
-    "handler": "https://github.com/absolutejs/linked-providers/blob/542154059406738d38eec7414d9ace14144f97af/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/linked-providers/blob/c9dd3616a27a657d0f791ba73c6bfc3faab61116/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "maxLeaseMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.1.1 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "linked-providers-consumer.mjs",
+    "scope": "Scoped resolver identity, scopes and lease bounds, account reviews and recovery, grant stores and health watchers.",
+    "compatibility": "Linked Providers 0.1.3 installed with Health 0.7.0. Runtime regression also checked on 0.1.2.",
+    "limits": "Synthetic account store only. No live grant, real token, key validation or proof of durable storage and worker shutdown.",
     "functionName": "inspectLinkedProviders",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["linked-providers#createScopedLinkedResolver"],
-    "methods": [],
-    "releaseIntegrity": "sha512-HeR1K1HuT8PBN6s+eAHBKGgUauo11kFqSr4xxxSNxAmkXm1mTAGMuvIrIn/FXZsInl4a0KUFQyoTdyYubaRoCg=="
+    "imports": [
+      "linked-providers#createEncryptedLinkedProviderGrantStore",
+      "linked-providers#createScopedLinkedResolver",
+      "linked-providers#requireScopedResolver",
+      "linked-providers#reviewLinkedAccount",
+      "linked-providers/health#createLinkedProvidersHealthChecks",
+      "linked-providers/health#watchLinkedProviderBindingStore",
+      "linked-providers/health#watchLinkedProviderGrantStore",
+      "linked-providers/health#watchLinkedProviderResolver"
+    ],
+    "methods": [
+      "createEncryptedLinkedProviderGrantStore.getGrant",
+      "createEncryptedLinkedProviderGrantStore.listGrantsByOwner",
+      "createEncryptedLinkedProviderGrantStore.saveGrant",
+      "createScopedLinkedResolver.getAccessToken",
+      "createScopedLinkedResolver.listBindings",
+      "createScopedLinkedResolver.reportFailure",
+      "createScopedLinkedResolver.resolveCredential"
+    ],
+    "releaseIntegrity": "sha512-hyTUYC2SnY/Cy5SnKycwRDZEoC2LiiuEUommmanLdDSt8qyzWENqS95p5odrWvGu5nk8t89cBbO27XaA9Pp2TA==",
+    "deepGuide": "linked-providers-review.md"
   },
   {
     "pin": "logs@0.4.0",

@@ -300,5 +300,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "linked-providers": {
+    "version": "0.1.2",
+    "integrity": "sha512-pHZSqVsSiPzbpNMZx05+G/sRXnT56mQoocE9H4/Yfp/0uCYLOchVhX1tEoS1O2Yp6O8kFkBbn9OJmAcWm8cZvw==",
+    "repository": "linked-providers",
+    "commit": "39b27bd87b0b509c965344cd6b338faa6728007e",
+    "run": 52493326710,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

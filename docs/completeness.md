@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**182 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**183 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -52,7 +52,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **38** | `esign` | 0.1.3 | [Deep audit completed](esign-review.md) |
 | **39** | `git` | 0.33.3 | [Deep audit completed](git-review.md) |
 | **40** | `http` | 0.2.3 | [Deep audit completed](http-review.md) |
-| **41** | `linked-providers` | 0.1.1 | Contract verified |
+| **41** | `linked-providers` | 0.1.3 | [Deep audit completed](linked-providers-review.md) |
 | **42** | `media` | 0.0.1-beta.31 | Contract verified |
 | **43** | `meeting` | 0.0.1-beta.20 | Contract verified |
 | **44** | `meeting-discord` | 0.0.1-beta.21 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 82
+- [Offline contracts verified](#offline-contracts-verified) — 81
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 182
+- [Signed off](#signed-off) — 183
 
 ## Completion criteria
 
@@ -167,7 +167,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | health | 0.7.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/health/blob/2e482dcacbb663abbbda1ad489f709e17c15bb6e/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Nonpositive default health timeout |
 | incidents | 0.3.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/incidents/blob/8168b0124456fa8a00b12d269d2bdc645d42a3a8/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Delivery worker store and delivery callbacks |
 | isolated-jsc | 0.16.1 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/isolated-jsc/blob/c03dd56c2e3b7d6dc941f303edb24188c3329ae5/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Availability of an installed isolation backend |
-| linked-providers | 0.1.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectLinkedProviders](https://github.com/absolutejs/linked-providers/blob/542154059406738d38eec7414d9ace14144f97af/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxLeaseMs (a positive integer) |
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
 | media | 0.0.1-beta.30 | 1 source entry | — | [Guide](census-providers.md) · [inspectMedia](https://github.com/absolutejs/media/blob/1e9e920c0ee725174aa2eede187c5418126509a6/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — binary (nonblank text) · timeoutMs, maxBytes (a positive integer) |
@@ -385,6 +384,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | job-sources | 0.2.2 | 3 source entries | `createJobSource.list` | [Guide](integration-depth.md) · [jobSources](../src/businessClients.ts#L11) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Board identity, regions, list and bounded transport |
 | key-transparency | 0.2.2 | 1 source entry | — | [Guide](integration-audit.md) · [transparency](../src/integrationOptions.ts#L274) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider and view store methods, clock and evidence age |
 | key-transparency-memory | 0.2.1 | 1 source entry | — | [Guide](integration-audit.md) · [memoryTransparency](../src/integrationOptions.ts#L281) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Log identity, authorization callback, clock and production use |
+| linked-providers | 0.1.0 | 1 source entry | `createEncryptedLinkedProviderGrantStore.getGrant`, `createEncryptedLinkedProviderGrantStore.listGrantsByOwner`, `createEncryptedLinkedProviderGrantStore.saveGrant`, `createScopedLinkedResolver.getAccessToken`, `createScopedLinkedResolver.listBindings`, `createScopedLinkedResolver.reportFailure`, `createScopedLinkedResolver.resolveCredential` | [Guide](linked-providers-review.md) · [inspectLinkedProviders](https://github.com/absolutejs/linked-providers/blob/c9dd3616a27a657d0f791ba73c6bfc3faab61116/diagnostics.mjs) · [Tests](../tests/linked-providers-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Scoped resolver identity, scopes and lease bounds, account reviews and recovery, grant stores and health watchers. |
 | machines-bridge | 0.2.0-beta.3 | 3 source entries | — | [Guide](integration-audit.md) · [bridge](../src/integrationOptions.ts#L284) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Socket and poll URLs, transport, timers and hooks |
 | marketplace | 0.1.12 | 1 source entry | — | [Guide](integration-audit.md) · [marketplace](../src/integrationInputs.ts#L245) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Idempotency key presence and length |
 | mcp | 0.38.0 | 16 source entries | `createMcpClient.callTool`, `createMcpClient.callToolAsTask` | [Guide](protocol-contracts-review.md) · [mcp](../src/protocolContracts.ts#L335) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | Tool and task call authorization, argument shape, visible callback decisions, side-effect ledger and approval expiry, budget wrapper compatibility |

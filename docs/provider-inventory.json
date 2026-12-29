@@ -1371,11 +1371,36 @@
   },
   {
     "pkg": "linked-providers",
-    "version": "0.1.1",
+    "version": "0.1.3",
     "callables": 10,
     "unresolved": [],
     "methods": {
+      "linked-providers#createEncryptedLinkedProviderGrantStore": [
+        "getGrant",
+        "listGrantsByOwner",
+        "removeGrant",
+        "saveGrant"
+      ],
       "linked-providers#createScopedLinkedResolver": [
+        "getAccessToken",
+        "listBindings",
+        "reportFailure",
+        "resolveCredential"
+      ],
+      "linked-providers/health#watchLinkedProviderBindingStore": [
+        "getBinding",
+        "listBindingsByGrant",
+        "listBindingsByOwner",
+        "removeBinding",
+        "saveBinding"
+      ],
+      "linked-providers/health#watchLinkedProviderGrantStore": [
+        "getGrant",
+        "listGrantsByOwner",
+        "removeGrant",
+        "saveGrant"
+      ],
+      "linked-providers/health#watchLinkedProviderResolver": [
         "getAccessToken",
         "listBindings",
         "reportFailure",

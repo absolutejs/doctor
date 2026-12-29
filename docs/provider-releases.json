@@ -1412,14 +1412,14 @@
     "tag": "latest"
   },
   "linked-providers": {
-    "version": "0.1.1",
-    "integrity": "sha512-HeR1K1HuT8PBN6s+eAHBKGgUauo11kFqSr4xxxSNxAmkXm1mTAGMuvIrIn/FXZsInl4a0KUFQyoTdyYubaRoCg==",
+    "version": "0.1.3",
+    "integrity": "sha512-hyTUYC2SnY/Cy5SnKycwRDZEoC2LiiuEUommmanLdDSt8qyzWENqS95p5odrWvGu5nk8t89cBbO27XaA9Pp2TA==",
     "repository": "linked-providers",
-    "commit": "542154059406738d38eec7414d9ace14144f97af",
-    "run": 52455293520,
+    "commit": "c9dd3616a27a657d0f791ba73c6bfc3faab61116",
+    "run": 52494649720,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "logs": {
     "version": "0.4.0",
