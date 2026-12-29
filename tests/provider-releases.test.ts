@@ -162,3 +162,14 @@ test("every detailed audit in the queue still matches its published evidence", (
     );
   }
 });
+
+test("awaited Replay factories expose player methods without Promise helpers", () => {
+  const replay = providerInventory.find((row) => row.pkg === "replay")!;
+  for (const entry of ["replay", "replay/player"]) {
+    expect(Reflect.get(replay.methods, entry + "#createReplayPlayer")).toEqual([
+      "destroy",
+      "pause",
+      "play",
+    ]);
+  }
+});

@@ -183,6 +183,45 @@
     "callables": 92,
     "unresolved": [],
     "methods": {
+      "crm#createAttioCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
       "crm#createAttioCRMWebhookConfig": [
         "normalize",
         "verify"
@@ -252,13 +291,130 @@
         "register",
         "vendors"
       ],
+      "crm#createCloseCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
       "crm#createCloseCRMWebhookConfig": [
         "normalize",
         "verify"
       ],
+      "crm#createGoHighLevelCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
       "crm#createGoHighLevelCRMWebhookConfig": [
         "normalize",
         "verify"
+      ],
+      "crm#createHubSpotCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
       ],
       "crm#createHubSpotCRMWebhookConfig": [
         "normalize",
@@ -288,13 +444,115 @@
         "remove",
         "withRefreshLock"
       ],
+      "crm#createMondayCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
       "crm#createMondayCRMWebhookConfig": [
         "normalize",
         "verify"
       ],
+      "crm#createPipedriveCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
+      ],
       "crm#createPipedriveCRMWebhookConfig": [
         "normalize",
         "verify"
+      ],
+      "crm#createPostgresCRMLocalEntityStore": [
+        "get",
+        "list",
+        "put",
+        "remove"
+      ],
+      "crm#createPostgresCRMSyncQueue": [
+        "cancel",
+        "claimNext",
+        "enqueue",
+        "list",
+        "markCompleted",
+        "markFailed",
+        "recordChange",
+        "subscribe"
+      ],
+      "crm#createPostgresCRMTokenStore": [
+        "get",
+        "listUsersForVendor",
+        "listVendorsForUser",
+        "put",
+        "remove",
+        "withRefreshLock"
       ],
       "crm#createRedisCRMLocalEntityStore": [
         "get",
@@ -319,6 +577,45 @@
         "put",
         "remove",
         "withRefreshLock"
+      ],
+      "crm#createSalesforceCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
       ],
       "crm#createSalesforceCRMWebhookConfig": [
         "normalize",
@@ -347,6 +644,45 @@
         "put",
         "remove",
         "withRefreshLock"
+      ],
+      "crm#createZohoCRMAdapter": [
+        "addNote",
+        "convertLead",
+        "createAccount",
+        "createContact",
+        "createDeal",
+        "createLead",
+        "createTask",
+        "deleteAccount",
+        "deleteContact",
+        "deleteDeal",
+        "deleteLead",
+        "deleteNote",
+        "deleteTask",
+        "getAccount",
+        "getActivity",
+        "getContact",
+        "getDeal",
+        "getLead",
+        "getNote",
+        "getPipeline",
+        "getTask",
+        "listAccounts",
+        "listContacts",
+        "listDeals",
+        "listLeads",
+        "listPipelines",
+        "logActivity",
+        "lookupContactByEmail",
+        "lookupContactByPhone",
+        "searchContacts",
+        "updateAccount",
+        "updateActivity",
+        "updateContact",
+        "updateDeal",
+        "updateLead",
+        "updateNote",
+        "updateTask"
       ],
       "crm#createZohoCRMWebhookConfig": [
         "normalize",
@@ -450,6 +786,12 @@
         "status",
         "stop"
       ],
+      "deploy#createReleaseArtifact": [
+        "dispose"
+      ],
+      "deploy/release-artifact#createReleaseArtifact": [
+        "dispose"
+      ],
       "deploy/verified#createVerifiedDeployer": [
         "deploy",
         "migrateCurrent",
@@ -552,6 +894,10 @@
       "./package.json"
     ],
     "methods": {
+      "devices-expo/bridge#createExpoDevicesBridgeHost": [
+        "close",
+        "request"
+      ],
       "devices-expo/camera#createExpoCameraCapability": [
         "capability",
         "queryPermission",
@@ -1093,6 +1439,14 @@
       "documents#createTextFileExtractor": [
         "extract",
         "supports"
+      ],
+      "documents#inspectBoundedPDF": [
+        "readPage",
+        "renderPage"
+      ],
+      "documents/pdf#inspectBoundedPDF": [
+        "readPage",
+        "renderPage"
       ]
     }
   },
@@ -1295,6 +1649,14 @@
     "callables": 18,
     "unresolved": [],
     "methods": {
+      "esign#linkedESignProvider": [
+        "cancelRequest",
+        "createRequest",
+        "createSigningSession",
+        "downloadCompleted",
+        "getRequest",
+        "verifyWebhook"
+      ],
       "esign#resolveESignProvider": [
         "cancelRequest",
         "createRequest",
@@ -1318,6 +1680,9 @@
       "git/bitbucket-user#createBitbucketUserClient": [
         "getRepository",
         "listRepositories"
+      ],
+      "git/checkout#createGitCheckout": [
+        "dispose"
       ],
       "git/gitea-user#createGiteaUserClient": [
         "getRepository",
@@ -1552,6 +1917,17 @@
         "stop",
         "stopSpeaking"
       ],
+      "meeting#createMeeting": [
+        "getParticipants",
+        "getTranscript",
+        "getTranscriptionSeconds",
+        "on",
+        "sendChat",
+        "speak",
+        "start",
+        "stop",
+        "stopSpeaking"
+      ],
       "meeting#createMeetingManager": [
         "get",
         "list",
@@ -1657,6 +2033,9 @@
         "render",
         "sources",
         "unregister"
+      ],
+      "metrics#metricsPlugin": [
+        "get"
       ],
       "metrics/isolated#createIsolatedCollector": [
         "close"
@@ -2312,7 +2691,7 @@
   },
   {
     "pkg": "replay",
-    "version": "0.7.1",
+    "version": "0.7.3",
     "callables": 24,
     "unresolved": [],
     "methods": {
@@ -2328,6 +2707,16 @@
         "getReplayId",
         "stop"
       ],
+      "replay#createReplayPlayer": [
+        "destroy",
+        "pause",
+        "play"
+      ],
+      "replay/player#createReplayPlayer": [
+        "destroy",
+        "pause",
+        "play"
+      ],
       "replay/recorder#createRecorder": [
         "flush",
         "manifest",
@@ -2340,7 +2729,12 @@
         "getReplayId",
         "stop"
       ]
-    }
+    },
+    "additionalImports": [
+      "replay#findReplayGaps",
+      "replay/health#createReplayHealthChecks",
+      "replay/player#findReplayGaps"
+    ]
   },
   {
     "pkg": "router",

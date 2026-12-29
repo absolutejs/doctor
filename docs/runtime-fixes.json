@@ -480,5 +480,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "replay": {
+    "version": "0.7.2",
+    "integrity": "sha512-AhJTTHGnRWj1sRmWJ7T0tM0BNnXiPtekPVNLSYH2DtcMzDFGilTRaUO5DTtOnDUxUL8y28Te2dj+FSpRYLOK2g==",
+    "repository": "replay",
+    "commit": "9e89d360633075843a44d0bd54266b7d95c3e721",
+    "run": 52511284392,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

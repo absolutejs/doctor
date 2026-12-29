@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**202 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**203 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -71,7 +71,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **57** | `rag-postgres` | 0.2.5 | [Deep audit completed](rag-postgres-review.md) |
 | **58** | `rag-sqlite` | 0.1.3 | [Deep audit completed](rag-sqlite-review.md) |
 | **59** | `rate-limit` | 0.10.7 | [Deep audit completed](rate-limit-review.md) |
-| **60** | `replay` | 0.7.1 | Contract verified |
+| **60** | `replay` | 0.7.3 | [Deep audit completed](replay-review.md) |
 | **61** | `router` | 0.12.4 | Contract verified |
 | **62** | `rules` | 0.2.1 | Contract verified |
 | **63** | `runtime` | 0.9.1 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 63
+- [Offline contracts verified](#offline-contracts-verified) — 62
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 202
+- [Signed off](#signed-off) — 203
 
 ## Completion criteria
 
@@ -171,7 +171,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | queue | 0.16.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/queue/blob/48d58cb2f4e0936ba82ad6a29143dc7bd84f47de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Worker concurrency and store wiring |
 | recovery | 0.5.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectRecovery](https://github.com/absolutejs/recovery/blob/6db45acceacc891b596fb5218121d6a157e88c3b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Plan identifiers, engine, independent keys and durable schedule bindings |
 | reliability | 0.2.4 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/reliability/blob/1a1266a29f1118909030a486fd5f7e7c9ea6f485/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Transaction runner query interface |
-| replay | 0.6.1 | 2 source entries | — | [Guide](census-providers.md) · [inspectReplay](https://github.com/absolutejs/replay/blob/8665f165fad8b22c78c2181a637468278ca7c0c5/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — project (nonblank text) · maxPendingChunks, chunkMaxEvents, chunkIntervalMs (a positive integer) · seqStart (a nonnegative integer) |
 | router | 0.12.2 | 2 source entries | — | [Guide](census-providers.md) · [inspectRouter](https://github.com/absolutejs/router/blob/bdb6dff5367251583087d1c3a17e78f95fa4ad8b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — upstreamOpenTimeoutMs, upstreamHeadersTimeoutMs (a positive integer) |
 | rules | 0.1.2 | 2 source entries | — | [Guide](census-providers.md) · [inspectRules](https://github.com/absolutejs/rules/blob/0880671e40da2bfb86c9079de50a45946399536d/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — executeAction (a required callback) |
 | runtime | 0.9.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectRuntime](https://github.com/absolutejs/runtime/blob/10e815f779a146f67876c44276e6a93350a3538b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxConcurrent, sweepIntervalMs, observeIntervalMs (a positive integer) |
@@ -397,6 +396,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | rate-limit | 0.10.3 | 12 source entries | `combined.check`, `combined.peek`, `combined.reset`, `fixedWindow.check`, `fixedWindow.peek`, `fixedWindow.reset`, `gcra.check`, `gcra.peek`, `gcra.reset`, `memoryStore.clear`, `memoryStore.delete`, `memoryStore.metrics`, `memoryStore.update`, `postgresStore.activeEntries`, `postgresStore.delete`, `postgresStore.pruneExpired`, `postgresStore.update`, `slidingWindow.check`, `slidingWindow.peek`, `slidingWindow.reset`, `sqlStore.delete`, `sqlStore.update`, `tokenBucket.check`, `tokenBucket.peek`, `tokenBucket.reset` | [Guide](rate-limit-review.md) · [inspectRateLimit](https://github.com/absolutejs/rate-limit/blob/4225b58284b4d676e955180a49f732cdeb0960b0/diagnostics.mjs) · [Tests](../tests/rate-limit-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Algorithm settings and quota operations, combined decisions, memory and Postgres stores, proxy configuration, Elysia plugin and health checks. |
 | rendering | 0.15.1 | 1 source entry | — | [Guide](integration-audit.md) · [rendering](../src/integrationInputs.ts#L261) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Invalidation timing, scheduler and lifecycle callbacks |
 | renown | 0.3.13 | CLI | — | [Guide](integration-audit.md) · [renown](../src/installedCommands.ts#L23) · [Tests](../tests/renown.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Packaged Renown CLI target and file presence |
+| replay | 0.6.1 | 2 source entries | `createRecorder.flush`, `createRecorder.manifest`, `createRecorder.stop`, `createReplayController.flush`, `createReplayController.flushOnUnload`, `createReplayController.flushThrottled`, `createReplayController.getReplayId`, `createReplayController.stop`, `createReplayPlayer.destroy`, `createReplayPlayer.pause`, `createReplayPlayer.play` | [Guide](replay-review.md) · [inspectReplay](https://github.com/absolutejs/replay/blob/3d892a85b92f695740e16c99bb3180cf98b82a3c/diagnostics.mjs) · [Tests](../tests/replay-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Recorder and controller lifecycle, masking, persistence and upload settings, player events and offsets, gap detection, incident timeline and storage health. |
 | reports | 0.1.3 | 1 source entry | — | [Guide](integration-audit.md) · [reports](../src/integrationInputs.ts#L271) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | CSV headers, rows and column alignment |
 | scoped-state | 0.3.2 | 1 source entry | — | [Guide](integration-audit.md) · [scopedState](../src/integrationOptions.ts#L338) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Scoped initial values, preservation and direct functions |
 | search | 0.7.0 | 9 source entries | — | [Guide](priority-review.md) · [search](../src/searchOptions.ts#L4) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Reader, map, renderer, redirects, robots, cache and Brave options |

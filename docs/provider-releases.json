@@ -1748,14 +1748,14 @@
     "tag": "latest"
   },
   "replay": {
-    "version": "0.7.1",
-    "integrity": "sha512-YOwMVnJgao3t85lkTO8DZvx8J5IFAO+Q5g+u2oSUHRAx+3aSDrVwZ8Sh8P0FVq0ZX91ofbM4SvsYdfE/3gQMIg==",
+    "version": "0.7.3",
+    "integrity": "sha512-/GUal2iMpvA3Xy4ZFQ7izm8txx7hPiLZ94Uo2A6roULfeJ+29VLZG52iNOXobVIWV/uThL6cOiIy72ZgRpYTAg==",
     "repository": "replay",
-    "commit": "8665f165fad8b22c78c2181a637468278ca7c0c5",
-    "run": 52455284510,
+    "commit": "3d892a85b92f695740e16c99bb3180cf98b82a3c",
+    "run": 52512042214,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "reports": {
     "version": "0.1.4",

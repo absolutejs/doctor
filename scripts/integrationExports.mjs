@@ -120,21 +120,27 @@ for (const { name, version } of pins) {
         if (providerInventory && type.getCallSignatures().length) {
           const methods = new Set();
           for (const sig of type.getCallSignatures()) {
-            const result = checker.getReturnTypeOfSignature(sig);
-            for (const prop of result.getProperties()) {
-              // Computed symbols carry build-specific IDs and cannot be called by source name.
-              if (prop.name.startsWith("__@")) continue;
-              // Exclude built-in array/string/promise methods.
-              if (
-                !prop.declarations?.some((d) =>
-                  inside(d.getSourceFile().fileName),
+            // Source review follows awaited factory calls, including Replay players.
+            // Retain direct methods on custom thenables as well.
+            const direct = checker.getReturnTypeOfSignature(sig);
+            const awaited = checker.getAwaitedType(direct);
+            for (const result of new Set([direct, awaited])) {
+              if (!result) continue;
+              for (const prop of result.getProperties()) {
+                // Computed symbols carry build-specific IDs and cannot be called by source name.
+                if (prop.name.startsWith("__@")) continue;
+                // Exclude built-in array/string/promise methods.
+                if (
+                  !prop.declarations?.some((d) =>
+                    inside(d.getSourceFile().fileName),
+                  )
                 )
-              )
-                continue;
-              const member = checker.getNonNullableType(
-                checker.getTypeOfSymbolAtLocation(prop, source),
-              );
-              if (member.getCallSignatures().length) methods.add(prop.name);
+                  continue;
+                const member = checker.getNonNullableType(
+                  checker.getTypeOfSymbolAtLocation(prop, source),
+                );
+                if (member.getCallSignatures().length) methods.add(prop.name);
+              }
             }
           }
           returned[pkg + sub.slice(1) + "#" + sym.name] = [...methods].sort();
