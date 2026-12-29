@@ -270,5 +270,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "esign": {
+    "version": "0.1.2",
+    "integrity": "sha512-zcT4mD9UeE1AKbMb0upHca7/1dtjwIqF2ef87DqMVkE+KXhZZeJN9xewfQY4z1tRo7edlzXFV9ZhvYwRbk0+fg==",
+    "repository": "esign",
+    "commit": "1040663ce674751f119fbef2eb68cd60f53a738e",
+    "run": 52490231713,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

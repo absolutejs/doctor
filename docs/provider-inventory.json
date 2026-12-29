@@ -1251,10 +1251,19 @@
   },
   {
     "pkg": "esign",
-    "version": "0.1.1",
+    "version": "0.1.3",
     "callables": 18,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "esign#resolveESignProvider": [
+        "cancelRequest",
+        "createRequest",
+        "createSigningSession",
+        "downloadCompleted",
+        "getRequest",
+        "verifyWebhook"
+      ]
+    }
   },
   {
     "pkg": "git",
