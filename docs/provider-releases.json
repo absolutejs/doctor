@@ -1500,14 +1500,14 @@
     "provenance": true
   },
   "metering": {
-    "version": "0.10.1",
-    "integrity": "sha512-cI9txwARG40mE13FusVGyYz7b69ugSEacRp6d3AmqFW3IuPvMrPUMmoeu5Nb46pHlvzzP4CGvPLs/FueERIcbA==",
+    "version": "0.10.3",
+    "integrity": "sha512-qJASMM8W9Dc7zZkWO6BJzXXS3CVzBhgKGjB9Z5wQMJFtpkcFKT75B5uw+gDlc0IDwPU9TDgR8bmcE4Ai82JExw==",
     "repository": "metering",
-    "commit": "37d53888d8005341e578c730b34f7e0fd036954c",
-    "run": 52455018271,
+    "commit": "6345e1775a675127ca512afae43674e82e1ed624",
+    "run": 52498438051,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "metrics": {
     "version": "0.8.2",

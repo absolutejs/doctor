@@ -1569,7 +1569,7 @@
   },
   {
     "pkg": "metering",
-    "version": "0.10.1",
+    "version": "0.10.3",
     "callables": 14,
     "unresolved": [],
     "methods": {
@@ -1590,6 +1590,12 @@
         "seal",
         "tripped",
         "usage"
+      ],
+      "metering#createPostgresMeterLedger": [
+        "transaction"
+      ],
+      "metering#createSqliteMeterLedger": [
+        "transaction"
       ],
       "metering/reporter#createWorkloadMeterReporter": [
         "dispose",

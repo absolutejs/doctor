@@ -350,5 +350,15 @@
     "localMatch": true,
     "tag": "beta",
     "provenance": true
+  },
+  "metering": {
+    "version": "0.10.2",
+    "integrity": "sha512-B/NgRKJOXA3CrBS03w/RHKbTVlQWRQuDwj0bU15BVKfeseAHX+NSzPYGn9P3uHC2EaoJ+uKaeccSOsfAs4Fgqg==",
+    "repository": "metering",
+    "commit": "d2e06dd81e83d6ece6afc3aa91ccd5936b166911",
+    "run": 52497998042,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
