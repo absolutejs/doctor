@@ -1684,14 +1684,14 @@
     "provenance": true
   },
   "rag-sqlite": {
-    "version": "0.1.1",
-    "integrity": "sha512-Rf4UXSW1FuArHA+A/CATl/TM+itl9bI+B3md2XT1GBDpn8maX3AaisZn1bD4BIZhxJa933iT784x3FY/dYG7Gw==",
+    "version": "0.1.3",
+    "integrity": "sha512-ji0Wa+DsczAktBkuzt4Xrp7idXKj66pzNI11ytLH7HlEKCSHL7KxGuvMen+2JXj42bzVGWjjwgTFzqmnSKp5BQ==",
     "repository": "rag-adapters",
-    "commit": "1ade2115cd4f5444ec53afda32f748f66007b411",
-    "run": 52453893535,
+    "commit": "a7558c2d1275a90a8671a02e3dee9f0a06be2d99",
+    "run": 52510472646,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "rapier3d": {
     "version": "0.22.2",

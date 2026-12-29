@@ -2159,10 +2159,45 @@
   },
   {
     "pkg": "rag-sqlite",
-    "version": "0.1.1",
-    "callables": 8,
+    "version": "0.1.3",
+    "callables": 10,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "rag-sqlite#createSQLiteRAG": [
+        "getCapabilities",
+        "getNativeSupport",
+        "getStatus"
+      ],
+      "rag-sqlite#createSQLiteRAGBackend": [
+        "getCapabilities",
+        "getNativeSupport",
+        "getStatus"
+      ],
+      "rag-sqlite#createSQLiteRAGCollection": [
+        "clear",
+        "getCapabilities",
+        "getStatus",
+        "ingest",
+        "ingestSource",
+        "removeSource",
+        "search",
+        "searchWithTrace"
+      ],
+      "rag-sqlite#createSQLiteRAGStore": [
+        "analyze",
+        "clear",
+        "close",
+        "count",
+        "delete",
+        "embed",
+        "getCapabilities",
+        "getStatus",
+        "query",
+        "queryLexical",
+        "rebuildNativeIndex",
+        "upsert"
+      ]
+    }
   },
   {
     "pkg": "rate-limit",

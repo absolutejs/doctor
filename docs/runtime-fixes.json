@@ -470,5 +470,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "rag-sqlite": {
+    "version": "0.1.2",
+    "integrity": "sha512-u8P3F9c8PQPUgBwS71nJ8Dt1vNspnf9sPe50gij0Ru62nGhk1p4SmkorqkzXzw6RDnNoPbkinWI44QyagSJIDg==",
+    "repository": "rag-adapters",
+    "commit": "663ffff7b61077741d732abe67a237c8f6318ebc",
+    "run": 52509920141,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
