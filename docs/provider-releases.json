@@ -1110,14 +1110,14 @@
     "provenance": true
   },
   "dispatch-vonage": {
-    "version": "0.6.2",
-    "integrity": "sha512-od3TSTM3IDdmo+oIevhHKimx0sZCG4DKKj8VeLHusooRs2X6huOaRcc3ZZdWBlrCCenpfb5nCo3uJJe+VXiJgQ==",
+    "version": "0.6.4",
+    "integrity": "sha512-onaJ1rs9e/N4fJQ+rmUrXuRKLZr5MTKNw1lhHCJkO60QrWLfdy8Rhy6QIzmzvravdunafleRYIFKRXWmUC9W/w==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "b098f127525bbf2fdeecc3952f7c22352dba4439",
+    "run": 52481984127,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-whatsapp-cloud": {
     "version": "0.3.1",

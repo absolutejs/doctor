@@ -935,10 +935,27 @@
   },
   {
     "pkg": "dispatch-vonage",
-    "version": "0.6.2",
+    "version": "0.6.4",
     "callables": 15,
     "unresolved": [],
     "methods": {
+      "dispatch-vonage#createVonageAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-vonage#createVonageMessageController": [
+        "markWhatsAppRead",
+        "revokeRcsMessage"
+      ],
+      "dispatch-vonage#createVonageRcsCapabilityManager": [
+        "inspect"
+      ],
+      "dispatch-vonage#createVonageRegistrationManager": [
+        "inspect",
+        "linkNumber",
+        "registerBrand",
+        "registerCampaign"
+      ],
       "dispatch-vonage#createVonageWebhookProcessor": [
         "process"
       ]

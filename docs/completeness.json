@@ -3216,21 +3216,39 @@
   },
   {
     "pin": "dispatch-vonage@0.6.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/vonage/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/b098f127525bbf2fdeecc3952f7c22352dba4439/vonage/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey, applicationId (nonblank text) · idempotencyLeaseMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.6.2 and 4 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-vonage-consumer.mjs",
+    "scope": "Protected sending, message control, RCS reachability, brand and campaign evidence, number linking, signed callback intake, recovery and launch readiness",
+    "compatibility": "Dispatch Vonage 0.6.4 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.6, Vonage server SDK 3.29.0 and PostgreSQL 17.",
+    "limits": "Cannot authenticate webhook tokens, verify credentials or carrier approvals, certify durable storage, confirm consent or prove delivery.",
     "functionName": "inspectDispatchVonage",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
+      "dispatch-vonage#checkVonageMessagingReadiness",
       "dispatch-vonage#createVonageAdapter",
+      "dispatch-vonage#createVonageMessageController",
+      "dispatch-vonage#createVonageRcsCapabilityManager",
+      "dispatch-vonage#createVonageRegistrationManager",
       "dispatch-vonage#createVonageWebhookHandler",
-      "dispatch-vonage#createVonageWebhookProcessor"
+      "dispatch-vonage#createVonageWebhookProcessor",
+      "dispatch-vonage#drainVonageWebhookInbox",
+      "dispatch-vonage#inspectVonageMessagingReadiness",
+      "dispatch-vonage/health#createVonageReadinessHealthCheck"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-od3TSTM3IDdmo+oIevhHKimx0sZCG4DKKj8VeLHusooRs2X6huOaRcc3ZZdWBlrCCenpfb5nCo3uJJe+VXiJgQ=="
+    "methods": [
+      "createVonageAdapter.send",
+      "createVonageMessageController.markWhatsAppRead",
+      "createVonageMessageController.revokeRcsMessage",
+      "createVonageRcsCapabilityManager.inspect",
+      "createVonageRegistrationManager.inspect",
+      "createVonageRegistrationManager.linkNumber",
+      "createVonageRegistrationManager.registerBrand",
+      "createVonageRegistrationManager.registerCampaign",
+      "createVonageWebhookProcessor.process"
+    ],
+    "releaseIntegrity": "sha512-onaJ1rs9e/N4fJQ+rmUrXuRKLZr5MTKNw1lhHCJkO60QrWLfdy8Rhy6QIzmzvravdunafleRYIFKRXWmUC9W/w==",
+    "deepGuide": "dispatch-vonage-review.md"
   },
   {
     "pin": "dispatch-whatsapp-cloud@0.3.0",
