@@ -3065,21 +3065,39 @@
   },
   {
     "pin": "dispatch-sinch@0.7.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/sinch/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/c47955ad138c43f8bf4f72504f8d01a2f7a1e42c/sinch/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "appId, projectId (nonblank text) · idempotencyLeaseMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.7.2 and 4 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-sinch-consumer.mjs",
+    "scope": "Project and app binding, transport capabilities, registration inputs, signed webhook intake, scoped draining, launch assertions and cached health",
+    "compatibility": "Dispatch Sinch 0.7.4 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.6, Sinch SDK 1.5.0 and PostgreSQL 17.",
+    "limits": "Cannot confirm provider credentials, carrier approval, signed callback authenticity, consent enforcement, durable storage or delivery.",
     "functionName": "inspectDispatchSinch",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
+      "dispatch-sinch#checkSinchMessagingReadiness",
       "dispatch-sinch#createSinchAdapter",
+      "dispatch-sinch#createSinchCapabilityManager",
+      "dispatch-sinch#createSinchRegistrationClient",
+      "dispatch-sinch#createSinchRegistrationManager",
       "dispatch-sinch#createSinchWebhookHandler",
-      "dispatch-sinch#createSinchWebhookIntake"
+      "dispatch-sinch#createSinchWebhookIntake",
+      "dispatch-sinch#drainSinchWebhookInbox",
+      "dispatch-sinch#inspectSinchMessagingReadiness",
+      "dispatch-sinch/health#createSinchReadinessHealthCheck"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-FthNF5Bc7moqRyXoEb0Lyl1AVMQ52/tpGuYtf1Kray7jp/w//mleREvit8ym09q/SwkTGnYBuO0IKw7u/Qi5ag=="
+    "methods": [
+      "createSinchAdapter.send",
+      "createSinchCapabilityManager.lookup",
+      "createSinchRegistrationManager.inspect",
+      "createSinchRegistrationManager.linkNumber",
+      "createSinchRegistrationManager.qualifyCampaign",
+      "createSinchRegistrationManager.registerBrand",
+      "createSinchRegistrationManager.registerCampaign",
+      "createSinchRegistrationManager.registerTollFree",
+      "createSinchWebhookIntake.process"
+    ],
+    "releaseIntegrity": "sha512-E/rmjpczZnNk9bFHfDO/cZIv2iwsH+e3xhK9GnWLzxsAoKjGjtxt+N+AZLmEXQ/5AkV5FDFQoF08CoqVXnZBXA==",
+    "deepGuide": "dispatch-sinch-review.md"
   },
   {
     "pin": "dispatch-smsboosting@0.5.0",

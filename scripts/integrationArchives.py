@@ -73,6 +73,7 @@ if __name__ == "__main__":
                  "dispatch-infobip": "dispatch",
                  "dispatch-postmark": "dispatch",
                  "dispatch-resend": ("dispatch", "execution"),
+                 "dispatch-sinch": "dispatch",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

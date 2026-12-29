@@ -836,10 +836,25 @@
   },
   {
     "pkg": "dispatch-sinch",
-    "version": "0.7.2",
+    "version": "0.7.4",
     "callables": 18,
     "unresolved": [],
     "methods": {
+      "dispatch-sinch#createSinchAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-sinch#createSinchCapabilityManager": [
+        "lookup"
+      ],
+      "dispatch-sinch#createSinchRegistrationManager": [
+        "inspect",
+        "linkNumber",
+        "qualifyCampaign",
+        "registerBrand",
+        "registerCampaign",
+        "registerTollFree"
+      ],
       "dispatch-sinch#createSinchWebhookIntake": [
         "process"
       ]

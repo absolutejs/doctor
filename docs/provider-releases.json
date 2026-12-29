@@ -1070,14 +1070,14 @@
     "provenance": true
   },
   "dispatch-sinch": {
-    "version": "0.7.2",
-    "integrity": "sha512-FthNF5Bc7moqRyXoEb0Lyl1AVMQ52/tpGuYtf1Kray7jp/w//mleREvit8ym09q/SwkTGnYBuO0IKw7u/Qi5ag==",
+    "version": "0.7.4",
+    "integrity": "sha512-E/rmjpczZnNk9bFHfDO/cZIv2iwsH+e3xhK9GnWLzxsAoKjGjtxt+N+AZLmEXQ/5AkV5FDFQoF08CoqVXnZBXA==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "c47955ad138c43f8bf4f72504f8d01a2f7a1e42c",
+    "run": 52477587463,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-smsboosting": {
     "version": "0.5.2",
