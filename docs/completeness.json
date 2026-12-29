@@ -3101,20 +3101,32 @@
   },
   {
     "pin": "dispatch-smsboosting@0.5.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/smsboosting/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/af305b6d1ea6bd33473d149cdef4e2c70e1f59ea/smsboosting/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "account, password, baseUrl (nonblank text)",
-    "compatibility": "Contract 1 at 0.5.2 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-smsboosting-consumer.mjs",
+    "scope": "Gateway URLs, sequence callbacks, protected sends, raw submissions, account credit, jobs, report intake and scoped drains",
+    "compatibility": "Dispatch SMSBoosting 0.5.4 with Doctor 0.147.0 or later. Installed tests use Dispatch 0.14.6 and an offline HTTP fixture.",
+    "limits": "Cannot confirm current credit, sequence uniqueness across workers, sender approval, live callback authentication or delivery.",
     "functionName": "inspectDispatchSmsboosting",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "dispatch-smsboosting#createSmsBoostingAdapter",
-      "dispatch-smsboosting#createSmsBoostingReportHandler"
+      "dispatch-smsboosting#createSmsBoostingClient",
+      "dispatch-smsboosting#createSmsBoostingReportHandler",
+      "dispatch-smsboosting#drainSmsBoostingReports"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-CNlRCb5of6DsdRF9Pk2jfVnfqJV7O7LLB3kju7aZ+dGhY1smTITps/v8HfkODHXZeNRb3JF8ThhY0fHJPBchvA=="
+    "methods": [
+      "createSmsBoostingAdapter.isFailoverEligible",
+      "createSmsBoostingAdapter.send",
+      "createSmsBoostingClient.createJob",
+      "createSmsBoostingClient.getBalance",
+      "createSmsBoostingClient.getReports",
+      "createSmsBoostingClient.receive",
+      "createSmsBoostingClient.send",
+      "createSmsBoostingClient.sendBatch"
+    ],
+    "releaseIntegrity": "sha512-+qfdQdvbQ3SbArB7HcIJ/qWSC8qwGEhpnBoHHIK5ZIM1nx7bsb0lYhZ2iRmaBvdyVL8khzf3ToiQWYI71jzWWg==",
+    "deepGuide": "dispatch-smsboosting-review.md"
   },
   {
     "pin": "dispatch-telnyx@0.7.0",

@@ -862,10 +862,23 @@
   },
   {
     "pkg": "dispatch-smsboosting",
-    "version": "0.5.2",
+    "version": "0.5.4",
     "callables": 7,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-smsboosting#createSmsBoostingAdapter": [
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch-smsboosting#createSmsBoostingClient": [
+        "createJob",
+        "getBalance",
+        "getReports",
+        "receive",
+        "send",
+        "sendBatch"
+      ]
+    }
   },
   {
     "pkg": "dispatch-telnyx",

@@ -74,6 +74,7 @@ if __name__ == "__main__":
                  "dispatch-postmark": "dispatch",
                  "dispatch-resend": ("dispatch", "execution"),
                  "dispatch-sinch": "dispatch",
+                 "dispatch-smsboosting": "dispatch",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

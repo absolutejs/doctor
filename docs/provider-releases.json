@@ -1080,14 +1080,14 @@
     "provenance": true
   },
   "dispatch-smsboosting": {
-    "version": "0.5.2",
-    "integrity": "sha512-CNlRCb5of6DsdRF9Pk2jfVnfqJV7O7LLB3kju7aZ+dGhY1smTITps/v8HfkODHXZeNRb3JF8ThhY0fHJPBchvA==",
+    "version": "0.5.4",
+    "integrity": "sha512-+qfdQdvbQ3SbArB7HcIJ/qWSC8qwGEhpnBoHHIK5ZIM1nx7bsb0lYhZ2iRmaBvdyVL8khzf3ToiQWYI71jzWWg==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "af305b6d1ea6bd33473d149cdef4e2c70e1f59ea",
+    "run": 52478367623,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-telnyx": {
     "version": "0.7.5",
