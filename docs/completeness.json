@@ -2960,17 +2960,21 @@
   },
   {
     "pin": "dispatch-fcm@0.5.0",
-    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/fcm/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch-adapters/blob/b9c820e086ceecbfe7432d3a764843be13ea9aa2/fcm/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "projectId, origin (nonblank text)",
-    "compatibility": "Contract 1 at 0.5.1 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-fcm-consumer.mjs",
+    "scope": "Project binding, credential and transport selection, offline target normalization, protected data fields and direct send misuse",
+    "compatibility": "Dispatch FCM 0.5.3 with Doctor 0.147.0 or later. Tested with Dispatch 0.14.6 and google-auth-library 10.9.1.",
+    "limits": "Cannot prove credential validity, serialized payload size, device ownership, receipt authenticity or delivery.",
     "functionName": "inspectDispatchFcm",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["dispatch-fcm#createFcmAdapter"],
-    "methods": [],
-    "releaseIntegrity": "sha512-S+vKelzKbcKbxfEeFYbFzlpKdxlrBqGyiHC3UGuVBGKfKAmKNP4pTLzcpwXGDb51gMnFb93xWGYq71XTuYiVSQ=="
+    "imports": [
+      "dispatch-fcm#createFcmAdapter",
+      "dispatch-fcm#validateFcmMessage"
+    ],
+    "methods": ["createFcmAdapter.send"],
+    "releaseIntegrity": "sha512-+BPWSm15bhY2fuUm2VyHqcwupCfMWA2DtcWbbuF62CY92qhYbQ0flhIAXC9yK28sczIpaoptn23b1e3OnZwRzQ==",
+    "deepGuide": "dispatch-fcm-review.md"
   },
   {
     "pin": "dispatch-infobip@0.5.0",

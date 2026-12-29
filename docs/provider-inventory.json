@@ -762,10 +762,15 @@
   },
   {
     "pkg": "dispatch-fcm",
-    "version": "0.5.1",
+    "version": "0.5.3",
     "callables": 4,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "dispatch-fcm#createFcmAdapter": [
+        "isFailoverEligible",
+        "send"
+      ]
+    }
   },
   {
     "pkg": "dispatch-infobip",

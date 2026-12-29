@@ -1672,8 +1672,59 @@
     ]
   },
   "dispatch-fcm": {
-    "code": "import { createFcmAdapter as f0 } from \"@absolutejs/dispatch-fcm\";\nf0({projectId:\"PRIVATE_MARKER\"});\nf0({projectId:\"  \"});\nf0({projectId:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createFcmAdapter as make,validateFcmMessage as validate} from \"@absolutejs/dispatch-fcm\";\nconst adapter=make({projectId:\"project-a\"});\nmake({projectId:\"invalid/id\"});\nmake(dynamic);\nmake({projectId:\"project\",auth:{getClient:async()=>client}});\nmake({projectId:\"project\",auth:{getClient:1}});\nmake({projectId:\"project\",credentials:{private_key:\"PRIVATE_MARKER\"}});\nmake({projectId:\"project\",origin:\"https://example.test\"});\nmake({projectId:\"project\",synthetic:true,fetch:()=>{},auth:{getClient:()=>client}});\nmake({projectId:\"project\",synthetic:true,fetch:()=>{}});\nadapter.send({to:\"PRIVATE_MARKER\",body:\"notice\"});\nvalidate(dynamic);\nvalidate({to:\"device\",body:\"notice\"});\nvalidate({to:\"/topics/ops\",body:\"notice\"});\nvalidate({to:\"/topics/ops\",body:\"notice\",metadata:{targetType:\"topic\"}});\nvalidate({to:\"/topics/\",body:\"notice\",metadata:{targetType:\"topic\"}});\nvalidate({to:\"device\",body:\"notice\",metadata:{targetType:\"group\"}});\nvalidate({to:\"device\",body:\"notice\",metadata:{validateOnly:false}});\nvalidate({to:\"device\",body:\"notice\",metadata:{android:{data:{}}}});\nvalidate({to:\"device\",body:\"notice\",metadata:{webpush:{data:{}}}});\nvalidate({to:\"device\",body:\"notice\",metadata:{apns:{payload:{absolutePushReceipt:\"PRIVATE_MARKER\"}}}});\nvalidate({to:\"device\",body:\"notice\",data:{absolutePushReceipt:\"PRIVATE_MARKER\"}});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "warn",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import {createFcmAdapter as make,validateFcmMessage as validate} from \"@absolutejs/dispatch-fcm\";\nconst adapter=make({projectId:\"project-a\"});\nmake({projectId:\"invalid/id\"});\nmake(dynamic);\nmake({projectId:\"project\",auth:{getClient:async()=>client}});\nmake({projectId:\"project\",auth:{getClient:1}});\nmake({projectId:\"project\",credentials:{private_key:\"PRIVATE_MARKER\"}});\nmake({projectId:\"project\",origin:\"https://example.test\"});\nmake({projectId:\"project\",synthetic:true,fetch:()=>{},auth:{getClient:()=>client}});\nmake({projectId:\"project\",synthetic:true,fetch:()=>{}});\nadapter.send({to:\"PRIVATE_MARKER\",body:\"notice\"});\nvalidate(dynamic);\nvalidate({to:\"device\",body:\"notice\"});\nvalidate({to:\"/topics/ops\",body:\"notice\"});\nvalidate({to:\"/topics/ops\",body:\"notice\",metadata:{targetType:\"topic\"}});\nvalidate({to:\"/topics/\",body:\"notice\",metadata:{targetType:\"topic\"}});\nvalidate({to:\"device\",body:\"notice\",metadata:{targetType:\"group\"}});\nvalidate({to:\"device\",body:\"notice\",metadata:{validateOnly:false}});\nvalidate({to:\"device\",body:\"notice\",metadata:{android:{data:{}}}});\nvalidate({to:\"device\",body:\"notice\",metadata:{webpush:{data:{}}}});\nvalidate({to:\"device\",body:\"notice\",metadata:{apns:{payload:{absolutePushReceipt:\"PRIVATE_MARKER\"}}}});\nvalidate({to:\"device\",body:\"notice\",data:{absolutePushReceipt:\"PRIVATE_MARKER\"}});",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "warn",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "warn",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      }
+    ]
   },
   "dispatch-infobip": {
     "code": "import { createInfobipAdapter as f0 } from \"@absolutejs/dispatch-infobip\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\nimport { createInfobipWebhookHandler as f1 } from \"@absolutejs/dispatch-infobip\";\nf1({synthetic:true});\nf1({synthetic:null});\nf1({synthetic:dynamicValue});\n",

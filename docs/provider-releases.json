@@ -1020,14 +1020,14 @@
     "provenance": true
   },
   "dispatch-fcm": {
-    "version": "0.5.1",
-    "integrity": "sha512-S+vKelzKbcKbxfEeFYbFzlpKdxlrBqGyiHC3UGuVBGKfKAmKNP4pTLzcpwXGDb51gMnFb93xWGYq71XTuYiVSQ==",
+    "version": "0.5.3",
+    "integrity": "sha512-+BPWSm15bhY2fuUm2VyHqcwupCfMWA2DtcWbbuF62CY92qhYbQ0flhIAXC9yK28sczIpaoptn23b1e3OnZwRzQ==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "b9c820e086ceecbfe7432d3a764843be13ea9aa2",
+    "run": 52473668841,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-infobip": {
     "version": "0.5.1",
