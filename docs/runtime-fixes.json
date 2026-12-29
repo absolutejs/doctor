@@ -320,5 +320,15 @@
     "localMatch": true,
     "tag": "beta",
     "provenance": true
+  },
+  "meeting": {
+    "version": "0.0.1-beta.21",
+    "integrity": "sha512-seeuKA52xRyB5dNHp1n6/FxMRO+aJNjH8RBqur5T8fjAQjQIm7REVnA4tm2fC/9HQ7vvwC/pnoKkZvNelTMVyw==",
+    "repository": "meeting",
+    "commit": "7f29d1978b2c599b87fdc36f8479919705a02990",
+    "run": 52495401925,
+    "localMatch": true,
+    "tag": "beta",
+    "provenance": true
   }
 }

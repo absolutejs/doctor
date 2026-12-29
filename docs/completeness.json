@@ -3940,17 +3940,30 @@
   },
   {
     "pin": "meeting@0.0.1-beta.18",
-    "handler": "https://github.com/absolutejs/meeting/blob/dbf82c11bf91be41b82cfc21a85742740b17bc0a/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/meeting/blob/341e08efc051d605344fe41b4224eb55ec02effd/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "chunkMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.1-beta.20 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "meeting-consumer.mjs",
+    "scope": "Buffer cadence and format, source factories, speech adapter wiring, meeting targets, language settings, roster, events and health.",
+    "compatibility": "Meeting beta.22 with Voice 0.0.22-beta.685 and Health 0.7.0. Runtime regressions also checked on beta.21.",
+    "limits": "Synthetic buffers and local sources. No live meeting, native provider connection or speech service. Dynamic identities require host checks.",
     "functionName": "inspectMeeting",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["meeting#createBufferMeetingSourceFactory"],
-    "methods": [],
-    "releaseIntegrity": "sha512-CsgK/3sXFv6MHRsqdPf4hzF7QZ3+1ZIQFADdu2C86C2FSoXZollM5iENhObz0RmCdEfjOrxJh6hpc7TUybsmzA=="
+    "imports": [
+      "meeting#createBufferMeetingSource",
+      "meeting#createBufferMeetingSourceFactory",
+      "meeting#createMeeting",
+      "meeting#createMeetingManager",
+      "meeting/health#createMeetingHealthChecks"
+    ],
+    "methods": [
+      "createBufferMeetingSource.on",
+      "createBufferMeetingSource.stop",
+      "createMeetingManager.get",
+      "createMeetingManager.start",
+      "createMeetingManager.stop"
+    ],
+    "releaseIntegrity": "sha512-R7DX8b6iY4i9iKUu9T+UNl/lzufFRU92zF9X8Mt3YOtNIQWU5nYnGib7gavrcmVRJDwn4p4yWrXMvhLCoO9LDg==",
+    "deepGuide": "meeting-review.md"
   },
   {
     "pin": "meeting-discord@0.0.1-beta.19",

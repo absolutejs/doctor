@@ -1500,10 +1500,25 @@
   },
   {
     "pkg": "meeting",
-    "version": "0.0.1-beta.20",
+    "version": "0.0.1-beta.22",
     "callables": 6,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "meeting#createBufferMeetingSource": [
+        "on",
+        "sendChat",
+        "speak",
+        "start",
+        "stop",
+        "stopSpeaking"
+      ],
+      "meeting#createMeetingManager": [
+        "get",
+        "list",
+        "start",
+        "stop"
+      ]
+    }
   },
   {
     "pkg": "meeting-discord",

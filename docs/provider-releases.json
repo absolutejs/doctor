@@ -1470,14 +1470,14 @@
     "provenance": true
   },
   "meeting": {
-    "version": "0.0.1-beta.20",
-    "integrity": "sha512-CsgK/3sXFv6MHRsqdPf4hzF7QZ3+1ZIQFADdu2C86C2FSoXZollM5iENhObz0RmCdEfjOrxJh6hpc7TUybsmzA==",
+    "version": "0.0.1-beta.22",
+    "integrity": "sha512-R7DX8b6iY4i9iKUu9T+UNl/lzufFRU92zF9X8Mt3YOtNIQWU5nYnGib7gavrcmVRJDwn4p4yWrXMvhLCoO9LDg==",
     "repository": "meeting",
-    "commit": "dbf82c11bf91be41b82cfc21a85742740b17bc0a",
-    "run": 52454454857,
+    "commit": "341e08efc051d605344fe41b4224eb55ec02effd",
+    "run": 52495921501,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "meeting-discord": {
     "version": "0.0.1-beta.21",
