@@ -3502,17 +3502,35 @@
   },
   {
     "pin": "engagement-moltsets@0.0.3",
-    "handler": "https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/moltsets/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/engagement-adapters/blob/24f620a51ef27b31f7f46780ca59adc6067e1d5c/moltsets/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey, userAgent (nonblank text) · timeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.5 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "engagement-moltsets-consumer.mjs",
+    "scope": "Moltsets raw client and source, plan limits, exact employer filtering, search offsets, lookups and account reporting.",
+    "compatibility": "Moltsets 0.0.7 with Engagement 0.0.15 and Health 0.7.0 in an isolated Bun consumer.",
+    "limits": "Synthetic responses only. No live plan, billing, quota or contact validation. Static checks target direct factory receivers.",
     "functionName": "inspectEngagementMoltsets",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["engagement-moltsets#moltsetsSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-roP1wjyglez6Aw/cHz/bUFG63HgzEv9vb7i0BR9duPYSUUIBGjT0VwqyE4JhWN2xpqvS2HtrTqMPLlQ4naat2g=="
+    "imports": [
+      "engagement-moltsets#createMoltsetsClient",
+      "engagement-moltsets#moltsetsSource"
+    ],
+    "methods": [
+      "createMoltsetsClient.businessEmail",
+      "createMoltsetsClient.getAccount",
+      "createMoltsetsClient.getBilling",
+      "createMoltsetsClient.getUsage",
+      "createMoltsetsClient.profileByName",
+      "createMoltsetsClient.reverseEmail",
+      "createMoltsetsClient.reverseLinkedin",
+      "createMoltsetsClient.searchCompanies",
+      "createMoltsetsClient.searchPeople",
+      "moltsetsSource.enrichCompany",
+      "moltsetsSource.enrichPerson",
+      "moltsetsSource.searchCompanies",
+      "moltsetsSource.searchPeople"
+    ],
+    "releaseIntegrity": "sha512-bextnQdTVDAcU51rNlDSMKNXjabLAGD7pXScmaGIN7gf+h30IVyfVBOs+0C8zoDY04Q3rP1ANPigicIty8KUmw==",
+    "deepGuide": "engagement-moltsets-review.md"
   },
   {
     "pin": "errors@0.12.6",

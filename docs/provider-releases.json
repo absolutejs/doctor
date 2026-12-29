@@ -1230,14 +1230,14 @@
     "provenance": true
   },
   "engagement-moltsets": {
-    "version": "0.0.5",
-    "integrity": "sha512-roP1wjyglez6Aw/cHz/bUFG63HgzEv9vb7i0BR9duPYSUUIBGjT0VwqyE4JhWN2xpqvS2HtrTqMPLlQ4naat2g==",
+    "version": "0.0.7",
+    "integrity": "sha512-bextnQdTVDAcU51rNlDSMKNXjabLAGD7pXScmaGIN7gf+h30IVyfVBOs+0C8zoDY04Q3rP1ANPigicIty8KUmw==",
     "repository": "engagement-adapters",
-    "commit": "f976782f100578e961c1e8ea4ffbedb70da37465",
-    "run": 52453849210,
+    "commit": "24f620a51ef27b31f7f46780ca59adc6067e1d5c",
+    "run": 52487748475,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "enrich": {
     "version": "0.1.10",

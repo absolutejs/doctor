@@ -1152,10 +1152,21 @@
   },
   {
     "pkg": "engagement-moltsets",
-    "version": "0.0.5",
+    "version": "0.0.7",
     "callables": 4,
     "unresolved": [],
     "methods": {
+      "engagement-moltsets#createMoltsetsClient": [
+        "businessEmail",
+        "getAccount",
+        "getBilling",
+        "getUsage",
+        "profileByName",
+        "reverseEmail",
+        "reverseLinkedin",
+        "searchCompanies",
+        "searchPeople"
+      ],
       "engagement-moltsets#moltsetsSource": [
         "enrichCompany",
         "enrichPerson",

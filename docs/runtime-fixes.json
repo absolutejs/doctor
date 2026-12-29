@@ -228,5 +228,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "engagement-moltsets": {
+    "version": "0.0.6",
+    "integrity": "sha512-xwy8xuoTqd3ruMXZljrB+LVzEm/zftpj5E3YqnU5ORWft0EZkyze8Jtr5Ru0cUF/RMPcvrxGBJRDn+r1osA9og==",
+    "repository": "engagement-adapters",
+    "commit": "92ccd41096672c29adbc16c84102373625102b34",
+    "run": 52487236587,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
