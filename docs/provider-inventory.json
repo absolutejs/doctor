@@ -1438,13 +1438,63 @@
   },
   {
     "pkg": "media",
-    "version": "0.0.1-beta.31",
+    "version": "0.0.1-beta.33",
     "callables": 48,
     "unresolved": [],
     "methods": {
+      "media#composeNoiseSuppressors": [
+        "close",
+        "process"
+      ],
+      "media#createEnergyGateNoiseSuppressor": [
+        "close",
+        "process"
+      ],
       "media#createFFmpegNoiseSuppressor": [
         "close",
         "process"
+      ],
+      "media#createFrameProcessorNoiseSuppressor": [
+        "close",
+        "process"
+      ],
+      "media#createKrispNoiseSuppressor": [
+        "close",
+        "process"
+      ],
+      "media#createMediaFrameTransformPipeline": [
+        "push",
+        "pushMany"
+      ],
+      "media#createMediaProcessorGraph": [
+        "close",
+        "drain",
+        "edgeEvents",
+        "events",
+        "process",
+        "processMany",
+        "report",
+        "snapshot",
+        "state",
+        "timingEvents"
+      ],
+      "media#createMediaTransport": [
+        "close",
+        "connect",
+        "events",
+        "onFrame",
+        "receive",
+        "report",
+        "send",
+        "state"
+      ],
+      "media#createPassThroughNoiseSuppressor": [
+        "close",
+        "process"
+      ],
+      "media#createTelephonyMediaSerializer": [
+        "parse",
+        "serialize"
       ]
     }
   },

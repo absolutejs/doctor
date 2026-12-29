@@ -310,5 +310,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "media": {
+    "version": "0.0.1-beta.32",
+    "integrity": "sha512-MTWLVXBvjPkZ+VOKnP67PimKfbe2Ht3g4f7R3Tg8qRTfHornGM/jdkaMNG77/2Iy2GUporXaDpUTA07PYvaeKA==",
+    "repository": "media",
+    "commit": "fdcca164306b4cfe8402fc409dc8530e43cc0595",
+    "run": 52494694176,
+    "localMatch": true,
+    "tag": "beta",
+    "provenance": true
   }
 }

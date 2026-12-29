@@ -1460,14 +1460,14 @@
     "tag": "latest"
   },
   "media": {
-    "version": "0.0.1-beta.31",
-    "integrity": "sha512-r83yo9BGJYqSjsG4hJmIFXfDh7r9LuTuvh9riyVGzeAupbXaC2jT+vRR4KVQ7ObAD668uODkm3t5CNDD+M3NzQ==",
+    "version": "0.0.1-beta.33",
+    "integrity": "sha512-IYWBC4vgdm0pqv9i8NVjT1w1fWh6SncgoaBujzmCxAwx13P/HgGRdniK97NPV0ECHqTFwcnHK+qd3hrb8Kb04g==",
     "repository": "media",
-    "commit": "1e9e920c0ee725174aa2eede187c5418126509a6",
-    "run": 52454449036,
+    "commit": "da12efa059814876ca39ea6275a70bafcf6fe926",
+    "run": 52495102916,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "meeting": {
     "version": "0.0.1-beta.20",
