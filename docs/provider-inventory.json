@@ -1522,10 +1522,20 @@
   },
   {
     "pkg": "meeting-discord",
-    "version": "0.0.1-beta.21",
+    "version": "0.0.1-beta.23",
     "callables": 3,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "meeting-discord#createDiscordMeetingSource": [
+        "on",
+        "sendChat",
+        "setLeaveWhenAloneMs",
+        "speak",
+        "start",
+        "stop",
+        "stopSpeaking"
+      ]
+    }
   },
   {
     "pkg": "meeting-recall",

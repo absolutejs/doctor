@@ -1480,14 +1480,14 @@
     "provenance": true
   },
   "meeting-discord": {
-    "version": "0.0.1-beta.21",
-    "integrity": "sha512-2GNTXcPJlpHbccRXsC/bV28jLO/TAsG6yaLtiZoqOeCv7BPg55va0W/2ne8F8RjAwcSUREFhGOp5eyFtr6woKA==",
+    "version": "0.0.1-beta.23",
+    "integrity": "sha512-GvZFk1et7A4HtkbBdbW4s2zYjHJtYGV0L4wJRo3hKo9s1w99ez4Iww3DhD90rqHfSeAWuvqoOxvt/OjhEUuphw==",
     "repository": "meeting-adapters",
-    "commit": "a0cf1aca378376daaa139b0493a6daf3db16a356",
-    "run": 52454735616,
+    "commit": "931158a5aff797d7de2566b210e9392f12b26ead",
+    "run": 52496657273,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "meeting-recall": {
     "version": "0.0.1-beta.18",

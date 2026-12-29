@@ -3967,17 +3967,28 @@
   },
   {
     "pin": "meeting-discord@0.0.1-beta.19",
-    "handler": "https://github.com/absolutejs/meeting-adapters/blob/a0cf1aca378376daaa139b0493a6daf3db16a356/discord/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/meeting-adapters/blob/931158a5aff797d7de2566b210e9392f12b26ead/discord/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "guildId, channelId, token (nonblank text) · readyTimeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.1-beta.21 and 4 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "meeting-discord-consumer.mjs",
+    "scope": "Discord guild and channel identity, credentials, automatic leave, source events, playback, chat and stereo input.",
+    "compatibility": "Discord adapter beta.23 with discord.js 14.27.0 and @discordjs/voice 0.19.2. Runtime regression checked on beta.22.",
+    "limits": "Injected channels and simulated voice connection. No Discord login, native codec, live voice or chat traffic.",
     "functionName": "inspectMeetingDiscord",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["meeting-discord#createDiscordMeetingSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-2GNTXcPJlpHbccRXsC/bV28jLO/TAsG6yaLtiZoqOeCv7BPg55va0W/2ne8F8RjAwcSUREFhGOp5eyFtr6woKA=="
+    "imports": [
+      "meeting-discord#createDiscordMeetingSource",
+      "meeting-discord#createDiscordMeetingSourceFactory",
+      "meeting-discord#stereoToMono"
+    ],
+    "methods": [
+      "createDiscordMeetingSource.on",
+      "createDiscordMeetingSource.sendChat",
+      "createDiscordMeetingSource.setLeaveWhenAloneMs",
+      "createDiscordMeetingSource.speak",
+      "createDiscordMeetingSource.stop"
+    ],
+    "releaseIntegrity": "sha512-GvZFk1et7A4HtkbBdbW4s2zYjHJtYGV0L4wJRo3hKo9s1w99ez4Iww3DhD90rqHfSeAWuvqoOxvt/OjhEUuphw==",
+    "deepGuide": "meeting-discord-review.md"
   },
   {
     "pin": "meeting-recall@0.0.1-beta.17",

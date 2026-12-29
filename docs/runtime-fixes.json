@@ -330,5 +330,15 @@
     "localMatch": true,
     "tag": "beta",
     "provenance": true
+  },
+  "meeting-discord": {
+    "version": "0.0.1-beta.22",
+    "integrity": "sha512-0CtGBgKe/rm8Ku8YD7WKadY0OelaTQQ5jNul23kN/8YY3CXc0jJrQCvGSAnWE/4TvBEWTF5LMSL9+E/vy+vjRA==",
+    "repository": "meeting-adapters",
+    "commit": "363a3d59726c58b60ec8132efa684a03de5cf34a",
+    "run": 52496231466,
+    "localMatch": true,
+    "tag": "beta",
+    "provenance": true
   }
 }
