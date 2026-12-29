@@ -1,12 +1,14 @@
 # Diagnostic completeness
 
-**173 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**174 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
 These 102 packages started with option checks. A provider release verifies distribution. The offline contract tier verifies the listed probes. Detailed sign-off requires the evidence below. The other census providers remain at contract level until separately reviewed.
 
 After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a completed package or omit the package name to replay all completed entries in order. This runs the provider probes and an installed runtime consumer against the same integrity-checked archive.
+
+The [runtime fix index](runtime-fixes.json) records separate bug-fix publications, including versions superseded by a later provider. Run `bun tests/deep-audits.mjs --runtime-fixes` to replay installed runtime tests against those exact SHA-512 pins. Append a package name to select one. The tag records publication time.
 
 | # | Package | Provider shipped | Audit status |
 | --- | --- | --- | --- |
@@ -41,7 +43,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **29** | `dispatch-vonage` | 0.6.4 | [Deep audit completed](dispatch-vonage-review.md) |
 | **30** | `dispatch-whatsapp-cloud` | 0.3.3 | [Deep audit completed](dispatch-whatsapp-cloud-review.md) |
 | **31** | `documents` | 0.3.3 | [Deep audit completed](documents-review.md) |
-| **32** | `egress` | 0.4.3 | Contract verified |
+| **32** | `egress` | 0.4.4 | [Deep audit completed](egress-review.md) |
 | **33** | `email` | 0.15.2 | Contract verified |
 | **34** | `engagement-apollo` | 0.0.22 | Contract verified |
 | **35** | `engagement-moltsets` | 0.0.5 | Contract verified |
@@ -130,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 91
+- [Offline contracts verified](#offline-contracts-verified) — 90
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 173
+- [Signed off](#signed-off) — 174
 
 ## Completion criteria
 
@@ -161,7 +163,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dispatch-push-postgres | 0.7.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchPushPostgres](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/push-postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Positive legacy inventory page limit |
 | doctor | 0.147.0 | CLI | — | [Guide](census-providers.md) · [inspectDoctor](https://github.com/absolutejs/doctor/blob/3bb263d102501a8d7eedef9a94763b715a9fbfb4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Contract version, check callback, selection, timeout and build flags |
 | eden | 0.3.3 | 5 source entries | — | [Guide](census-providers.md) · [inspectEden](https://github.com/absolutejs/eden/blob/4bdc494c4d7ba22b1a74790e13ad75f42068d74b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Pagination limits and indices, response deadlines and HTTP methods |
-| egress | 0.4.2 | 4 source entries | — | [Guide](census-providers.md) · [inspectEgress](https://github.com/absolutejs/egress/blob/6627ad79c3e0d58760b526fd3bb100f1b9743149/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxResponseBytes, maxRequestBytes, timeoutMs (a positive integer) · maxRedirects (a nonnegative integer) |
 | email | 0.15.0 | 16 source entries | — | [Guide](census-providers.md) · [inspectEmail](https://github.com/absolutejs/email/blob/0f0c36921dd7a8c9c6279835fef705753c3bae7b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — host (nonblank text) · maxResults, maxCandidates, top (a positive integer) · port (a TCP port from 1 to 65535) |
 | engagement | 0.0.14 | 4 source entries | — | [Guide](census-providers.md) · [inspectEngagement](https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/core/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Nonblank company name and website arguments |
 | engagement-apollo | 0.0.20 | 1 source entry | — | [Guide](census-providers.md) · [inspectEngagementApollo](https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/apollo/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, baseUrl (nonblank text) |
@@ -372,6 +373,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
 | e2ee-webcrypto | 0.3.0 | 2 source entries | — | [Guide](integration-audit.md) · [webcrypto](../src/integrationOptions.ts#L200) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Key resolver, export flags and plaintext bounds |
+| egress | 0.4.2 | 4 source entries | `createEgressPolicy.authorize` | [Guide](egress-review.md) · [inspectEgress](https://github.com/absolutejs/egress/blob/16c37ef0d2c5fd42cfe532c5eb557d56e910f521/diagnostics.mjs) · [Tests](../tests/egress-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Destination authorization against configured hosts, methods and ports, resolver and pinned transport wiring, manual redirects, header and body limits, audit and health |
 | enrich | 0.1.9 | 2 source entries | — | [Guide](integration-audit.md) · [enrich](../src/integrationOptions.ts#L214) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Health exclusions, contact inputs, pattern and verifier settings |
 | esign-docusign | 0.0.6 | 2 source entries | `docusignOAuth.accounts`, `docusignOAuth.authorizationUrl`, `docusignOAuth.exchangeCode`, `docusignOAuth.refresh` | [Guide](integration-audit.md) · [docusign](../src/integrationOptions.ts#L242) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Account origin, signing secrets, OAuth redirects and token calls |
 | esign-dropbox-sign | 0.0.6 | 2 source entries | `dropboxSignOAuth.account`, `dropboxSignOAuth.authorizationUrl`, `dropboxSignOAuth.exchangeCode`, `dropboxSignOAuth.refresh` | [Guide](integration-audit.md) · [dropboxSign](../src/integrationOptions.ts#L263) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | API key and token precedence, test mode and OAuth calls |

@@ -436,6 +436,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     "",
     "After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a completed package or omit the package name to replay all completed entries in order. This runs the provider probes and an installed runtime consumer against the same integrity-checked archive.",
     "",
+    "The [runtime fix index](runtime-fixes.json) records separate bug-fix publications, including versions superseded by a later provider. Run `bun tests/deep-audits.mjs --runtime-fixes` to replay installed runtime tests against those exact SHA-512 pins. Append a package name to select one. The tag records publication time.",
+    "",
     "| # | Package | Provider shipped | Audit status |",
     "| --- | --- | --- | --- |",
     ...queue.map(([name, r], i) => {

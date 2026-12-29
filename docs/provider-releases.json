@@ -1190,14 +1190,14 @@
     "tag": "latest"
   },
   "egress": {
-    "version": "0.4.3",
-    "integrity": "sha512-5SmCC8ZhLFHDQmYsyH4PTATfYit3FSf5pXYtqBQ0wDZkdLaBgUwBHjThAfxkSG9K72qWZgmz8SC6vyfsgveb2Q==",
+    "version": "0.4.4",
+    "integrity": "sha512-uwGgzZ12MaG83Dfr5ijRWvzKAH8ifSLbFGpNsL03thKZhHdfmQ5ZiLk8o1lFXmwEm0HRaUR3x49jrLDDOqN+sw==",
     "repository": "egress",
-    "commit": "6627ad79c3e0d58760b526fd3bb100f1b9743149",
-    "run": 52454472527,
+    "commit": "16c37ef0d2c5fd42cfe532c5eb557d56e910f521",
+    "run": 52484482225,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "email": {
     "version": "0.15.2",

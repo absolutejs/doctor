@@ -3393,21 +3393,25 @@
   },
   {
     "pin": "egress@0.4.2",
-    "handler": "https://github.com/absolutejs/egress/blob/6627ad79c3e0d58760b526fd3bb100f1b9743149/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/egress/blob/16c37ef0d2c5fd42cfe532c5eb557d56e910f521/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "maxResponseBytes, maxRequestBytes, timeoutMs (a positive integer) · maxRedirects (a nonnegative integer)",
-    "compatibility": "Contract 1 at 0.4.3 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "egress-consumer.mjs",
+    "scope": "Destination authorization against configured hosts, methods and ports, resolver and pinned transport wiring, manual redirects, header and body limits, audit and health",
+    "compatibility": "Egress 0.4.4 with Doctor 0.147.0 or later and Health 0.7.0. Existing host checks remain available.",
+    "limits": "Cannot establish DNS answers, TLS identity, custom transport behavior, caller authorization or delivery from static source.",
     "functionName": "inspectEgress",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "egress#createEgressFetch",
       "egress#createEgressPolicy",
-      "egress#createPinnedHttpsTransport"
+      "egress#createPinnedHttpsTransport",
+      "egress/health#createEgressHealthChecks",
+      "egress/transport#createRedirectPolicy",
+      "egress/transport#pinnedPublicRequest"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-5SmCC8ZhLFHDQmYsyH4PTATfYit3FSf5pXYtqBQ0wDZkdLaBgUwBHjThAfxkSG9K72qWZgmz8SC6vyfsgveb2Q=="
+    "methods": ["createEgressPolicy.authorize"],
+    "releaseIntegrity": "sha512-uwGgzZ12MaG83Dfr5ijRWvzKAH8ifSLbFGpNsL03thKZhHdfmQ5ZiLk8o1lFXmwEm0HRaUR3x49jrLDDOqN+sw==",
+    "deepGuide": "egress-review.md"
   },
   {
     "pin": "email@0.15.0",

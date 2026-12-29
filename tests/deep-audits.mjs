@@ -9,19 +9,24 @@ import { join } from "node:path";
 import audits from "../docs/completeness.json" with { type: "json" };
 import releases from "../docs/provider-releases.json" with { type: "json" };
 
+import fixes from "../docs/runtime-fixes.json" with { type: "json" };
+
+const requested = process.argv.slice(2);
+const runtimeOnly = requested[0] === "--runtime-fixes";
+if (runtimeOnly) requested.shift();
 const reviewed = audits
   .filter((a) => a.deepGuide)
   .map((a) => a.pin.split("@")[0])
+  .filter((name) => !runtimeOnly || Object.hasOwn(fixes, name))
   .sort();
-const requested = process.argv.slice(2);
 for (const name of requested)
-  assert(reviewed.includes(name), "Missing detailed review for " + name);
+  assert(reviewed.includes(name), "No matching audited release for " + name);
 const root = mkdtempSync(join(tmpdir(), "doctor-deep-"));
 try {
   for (const name of reviewed) {
     if (requested.length && !requested.includes(name)) continue;
     assert(/^[a-z0-9-]+$/.test(name));
-    const { version, integrity } = releases[name];
+    const { version, integrity } = (runtimeOnly ? fixes : releases)[name];
     const file = name + "-" + version + ".tgz";
     const bytes = process.env.PROVIDER_PACKS
       ? readFileSync(join(process.env.PROVIDER_PACKS, file))
@@ -50,7 +55,7 @@ try {
       [name.toUpperCase().replaceAll("-", "_") + "_SPEC"]: "file:" + archive,
     };
     for (const args of [
-      ["tests/provider-releases-consumer.mjs", name],
+      ...(runtimeOnly ? [] : [["tests/provider-releases-consumer.mjs", name]]),
       ["tests/" + name + "-consumer.mjs"],
     ])
       execFileSync(process.execPath, args, { env, stdio: "inherit" });
