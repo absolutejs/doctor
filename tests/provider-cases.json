@@ -648,11 +648,74 @@
   },
   "cli": {
     "code": "import { defineConfig as f0 } from \"@absolutejs/cli\";\nf0({secrets:{resolve:()=>true,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:null,rotate(){},fingerprint(){}}});\nf0({secrets:{resolve:dynamicValue,rotate(){},fingerprint(){}}});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "statuses": ["ok", "fail", "skip"],
+    "more": [
+      {
+        "code": "import {defineConfig as config} from \"@absolutejs/cli\";\nconfig({});\nconfig({secretAdapter:{fetch:async()=>null}});\nconfig({secretAdapter:{fetch:async()=>null,remove:1}});\nconfig({secrets:null});\nconfig({deployments:stages});\nconfig({deployments:{}});\nconfig({deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,secretNames:[\"API_KEY\"]}]});\nconfig({deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target},{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,extras:{REGION:\"PRIVATE_MARKER\"},secretNames:[\"API_KEY\"],mode:\"600\",deployer:async()=>deployer}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,extras:{BAD:2}}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,secretNames:[\"BAD-KEY\"]}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,extras:{KEY:\"PRIVATE_MARKER\"},secretNames:[\"KEY\"]}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,secretNames:[\"KEY\",\"KEY\"]}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,secretNames:keys}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,extras:{bad:\"x\"}}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,mode:\"0644\"}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,deployer:null}]});\nconfig({secrets:{resolve:async()=>null,rotate:async()=>value,fingerprint:()=>\"\"},deployments:[{name:\"test\",remotePath:\"/srv/.env\",target:async()=>target,reload:42}]});\nconfig({deployments:[{name:\"x\",target:2,remotePath:\"\"}]});",
+        "statuses": [
+          "ok",
+          "ok",
+          "fail",
+          "fail",
+          "skip",
+          "fail",
+          "fail",
+          "fail",
+          "ok",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "skip",
+          "fail",
+          "warn",
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      }
+    ]
   },
   "commerce-operations-procurement": {
-    "code": "import { createHttpProcurementAdapter as f0 } from \"@absolutejs/commerce-operations-procurement\";\nf0({id:\"PRIVATE_MARKER\"});\nf0({id:\"  \"});\nf0({id:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createHttpProcurementAdapter as create,buildCxmlOrderRequest as xml,buildX12,procurementDigest as digest} from \"@absolutejs/commerce-operations-procurement\";\ncreate({id:\"PRIVATE_MARKER\",url:\"https://example.org/order\"});\ncreate({id:\"missing\"});\ncreate({id:\"test\",url:dynamic});",
+    "statuses": ["ok", "fail", "skip"],
+    "more": [
+      {
+        "code": "import {createHttpProcurementAdapter as create,buildCxmlOrderRequest as xml,buildX12,procurementDigest as digest} from \"@absolutejs/commerce-operations-procurement\";\nconst client=create({id:\"vendor\",url:\"https://example.org/order\",statusUrl:\"https://example.org/status\"});\ncreate({id:\"vendor\",url:\"https://example.org/order\",statusUrl:\"http://example.org\"});\ncreate({id:\"vendor\",url:\"https://example.org/order\",statusUrl:\"https://example.org/#fragment\"});\ncreate({id:\"vendor\",url:\"https://example.org/order\",statusUrl:\"https://PRIVATE_MARKER@example.org\"});\ncreate({id:\"vendor\",url:\"https://example.org/order\",statusUrl:\"https://other.org/\"});\ncreate({id:\"vendor\",url:\"https://example.org/order\",token:\"PRIVATE_MARKER\"});\nconst offline=create({id:\"vendor\",url:\"https://example.org/order\"});\nclient.transmit({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"stable\"});\nclient.transmit({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"bad key\"});\nclient.inspect({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"stable\"});\nclient.inspect({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"bad key\"});\ndigest({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"stable\"});\ndigest({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"bad key\"});\noffline.inspect({kind:\"x12-850\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"stable\"});\nclient.transmit({kind:\"cxml-order-request\",contentType:\"application/edi-x12\",reference:\"order\",payload:\"PRIVATE_MARKER\",idempotencyKey:\"stable\"});\nclient.transmit(dynamic);\nbuildX12([]);\nbuildX12([[]]);\nbuildX12([[\"ST\",850]]);\nbuildX12([[\"ST\",\"a~b\"]]);\nbuildX12(segments);\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:2,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:0,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",deploymentMode:\"live\",items:[{quantity:2,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});",
+        "statuses": [
+          "ok",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "warn",
+          "ok",
+          "ok",
+          "fail",
+          "ok",
+          "fail",
+          "ok",
+          "fail",
+          "warn",
+          "fail",
+          "skip",
+          "fail",
+          "fail",
+          "ok",
+          "warn",
+          "skip",
+          "warn",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      },
+      {
+        "code": "import {createHttpProcurementAdapter as create,buildCxmlOrderRequest as xml,buildX12,procurementDigest as digest} from \"@absolutejs/commerce-operations-procurement\";\nxml({buyerCookie:\"b\",currency:\"USD\",deliverTo:\"shop\",orderId:\"order\",sharedSecret:\"PRIVATE_MARKER\",supplierDomain:\"s\",items:[{quantity:2,unitPrice:\"2.50\",description:\"book\",supplierPartId:\"id\"}]});\nxml({items:[]});\nxml(order);",
+        "statuses": ["ok", "fail", "skip"]
+      }
+    ]
   },
   "commerce-resend": {
     "code": "import { createResendEmailProvider as f0 } from \"@absolutejs/commerce-resend\";\nf0({apiKey:\"PRIVATE_MARKER\"});\nf0({apiKey:\"  \"});\nf0({apiKey:dynamicValue});\n",

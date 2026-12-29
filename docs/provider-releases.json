@@ -678,14 +678,14 @@
     "provenance": true
   },
   "cli": {
-    "version": "0.3.0-beta.5",
-    "integrity": "sha512-Jwp419cEzJAzX3GN+fn66GzQzIO+jiylS9GdjaTI4aVUECZcq9idsxXerHP1Q6NWTP/0HJxXR1lCWBhoP/Xesw==",
+    "version": "0.3.0-beta.6",
+    "integrity": "sha512-qpYp5O/fcLosODIavCwU1p1WWnbQS3NOJj1ChPwA61Ww2IkrxySzdXncLLxaIW6dBOT+wS0I5HmSSAou7P787Q==",
     "repository": "cli",
-    "commit": "5337e6ba771d9cfc5bc33d1386a7c48055f2cb08",
-    "run": 52454710439,
+    "commit": "dee5aec62a66e9f325391ef2ce66b54992ae1572",
+    "run": 52460898254,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "collectibles": {
     "version": "0.1.5",
@@ -784,14 +784,14 @@
     "tag": "latest"
   },
   "commerce-operations-procurement": {
-    "version": "0.2.2",
-    "integrity": "sha512-p/b32u/5fkyTd3CJ5PP7PDyhf80WF0A7QSDMXZQ+JcucPXwU/vyZ5HZBIgnXnUITWfqlbEmxEGfwbXuOrIVasw==",
+    "version": "0.2.3",
+    "integrity": "sha512-SD6+2VIr2j103gIIQsJbwY2dOMooN7hT/qHWcmo1bMUiWU9uSNTaO0vd86nS9uxvXdWF8X0kP7WY7rmc7tlBVQ==",
     "repository": "commerce-operations",
-    "commit": "250beaad21b8265481bc0b565b7578cad59cd69f",
-    "run": 52454030174,
+    "commit": "2aaaa0b532b5900173726e957b23567aac0955ea",
+    "run": 52461286640,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "commerce-operations-promostandards": {
     "version": "0.4.2",

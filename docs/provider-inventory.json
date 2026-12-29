@@ -112,14 +112,14 @@
   },
   {
     "pkg": "cli",
-    "version": "0.3.0-beta.5",
+    "version": "0.3.0-beta.6",
     "callables": 1,
     "unresolved": [],
     "methods": {}
   },
   {
     "pkg": "commerce-operations-procurement",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "callables": 5,
     "unresolved": [],
     "methods": {
@@ -134,7 +134,11 @@
     "version": "0.19.19-beta.9",
     "callables": 4,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "commerce-resend#createResendEmailProvider": [
+        "send"
+      ]
+    }
   },
   {
     "pkg": "commerce-square",

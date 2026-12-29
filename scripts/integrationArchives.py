@@ -64,8 +64,9 @@ if __name__ == "__main__":
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         list(pool.map(extract, rows))
     if sys.argv[1:] == ["--provider-inventory"]:
-        # The Slack factory returns ChatAdapter, declared by its Chat peer.
-        # Keep the resolver inside the adapter's verified declaration tree.
-        extract({"name": "@absolutejs/chat", **releases["chat"]},
-                root / "chat-slack" / "node_modules" / "@absolutejs")
+        # Resolve returned interfaces only inside verified declaration trees.
+        peers = {"chat-slack": "chat", "commerce-resend": "commerce"}
+        for adapter, peer in peers.items():
+            extract({"name": "@absolutejs/" + peer, **releases[peer]},
+                    root / adapter / "node_modules" / "@absolutejs")
     print(root)

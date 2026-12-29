@@ -2421,31 +2421,41 @@
   },
   {
     "pin": "cli@0.3.0-beta.4",
-    "handler": "https://github.com/absolutejs/cli/blob/5337e6ba771d9cfc5bc33d1386a7c48055f2cb08/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/cli/blob/dee5aec62a66e9f325391ef2ce66b54992ae1572/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "secrets.resolve, secretAdapter.fetch (a callback)",
-    "compatibility": "Contract 1 at 0.3.0-beta.5 and 7 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "cli-consumer.mjs",
+    "scope": "Broker and adapter capabilities, deployment stages, target factories, environment keys, collisions and production file permissions",
+    "compatibility": "CLI 0.3.0-beta.6 with Doctor 0.147.0 or later. Bun command tested without optional deploy, secrets, database and browser peers.",
+    "limits": "Static checks do not execute config modules, validate remote paths on host machines, resolve secrets or establish deployment and database access.",
     "functionName": "inspectCli",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["cli#defineConfig"],
     "methods": [],
-    "releaseIntegrity": "sha512-Jwp419cEzJAzX3GN+fn66GzQzIO+jiylS9GdjaTI4aVUECZcq9idsxXerHP1Q6NWTP/0HJxXR1lCWBhoP/Xesw=="
+    "releaseIntegrity": "sha512-qpYp5O/fcLosODIavCwU1p1WWnbQS3NOJj1ChPwA61Ww2IkrxySzdXncLLxaIW6dBOT+wS0I5HmSSAou7P787Q==",
+    "deepGuide": "cli-review.md"
   },
   {
     "pin": "commerce-operations-procurement@0.2.0",
-    "handler": "https://github.com/absolutejs/commerce-operations/blob/250beaad21b8265481bc0b565b7578cad59cd69f/procurement/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/commerce-operations/blob/2aaaa0b532b5900173726e957b23567aac0955ea/procurement/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "id, url, token, statusUrl (nonblank text)",
-    "compatibility": "Contract 1 at 0.2.2 and 0 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "commerce-operations-procurement-consumer.mjs",
+    "scope": "Submission and receipt origins, document identity, content type, recovery support, cXML item fields and X12 segment boundaries",
+    "compatibility": "Procurement 0.2.3 with Doctor 0.147.0 or later. No package peers. Runtime consumer requires fetch and Web Crypto.",
+    "limits": "No vendor calls or schema certification. Review the fixed zero cXML order total and partner mapping before use.",
     "functionName": "inspectCommerceOperationsProcurement",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["commerce-operations-procurement#createHttpProcurementAdapter"],
-    "methods": [],
-    "releaseIntegrity": "sha512-p/b32u/5fkyTd3CJ5PP7PDyhf80WF0A7QSDMXZQ+JcucPXwU/vyZ5HZBIgnXnUITWfqlbEmxEGfwbXuOrIVasw=="
+    "imports": [
+      "commerce-operations-procurement#buildCxmlOrderRequest",
+      "commerce-operations-procurement#buildX12",
+      "commerce-operations-procurement#createHttpProcurementAdapter",
+      "commerce-operations-procurement#procurementDigest"
+    ],
+    "methods": [
+      "createHttpProcurementAdapter.inspect",
+      "createHttpProcurementAdapter.transmit"
+    ],
+    "releaseIntegrity": "sha512-SD6+2VIr2j103gIIQsJbwY2dOMooN7hT/qHWcmo1bMUiWU9uSNTaO0vd86nS9uxvXdWF8X0kP7WY7rmc7tlBVQ==",
+    "deepGuide": "commerce-operations-procurement-review.md"
   },
   {
     "pin": "commerce-resend@0.19.19-beta.6",
