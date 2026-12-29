@@ -79,13 +79,23 @@ for (const { name, version } of pins) {
     types: [],
     skipLibCheck: true,
   };
+  // Published declarations may expose a factory through ReturnType or Readonly.
+  // Only the provider inventory needs these helpers. Keep the historical
+  // census unchanged and allow no ambient packages or other library files.
+  const helpers = path.join(
+    path.dirname(ts.getDefaultLibFilePath(options)),
+    "lib.es5.d.ts",
+  );
   const host = ts.createCompilerHost(options);
   const inside = (file) =>
     path.resolve(file).startsWith(path.resolve(dir) + path.sep);
-  host.fileExists = (file) => inside(file) && ts.sys.fileExists(file);
-  host.readFile = (file) => (inside(file) ? ts.sys.readFile(file) : undefined);
+  const readable = (file) =>
+    inside(file) || (providerInventory && path.resolve(file) === helpers);
+  host.fileExists = (file) => readable(file) && ts.sys.fileExists(file);
+  host.readFile = (file) =>
+    readable(file) ? ts.sys.readFile(file) : undefined;
   const program = ts.createProgram(
-    entries.map((e) => e[1]),
+    [...entries.map((e) => e[1]), ...(providerInventory ? [helpers] : [])],
     options,
     host,
   );
@@ -112,6 +122,15 @@ for (const { name, version } of pins) {
           for (const sig of type.getCallSignatures()) {
             const result = checker.getReturnTypeOfSignature(sig);
             for (const prop of result.getProperties()) {
+              // Computed symbols carry build-specific IDs and cannot be called by source name.
+              if (prop.name.startsWith("__@")) continue;
+              // Exclude built-in array/string/promise methods.
+              if (
+                !prop.declarations?.some((d) =>
+                  inside(d.getSourceFile().fileName),
+                )
+              )
+                continue;
               const member = checker.getNonNullableType(
                 checker.getTypeOfSymbolAtLocation(prop, source),
               );

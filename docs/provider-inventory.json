@@ -553,16 +553,12 @@
     ],
     "methods": {
       "devices-expo/camera#createExpoCameraCapability": [
-        "__@EXPO_ABANDONED_OPERATION_SOURCE@4519",
-        "__@EXPO_RESTORED_OPERATION_SOURCE@4517",
         "capability",
         "queryPermission",
         "requestPermission",
         "takePhoto"
       ],
       "devices-expo/camera#createExpoPhotosCapability": [
-        "__@EXPO_ABANDONED_OPERATION_SOURCE@4519",
-        "__@EXPO_RESTORED_OPERATION_SOURCE@4517",
         "capability",
         "pick"
       ],
@@ -911,6 +907,50 @@
     "callables": 30,
     "unresolved": [],
     "methods": {
+      "dispatch-twilio#createMemoryTwilioEventStreamStore": [
+        "begin",
+        "claimPending",
+        "complete",
+        "purgeExpired",
+        "release"
+      ],
+      "dispatch-twilio#createMemoryTwilioIdempotencyStore": [
+        "begin",
+        "complete",
+        "markExecuting",
+        "markIndeterminate",
+        "releasePrepared"
+      ],
+      "dispatch-twilio#createMemoryTwilioLifecycleStore": [
+        "begin",
+        "claimPending",
+        "complete",
+        "exportMessage",
+        "purgeExpired",
+        "release"
+      ],
+      "dispatch-twilio#createPostgresTwilioEventStreamStore": [
+        "begin",
+        "claimPending",
+        "complete",
+        "purgeExpired",
+        "release"
+      ],
+      "dispatch-twilio#createPostgresTwilioIdempotencyStore": [
+        "begin",
+        "complete",
+        "markExecuting",
+        "markIndeterminate",
+        "releasePrepared"
+      ],
+      "dispatch-twilio#createPostgresTwilioLifecycleStore": [
+        "begin",
+        "claimPending",
+        "complete",
+        "exportMessage",
+        "purgeExpired",
+        "release"
+      ],
       "dispatch-twilio#createTwilioAdapter": [
         "isFailoverEligible",
         "send"
@@ -1694,7 +1734,14 @@
     "version": "0.21.5",
     "callables": 33,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "pwa#createWebPush": [
+        "adapterFor",
+        "isConfigured",
+        "managed",
+        "send"
+      ]
+    }
   },
   {
     "pkg": "queue",
@@ -1902,11 +1949,22 @@
       "rag#createJinaRAGReranker": [
         "rerank"
       ],
+      "rag#createManagedRAGTask": [
+        "execute",
+        "lookup",
+        "prepare",
+        "processJob"
+      ],
       "rag#createRAGLinkedConnectorSyncSource": [
         "sync"
       ],
       "rag#createRAGLinkedGmailEmailSyncClient": [
         "listMessages"
+      ],
+      "rag#createRAGSyncManager": [
+        "listSyncSources",
+        "syncAllSources",
+        "syncSource"
       ],
       "rag#createVoyageRAGReranker": [
         "rerank"
@@ -2195,6 +2253,11 @@
       "./migrations/enrollment.sql"
     ],
     "methods": {
+      "secure-messaging-postgres#createCheckpointedEnrollmentStore": [
+        "inspect",
+        "monitor",
+        "review"
+      ],
       "secure-messaging-postgres#createPostgresMessagingCheckpoints": [
         "compareAndSet",
         "read"
@@ -2344,11 +2407,31 @@
         "mutate",
         "subscribe"
       ],
+      "sync/engine#createJournalConsumer": [
+        "acknowledge",
+        "available",
+        "claim",
+        "inspect",
+        "review"
+      ],
+      "sync/engine#createManagedSyncTask": [
+        "execute",
+        "lookup",
+        "prepare"
+      ],
       "sync/engine#createPollingChangeSource": [
         "probe",
         "start",
         "state",
         "stop"
+      ],
+      "sync/engine#createSyncCheckpoint": [
+        "begin",
+        "finish",
+        "guard",
+        "noEffect",
+        "read",
+        "review"
       ],
       "sync/engine#createSyncEngine": [
         "applyChange",
@@ -2395,6 +2478,11 @@
         "verifySession",
         "wakeJournal",
         "watchSession"
+      ],
+      "sync/engine#defineDocument": [
+        "authorize",
+        "tenant",
+        "verifyText"
       ],
       "sync/mysql#createMysqlChangeJournal": [
         "append",
@@ -2516,7 +2604,15 @@
     "version": "0.3.1",
     "callables": 8,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "sync-pack-chat#createManagedChat": [
+        "history",
+        "rebuild",
+        "refresh",
+        "schedule",
+        "version"
+      ]
+    }
   },
   {
     "pkg": "sync-pack-comments",
@@ -2545,7 +2641,15 @@
     "version": "0.5.2",
     "callables": 4,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "sync-pack-digest#createManagedDigest": [
+        "authorizeJob",
+        "processJob",
+        "read",
+        "review",
+        "tick"
+      ]
+    }
   },
   {
     "pkg": "sync-pack-favorites",

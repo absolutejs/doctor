@@ -146,3 +146,19 @@ test("deep audits require production probes and match methods to their own facto
     });
   }
 });
+
+test("every detailed audit in the queue still matches its published evidence", () => {
+  const report = renderCompleteness(coverage, audits);
+  for (const row of audits.filter((entry) => entry.deepGuide)) {
+    const name = row.pin.split("@")[0]!;
+    const line = report
+      .split("\n")
+      .find(
+        (text) =>
+          text.startsWith("| **") && text.includes("| `" + name + "` |"),
+      );
+    expect(line, name).toContain(
+      "[Deep audit completed](" + row.deepGuide + ")",
+    );
+  }
+});
