@@ -116,6 +116,17 @@ dependencies. Framework dependency alignment requires
 
 ## Package providers
 
+The [coverage tracker](docs/completeness.md) counts packages that ship a
+`./diagnostics` export separately from detailed offline reviews. A package
+can have dedicated checks implemented inside Doctor without shipping a provider.
+
+By default a provider owns its package’s source checks. Starting in 0.146.0,
+set `absolutejs.doctorHostChecks` to the boolean `true` alongside
+`absolutejs.doctorContract` to retain shared host wiring and source checks.
+Older versions can run the provider but may omit host checks for that package.
+The [Commerce provider guide](docs/commerce-providers.md) covers five examples.
+
+
 Doctor 0.2 automatically runs compatible diagnostics from installed direct
 dependencies, including third-party packages. Treat them as trusted project
 code. Use `--list` for discovery or `--metadata-only` to skip execution.

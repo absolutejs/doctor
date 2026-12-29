@@ -45,7 +45,7 @@ import {
   inspectBinding,
   inspectSelf,
 } from "./bindings.js";
-import { locate, type Entry } from "./discover.js";
+import { locate, providerOwnsSource, type Entry } from "./discover.js";
 import { dirname } from "node:path";
 import type { Check, RunOptions } from "./index.js";
 import {
@@ -194,7 +194,7 @@ export function wiring(
     { pkg: string; slot: string; rule: SelfRule }[]
   >();
   const consumers = selected
-    .filter((e) => !e.providerPath)
+    .filter((e) => !providerOwnsSource(e))
     .flatMap((e) =>
       standaloneSlots(e).map((s) => ({ ...s, pkg: e.info.name })),
     );
@@ -207,7 +207,7 @@ export function wiring(
     const pkg = entry.info.name;
     if (
       !entry.manifest ||
-      (entry.providerPath &&
+      (providerOwnsSource(entry) &&
         !hasProviderChecks(pkg, entry.info.version) &&
         pkg !== "@absolutejs/compliance") ||
       !reviewApis(pkg).length
@@ -266,17 +266,18 @@ export function wiring(
       if (!owned(pkg, impl.from) || !identifier.test(impl.factory)) continue;
       const id = keyOf({ from: impl.from, name: impl.factory });
       const value = exportsByValue.has(id);
-      if (value && focus.has(pkg) && !entry.providerPath) valuesToScan.add(id);
+      if (value && focus.has(pkg) && !providerOwnsSource(entry))
+        valuesToScan.add(id);
       const list = factories.get(id) ?? [];
       if (!list.some((x) => x.contract === impl.contract))
         list.push({ pkg, contract: impl.contract, value });
       factories.set(id, list);
-      if (focus.has(pkg) && !entry.providerPath) {
+      if (focus.has(pkg) && !providerOwnsSource(entry)) {
         standalone.add(pkg);
         participants.add(pkg);
       }
     }
-    if (!entry.providerPath)
+    if (!providerOwnsSource(entry))
       for (const [id, rule] of self) {
         if (rule.slot) continue;
         const matches = consumers.filter(
@@ -291,7 +292,7 @@ export function wiring(
         for (const match of matches) participants.add(match.pkg);
       }
     // Dedicated providers such as Queue already inspect the host's calls.
-    if (!focus.has(pkg) || entry.providerPath) continue;
+    if (!focus.has(pkg) || providerOwnsSource(entry)) continue;
     for (const [id, rule] of self) {
       directSlots.set(id, rule);
       for (const name of rule.peerHelpers) {

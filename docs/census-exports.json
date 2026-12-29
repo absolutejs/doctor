@@ -2495,23 +2495,26 @@
   },
   {
     "pkg": "commerce-customcat",
-    "version": "0.6.20-beta.9",
+    "version": "0.6.20-beta.12",
     "apis": {
       ".": [
+        "CustomCatRequestError",
         "createCustomCatCatalog",
         "createCustomCatEffectAdapterDriver",
         "createCustomCatEffectQueryDriver",
         "createCustomCatFulfillment",
         "validateCustomCatOrder"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "commerce-dubow",
-    "version": "0.2.0-beta.3",
+    "version": "0.2.0-beta.5",
     "apis": {
       ".": [
+        "DubowRequestError",
         "createDubowCatalog",
         "createDubowClient",
         "createDubowFulfillment",
@@ -2519,17 +2522,21 @@
         "parseDubowProducts",
         "serializeDubowOrder",
         "validateDubowOrder"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
   {
     "pkg": "commerce-easypost",
-    "version": "0.19.19-beta.6",
+    "version": "0.19.19-beta.8",
     "apis": {
       ".": [
-        "createEasyPostProvider"
-      ]
+        "EasyPostRatesError",
+        "createEasyPostProvider",
+        "easyPostFailureFor"
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
@@ -2641,14 +2648,16 @@
   },
   {
     "pkg": "commerce-nmi",
-    "version": "0.1.0-beta.3",
+    "version": "0.1.0-beta.5",
     "apis": {
       ".": [
+        "NmiRequestError",
         "classicInvoiceUpdateBody",
         "createNmiPayment",
         "customerInitiatedSavedCardRequestFields",
         "newCardRequestFields",
         "newCardValidationRequestFields",
+        "nmiFailureFor",
         "normalizeTransaction",
         "parseCustomerReference",
         "parseInvoiceReport",
@@ -2656,7 +2665,8 @@
         "savedCardRequestFields",
         "transactionApproved",
         "verifyNmiSignature"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },
@@ -2702,7 +2712,7 @@
   },
   {
     "pkg": "commerce-stripe",
-    "version": "0.25.1-beta.26",
+    "version": "0.25.1-beta.29",
     "apis": {
       ".": [
         "createStripePayment",
@@ -2713,7 +2723,8 @@
       "./element": [
         "mountMembershipCard",
         "takeMembershipCardReturn"
-      ]
+      ],
+      "./diagnostics": []
     },
     "unresolved": []
   },

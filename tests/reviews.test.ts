@@ -1,3 +1,5 @@
+import providerCases from "./commerceProviderCases.json";
+import census from "../docs/census-exports.json";
 import {
   actionApis,
   actionMethods,
@@ -129,6 +131,19 @@ import {
 test("each audited client method resolves on its own factory and import", () => {
   for (const audit of audits) {
     const pkg = "@absolutejs/" + audit.pin.split("@")[0];
+    if (audit.exercise === "commerce-providers-runtime.mjs") {
+      const name = pkg.slice(12);
+      const examples = providerCases[name as keyof typeof providerCases];
+      expect(
+        Object.keys(examples)
+          .filter((key) => key.includes("."))
+          .sort(),
+      ).toEqual(audit.methods);
+      const exports = census.find((row) => row.pkg === name)!.apis["."];
+      for (const key of Object.keys(examples))
+        expect(exports).toContain(key.split(".")[0]!);
+      continue;
+    }
     for (const name of audit.methods) {
       const [factory, method] = name.split(".");
       const voice = pkg === "@absolutejs/voice";
@@ -191,4 +206,15 @@ test("each audited client method resolves on its own factory and import", () => 
       }
     }
   }
+});
+
+test("a provider review reopens when the installed export disappears", () => {
+  const row = packages.find((r) => r.name === "@absolutejs/commerce-stripe")!;
+  const audit = audits.find((a) => a.pin.startsWith("commerce-stripe@"))!;
+  expect(renderCompleteness([row], [audit])).toContain(
+    "[Signed off](#signed-off) — 1",
+  );
+  expect(renderCompleteness([{ ...row, provider: null }], [audit])).toContain(
+    "[In progress](#in-progress) — 1",
+  );
 });

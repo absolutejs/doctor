@@ -1,3 +1,4 @@
+import coverage from "../docs/coverage.json" with { type: "json" };
 // Run against metadata staged by scripts/archives.py. Never import the staged
 // packages. Install only the Doctor under test in a separate consumer.
 import { withConsumer } from "./consumer.mjs";
@@ -11,7 +12,16 @@ const staged = resolve(process.argv[2]);
 withConsumer("--doctor", {}, ({ root, run }) => {
   writeFileSync(
     join(root, "data.json"),
-    JSON.stringify({ contracts, examples, inventory, staged }),
+    JSON.stringify({
+      contracts,
+      examples,
+      inventory,
+      staged,
+      providers: coverage
+        .filter((r) => r.provider)
+        .map((r) => r.name)
+        .sort(),
+    }),
   );
   copyFileSync(
     join(import.meta.dir, "census-fixture.mjs"),

@@ -13,7 +13,13 @@ import { tmpdir } from "node:os";
 import assert from "node:assert/strict";
 import { minVersion, satisfies } from "semver";
 const read = (p) => JSON.parse(readFileSync(p, "utf8"));
-const { contracts, examples, inventory, staged } = read("data.json");
+const {
+  contracts,
+  examples,
+  inventory,
+  staged,
+  providers: expectedProviders,
+} = read("data.json");
 const suite = mkdtempSync(join(tmpdir(), "doctor-pin-checks-"));
 const root = join(suite, "consumer");
 const pinData = read(join(staged, "pins.json"));
@@ -160,7 +166,7 @@ try {
   const providers = metadata.packages.filter(
     (p) => p.provider?.state === "ready",
   );
-  assert.equal(providers.length, 14);
+  assert.deepEqual(providers.map((p) => p.name).sort(), expectedProviders);
   for (const p of providers) tested.add(p.name);
   assert.deepEqual([...tested].sort(), Object.keys(deps).sort());
   console.log(

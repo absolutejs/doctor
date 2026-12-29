@@ -2164,5 +2164,104 @@
       "createMemoryBridgeStore.complete",
       "createMemoryBridgeStore.enqueue"
     ]
+  },
+  {
+    "pin": "commerce-customcat@0.6.20-beta.12",
+    "handler": "https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/customcat/diagnostics.ts",
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "scope": "Catalog timeouts, fulfillment IDs and order lines, effect driver callbacks",
+    "compatibility": "Contract 1 with host source checks, Commerce 0.40.1-beta.91 and declared peer ranges",
+    "limits": "Catalog responses, print readiness and live order state",
+    "functionName": "provider",
+    "exercise": "commerce-providers-runtime.mjs",
+    "imports": [
+      "commerce-customcat#createCustomCatCatalog",
+      "commerce-customcat#createCustomCatEffectAdapterDriver",
+      "commerce-customcat#createCustomCatEffectQueryDriver",
+      "commerce-customcat#createCustomCatFulfillment"
+    ],
+    "methods": [
+      "createCustomCatFulfillment.getOrder",
+      "createCustomCatFulfillment.getOrderByExternalId",
+      "createCustomCatFulfillment.submitOrder"
+    ]
+  },
+  {
+    "pin": "commerce-dubow@0.2.0-beta.5",
+    "handler": "https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/dubow/diagnostics.ts",
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "scope": "Credentials, order configuration, sandbox routing and numeric order IDs",
+    "compatibility": "Contract 1 with host source checks, Commerce 0.40.1-beta.91 and declared peer ranges",
+    "limits": "Account shipping methods, procurement access and actual sandbox routing",
+    "functionName": "provider",
+    "exercise": "commerce-providers-runtime.mjs",
+    "imports": [
+      "commerce-dubow#createDubowCatalog",
+      "commerce-dubow#createDubowClient",
+      "commerce-dubow#createDubowFulfillment"
+    ],
+    "methods": [
+      "createDubowFulfillment.getOrder",
+      "createDubowFulfillment.submitOrder"
+    ]
+  },
+  {
+    "pin": "commerce-easypost@0.19.19-beta.8",
+    "handler": "https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/easypost/diagnostics.ts",
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "scope": "Label references, parcel dimensions, weight and tracking numbers",
+    "compatibility": "Contract 1 with host source checks, Commerce 0.40.1-beta.91 and declared peer ranges",
+    "limits": "Addresses, carrier availability, purchased rates and live tracking",
+    "functionName": "provider",
+    "exercise": "commerce-providers-runtime.mjs",
+    "imports": ["commerce-easypost#createEasyPostProvider"],
+    "methods": [
+      "createEasyPostProvider.buyCheapestLabel",
+      "createEasyPostProvider.buyLabel",
+      "createEasyPostProvider.inspectLabel",
+      "createEasyPostProvider.rates",
+      "createEasyPostProvider.track"
+    ]
+  },
+  {
+    "pin": "commerce-nmi@0.1.0-beta.5",
+    "handler": "https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/nmi/diagnostics.ts",
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "scope": "Gateway origin, profile features, query credentials and report references",
+    "compatibility": "Contract 1 with host source checks, Commerce 0.40.1-beta.91 and declared peer ranges",
+    "limits": "Gateway permissions, vault operations and settlement content",
+    "functionName": "provider",
+    "exercise": "commerce-providers-runtime.mjs",
+    "imports": ["commerce-nmi#createNmiPayment"],
+    "methods": [
+      "createNmiPayment.queryTransaction",
+      "createNmiPayment.queryTransactionByOrderId",
+      "createNmiPayment.readSettlement"
+    ]
+  },
+  {
+    "pin": "commerce-stripe@0.25.1-beta.29",
+    "handler": "https://github.com/absolutejs/commerce-adapters/blob/b162283c7ed39c4b9c092165d4b116bb855e4869/stripe/diagnostics.ts",
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "scope": "Webhook rotation, endpoint creation, subscriptions and refund arguments",
+    "compatibility": "Contract 1 with host source checks, Commerce 0.40.1-beta.91 and declared peer ranges",
+    "limits": "Browser elements, signature verification, live refunds and disputes",
+    "functionName": "provider",
+    "exercise": "commerce-providers-runtime.mjs",
+    "imports": [
+      "commerce-stripe#createStripePayment",
+      "commerce-stripe#createStripeWebhookEndpointManager",
+      "commerce-stripe#verifyStripeWebhookSigningSecret"
+    ],
+    "methods": [
+      "createStripePayment.readSubscription",
+      "createStripePayment.refundBySession",
+      "createStripeWebhookEndpointManager.create"
+    ]
   }
 ]

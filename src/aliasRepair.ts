@@ -5,7 +5,7 @@ import { parseTree, type ParseError } from "jsonc-parser";
 import { callPresets, type PresetUse } from "./modules.js";
 import { readTarget, type ConfigEdit, type Repair } from "./repairs.js";
 import { scanCalls } from "./source.js";
-import { record, type Entry } from "./discover.js";
+import { record, providerOwnsSource, type Entry } from "./discover.js";
 import type { Report } from "./index.js";
 
 // Insert just inside the existing braces. Leave comments, trailing commas,
@@ -90,7 +90,7 @@ export function aliasRepairs(
         c.status === "warn" &&
         c.id ===
           e.info.name +
-            (e.providerPath ? "/provider/preset" : "/source/preset"),
+            (providerOwnsSource(e) ? "/provider/preset" : "/source/preset"),
     ),
   );
   if (!selected.length) return { edits, skipped };
@@ -114,7 +114,7 @@ export function aliasRepairs(
       if (!entry) return;
       const prefix =
         entry.info.name +
-        (entry.providerPath ? "/provider/" : "/source/") +
+        (providerOwnsSource(entry) ? "/provider/" : "/source/") +
         loc.id;
       if (
         !initial.checks.some(
@@ -129,7 +129,7 @@ export function aliasRepairs(
       for (const slot of Object.values(manifest?.slots ?? {}).slice(0, 64))
         call.factories(slot.configPath);
       if (
-        entry.providerPath &&
+        providerOwnsSource(entry) &&
         record(manifest?.settings) &&
         record(manifest.settings.properties)
       )

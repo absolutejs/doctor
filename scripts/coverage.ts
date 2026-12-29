@@ -7,7 +7,7 @@ import { selfRules, standaloneSlots } from "../src/self";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { discover, type Entry } from "../src/discover";
+import { discover, providerOwnsSource, type Entry } from "../src/discover";
 import { diagnose } from "../src/index";
 import { builtIns, bindings } from "../src/bindings";
 import { wiring, isValue } from "../src/wiring";
@@ -24,7 +24,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
   const { info, manifest } = entry;
   if (
     !manifest ||
-    (entry.providerPath && !hasProviderChecks(info.name, info.version))
+    (providerOwnsSource(entry) && !hasProviderChecks(info.name, info.version))
   )
     return [];
   const imports = new Map<string, [string, string]>();
@@ -50,7 +50,7 @@ function probe(root: string, all: Entry[], entry: Entry) {
   const contracts = new Set(standaloneSlots(entry).map((s) => s.contract));
   if (contracts.size)
     for (const other of all) {
-      if (other === entry || other.providerPath) continue;
+      if (other === entry || providerOwnsSource(other)) continue;
       for (const [id, spec] of selfRules(other))
         if (!spec.slot && contracts.has(spec.contract))
           imports.set(id, [spec.from, spec.factory]);

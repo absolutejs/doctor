@@ -228,3 +228,24 @@ test("arbitrary command proposals never reach the executor", async () => {
   expect(report.repairs).toEqual([]);
   expect(existsSync(join(root, "bad"))).toBe(false);
 });
+
+import { providerOwnsSource, type Entry } from "../src/discover.js";
+
+test("only explicit boolean opt-in retains shared checks beside a provider", () => {
+  const entry: Entry = {
+    directory: root,
+    info: {
+      name: "@absolutejs/example",
+      version: "1.0.0",
+      contract: 2,
+      state: "ready",
+    },
+    metadata: {},
+  };
+  expect(providerOwnsSource(entry)).toBe(false);
+  entry.providerPath = "checks.js";
+  for (const doctorHostChecks of [undefined, false, "true", 1, true]) {
+    entry.metadata = { absolutejs: { doctorHostChecks } };
+    expect(providerOwnsSource(entry)).toBe(doctorHostChecks !== true);
+  }
+});

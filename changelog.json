@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "added",
+					"summary": "Retain shared source checks alongside opt-in package providers and record five Commerce adapters with independently shipped diagnostics."
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.146.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "added",
 					"summary": "Review Commerce cart and inventory calls, GS1 barcodes, browser and ZPL printing and machine bridges. Add optional argumentArrayLength to ImportedCall for bounded cart checks.",
 					"symbols": [
 						"ImportedCall"

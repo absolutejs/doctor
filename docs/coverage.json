@@ -1716,8 +1716,8 @@
   },
   {
     "name": "@absolutejs/commerce-customcat",
-    "version": "0.6.20-beta.9",
-    "integrity": "sha512-ZVMCds9mJnMUiv/6qvXvUIHnsXKbx1dO2mdUiBlN23eMwBXKnAYMP7nh2zk8NMJoQ4gjqqS9I3B+W6Cg2qzV/w==",
+    "version": "0.6.20-beta.12",
+    "integrity": "sha512-dyVmsVDNr3+u8QEemNne0+W4ZRoftHsrgED4QbMNbFLiyACZ6jM8PHs2H1+6pFF3Cg9yO/uJSfuEWRwKbCrSfg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1727,7 +1727,7 @@
     "services": 0,
     "slots": [],
     "implementations": 3,
-    "provider": null,
+    "provider": 1,
     "source": [
       "createCustomCatCatalog()",
       "createCustomCatEffectAdapterDriver()",
@@ -1736,8 +1736,8 @@
   },
   {
     "name": "@absolutejs/commerce-dubow",
-    "version": "0.2.0-beta.3",
-    "integrity": "sha512-aYw+/PkOOKuCTpZyBXs19NWIu43UA1+xNXfVtHeoNLLOZfgm34VXR3zvfW18DiSsUyYOKVxId39qXRpaJHeaqg==",
+    "version": "0.2.0-beta.5",
+    "integrity": "sha512-ui7LbPyPw/aCFNNER8abfSspfOvObQZf+e4yrCK2FwwoZIyDStrWwH9gbwUNhRluFTDQ7pLbojTWcCIGAUy15g==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1747,7 +1747,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": [
       "createDubowClient()",
       "createDubowFulfillment()",
@@ -1757,8 +1757,8 @@
   },
   {
     "name": "@absolutejs/commerce-easypost",
-    "version": "0.19.19-beta.6",
-    "integrity": "sha512-Osoz+c9dY0E5WRtJNsMACc5PXcPmPdm3GS/7+iLGyQUcVVgb+spwDggmcBdexgUNcCJzK59KEE78vga9dRvWqQ==",
+    "version": "0.19.19-beta.8",
+    "integrity": "sha512-IZaTYPtJwRWszpNrb7IFuK8YQSZSqxQbi+65RNVewHdIrHUtVXeeGkwIKxfihIfuTVXWw8XxqfQY0CB5v+5UfA==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1768,7 +1768,7 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "createEasyPostProvider()"
     ]
@@ -1796,8 +1796,8 @@
   },
   {
     "name": "@absolutejs/commerce-nmi",
-    "version": "0.1.0-beta.3",
-    "integrity": "sha512-Q7tf5ecROJdHjCb6EN5MJu9FyYwTCIhdxfw+XaThs1u4mIzSHx3nD0TDs6hEgFc/d6484VWQnvFRoy8WlSdS6A==",
+    "version": "0.1.0-beta.5",
+    "integrity": "sha512-62uK5Fd0vOjkBQnXOcSo8wBh2v7c9z3iQcADC4x+LaYs0YiI2Lb0Y3gP2L8KpIlXovWfC9OVZJg3YOHWzwXcAg==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1807,7 +1807,7 @@
     "services": 0,
     "slots": [],
     "implementations": 0,
-    "provider": null,
+    "provider": 1,
     "source": [
       "createNmiPayment()",
       "verifyNmiSignature()"
@@ -1949,8 +1949,8 @@
   },
   {
     "name": "@absolutejs/commerce-stripe",
-    "version": "0.25.1-beta.26",
-    "integrity": "sha512-RWqL87nJ20OErBrzkC5iRRi/gjN4ynd98rZhF87hWm+OqoJ+1YLW3kTuZQXyITsKTdePmjgRohS6PBtCeq1n0Q==",
+    "version": "0.25.1-beta.29",
+    "integrity": "sha512-xeb3HG6nrLR2rrvmKNnMLsKViicDCMjdhSwDbquWHooYxll+VxfQGB0roY5y+zUVHkcCB0oNZUAXSO0eKA+OtQ==",
     "category": "commerce",
     "contract": 2,
     "bun": false,
@@ -1960,7 +1960,7 @@
     "services": 0,
     "slots": [],
     "implementations": 1,
-    "provider": null,
+    "provider": 1,
     "source": [
       "createStripePayment()",
       "createStripeWebhookEndpointManager()",

@@ -30,6 +30,14 @@ export type Entry = {
 export class DoctorError extends Error {}
 export const record = (x: unknown): x is Data =>
   !!x && typeof x === "object" && !Array.isArray(x);
+// Providers normally replace shared source checks. Adapters that only
+// inspect their own API can opt into the host's wiring checks as well.
+export function providerOwnsSource(entry: Entry) {
+  const meta = entry.metadata.absolutejs;
+  return (
+    !!entry.providerPath && !(record(meta) && meta.doctorHostChecks === true)
+  );
+}
 function read(file: string): Data | undefined {
   try {
     const stat = statSync(file);

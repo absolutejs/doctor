@@ -7,6 +7,7 @@ import type { DriftPlan } from "./drift.js";
 import { satisfies, valid, validRange } from "semver";
 import {
   discover,
+  providerOwnsSource,
   locate,
   record,
   packageName,
@@ -484,7 +485,7 @@ async function inspectProject(
     !options.signal?.aborted &&
     entries.some(
       (e) =>
-        (!e.providerPath ||
+        (!providerOwnsSource(e) ||
           hasProviderChecks(e.info.name, e.info.version) ||
           e.info.name === "@absolutejs/compliance") &&
         ((e.manifest && reviewApis(e.info.name).length > 0) ||

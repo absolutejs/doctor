@@ -26,6 +26,27 @@ const check = async (name) => {
   return rows;
 };
 const cases = [
+  [
+    "commerce-customcat",
+    "createCustomCatCatalog",
+    "{apiKey:'PRIVATE_MARKER',timeoutMs:0}",
+  ],
+  [
+    "commerce-dubow",
+    "createDubowClient",
+    "{userId:0,password:'PRIVATE_MARKER'}",
+  ],
+  ["commerce-easypost", "createEasyPostProvider", "{apiKey:''}"],
+  [
+    "commerce-nmi",
+    "createNmiPayment",
+    "{profile:{gatewayBase:'http://bad.example',features:[]}}",
+  ],
+  [
+    "commerce-stripe",
+    "createStripePayment",
+    "{secretKey:'PRIVATE_MARKER',webhookSecrets:[]}",
+  ],
   ["attest", "defineGithubWorkflowIdentity", "{issuer:'PRIVATE_MARKER'}"],
   ["audit", "createAudit", "{sinks:[]}"],
   [
@@ -206,5 +227,5 @@ await assert.rejects(
   }),
 );
 console.log(
-  "Verified 14 local providers, four CLI installations, Expo adapters, Eden, Recovery and Doctor",
+  "Verified 19 local providers, four CLI installations, Expo adapters, Eden, Recovery and Doctor",
 );

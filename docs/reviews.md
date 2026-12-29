@@ -108,11 +108,11 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | commerce-barcode-adapter-zpl | 0.1.1 | Source (2) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcodes | 0.1.1 | Source (7) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-barcodes-bwip | 0.1.0 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
-| commerce-customcat | 0.6.20-beta.9 | Source (3) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
-| commerce-dubow | 0.2.0-beta.3 | Source (4) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
-| commerce-easypost | 0.19.19-beta.6 | Source (1) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
+| commerce-customcat | 0.6.20-beta.12 | Provider v1 | [Guide](commerce-providers.md) · [Test](../tests/commerce-providers-consumer.mjs) |
+| commerce-dubow | 0.2.0-beta.5 | Provider v1 | [Guide](commerce-providers.md) · [Test](../tests/commerce-providers-consumer.mjs) |
+| commerce-easypost | 0.19.19-beta.8 | Provider v1 | [Guide](commerce-providers.md) · [Test](../tests/commerce-providers-consumer.mjs) |
 | commerce-machines | 0.3.0-beta.5 | Source (4) | [Guide](adapter-review.md) · [Test](../tests/adapters-consumer.mjs) |
-| commerce-nmi | 0.1.0-beta.3 | Source (2) | [Guide](payments-review.md) · [Test](../tests/reconciliation-consumer.mjs) |
+| commerce-nmi | 0.1.0-beta.5 | Provider v1 | [Guide](commerce-providers.md) · [Test](../tests/commerce-providers-consumer.mjs) |
 | commerce-operations | 0.1.0 | Source (6) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | commerce-operations-procurement | 0.2.0 | Source (2) | [Guide](fulfillment-review.md) · [Test](../tests/fulfillment-consumer.mjs) |
 | commerce-operations-promostandards | 0.3.0 | Source (1) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
@@ -120,7 +120,7 @@ Report checks use supplied runtime evidence outside the source probe. Source cou
 | commerce-resend | 0.19.19-beta.6 | Source (1) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
 | commerce-square | 0.1.0-beta.5 | Source (3) | [Guide](payments-review.md) · [Test](../tests/checkout-consumer.mjs) |
 | commerce-stores | 0.4.0-beta.5 | Source (1) | [Guide](integration-audit.md) · [Test](../tests/integrations-consumer.mjs) |
-| commerce-stripe | 0.25.1-beta.26 | Source (3) | [Guide](commerce-review.md) · [Test](../tests/commerce-consumer.mjs) |
+| commerce-stripe | 0.25.1-beta.29 | Provider v1 | [Guide](commerce-providers.md) · [Test](../tests/commerce-providers-consumer.mjs) |
 | commerce-wishes | 0.2.0-beta.2 | Source (2) | [Guide](integration-review.md) · [Test](../tests/integrations-consumer.mjs) |
 | compliance | 0.14.0 | Provider v1 | [Guide](compliance-review.md) · [Test](../tests/compliance-consumer.mjs) |
 | compute | 0.13.1 | Provider v1 | [Guide](worker-review.md) · [Test](../tests/worker-consumer.mjs) |

@@ -1,3 +1,4 @@
+import providerCases from "../tests/commerceProviderCases.json";
 import { actionApis, actionMethods } from "../src/agentExecution.js";
 import { authApis, authMethods } from "../src/auth.js";
 import { alertApis } from "../src/syncAlerts.js";
@@ -49,11 +50,23 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       records.has(name)
     )
       throw Error("Invalid completeness record " + audit.pin);
+    const external = audit.exercise === "commerce-providers-runtime.mjs";
+    if (
+      external &&
+      (!Object.hasOwn(providerCases, name) ||
+        !/^https:\/\/github\.com\/absolutejs\/commerce-adapters\/blob\/[0-9a-f]{40}\//.test(
+          audit.handler,
+        ) ||
+        audit.handler.split("/").slice(7).join("/") !==
+          name.slice("commerce-".length) + "/diagnostics.ts" ||
+        audit.functionName !== "provider")
+    )
+      throw Error("Invalid provider source " + audit.pin);
     for (const file of [
       audit.guide,
       "../tests/" + audit.test,
       ...(audit.exercise ? ["../tests/" + audit.exercise] : []),
-      "../src/" + audit.handler,
+      ...(external ? [] : ["../src/" + audit.handler]),
     ])
       if (!existsSync(join(docs, file)))
         throw Error("Missing evidence " + file);
@@ -67,6 +80,10 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         !audit.methods)
     )
       throw Error("Incomplete sign-off " + audit.pin);
+    if (external) {
+      records.set(name, { ...audit, line: 0 });
+      continue;
+    }
     const code = readFileSync(join(docs, "../src", audit.handler), "utf8");
     const line =
       code
@@ -102,50 +119,61 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       record?.exercise === "platform-consumer.mjs" ||
       record?.exercise === "exchange-extensions-consumer.mjs";
     const auth = record?.exercise === "auth-security-consumer.mjs";
-    const registered: [string, string[]][] = action
-      ? actionApis(row.name)
-      : auth
-        ? authApis(row.name)
-        : !voice
-          ? integrationApis(row.name)
-          : name === "voice"
-            ? alertApis(row.name).map(([path, names]) => [
-                path,
-                names.filter((api) =>
-                  [
-                    "voice",
-                    "managedBrowserVoice",
-                    "createAcousticBargeInDetector",
-                    "managedVoiceProviders",
-                    "managedVoiceRouting",
-                    "postgresVoiceProviderLedger",
-                    "postgresVoiceRouteStore",
-                  ].includes(api),
-                ),
-              ])
-            : voiceFactories
-                .filter(([path]) => path === name)
-                .map(([, api]) => [row.name, [api]]);
+    const provider = record?.exercise === "commerce-providers-runtime.mjs";
+    const examples = provider
+      ? Object.keys(providerCases[name as keyof typeof providerCases])
+      : [];
+    const registered: [string, string[]][] = provider
+      ? [[row.name, [...new Set(examples.map((key) => key.split(".")[0]!))]]]
+      : action
+        ? actionApis(row.name)
+        : auth
+          ? authApis(row.name)
+          : !voice
+            ? integrationApis(row.name)
+            : name === "voice"
+              ? alertApis(row.name).map(([path, names]) => [
+                  path,
+                  names.filter((api) =>
+                    [
+                      "voice",
+                      "managedBrowserVoice",
+                      "createAcousticBargeInDetector",
+                      "managedVoiceProviders",
+                      "managedVoiceRouting",
+                      "postgresVoiceProviderLedger",
+                      "postgresVoiceRouteStore",
+                    ].includes(api),
+                  ),
+                ])
+              : voiceFactories
+                  .filter(([path]) => path === name)
+                  .map(([, api]) => [row.name, [api]]);
     const imports = registered
       .flatMap(([path, apis]) => apis.map((api) => path.slice(12) + "#" + api))
       .sort();
-    const methods = action
-      ? actionMethods(row.name)
-      : auth
-        ? authMethods(row.name)
-        : voice && name === "voice"
-          ? voiceMethods
-          : clientMethodNames(row.name);
+    const methods = provider
+      ? examples.filter((key) => key.includes(".")).sort()
+      : action
+        ? actionMethods(row.name)
+        : auth
+          ? authMethods(row.name)
+          : voice && name === "voice"
+            ? voiceMethods
+            : clientMethodNames(row.name);
     const changed =
       record &&
       !record.next &&
-      (((voice || auth || action) && !censusEvidence(row)?.verified) ||
+      ((provider && row.provider !== 1) ||
+        ((voice || auth || action || provider) &&
+          !censusEvidence(row)?.verified) ||
         record.command !== row.command ||
         JSON.stringify(imports) !== JSON.stringify(record.imports) ||
         JSON.stringify(methods) !== JSON.stringify(record.methods));
     const missing =
       record &&
       !record.next &&
+      !provider &&
       registered.some(([, names]) =>
         names.some(
           (api) =>
@@ -201,10 +229,10 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         record.guide +
         ") · [" +
         record.functionName +
-        "](../src/" +
-        record.handler +
-        "#L" +
-        record.line +
+        "](" +
+        (provider
+          ? record.handler
+          : "../src/" + record.handler + "#L" + record.line) +
         ") · [Tests](../tests/" +
         record.test +
         ")" +
@@ -235,8 +263,46 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         " |",
     );
   }
+  const owned = rows.filter((r) => r.provider).map((r) => r.name.slice(12));
+  const groups = [
+    [
+      "[Original integration inventory](integration-exports.json)",
+      rows.filter((r) => exportsByName.has(r.name.slice(12))),
+    ],
+    [
+      "[Voice host and adapters](voice-review.md)",
+      rows.filter(
+        (r) => records.get(r.name.slice(12))?.exercise === "voice-consumer.mjs",
+      ),
+    ],
+  ] as const;
   return [
     "# Diagnostic completeness",
+    "",
+    "**" +
+      owned.length +
+      " of " +
+      rows.length +
+      " pinned packages export their own `./diagnostics` provider.** The other " +
+      (rows.length - owned.length) +
+      " have no provider export at these pins. Detailed offline reviews count checks implemented in either repository. See [coverage](coverage.md) for shared source checks and [Commerce providers](commerce-providers.md) for examples of both working together.",
+    "",
+    ...groups
+      .filter(([, pins]) => pins.length)
+      .map(
+        ([title, pins]) =>
+          "- " +
+          title +
+          " — " +
+          pins.filter((r) => r.provider).length +
+          " of " +
+          pins.length +
+          " ship providers",
+      ),
+    "",
+    "Packages with providers include " +
+      owned.map((name) => "`" + name + "`").join(", ") +
+      ".",
     "",
     "Start with [audits in progress](#in-progress). For deeper review of [verified contracts](#offline-contracts-verified), see the [scope and outstanding work](census-audit.md). The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.",
     "",

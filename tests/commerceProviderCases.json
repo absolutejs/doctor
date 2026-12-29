@@ -1,0 +1,128 @@
+{
+  "commerce-customcat": {
+    "createCustomCatCatalog": [
+      "({apiKey:'x',timeoutMs:1})",
+      "({apiKey:'x',timeoutMs:-1})",
+      "timeoutMs"
+    ],
+    "createCustomCatFulfillment.getOrder": [
+      "({apiKey:'x'}).getOrder('42')",
+      "({apiKey:'x'}).getOrder('..')",
+      "order ID"
+    ],
+    "createCustomCatFulfillment.submitOrder": [
+      "({apiKey:'x'}).submitOrder({externalOrderId:'42',lines:[{}]})",
+      "({apiKey:'x'}).submitOrder({externalOrderId:'42',lines:[]})",
+      "lines"
+    ],
+    "createCustomCatEffectAdapterDriver": [
+      "(key=>provider)",
+      "(false)",
+      "providerForKey"
+    ],
+    "createCustomCatEffectQueryDriver": [
+      "(key=>provider)",
+      "(false)",
+      "providerForKey"
+    ],
+    "createCustomCatFulfillment.getOrderByExternalId": [
+      "({apiKey:'x'}).getOrderByExternalId('12')",
+      "({apiKey:'x'}).getOrderByExternalId('.')",
+      "order ID"
+    ]
+  },
+  "commerce-dubow": {
+    "createDubowClient": [
+      "({userId:1,password:'x'})",
+      "({userId:0,password:'x'})",
+      "userId"
+    ],
+    "createDubowCatalog": [
+      "({userId:1,password:'x'})",
+      "({userId:1,password:''})",
+      "password"
+    ],
+    "createDubowFulfillment.getOrder": [
+      "({userId:1,password:'x'},{customerId:2,contactId:3,shipMethod:'a'}).getOrder('12')",
+      "({userId:1,password:'x'},{}).getOrder('0')",
+      "order ID"
+    ],
+    "createDubowFulfillment.submitOrder": [
+      "({userId:1,password:'x',sandbox:true},{customerId:2,contactId:3,shipMethod:'a'}).submitOrder({sandbox:true})",
+      "({userId:1,password:'x'},{}).submitOrder({sandbox:true})",
+      "sandbox configuration"
+    ]
+  },
+  "commerce-easypost": {
+    "createEasyPostProvider.buyLabel": [
+      "({apiKey:'x'}).buyLabel({shipmentId:'s',rateId:'r'})",
+      "({apiKey:'x'}).buyLabel({shipmentId:'s'})",
+      "rateId"
+    ],
+    "createEasyPostProvider.inspectLabel": [
+      "({apiKey:'x'}).inspectLabel({shipmentId:'s',rateId:'r'})",
+      "({apiKey:'x'}).inspectLabel({shipmentId:'s'})",
+      "rateId"
+    ],
+    "createEasyPostProvider.track": [
+      "({apiKey:'x'}).track('t')",
+      "({apiKey:'x'}).track('')",
+      "trackingNumber"
+    ],
+    "createEasyPostProvider.rates": [
+      "({apiKey:'x'}).rates({parcel:{lengthIn:1,widthIn:1,heightIn:1,weightOz:1}})",
+      "({apiKey:'x'}).rates({parcel:{weightOz:0}})",
+      "parcel.weightOz"
+    ],
+    "createEasyPostProvider.buyCheapestLabel": [
+      "({apiKey:'x'}).buyCheapestLabel({parcel:{lengthIn:1,widthIn:1,heightIn:1,weightOz:1}})",
+      "({apiKey:'x'}).buyCheapestLabel({parcel:{weightOz:0}})",
+      "parcel.weightOz"
+    ]
+  },
+  "commerce-nmi": {
+    "createNmiPayment": [
+      "({profile:{gatewayBase:'https://gateway.example',features:['query']},queryKey:'q'})",
+      "({profile:{gatewayBase:'https://gateway.example/path',features:[]}})",
+      "gatewayBase"
+    ],
+    "createNmiPayment.readSettlement": [
+      "({profile:{gatewayBase:'https://gateway.example',features:['query']},queryKey:'q'}).readSettlement('1')",
+      "({profile:{gatewayBase:'https://gateway.example',features:[]}}).readSettlement('1')",
+      "queryKey"
+    ],
+    "createNmiPayment.queryTransaction": [
+      "({profile:{gatewayBase:'https://gateway.example',features:['query']},queryKey:'q'}).queryTransaction('1')",
+      "({profile:{gatewayBase:'https://gateway.example',features:[]}}).queryTransaction('1')",
+      "queryKey"
+    ],
+    "createNmiPayment.queryTransactionByOrderId": [
+      "({profile:{gatewayBase:'https://gateway.example',features:['query']},queryKey:'q'}).queryTransactionByOrderId('1')",
+      "({profile:{gatewayBase:'https://gateway.example',features:[]}}).queryTransactionByOrderId('1')",
+      "queryKey"
+    ]
+  },
+  "commerce-stripe": {
+    "createStripePayment": [
+      "({secretKey:'x',webhookSecrets:['a']})",
+      "({secretKey:'x',webhookSecrets:[]})",
+      "signing secret"
+    ],
+    "createStripePayment.refundBySession": [
+      "({secretKey:'x',webhookSecret:'a'}).refundBySession('s','k',30)",
+      "({secretKey:'x',webhookSecret:'a'}).refundBySession('s','k',0)",
+      "amountCents"
+    ],
+    "createStripePayment.readSubscription": [
+      "({secretKey:'x',webhookSecret:'a'}).readSubscription('s')",
+      "({secretKey:'x',webhookSecret:'a'}).readSubscription('')",
+      "subscription ID"
+    ],
+    "createStripeWebhookEndpointManager.create": [
+      "({secretKey:'x'}).create({url:'https://example.org',enabledEvents:['*']})",
+      "({secretKey:'x'}).create({url:'http://example.org',enabledEvents:[]})",
+      "enabledEvents"
+    ],
+    "verifyStripeWebhookSigningSecret": ["('x')", "('')", "signing secret"]
+  }
+}

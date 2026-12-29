@@ -133,25 +133,14 @@
       "commerce-barcode-adapter-browser@0.1.1",
       "commerce-barcode-adapter-zpl@0.1.1",
       "commerce-barcodes@0.1.1",
-      "commerce-resend@0.19.19-beta.6",
-      "commerce-stripe@0.25.1-beta.26"
+      "commerce-resend@0.19.19-beta.6"
     ]
   },
   {
     "guide": "fulfillment-review.md",
     "test": "fulfillment-consumer.mjs",
     "packages": [
-      "commerce-customcat@0.6.20-beta.9",
-      "commerce-dubow@0.2.0-beta.3",
-      "commerce-easypost@0.19.19-beta.6",
       "commerce-operations-procurement@0.2.0"
-    ]
-  },
-  {
-    "guide": "payments-review.md",
-    "test": "reconciliation-consumer.mjs",
-    "packages": [
-      "commerce-nmi@0.1.0-beta.3"
     ]
   },
   {
@@ -749,6 +738,17 @@
     "test": "integrations-consumer.mjs",
     "packages": [
       "vulnerabilities-report@0.1.7"
+    ]
+  },
+  {
+    "guide": "commerce-providers.md",
+    "test": "commerce-providers-consumer.mjs",
+    "packages": [
+      "commerce-customcat@0.6.20-beta.12",
+      "commerce-dubow@0.2.0-beta.5",
+      "commerce-easypost@0.19.19-beta.8",
+      "commerce-nmi@0.1.0-beta.5",
+      "commerce-stripe@0.25.1-beta.29"
     ]
   }
 ]
