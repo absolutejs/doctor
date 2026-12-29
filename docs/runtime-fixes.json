@@ -238,5 +238,27 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "errors": {
+    "version": "0.14.3",
+    "integrity": "sha512-CQq03aiTYZFZmsOujLsL8U+WsMZIu3NB13tEkUY//NRzF9sBmO+BeWWqVAseP8IEFywqnfkPJDIGZDrN+Or7Lg==",
+    "repository": "errors",
+    "commit": "595085efac72a4d21842058809bf0b18ac668a73",
+    "run": 52488926661,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true,
+    "previous": [
+      {
+        "version": "0.14.2",
+        "integrity": "sha512-zwe8DPy7ywGSSvVmshtOEKEzz2aprqeFRAROfXO5eaGCJAcjLQ4qnnansqiTWuuSYIWJYiF9UE7YpnV3Esxbwg==",
+        "repository": "errors",
+        "commit": "51432bef9e48f533f8ddd207e24c846d11415a11",
+        "run": 52488048546,
+        "localMatch": true,
+        "tag": "latest",
+        "provenance": true
+      }
+    ]
   }
 }

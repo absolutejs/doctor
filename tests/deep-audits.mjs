@@ -26,39 +26,47 @@ try {
   for (const name of reviewed) {
     if (requested.length && !requested.includes(name)) continue;
     assert(/^[a-z0-9-]+$/.test(name));
-    const { version, integrity } = (runtimeOnly ? fixes : releases)[name];
-    const file = name + "-" + version + ".tgz";
-    const bytes = process.env.PROVIDER_PACKS
-      ? readFileSync(join(process.env.PROVIDER_PACKS, file))
-      : execFileSync(
-          "curl",
-          [
-            "-fsS",
-            "--retry",
-            "3",
-            "--max-time",
-            "120",
-            "https://registry.npmjs.org/@absolutejs/" + name + "/-/" + file,
-          ],
-          { maxBuffer: 96 * 1024 * 1024 },
-        );
-    assert.equal(
-      "sha512-" + createHash("sha512").update(bytes).digest("base64"),
-      integrity,
-      name,
-    );
-    const archive = join(root, file);
-    writeFileSync(archive, bytes);
-    const env = {
-      ...process.env,
-      PROVIDER_PACKS: root,
-      [name.toUpperCase().replaceAll("-", "_") + "_SPEC"]: "file:" + archive,
-    };
-    for (const args of [
-      ...(runtimeOnly ? [] : [["tests/provider-releases-consumer.mjs", name]]),
-      ["tests/" + name + "-consumer.mjs"],
-    ])
-      execFileSync(process.execPath, args, { env, stdio: "inherit" });
+    const release = (runtimeOnly ? fixes : releases)[name];
+    const versions = runtimeOnly
+      ? [...(release.previous ?? []), release]
+      : [release];
+    for (const { version, integrity } of versions) {
+      console.log("Checking @absolutejs/" + name + "@" + version);
+      const file = name + "-" + version + ".tgz";
+      const bytes = process.env.PROVIDER_PACKS
+        ? readFileSync(join(process.env.PROVIDER_PACKS, file))
+        : execFileSync(
+            "curl",
+            [
+              "-fsS",
+              "--retry",
+              "3",
+              "--max-time",
+              "120",
+              "https://registry.npmjs.org/@absolutejs/" + name + "/-/" + file,
+            ],
+            { maxBuffer: 96 * 1024 * 1024 },
+          );
+      assert.equal(
+        "sha512-" + createHash("sha512").update(bytes).digest("base64"),
+        integrity,
+        name,
+      );
+      const archive = join(root, file);
+      writeFileSync(archive, bytes);
+      const env = {
+        ...process.env,
+        PROVIDER_PACKS: root,
+        [name.toUpperCase().replaceAll("-", "_") + "_SPEC"]: "file:" + archive,
+      };
+      for (const args of [
+        ...(runtimeOnly
+          ? []
+          : [["tests/provider-releases-consumer.mjs", name]]),
+        ["tests/" + name + "-consumer.mjs"],
+      ])
+        execFileSync(process.execPath, args, { env, stdio: "inherit" });
+    }
   }
 } finally {
   rmSync(root, { recursive: true, force: true });

@@ -1250,14 +1250,14 @@
     "tag": "latest"
   },
   "errors": {
-    "version": "0.14.1",
-    "integrity": "sha512-jFA9ZrbmgepbdXP72Qyy4nmVjAaTukUxGr8vkeLnSoA1YHp8F+AlulBmpGb2tyCdd1RKlg0epevZqbLkGD9K2A==",
+    "version": "0.14.4",
+    "integrity": "sha512-VHGKKCFY0z/U6XrC5qg3iDxPzfvPbYYWMjHUsP2vOcQ4VYeuhM2ELu4X3KQGPi39vW6XdygHD7qSJkXEPlT2Fg==",
     "repository": "errors",
-    "commit": "142c827d2924959ec866311f85c6dbb880acb8e3",
-    "run": 52454464925,
+    "commit": "e433c85d1f25cf054346dd1e50d48b5c962237ea",
+    "run": 52489630445,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "errors-postgres": {
     "version": "0.6.2",

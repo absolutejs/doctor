@@ -1177,10 +1177,17 @@
   },
   {
     "pkg": "errors",
-    "version": "0.14.1",
+    "version": "0.14.4",
     "callables": 52,
     "unresolved": [],
     "methods": {
+      "errors#createErrorTracker": [
+        "capture",
+        "captureException",
+        "clearRecent",
+        "metrics",
+        "recentErrors"
+      ],
       "errors#createMemoryIssueStore": [
         "assign",
         "getIssue",
@@ -1189,6 +1196,21 @@
         "record",
         "recordCoalesced",
         "setState"
+      ],
+      "errors/ingest#createDrainer": [
+        "flush",
+        "stop"
+      ],
+      "errors/ingest#createInMemoryEventBuffer": [
+        "drain",
+        "push",
+        "stats"
+      ],
+      "errors/ingest#createIngestEndpoint": [
+        "ingest"
+      ],
+      "errors/ingest#createRecentIdSet": [
+        "seen"
       ]
     }
   },

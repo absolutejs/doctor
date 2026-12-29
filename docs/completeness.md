@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**177 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**178 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -8,7 +8,7 @@ These 102 packages started with option checks. A provider release verifies distr
 
 After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a completed package or omit the package name to replay all completed entries in order. This runs the provider probes and an installed runtime consumer against the same integrity-checked archive.
 
-The [runtime fix index](runtime-fixes.json) records separate bug-fix publications, including versions superseded by a later provider. Run `bun tests/deep-audits.mjs --runtime-fixes` to replay installed runtime tests against those exact SHA-512 pins. Append a package name to select one. The tag records publication time.
+The [runtime fix index](runtime-fixes.json) records separate bug-fix publications, including versions superseded by a later provider. Run `bun tests/deep-audits.mjs --runtime-fixes` to replay installed runtime tests against those exact SHA-512 pins. Append a package name to replay every recorded fix for that package, including entries in `previous`. Each tag records the value at publication.
 
 | # | Package | Provider shipped | Audit status |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **33** | `email` | 0.15.4 | [Deep audit completed](email-review.md) |
 | **34** | `engagement-apollo` | 0.0.24 | [Deep audit completed](engagement-apollo-review.md) |
 | **35** | `engagement-moltsets` | 0.0.7 | [Deep audit completed](engagement-moltsets-review.md) |
-| **36** | `errors` | 0.14.1 | Contract verified |
+| **36** | `errors` | 0.14.4 | [Deep audit completed](errors-review.md) |
 | **37** | `errors-postgres` | 0.6.2 | Contract verified |
 | **38** | `esign` | 0.1.1 | Contract verified |
 | **39** | `git` | 0.33.1 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 87
+- [Offline contracts verified](#offline-contracts-verified) — 86
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 177
+- [Signed off](#signed-off) — 178
 
 ## Completion criteria
 
@@ -164,7 +164,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | doctor | 0.147.0 | CLI | — | [Guide](census-providers.md) · [inspectDoctor](https://github.com/absolutejs/doctor/blob/3bb263d102501a8d7eedef9a94763b715a9fbfb4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Contract version, check callback, selection, timeout and build flags |
 | eden | 0.3.3 | 5 source entries | — | [Guide](census-providers.md) · [inspectEden](https://github.com/absolutejs/eden/blob/4bdc494c4d7ba22b1a74790e13ad75f42068d74b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Pagination limits and indices, response deadlines and HTTP methods |
 | engagement | 0.0.14 | 4 source entries | — | [Guide](census-providers.md) · [inspectEngagement](https://github.com/absolutejs/engagement-adapters/blob/f976782f100578e961c1e8ea4ffbedb70da37465/core/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Nonblank company name and website arguments |
-| errors | 0.12.6 | 3 source entries | — | [Guide](census-providers.md) · [inspectErrors](https://github.com/absolutejs/errors/blob/142c827d2924959ec866311f85c6dbb880acb8e3/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — maxIssues, maxEventsPerIssue (a positive integer) |
 | errors-postgres | 0.5.1 | 2 source entries | — | [Guide](census-providers.md) · [inspectErrorsPostgres](https://github.com/absolutejs/errors-adapters/blob/b2d502c55321bdd5d9721769ee455d02cac1ed71/postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — tablePrefix (nonblank text) |
 | esign | 0.1.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectEsign](https://github.com/absolutejs/esign/blob/1e468d9665500acea67b293be93946d28e1f921e/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — windowMs, failAfter (a positive integer) · graceMs (a nonnegative integer) |
 | git | 0.32.2 | 5 source entries | — | [Guide](census-providers.md) · [inspectGit](https://github.com/absolutejs/git/blob/15fcd6942da1fb94c8bf7bb6f9d312802f2b334d/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — baseUrl (nonblank text) · minTokenValidityMs (a nonnegative integer) |
@@ -375,6 +374,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | engagement-apollo | 0.0.20 | 1 source entry | `apolloSource.enrichCompany`, `apolloSource.enrichPerson`, `apolloSource.listActivities`, `apolloSource.searchCompanies`, `apolloSource.searchPeople` | [Guide](engagement-apollo-review.md) · [inspectEngagementApollo](https://github.com/absolutejs/engagement-adapters/blob/201ba3cb4361d3fb9cde0eb099672be25971ed2e/apollo/diagnostics.mjs) · [Tests](../tests/engagement-apollo-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Apollo credentials and transport, company and person selectors, paid reveal limits, employer matching and dated activity reads. |
 | engagement-moltsets | 0.0.3 | 1 source entry | `createMoltsetsClient.businessEmail`, `createMoltsetsClient.getAccount`, `createMoltsetsClient.getBilling`, `createMoltsetsClient.getUsage`, `createMoltsetsClient.profileByName`, `createMoltsetsClient.reverseEmail`, `createMoltsetsClient.reverseLinkedin`, `createMoltsetsClient.searchCompanies`, `createMoltsetsClient.searchPeople`, `moltsetsSource.enrichCompany`, `moltsetsSource.enrichPerson`, `moltsetsSource.searchCompanies`, `moltsetsSource.searchPeople` | [Guide](engagement-moltsets-review.md) · [inspectEngagementMoltsets](https://github.com/absolutejs/engagement-adapters/blob/24f620a51ef27b31f7f46780ca59adc6067e1d5c/moltsets/diagnostics.mjs) · [Tests](../tests/engagement-moltsets-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Moltsets raw client and source, plan limits, exact employer filtering, search offsets, lookups and account reporting. |
 | enrich | 0.1.9 | 2 source entries | — | [Guide](integration-audit.md) · [enrich](../src/integrationOptions.ts#L214) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Health exclusions, contact inputs, pattern and verifier settings |
+| errors | 0.12.6 | 3 source entries | `createDrainer.flush`, `createDrainer.stop`, `createErrorTracker.capture`, `createErrorTracker.captureException`, `createErrorTracker.clearRecent`, `createErrorTracker.metrics`, `createErrorTracker.recentErrors`, `createInMemoryEventBuffer.drain`, `createInMemoryEventBuffer.push`, `createInMemoryEventBuffer.stats`, `createIngestEndpoint.ingest`, `createMemoryIssueStore.assign`, `createMemoryIssueStore.getIssue`, `createMemoryIssueStore.listEvents`, `createMemoryIssueStore.listIssues`, `createMemoryIssueStore.record`, `createMemoryIssueStore.recordCoalesced`, `createMemoryIssueStore.setState`, `createRecentIdSet.seen` | [Guide](errors-review.md) · [inspectErrors](https://github.com/absolutejs/errors/blob/e433c85d1f25cf054346dd1e50d48b5c962237ea/diagnostics.mjs) · [Tests](../tests/errors-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Tracker and issue store retention, capture, ingest authorization, dedupe, buffering, drainer, reporting, Elysia, health and source-map wiring. |
 | esign-docusign | 0.0.6 | 2 source entries | `docusignOAuth.accounts`, `docusignOAuth.authorizationUrl`, `docusignOAuth.exchangeCode`, `docusignOAuth.refresh` | [Guide](integration-audit.md) · [docusign](../src/integrationOptions.ts#L242) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Account origin, signing secrets, OAuth redirects and token calls |
 | esign-dropbox-sign | 0.0.6 | 2 source entries | `dropboxSignOAuth.account`, `dropboxSignOAuth.authorizationUrl`, `dropboxSignOAuth.exchangeCode`, `dropboxSignOAuth.refresh` | [Guide](integration-audit.md) · [dropboxSign](../src/integrationOptions.ts#L263) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | API key and token precedence, test mode and OAuth calls |
 | execution | 0.18.0 | 13 source entries | — | [Guide](agent-execution-review.md) · [executor](../src/agentExecution.ts#L220) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | Runtime executor store durability flag, get, enqueue, updateDispatch, authorization callback and polling interval |
