@@ -4111,20 +4111,26 @@
   },
   {
     "pin": "observability@0.10.0",
-    "handler": "https://github.com/absolutejs/observability/blob/fe0d086b56a6b185c81da0c31c9cc14a1bc7b0a0/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/observability/blob/0f45c89000d064b5b4592f5fe3893d18f303cc4c/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "project (nonblank text) · timeoutMs, maxBatch (a positive integer) · sampleRate (a ratio from 0 to 1)",
-    "compatibility": "Contract 1 at 0.10.1 and 3 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "observability-consumer.mjs",
+    "scope": "Managed capture, remote overrides, support hooks, relay credentials, environment, handoff capture and health.",
+    "compatibility": "Observability 0.10.3 with the existing seven-package CLI fixture and local Chromium replay receiver. Shutdown regression also verified on 0.10.2.",
+    "limits": "Local receiver and synthetic browser events only. No production project, live token, actual user session or consent verification.",
     "functionName": "inspectObservability",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
+      "observability#connectManagedSupportReport",
       "observability#createManagedObservability",
-      "observability/elysia#createManagedObservabilityRelay"
+      "observability#withRemoteSettings",
+      "observability/elysia#captureHandoffContradiction",
+      "observability/elysia#createManagedObservabilityRelay",
+      "observability/elysia#createManagedObservabilityRelayFromEnv",
+      "observability/health#createObservabilityHealthChecks"
     ],
     "methods": [],
-    "releaseIntegrity": "sha512-J9QiRLgd+5drIdpqmynwoxyu9NuIlF/cubvmXy+yD0MS9bB1wixALjQmrMqSzsn+xlWL1F7Mr5Gj+jmlCbNnQw=="
+    "releaseIntegrity": "sha512-NkmPZKLYrCzAWl++c+KN4ZgOSvAvpjsO6N4tmrXvqvofQUj6dGOZ8SzHFWcjTpqGaMzqoYOGNJ8XVWU1eUtqug==",
+    "deepGuide": "observability-review.md"
   },
   {
     "pin": "onchain@0.1.4",

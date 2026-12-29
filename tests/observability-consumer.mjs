@@ -5,7 +5,11 @@ withConsumer(
   {
     elysia: "2.0.0-rc.1",
     rrweb: "2.1.1",
-    "@absolutejs/observability": process.env.OBS_SPEC ?? "0.8.4",
+    effect: "3.22.0",
+    "@absolutejs/health": "0.7.0",
+    "@jridgewell/trace-mapping": "0.3.31",
+    "@absolutejs/observability":
+      process.env.OBSERVABILITY_SPEC ?? process.env.OBS_SPEC ?? "0.10.3",
     "@absolutejs/replay": "0.5.0",
     "@absolutejs/beacon": "0.7.0-beta.46",
     "@absolutejs/diagnostics": "0.6.2",
@@ -13,7 +17,7 @@ withConsumer(
     "@absolutejs/metrics": process.env.METRICS_SPEC ?? "0.8.0",
     "@absolutejs/telemetry": process.env.TELEMETRY_SPEC ?? "0.5.0",
   },
-  ({ check }) => {
+  ({ check, run, root }) => {
     const id = "6756f6d7-8e09-4ef9-b445-ed07092748ac";
     const prefix = `
 import {createManagedObservability as browser} from "@absolutejs/observability";
@@ -120,6 +124,39 @@ createOtlpTracerProvider({endpoint:"ftp://invalid",serviceName:'',sampleRatio:-1
     assert(
       !scan(good + broken).some((c) => c.package === "@absolutejs/metrics"),
     );
+    if (!process.env.OBS_SPEC || process.env.OBSERVABILITY_SPEC) {
+      run(root, [
+        "-e",
+        `
+import assert from "node:assert/strict";
+import {createManagedObservability} from "@absolutejs/observability";
+import {createManagedObservabilityRelay} from "@absolutejs/observability/elysia";
+const project="${id}";
+const relay=createManagedObservabilityRelay({project,token:"fixture",endpoint:"https://sink.test/",fetch:async(url,init)=>{
+ assert.equal(String(url),"https://sink.test/config");
+ assert.equal(new Headers(init.headers).get("authorization"),"Bearer fixture");
+ assert.equal(init.redirect,"error");
+ return Response.json({maskAllText:true});
+}});
+const result=await relay.handle(new Request("http://app.test/api/observability/config"));
+assert.deepEqual(await result.json(),{maskAllText:true});
+for(const success of [true,false]){
+ const pending=Promise.withResolvers();
+ const original=globalThis.fetch;
+ globalThis.fetch=()=>pending.promise;
+ try{
+ const obs=createManagedObservability({project,signals:false,vitals:false,support:false});
+ const closing=obs.close();
+ pending.resolve(success?Response.json({replay:true}):new Response(null,{status:503}));
+ assert.deepEqual(await obs.settings,success?{replay:true}:null);
+ await closing;
+ assert.equal(obs.replay,undefined);
+ assert.equal(await obs.flushReplay(),null);
+ }finally{globalThis.fetch=original}
+}
+`,
+      ]);
+    }
     console.log(
       "Published observability contracts verified across seven packages",
     );

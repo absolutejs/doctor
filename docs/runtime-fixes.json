@@ -370,5 +370,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "observability": {
+    "version": "0.10.2",
+    "integrity": "sha512-M2nwL3wZU2oev4RlvSQvV0j9YQcbT063VTVkX9qOma1XnMkvDS7ETn7tQ+M9PGo7KZB+s4mIiPNbyuU6UuZzUQ==",
+    "repository": "observability",
+    "commit": "f309edf99c557dda0763127e13fc86f7191435fc",
+    "run": 52499589234,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

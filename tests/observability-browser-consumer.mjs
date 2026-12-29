@@ -37,7 +37,7 @@ try {
       private: true,
       dependencies: {
         "@absolutejs/absolute": process.env.ABSOLUTE_SPEC ?? "0.20.0-beta.548",
-        "@absolutejs/observability": "0.8.4",
+        "@absolutejs/observability": process.env.OBSERVABILITY_SPEC ?? "0.8.4",
         elysia: "2.0.0-rc.1",
         rrweb: "2.1.1",
         playwright: "1.59.1",

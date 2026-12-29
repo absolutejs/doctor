@@ -1520,14 +1520,14 @@
     "provenance": true
   },
   "observability": {
-    "version": "0.10.1",
-    "integrity": "sha512-J9QiRLgd+5drIdpqmynwoxyu9NuIlF/cubvmXy+yD0MS9bB1wixALjQmrMqSzsn+xlWL1F7Mr5Gj+jmlCbNnQw==",
+    "version": "0.10.3",
+    "integrity": "sha512-NkmPZKLYrCzAWl++c+KN4ZgOSvAvpjsO6N4tmrXvqvofQUj6dGOZ8SzHFWcjTpqGaMzqoYOGNJ8XVWU1eUtqug==",
     "repository": "observability",
-    "commit": "fe0d086b56a6b185c81da0c31c9cc14a1bc7b0a0",
-    "run": 52454772535,
+    "commit": "0f45c89000d064b5b4592f5fe3893d18f303cc4c",
+    "run": 52500104442,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "onchain": {
     "version": "0.2.1",

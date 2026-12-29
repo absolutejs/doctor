@@ -1625,13 +1625,18 @@
   },
   {
     "pkg": "observability",
-    "version": "0.10.1",
+    "version": "0.10.3",
     "callables": 8,
     "unresolved": [],
     "methods": {
       "observability#createManagedObservability": [
         "close",
         "flushReplay"
+      ],
+      "observability#withRemoteSettings": [
+        "supportContext",
+        "supportIssueFingerprints",
+        "supportTraceIds"
       ]
     }
   },

@@ -84,3 +84,12 @@ to measure a deployment host with representative workloads.
 The deadline and memory behavior matter more than small differences between
 worker modes. Keep inexpensive snapshots local. Reserve a separate worker
 budget for tasks whose execution or allocation could disrupt the host.
+
+## Managed Observability 0.10 package audit
+
+[Provider 0.10.3](https://github.com/absolutejs/observability/pull/9) covers seven imports with 69 source examples. It checks project IDs, server credentials, browser settings, sampling ranges, effective replay masking after remote overrides, support configuration, handoff capture and health thresholds. Doctor retains the cross-file browser and relay project comparison.
+
+[Runtime 0.10.2](https://github.com/absolutejs/observability/pull/8) prevents a late settings response from starting replay after close. Both success and failure previously allowed a new controller to start. Both builds passed 35 tests.
+
+- Run `bun tests/deep-audits.mjs observability` for the installed relay, shutdown regression and seven-package CLI fixture. Add `--runtime-fixes` before the package name to replay the original patch.
+- Run `OBSERVABILITY_SPEC=0.10.3 bun tests/observability-browser-consumer.mjs` with Playwright Chromium installed for the optional local browser test. Both packed builds matched an authenticated error with a masked replay. Rejected uploads failed the probe as expected. The test uses local synthetic data and does not establish consent or validate production receiver policy.

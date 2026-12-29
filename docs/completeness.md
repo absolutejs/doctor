@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**189 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**190 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -59,7 +59,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **45** | `meeting-recall` | 0.0.1-beta.20 | [Deep audit completed](meeting-recall-review.md) |
 | **46** | `metering` | 0.10.3 | [Deep audit completed](metering-review.md) |
 | **47** | `metrics` | 0.8.4 | [Deep audit completed](metrics-review.md) |
-| **48** | `observability` | 0.10.1 | Contract verified |
+| **48** | `observability` | 0.10.3 | [Deep audit completed](observability-review.md) |
 | **49** | `onchain` | 0.2.1 | Contract verified |
 | **50** | `onchain-base` | 0.0.6 | Contract verified |
 | **51** | `outcomes` | 0.5.1 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 75
+- [Offline contracts verified](#offline-contracts-verified) — 74
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 189
+- [Signed off](#signed-off) — 190
 
 ## Completion criteria
 
@@ -169,7 +169,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | isolated-jsc | 0.16.1 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/isolated-jsc/blob/c03dd56c2e3b7d6dc941f303edb24188c3329ae5/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Availability of an installed isolation backend |
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
-| observability | 0.10.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectObservability](https://github.com/absolutejs/observability/blob/fe0d086b56a6b185c81da0c31c9cc14a1bc7b0a0/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — project (nonblank text) · timeoutMs, maxBatch (a positive integer) · sampleRate (a ratio from 0 to 1) |
 | onchain | 0.1.4 | 2 source entries | — | [Guide](census-providers.md) · [inspectOnchain](https://github.com/absolutejs/onchain/blob/b55540e492055f8fdd87a4b02d19ee7ee9d67e54/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — file, attesterKey (nonblank text) |
 | onchain-base | 0.0.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectOnchainBase](https://github.com/absolutejs/onchain-adapters/blob/d87d2abfbdb93f5f79973abc6ed15ef12d5dfc1a/base/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — rpcUrl, contract, attesterPrivateKey (nonblank text) |
 | outcomes | 0.4.1 | 2 source entries | — | [Guide](census-providers.md) · [inspectOutcomes](https://github.com/absolutejs/outcomes/blob/45e7c075dc40d79c12aba5c6d9a42f70eb56dab2/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — sampleSize, needed (a nonnegative integer) |
@@ -388,6 +387,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | meeting-recall | 0.0.1-beta.17 | 1 source entry | `createRecallClient.createBot`, `createRecallClient.deleteBot`, `createRecallClient.deleteBotMedia`, `createRecallClient.getBot`, `createRecallClient.leaveBot`, `createRecallClient.listBots`, `createRecallClient.outputAudioMp3`, `createRecallClient.sendChatMessage`, `createRecallClient.stopOutputAudio`, `createRecallMeetingSource.ingest`, `createRecallMeetingSource.notifySocketClosed`, `createRecallMeetingSource.on`, `createRecallMeetingSource.sendChat`, `createRecallMeetingSource.speak`, `createRecallMeetingSource.stop` | [Guide](meeting-recall-review.md) · [inspectMeetingRecall](https://github.com/absolutejs/meeting-adapters/blob/d2bc92726c4c67aac53ba31ab7d09db4f9a6c2fd/recall/diagnostics.mjs) · [Tests](../tests/meeting-recall-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Recall client requests, bot targets, realtime streams, heartbeat limits, output modes, source events and playback. |
 | metering | 0.10.0 | 6 source entries | `createMeter.allow`, `createMeter.budget`, `createMeter.drain`, `createMeter.issues`, `createMeter.pending`, `createMeter.reconcile`, `createMeter.record`, `createMeter.reset`, `createMeter.reviewDelivery`, `createMeter.reviewUsage`, `createMeter.rollingFor`, `createMeter.rollingSum`, `createMeter.seal`, `createMeter.tripped`, `createMeter.usage`, `createPostgresMeterLedger.transaction`, `createSqliteMeterLedger.transaction`, `createWorkloadMeterReporter.handlerMetrics`, `createWorkloadMeterReporter.record` | [Guide](metering-review.md) · [inspectMetering](https://github.com/absolutejs/metering/blob/6345e1775a675127ca512afae43674e82e1ed624/diagnostics.mjs) · [Tests](../tests/metering-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Durable ledgers, budget windows, usage and diagnostic events, delivery review, reporter, health and Elysia. |
 | metrics | 0.8.1 | 3 source entries | `createMetricsRegistry.register`, `createMetricsRegistry.unregister` | [Guide](metrics-review.md) · [inspectMetrics](https://github.com/absolutejs/metrics/blob/c979cbe715b8d6994623290845169c7636eb427d/diagnostics.mjs) · [Tests](../tests/metrics-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Registry bounds, metric samples and histograms, protected scrape and dashboard paths, isolated workers, health and all 14 collector factories. |
+| observability | 0.10.0 | 3 source entries | — | [Guide](observability-review.md) · [inspectObservability](https://github.com/absolutejs/observability/blob/0f45c89000d064b5b4592f5fe3893d18f303cc4c/diagnostics.mjs) · [Tests](../tests/observability-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Managed capture, remote overrides, support hooks, relay credentials, environment, handoff capture and health. |
 | partnership | 0.32.1 | 1 source entry | `createCandidateLedger.entriesFor` | [Guide](integration-audit.md) · [partnership](../src/integrationOptions.ts#L325) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Candidate store, policy versions, clock and entry scope |
 | performance | 0.1.1-beta.6 | 4 source entries | — | [Guide](priority-review.md) · [performance](../src/trackingOptions.ts#L15) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Route shapes, resource endpoints, timing and rollup callbacks |
 | policy | 0.6.0 | 8 source entries | `createAarpClient.submit`, `createAarpClient.status` | [Guide](protocol-contracts-review.md) · [policy](../src/protocolContracts.ts#L423) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | COAZ mapping lengths and expressions, evaluator and verification hooks, AARP trusted origins and submit and status endpoints |
