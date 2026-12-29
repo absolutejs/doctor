@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**193 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**194 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -64,7 +64,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **50** | `onchain-base` | 0.0.8 | [Deep audit completed](onchain-base-review.md) |
 | **51** | `outcomes` | 0.5.3 | [Deep audit completed](outcomes-review.md) |
 | **52** | `pwa` | 0.21.5 | Recheck evidence |
-| **53** | `queue-postgres` | 0.3.5 | Contract verified |
+| **53** | `queue-postgres` | 0.3.7 | [Deep audit completed](queue-postgres-review.md) |
 | **54** | `queue-redis` | 0.2.4 | Contract verified |
 | **55** | `rag` | 0.42.1 | Contract verified |
 | **56** | `rag-pinecone` | 0.2.1 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 2
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 70
+- [Offline contracts verified](#offline-contracts-verified) — 69
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 193
+- [Signed off](#signed-off) — 194
 
 ## Completion criteria
 
@@ -171,7 +171,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
 | queue | 0.16.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/queue/blob/48d58cb2f4e0936ba82ad6a29143dc7bd84f47de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Worker concurrency and store wiring |
-| queue-postgres | 0.3.4 | 2 source entries | — | [Guide](census-providers.md) · [inspectQueuePostgres](https://github.com/absolutejs/queue-adapters/blob/f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723/postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — query (a required callback) |
 | queue-redis | 0.2.2 | 1 source entry | — | [Guide](census-providers.md) · [inspectQueueRedis](https://github.com/absolutejs/queue-adapters/blob/f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723/redis/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — keyPrefix (nonblank text) |
 | rag | 0.40.1 | 36 source entries | — | [Guide](census-providers.md) · [inspectRag](https://github.com/absolutejs/rag/blob/cadf39f25fcba7cb2458e44199af207c285939a4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey (nonblank text) · dimensions, timeoutMs (a positive integer) |
 | rag-pinecone | 0.1.1 | 1 source entry | — | [Guide](census-providers.md) · [inspectRagPinecone](https://github.com/absolutejs/rag-adapters/blob/1ade2115cd4f5444ec53afda32f748f66007b411/pinecone/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — indexName, apiKey (nonblank text) · requestTimeoutMs (a positive integer) |
@@ -393,6 +392,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | policy | 0.6.0 | 8 source entries | `createAarpClient.submit`, `createAarpClient.status` | [Guide](protocol-contracts-review.md) · [policy](../src/protocolContracts.ts#L423) · [Tests](../tests/agentExecution.test.ts) · [Fixture](../tests/agent-execution-consumer.mjs) | COAZ mapping lengths and expressions, evaluator and verification hooks, AARP trusted origins and submit and status endpoints |
 | procore | 0.2.1 | 2 source entries | `createProcoreClient.contracts`, `createProcoreClient.costCodes`, `createProcoreClient.createDeliveryLog`, `createProcoreClient.deliveryLog`, `createProcoreClient.deliveryLogs`, `createProcoreClient.locations`, `createProcoreClient.projects`, `createProcoreClient.purchaseOrders`, `createProcoreClient.uploadFile`, `createProcoreClient.users`, `createProcoreClient.vendors` | [Guide](integration-depth.md) · [procore](../src/businessClients.ts#L89) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Client, uploads, delivery logs and scoped project calls |
 | product-analytics | 0.6.7 | 5 source entries | — | [Guide](priority-review.md) · [productAnalytics](../src/trackingOptions.ts#L67) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/priority-consumer.mjs) | Catalog definitions, event versions and payload fields |
+| queue-postgres | 0.3.4 | 2 source entries | `buildPostgresJobStore.cancel`, `buildPostgresJobStore.claimDue`, `buildPostgresJobStore.complete`, `buildPostgresJobStore.completeClaim`, `buildPostgresJobStore.enqueue`, `buildPostgresJobStore.fail`, `buildPostgresJobStore.failClaim`, `buildPostgresJobStore.get`, `buildPostgresJobStore.list`, `buildPostgresJobStore.listByKind`, `buildPostgresJobStore.oldestDue`, `buildPostgresJobStore.reapStuck`, `buildPostgresJobStore.retry`, `createNeonJobStore.cancel`, `createNeonJobStore.claimDue`, `createNeonJobStore.complete`, `createNeonJobStore.completeClaim`, `createNeonJobStore.enqueue`, `createNeonJobStore.fail`, `createNeonJobStore.failClaim`, `createNeonJobStore.get`, `createNeonJobStore.list`, `createNeonJobStore.listByKind`, `createNeonJobStore.oldestDue`, `createNeonJobStore.reapStuck`, `createNeonJobStore.retry`, `createPostgresJobJournal.commit`, `createPostgresJobJournal.read`, `createPostgresJobJournal.scan`, `createPostgresJobStore.cancel`, `createPostgresJobStore.claimDue`, `createPostgresJobStore.complete`, `createPostgresJobStore.completeClaim`, `createPostgresJobStore.enqueue`, `createPostgresJobStore.fail`, `createPostgresJobStore.failClaim`, `createPostgresJobStore.get`, `createPostgresJobStore.list`, `createPostgresJobStore.listByKind`, `createPostgresJobStore.oldestDue`, `createPostgresJobStore.reapStuck`, `createPostgresJobStore.retry` | [Guide](queue-postgres-review.md) · [inspectQueuePostgres](https://github.com/absolutejs/queue-adapters/blob/eeda49d8b2fdc58e381a50f7ab4b66f36bccec7c/postgres/diagnostics.mjs) · [Tests](../tests/queue-postgres-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Postgres, Neon, Drizzle and journal wiring, admission, claim and retry fields, leases, list filters and conditional state transitions. |
 | quickbooks | 0.2.1 | 2 source entries | `createQuickBooksClient.catalog`, `createQuickBooksClient.createBill`, `createQuickBooksClient.getBill`, `createQuickBooksClient.getBillState`, `createQuickBooksClient.reference` | [Guide](integration-depth.md) · [quickbooks](../src/businessClients.ts#L44) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Company, catalog, references, bill payload and retry IDs |
 | rapier3d | 0.22.1 | 1 source entry | — | [Guide](integration-audit.md) · [rapier](../src/integrationInputs.ts#L253) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | WebAssembly memory reservation |
 | rendering | 0.15.1 | 1 source entry | — | [Guide](integration-audit.md) · [rendering](../src/integrationInputs.ts#L261) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Invalidation timing, scheduler and lifecycle callbacks |

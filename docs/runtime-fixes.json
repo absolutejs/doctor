@@ -420,5 +420,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "queue-postgres": {
+    "version": "0.3.6",
+    "integrity": "sha512-SejrjDZfowY14pDkoHszHsOFbTO+/WSYLx3oVSZ9BsX8b48hQZkXtBsJdECiOL0jpmQicdUalmiz54Ak1JKuCw==",
+    "repository": "queue-adapters",
+    "commit": "d91d59835910ff4e822c987084b6670879acc85a",
+    "run": 52503776792,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
