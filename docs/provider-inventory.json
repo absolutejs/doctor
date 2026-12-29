@@ -629,7 +629,7 @@
   },
   {
     "pkg": "diagnostics",
-    "version": "0.7.1",
+    "version": "0.7.3",
     "callables": 61,
     "unresolved": [],
     "methods": {
@@ -641,6 +641,15 @@
         "active",
         "start"
       ],
+      "diagnostics/run#createDiagnosticResourceBudget": [
+        "observe",
+        "snapshot"
+      ],
+      "diagnostics/run#createDiagnosticRunLifecycle": [
+        "exited",
+        "finish",
+        "snapshot"
+      ],
       "diagnostics/ui#createSupportModeController": [
         "discard",
         "download",
@@ -650,6 +659,17 @@
         "start",
         "stop",
         "subscribe"
+      ],
+      "diagnostics/worker#createWorkerDiagnosticReceiver": [
+        "close",
+        "receive",
+        "snapshot"
+      ],
+      "diagnostics/worker#createWorkerDiagnosticReporter": [
+        "close",
+        "emit",
+        "emitTerminal",
+        "snapshot"
       ]
     }
   },

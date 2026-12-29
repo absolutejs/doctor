@@ -970,14 +970,14 @@
     "provenance": true
   },
   "diagnostics": {
-    "version": "0.7.1",
-    "integrity": "sha512-jlVBnh8PZL2mNlyutIHyim+atENrkupxxP0T/FPSJjzxQWuveSZ51eUBuhNVvAJlkWo65cVbtoha2/D/i70Tjw==",
+    "version": "0.7.3",
+    "integrity": "sha512-9ALSW4igwWrm9HkriOeoT4MdQOcWCCbJXgJXRBckzXCLHXh1TmdYWobhrjtdtBgLNiQcxFQTHkmzIMABRhngLw==",
     "repository": "diagnostics",
-    "commit": "b84556d1639f13bbe668e4252dcf4b8cbefef251",
-    "run": 52454487121,
+    "commit": "3771ccb9df35137dc0b200d531b579deac903fb1",
+    "run": 52468778283,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "discover": {
     "version": "0.4.2",

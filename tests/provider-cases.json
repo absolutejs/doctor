@@ -1407,7 +1407,7 @@
     ]
   },
   "diagnostics": {
-    "code": "import { createBrowserDiagnostics as f0 } from \"@absolutejs/diagnostics/browser\";\nf0({maxBytes:1});\nf0({maxBytes:0});\nf0({maxBytes:dynamicValue});\nimport { createSupportModeController as f1 } from \"@absolutejs/diagnostics/ui\";\nf1({expiresInMs:1});\nf1({expiresInMs:0});\nf1({expiresInMs:dynamicValue});\nimport { createBrowserDiagnostics as f2 } from \"@absolutejs/diagnostics\";\nf2({maxBytes:1});\nf2({maxBytes:0});\nf2({maxBytes:dynamicValue});\n",
+    "code": "import { createBrowserDiagnostics as f0 } from '@absolutejs/diagnostics';\nconst a0=f0({project:\"fixture\",maxConsoleEntries:0,maxNetworkEntries:0,bodyCapture:{allow:()=>false}});\nf0({project:\"PRIVATE_MARKER\",bodyCapture:{request:true}});\nf0(dynamic);\na0.start({reason:\"ok\"});\na0.start({reason:3});\na0.start(dynamic,dynamic);\nimport { createWorkerDiagnosticReporter as f1 } from '@absolutejs/diagnostics/worker';\nconst a1=f1({jobId:\"a\",send:()=>{},terminalReserveBytes:512});\nf1({jobId:\"a\",send:()=>{},terminalReserveBytes:513,maxTotalBytes:512});\nf1(dynamic);\na1.emit(\"test\",{});\na1.emit(\"bad event\",{});\na1.emit(dynamic,dynamic);\na1.emitTerminal(\"done\",{count:1});\na1.emitTerminal(\"done\",[]);\na1.emitTerminal(dynamic,dynamic);\nimport { createDiagnosticRunLifecycle as f2 } from '@absolutejs/diagnostics/run';\nconst a2=f2();\nf2(3);\nf2(dynamic);\na2.finish(\"completed\",{sourceUnchanged:true});\na2.finish(\"completed\",{});\na2.finish(dynamic,dynamic);\na2.exited(0);\na2.exited(256);\na2.exited(dynamic,dynamic);\nimport { createDiagnosticResourceBudget as f3 } from '@absolutejs/diagnostics/run';\nconst a3=f3({maxElapsedMs:0.5});\nf3({maxElapsedMs:0});\nf3(dynamic);\na3.observe({residentBytes:0});\na3.observe({residentBytes:-1});\na3.observe(dynamic,dynamic);",
     "statuses": [
       "ok",
       "fail",
@@ -1417,7 +1417,62 @@
       "skip",
       "ok",
       "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
       "skip"
+    ],
+    "more": [
+      {
+        "code": "import { createBrowserDiagnostics as f4 } from '@absolutejs/diagnostics/browser';\nconst a4=f4({project:\"fixture\",maxConsoleEntries:0,maxNetworkEntries:0,bodyCapture:{allow:()=>false}});\nf4({project:\"PRIVATE_MARKER\",bodyCapture:{request:true}});\nf4(dynamic);\na4.start({reason:\"ok\"});\na4.start({reason:3});\na4.start(dynamic,dynamic);\nf4({project:\"test\",preserveQueryValues:[\"PRIVATE_MARKER\"]});\nf4({project:\"test\",bodyCapture:{request:true,allow:()=>true}});\nimport { createSupportModeController as f5 } from '@absolutejs/diagnostics/ui';\nconst a5=f5({diagnostics:a4,submit:async()=>{}});\nf5({diagnostics:{start:3}});\nf5(dynamic);\na5.start(\"support\");\na5.start(\" \");\na5.start(dynamic,dynamic);\na5.mark(\"mark\");\na5.mark(null);\na5.mark(dynamic,dynamic);\na5.subscribe(()=>{});\na5.subscribe(3);\na5.subscribe(dynamic,dynamic);\na5.send();\nconst missing=f5({diagnostics:a4,maxDurationMs:0});\nmissing.send();\nimport { createWorkerDiagnosticReceiver as f6 } from '@absolutejs/diagnostics/worker';\nconst a6=f6({jobId:\"a\",onRecord:()=>{}});\nf6({jobId:\"a\",onRecord:()=>{},maxMessages:257});\nf6(dynamic);",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "warn",
+          "warn",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "warn",
+          "fail",
+          "ok",
+          "fail",
+          "skip"
+        ],
+        "production": true
+      }
     ]
   },
   "discover": {

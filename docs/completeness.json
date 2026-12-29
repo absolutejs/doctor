@@ -2824,21 +2824,37 @@
   },
   {
     "pin": "diagnostics@0.6.3",
-    "handler": "https://github.com/absolutejs/diagnostics/blob/b84556d1639f13bbe668e4252dcf4b8cbefef251/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/diagnostics/blob/3771ccb9df35137dc0b200d531b579deac903fb1/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "maxBytes, maxConsoleEntries, maxNetworkEntries, expiresInMs, maxDurationMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.7.1 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "diagnostics-consumer.mjs",
+    "scope": "Browser capture policy, support sessions and submission, worker byte reservations, run exit evidence and sampled resource bounds",
+    "compatibility": "Diagnostics 0.7.3 with Doctor 0.147.0 or later. Browser integration tested with happy-dom and installed non-DOM controls.",
+    "limits": "Cannot establish consent, guarantee redaction, verify a remote sink, measure peak memory or authenticate process results.",
     "functionName": "inspectDiagnostics",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "diagnostics#createBrowserDiagnostics",
       "diagnostics/browser#createBrowserDiagnostics",
-      "diagnostics/ui#createSupportModeController"
+      "diagnostics/run#createDiagnosticResourceBudget",
+      "diagnostics/run#createDiagnosticRunLifecycle",
+      "diagnostics/ui#createSupportModeController",
+      "diagnostics/worker#createWorkerDiagnosticReceiver",
+      "diagnostics/worker#createWorkerDiagnosticReporter"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-jlVBnh8PZL2mNlyutIHyim+atENrkupxxP0T/FPSJjzxQWuveSZ51eUBuhNVvAJlkWo65cVbtoha2/D/i70Tjw=="
+    "methods": [
+      "createBrowserDiagnostics.start",
+      "createDiagnosticResourceBudget.observe",
+      "createDiagnosticRunLifecycle.exited",
+      "createDiagnosticRunLifecycle.finish",
+      "createSupportModeController.mark",
+      "createSupportModeController.send",
+      "createSupportModeController.start",
+      "createSupportModeController.subscribe",
+      "createWorkerDiagnosticReporter.emit",
+      "createWorkerDiagnosticReporter.emitTerminal"
+    ],
+    "releaseIntegrity": "sha512-9ALSW4igwWrm9HkriOeoT4MdQOcWCCbJXgJXRBckzXCLHXh1TmdYWobhrjtdtBgLNiQcxFQTHkmzIMABRhngLw==",
+    "deepGuide": "diagnostics-review.md"
   },
   {
     "pin": "discover@0.3.4",
