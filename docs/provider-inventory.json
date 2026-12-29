@@ -2080,10 +2080,42 @@
   },
   {
     "pkg": "rag-pinecone",
-    "version": "0.2.1",
+    "version": "0.2.3",
     "callables": 9,
     "unresolved": [],
-    "methods": {}
+    "methods": {
+      "rag-pinecone#createPineconeInferenceEmbeddings": [
+        "embed",
+        "request"
+      ],
+      "rag-pinecone#createPineconeRAG": [
+        "getCapabilities"
+      ],
+      "rag-pinecone#createPineconeRAGCollection": [
+        "clear",
+        "getCapabilities",
+        "getStatus",
+        "ingest",
+        "ingestSource",
+        "removeSource",
+        "search",
+        "searchWithTrace"
+      ],
+      "rag-pinecone#createPineconeStore": [
+        "analyze",
+        "clear",
+        "close",
+        "count",
+        "delete",
+        "embed",
+        "getCapabilities",
+        "getStatus",
+        "query",
+        "queryLexical",
+        "rebuildNativeIndex",
+        "upsert"
+      ]
+    }
   },
   {
     "pkg": "rag-postgres",

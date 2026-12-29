@@ -450,5 +450,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "rag-pinecone": {
+    "version": "0.2.2",
+    "integrity": "sha512-Bac4DiK9G5QpQLrKyIRH10QVVj/Hq0dGqeDzaenelKAH4PMDm31v3V7UuTwp8zpTQYuI7otm/Psb6Ucghc+4hQ==",
+    "repository": "rag-adapters",
+    "commit": "e6063801b0adaf641743f6d4230f5e87801d04d7",
+    "run": 52507407277,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }

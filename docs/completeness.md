@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**198 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**199 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -67,7 +67,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **53** | `queue-postgres` | 0.3.7 | [Deep audit completed](queue-postgres-review.md) |
 | **54** | `queue-redis` | 0.2.6 | [Deep audit completed](queue-redis-review.md) |
 | **55** | `rag` | 0.42.3 | [Deep audit completed](rag-review.md) |
-| **56** | `rag-pinecone` | 0.2.1 | Contract verified |
+| **56** | `rag-pinecone` | 0.2.3 | [Deep audit completed](rag-pinecone-review.md) |
 | **57** | `rag-postgres` | 0.2.3 | Contract verified |
 | **58** | `rag-sqlite` | 0.1.1 | Contract verified |
 | **59** | `rate-limit` | 0.10.6 | Contract verified |
@@ -132,9 +132,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 67
+- [Offline contracts verified](#offline-contracts-verified) — 66
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 198
+- [Signed off](#signed-off) — 199
 
 ## Completion criteria
 
@@ -169,7 +169,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
 | queue | 0.16.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/queue/blob/48d58cb2f4e0936ba82ad6a29143dc7bd84f47de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Worker concurrency and store wiring |
-| rag-pinecone | 0.1.1 | 1 source entry | — | [Guide](census-providers.md) · [inspectRagPinecone](https://github.com/absolutejs/rag-adapters/blob/1ade2115cd4f5444ec53afda32f748f66007b411/pinecone/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — indexName, apiKey (nonblank text) · requestTimeoutMs (a positive integer) |
 | rag-postgres | 0.1.1 | 1 source entry | — | [Guide](census-providers.md) · [inspectRagPostgres](https://github.com/absolutejs/rag-adapters/blob/1ade2115cd4f5444ec53afda32f748f66007b411/postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — tableName (nonblank text) · dimensions, queryMultiplier (a positive integer) |
 | rag-sqlite | 0.0.15 | 1 source entry | — | [Guide](census-providers.md) · [inspectRagSqlite](https://github.com/absolutejs/rag-adapters/blob/1ade2115cd4f5444ec53afda32f748f66007b411/sqlite/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — tableName (nonblank text) · dimensions (a positive integer) · busyTimeoutMs (a nonnegative integer) |
 | rate-limit | 0.10.3 | 12 source entries | — | [Guide](census-providers.md) · [inspectRateLimit](https://github.com/absolutejs/rate-limit/blob/4f6d4ae2a4d2b6c909fcb12d9045a440d8840772/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — namespace, clientIpHeader (nonblank text) · ipv6Prefix (an IPv6 prefix length from 0 to 128) |
@@ -394,6 +393,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | queue-redis | 0.2.2 | 1 source entry | `adaptIORedis.eval`, `adaptIORedis.zrangebyscore`, `createRedisJobJournal.commit`, `createRedisJobJournal.read`, `createRedisJobJournal.scan`, `createRedisJobStore.claimDue`, `createRedisJobStore.complete`, `createRedisJobStore.enqueue`, `createRedisJobStore.fail`, `createRedisJobStore.get`, `createRedisJobStore.oldestDue`, `createRedisJobStore.reapStuck` | [Guide](queue-redis-review.md) · [inspectQueueRedis](https://github.com/absolutejs/queue-adapters/blob/88863da1d0ca7ab8c505645717f434509d3129ce/redis/diagnostics.mjs) · [Tests](../tests/queue-redis-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | ioredis translation, queue prefixes, claim limits, lifecycle calls and journal persistence, buckets, scan limits and deadlines. |
 | quickbooks | 0.2.1 | 2 source entries | `createQuickBooksClient.catalog`, `createQuickBooksClient.createBill`, `createQuickBooksClient.getBill`, `createQuickBooksClient.getBillState`, `createQuickBooksClient.reference` | [Guide](integration-depth.md) · [quickbooks](../src/businessClients.ts#L44) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-contracts.mjs) | Company, catalog, references, bill payload and retry IDs |
 | rag | 0.40.1 | 36 source entries | `createCohereRAGReranker.rerank`, `createHeuristicRAGReranker.rerank`, `createInMemoryRAGStore.clear`, `createInMemoryRAGStore.count`, `createInMemoryRAGStore.delete`, `createInMemoryRAGStore.embed`, `createInMemoryRAGStore.query`, `createInMemoryRAGStore.queryLexical`, `createInMemoryRAGStore.upsert`, `createJinaRAGReranker.rerank`, `createRAGClient.search`, `createRAGCollection.clear`, `createRAGCollection.ingest`, `createRAGCollection.ingestSource`, `createRAGCollection.removeSource`, `createRAGCollection.search`, `createRAGCollection.searchWithTrace`, `createRAGEmbeddingProvider.embed`, `createRAGReranker.rerank`, `createVoyageRAGReranker.rerank` | [Guide](rag-review.md) · [inspectRag](https://github.com/absolutejs/rag/blob/76f554364c2c36a07473ab1e63ab1e829c3530f9/diagnostics.mjs) · [Tests](../tests/rag-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Memory store and collection lifecycle, embedding and rerank providers, linked sources, managed versus synthetic sync, browser client and health. |
+| rag-pinecone | 0.1.1 | 1 source entry | `createPineconeInferenceEmbeddings.embed`, `createPineconeInferenceEmbeddings.request`, `createPineconeRAG.getCapabilities`, `createPineconeRAGCollection.clear`, `createPineconeRAGCollection.ingest`, `createPineconeRAGCollection.removeSource`, `createPineconeRAGCollection.search`, `createPineconeRAGCollection.searchWithTrace`, `createPineconeStore.clear`, `createPineconeStore.count`, `createPineconeStore.delete`, `createPineconeStore.embed`, `createPineconeStore.query`, `createPineconeStore.upsert` | [Guide](rag-pinecone-review.md) · [inspectRagPinecone](https://github.com/absolutejs/rag-adapters/blob/0128ceac7fda4abd8f5bdd55c68b18cd214381a2/pinecone/diagnostics.mjs) · [Tests](../tests/rag-pinecone-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Index provisioning, namespace wiring, store and collection calls, inference limits and response retention. |
 | rapier3d | 0.22.1 | 1 source entry | — | [Guide](integration-audit.md) · [rapier](../src/integrationInputs.ts#L253) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | WebAssembly memory reservation |
 | rendering | 0.15.1 | 1 source entry | — | [Guide](integration-audit.md) · [rendering](../src/integrationInputs.ts#L261) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Invalidation timing, scheduler and lifecycle callbacks |
 | renown | 0.3.13 | CLI | — | [Guide](integration-audit.md) · [renown](../src/installedCommands.ts#L23) · [Tests](../tests/renown.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Packaged Renown CLI target and file presence |

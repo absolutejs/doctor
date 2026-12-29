@@ -85,6 +85,7 @@ if __name__ == "__main__":
                  "meeting-recall": "meeting",
                  "queue-postgres": "queue",
                  "queue-redis": "queue",
+                 "rag-pinecone": "rag",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}

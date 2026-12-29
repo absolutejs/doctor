@@ -4412,17 +4412,40 @@
   },
   {
     "pin": "rag-pinecone@0.1.1",
-    "handler": "https://github.com/absolutejs/rag-adapters/blob/1ade2115cd4f5444ec53afda32f748f66007b411/pinecone/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/rag-adapters/blob/0128ceac7fda4abd8f5bdd55c68b18cd214381a2/pinecone/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "indexName, apiKey (nonblank text) · requestTimeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.2.1 and 3 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "rag-pinecone-consumer.mjs",
+    "scope": "Index provisioning, namespace wiring, store and collection calls, inference limits and response retention.",
+    "compatibility": "Pinecone 0.2.3 with RAG 0.42.2 and Pinecone SDK 8.1.0. Batch fixes also tested independently on 0.2.2.",
+    "limits": "Injected clients only. No live index, paid inference, rollback of accepted writes or exact filtered counts above 10000.",
     "functionName": "inspectRagPinecone",
     "exercise": "provider-releases-consumer.mjs",
-    "imports": ["rag-pinecone#createPineconeStore"],
-    "methods": [],
-    "releaseIntegrity": "sha512-QZGk5KKh5HjKiPbkISeiekGIUu/eKwK0J1hyqeVTHVdyr4VtJJIdtzqjqAaEurNuDFQ07XhnzDXwwq2H05Kl4w=="
+    "imports": [
+      "rag-pinecone#createPineconeInferenceEmbeddings",
+      "rag-pinecone#createPineconeRAG",
+      "rag-pinecone#createPineconeRAGCollection",
+      "rag-pinecone#createPineconeStore",
+      "rag-pinecone#describePineconeIndex",
+      "rag-pinecone#ensurePineconeIndex"
+    ],
+    "methods": [
+      "createPineconeInferenceEmbeddings.embed",
+      "createPineconeInferenceEmbeddings.request",
+      "createPineconeRAG.getCapabilities",
+      "createPineconeRAGCollection.clear",
+      "createPineconeRAGCollection.ingest",
+      "createPineconeRAGCollection.removeSource",
+      "createPineconeRAGCollection.search",
+      "createPineconeRAGCollection.searchWithTrace",
+      "createPineconeStore.clear",
+      "createPineconeStore.count",
+      "createPineconeStore.delete",
+      "createPineconeStore.embed",
+      "createPineconeStore.query",
+      "createPineconeStore.upsert"
+    ],
+    "releaseIntegrity": "sha512-C1xe3BGfp34ZlBCGq8LmN3rWQc7PrENS2jwllHfLrqX66RN5NnJ1Bfjs1MDzZFR0bkb3PmsY2/AR5c+jFhIwtA==",
+    "deepGuide": "rag-pinecone-review.md"
   },
   {
     "pin": "rag-postgres@0.1.1",

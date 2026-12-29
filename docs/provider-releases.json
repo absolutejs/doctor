@@ -1664,14 +1664,14 @@
     "provenance": true
   },
   "rag-pinecone": {
-    "version": "0.2.1",
-    "integrity": "sha512-QZGk5KKh5HjKiPbkISeiekGIUu/eKwK0J1hyqeVTHVdyr4VtJJIdtzqjqAaEurNuDFQ07XhnzDXwwq2H05Kl4w==",
+    "version": "0.2.3",
+    "integrity": "sha512-C1xe3BGfp34ZlBCGq8LmN3rWQc7PrENS2jwllHfLrqX66RN5NnJ1Bfjs1MDzZFR0bkb3PmsY2/AR5c+jFhIwtA==",
     "repository": "rag-adapters",
-    "commit": "1ade2115cd4f5444ec53afda32f748f66007b411",
-    "run": 52453893535,
+    "commit": "0128ceac7fda4abd8f5bdd55c68b18cd214381a2",
+    "run": 52508291406,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "rag-postgres": {
     "version": "0.2.3",
