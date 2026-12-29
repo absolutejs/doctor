@@ -990,14 +990,14 @@
     "provenance": true
   },
   "dispatch": {
-    "version": "0.14.4",
-    "integrity": "sha512-yhq2kb0WwRQ60+D/2gm6wroGOPPL3yV0RAON9p51auowyAXC8DxYahOqGCoUBetNR/y8dpiPJUnotVg4YWaUJw==",
+    "version": "0.14.6",
+    "integrity": "sha512-VU9hIkfxOZYGMJyGDxivdxree4zVpaisoKy4ESPvVnCV1M2vGa4e0BF6V7SQj8Spe+cC0h2I590qgVetWWaWnw==",
     "repository": "dispatch",
-    "commit": "0124405179852de1d11ec0c7e5a4172e1acbc85c",
-    "run": 52454212116,
+    "commit": "511d3605e1471eaf7033cd7eb1a4e4634044cedb",
+    "run": 52470738868,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "dispatch-apns": {
     "version": "0.5.2",

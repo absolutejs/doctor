@@ -2881,21 +2881,37 @@
   },
   {
     "pin": "dispatch@0.14.1",
-    "handler": "https://github.com/absolutejs/dispatch/blob/0124405179852de1d11ec0c7e5a4172e1acbc85c/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dispatch/blob/511d3605e1471eaf7033cd7eb1a4e4634044cedb/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "concurrency, maxAttempts (a positive integer)",
-    "compatibility": "Contract 1 at 0.14.4 and 2 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dispatch-consumer.mjs",
+    "scope": "Synthetic and protected dispatch, memory retention, message shapes, installation ownership inputs, push fanout and PostgreSQL review operations",
+    "compatibility": "Dispatch 0.14.6 with Doctor 0.147.0 or later. PostgreSQL 17 tested locally with isolated fixtures.",
+    "limits": "Does not prove external delivery, consent, ownership, ledger durability, webhook authenticity or production database state.",
     "functionName": "inspectDispatch",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "dispatch#createDispatcher",
       "dispatch#createPostgresDispatchInbox",
-      "dispatch#createPushLifecycle"
+      "dispatch#createPushLifecycle",
+      "dispatch#memoryEmailAdapter",
+      "dispatch#memoryMessagingAdapter",
+      "dispatch#memoryPushAdapter"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-yhq2kb0WwRQ60+D/2gm6wroGOPPL3yV0RAON9p51auowyAXC8DxYahOqGCoUBetNR/y8dpiPJUnotVg4YWaUJw=="
+    "methods": [
+      "createDispatcher.email",
+      "createDispatcher.messaging",
+      "createDispatcher.push",
+      "createPostgresDispatchInbox.admit",
+      "createPostgresDispatchInbox.drain",
+      "createPostgresDispatchInbox.resolve",
+      "createPushLifecycle.register",
+      "createPushLifecycle.registerInstallation",
+      "createPushLifecycle.remove",
+      "createPushLifecycle.removeInstallation",
+      "createPushLifecycle.send"
+    ],
+    "releaseIntegrity": "sha512-VU9hIkfxOZYGMJyGDxivdxree4zVpaisoKy4ESPvVnCV1M2vGa4e0BF6V7SQj8Spe+cC0h2I590qgVetWWaWnw==",
+    "deepGuide": "dispatch-review.md"
   },
   {
     "pin": "dispatch-apns@0.5.0",

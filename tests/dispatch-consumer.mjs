@@ -73,10 +73,20 @@ withConsumer(
     telnyx: "7.12.0",
     twilio: "6.0.2",
     "@vonage/server-sdk": "3.29.0",
-    "@absolutejs/dispatch": spec("dispatch", "0.14.0"),
+    "@absolutejs/dispatch":
+      process.env.DISPATCH_SPEC ?? spec("dispatch", "0.14.6"),
     "@absolutejs/compliance": spec("compliance", "0.14.0"),
   },
   ({ root, check, run }) => {
+    if (!process.env.DISPATCH_PACKS || process.env.DISPATCH_SPEC) {
+      run(root, [
+        "-e",
+        readFileSync(
+          new URL("./dispatch-runtime.mjs", import.meta.url),
+          "utf8",
+        ),
+      ]);
+    }
     const missing = check(
       'import {createNotificationPreferences} from "@absolutejs/compliance";createNotificationPreferences({store,verifyEvidence:false})',
       ["--package", "@absolutejs/compliance", "--production"],

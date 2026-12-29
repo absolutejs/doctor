@@ -1524,7 +1524,7 @@
     ]
   },
   "dispatch": {
-    "code": "import { createDispatcher as f0 } from \"@absolutejs/dispatch\";\nf0({synthetic:true});\nf0({synthetic:null});\nf0({synthetic:dynamicValue});\nimport { createPostgresDispatchInbox as f1 } from \"@absolutejs/dispatch\";\nf1({recordStop:()=>true});\nf1({recordStop:null});\nf1({recordStop:dynamicValue});\nimport { createPushLifecycle as f2 } from \"@absolutejs/dispatch\";\nf2({concurrency:1});\nf2({concurrency:0});\nf2({concurrency:dynamicValue});\n",
+    "code": "import { memoryEmailAdapter } from \"@absolutejs/dispatch\";\nconst m0=memoryEmailAdapter({max:0});\nmemoryEmailAdapter({max:-1});\nmemoryEmailAdapter(dynamic);\nimport { memoryMessagingAdapter } from \"@absolutejs/dispatch\";\nconst m1=memoryMessagingAdapter({max:0});\nmemoryMessagingAdapter({max:-1});\nmemoryMessagingAdapter(dynamic);\nimport { memoryPushAdapter } from \"@absolutejs/dispatch\";\nconst m2=memoryPushAdapter({max:0});\nmemoryPushAdapter({max:-1});\nmemoryPushAdapter(dynamic);\nimport { createDispatcher } from \"@absolutejs/dispatch\";\nconst d=createDispatcher({synthetic:true,email:{send:async()=>{}},messaging:{send:async()=>{}},push:{send:async()=>{}}});\ncreateDispatcher({synthetic:true,protection:{}});\ncreateDispatcher(dynamic);\nd.email({to:[\"test@example.org\"],subject:\"test\",text:\"hi\"});\nd.email({to:[],subject:\"PRIVATE_MARKER\"});\nd.email(dynamic,dynamic,dynamic);\nd.push({to:\"fixture\",body:\"test\"});\nd.push({to:\"\",body:\"test\"});\nd.push(dynamic,dynamic,dynamic);\nd.messaging({to:{address:\"test\",transport:\"sms\"},content:{kind:\"text\",text:\"hello\"}});\nd.messaging({to:{address:\"test\",transport:\"sms\"},content:{kind:\"media\",mediaUrls:[]}});\nd.messaging(dynamic,dynamic,dynamic);\nimport { createPushLifecycle } from \"@absolutejs/dispatch\";\nconst p=createPushLifecycle({synthetic:true,adapterFor:()=>{},store:{list:()=>[],upsert:()=>{},remove:()=>{},disable:()=>{}}});\ncreatePushLifecycle({synthetic:true,adapterFor:()=>{},store:{list:()=>[],upsert:()=>{},remove:()=>{},disable:()=>{}},maxAttempts:101});\ncreatePushLifecycle(dynamic);\np.register({deviceId:\"d\",userId:\"u\",tenant:\"t\",platform:\"apns\",token:\"x\"});\np.register({deviceId:\"d\",userId:\"u\",tenant:\"t\",platform:\"apns\",token:\"\"});\np.register(dynamic,dynamic,dynamic);\np.registerInstallation({userId:\"u\",tenant:\"t\",platform:\"fcm\",token:\"x\"});\np.registerInstallation({userId:\"u\",tenant:\"t\",platform:\"webpush\",subscription:{endpoint:\"http://example.org\",keys:{auth:\"PRIVATE_MARKER\",p256dh:\"b\"}}});\np.registerInstallation(dynamic,dynamic,dynamic);\np.send({tenant:\"t\",userId:\"u\"},{body:\"test\"});\np.send({tenant:\"t\",subscriptionIds:[]},{body:\"test\"});\np.send(dynamic,dynamic,dynamic);\np.remove({tenant:\"t\",id:\"id\"});\np.remove({id:\"id\"});\np.remove(dynamic,dynamic,dynamic);\np.removeInstallation({tenant:\"t\",userId:\"u\",installationId:\"x\"});\np.removeInstallation({tenant:\"t\",userId:\"u\"});\np.removeInstallation(dynamic,dynamic,dynamic);",
     "statuses": [
       "ok",
       "fail",
@@ -1534,7 +1534,60 @@
       "skip",
       "ok",
       "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
       "skip"
+    ],
+    "more": [
+      {
+        "code": "import { createPostgresDispatchInbox } from \"@absolutejs/dispatch\";\nconst box=createPostgresDispatchInbox({scope:{provider:\"x\",account:\"a\",stream:\"s\",tenant:\"t\"},runner:{transaction:()=>{}},codec:{seal:()=>{},open:()=>{}},authorize:()=>true,verifyReview:()=>true});\ncreatePostgresDispatchInbox({scope:{},codec:{}});\ncreatePostgresDispatchInbox(dynamic);\nbox.admit(\"x\",\"a\",[{id:\"e\",value:{}}]);\nbox.admit(\"x\",\"a\",[{id:\"e\",value:{}},{id:\"e\",value:{}}]);\nbox.admit(dynamic,dynamic,dynamic);\nbox.drain(\"x\",()=>{},500);\nbox.drain(\"x\",()=>{},501);\nbox.drain(dynamic,dynamic,dynamic);\nbox.resolve({actor:\"a\",eventId:\"e\",reviewId:\"r\",reason:\"reason\",evidence:\"ref\",decision:\"confirm\"});\nbox.resolve({actor:\"a\",eventId:\"e\",reviewId:\"r\",reason:\"reason\",evidence:\"ref\",decision:\"retry\"});\nbox.resolve(dynamic,dynamic,dynamic);\nimport {createDispatcher} from \"@absolutejs/dispatch\";\ncreateDispatcher({synthetic:true,push:{send:()=>{}}});\nconst secure=createDispatcher({protection:{tenant:\"t\",account:\"a\",cutover:\"c\",approve:()=>{},authorize:()=>{},verifyAcceptance:()=>{},retriesDisabled:()=>{},preferences:{verify:()=>{}},ledger:{durable:true}},email:{send:()=>{}}});\nsecure.email({to:\"x\",subject:\"test\",text:\"hello\"});",
+        "statuses": [
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "ok",
+          "fail",
+          "skip",
+          "fail",
+          "ok",
+          "fail"
+        ],
+        "production": true
+      }
     ]
   },
   "dispatch-apns": {

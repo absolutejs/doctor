@@ -687,7 +687,7 @@
   },
   {
     "pkg": "dispatch",
-    "version": "0.14.4",
+    "version": "0.14.6",
     "callables": 35,
     "unresolved": [],
     "methods": {
@@ -708,6 +708,23 @@
         "registerInstallation",
         "remove",
         "removeInstallation",
+        "send"
+      ],
+      "dispatch#memoryEmailAdapter": [
+        "clear",
+        "inspect",
+        "send"
+      ],
+      "dispatch#memoryMessagingAdapter": [
+        "clear",
+        "inspect",
+        "isFailoverEligible",
+        "send"
+      ],
+      "dispatch#memoryPushAdapter": [
+        "clear",
+        "inspect",
+        "isFailoverEligible",
         "send"
       ]
     }
