@@ -1,3 +1,4 @@
+import { commerceContracts } from "../src/commerceContracts.ts";
 import { platformContracts } from "../src/platformContracts.ts";
 import { withConsumer } from "./consumer.mjs";
 import { actionApis, actionMethods } from "../src/agentExecution.ts";
@@ -22,7 +23,11 @@ const pins = {
   scans = [];
 for (const row of inventory) {
   const pkg = "@absolutejs/" + row.pkg;
-  if (Object.hasOwn(platformContracts, row.pkg)) continue;
+  if (
+    Object.hasOwn(platformContracts, row.pkg) ||
+    Object.hasOwn(commerceContracts, row.pkg)
+  )
+    continue;
   if (pkg.startsWith("@absolutejs/agent-exchange-")) continue;
   for (const [path, names] of actionApis(pkg)) {
     pins[pkg] = row.version;

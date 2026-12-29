@@ -1,3 +1,4 @@
+import { commerceContracts } from "./commerceContracts.js";
 import { platformContracts } from "./platformContracts.js";
 import { auditContracts } from "./auditContracts.js";
 import { protocolContracts } from "./protocolContracts.js";
@@ -29,6 +30,7 @@ const rules: Record<string, Rule> = {
   ...extensionRules,
   ...protocolContracts,
   ...auditContracts,
+  ...commerceContracts,
   ...platformContracts,
   "agent-memory": {
     version: "0.3.0",

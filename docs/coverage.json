@@ -1607,10 +1607,12 @@
       "createStripePayment.payment",
       "discountAmountCents()",
       "ensureLoyalty()",
+      "evaluateSupplierStock()",
       "getGiftCard()",
       "getLoyalty()",
       "getLoyaltyByReferralCode()",
       "getMembership()",
+      "inventoryObservation()",
       "isDiscountValid()",
       "issueGiftCard()",
       "listLoyalty()",
@@ -1619,7 +1621,9 @@
       "reconcileMembershipEvent()",
       "redeemGiftCard()",
       "redeemLoyalty()",
+      "refreshSupplierInventory()",
       "resolveLoyaltyReview()",
+      "resolveStorefrontCart()",
       "reviewLoyalty()",
       "setMembershipStatus()",
       "setReferredBy()",
@@ -1643,7 +1647,8 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createBrowserPrintAdapter()"
+      "createBrowserPrintAdapter()",
+      "renderBrowserLabel()"
     ]
   },
   {
@@ -1661,7 +1666,8 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createZplPrintAdapter()"
+      "createZplPrintAdapter()",
+      "renderZplLabel()"
     ]
   },
   {
@@ -1681,8 +1687,13 @@
     "implementations": 0,
     "provider": null,
     "source": [
+      "buildGs1ElementString()",
+      "calculateGs1CheckDigit()",
       "createBrowserPrintAdapter.printer",
-      "createZplPrintAdapter.printer"
+      "createSscc()",
+      "createZplPrintAdapter.printer",
+      "parseGs1HumanReadable()",
+      "selectBarcodeSpec()"
     ]
   },
   {
@@ -1777,7 +1788,10 @@
     "implementations": 1,
     "provider": null,
     "source": [
-      "createMachineRegistry()"
+      "createBridgeHandlers()",
+      "createBridgeSync()",
+      "createMachineRegistry()",
+      "createMemoryBridgeStore()"
     ]
   },
   {

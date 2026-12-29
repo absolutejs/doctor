@@ -31,9 +31,10 @@ for (let i = 0; i < scans.length; i += 5) {
     envKeys: [],
   });
   assert(!JSON.stringify(report).includes("PRIVATE_MARKER"));
-  for (const [index, { path, api }] of batch.entries()) {
+  for (const [index, { path, api, pkg }] of batch.entries()) {
     const rows = report.checks.filter(
       (c) =>
+        c.package === pkg &&
         c.source?.line === index + 1 &&
         c.source?.from === path &&
         c.source.api === api,

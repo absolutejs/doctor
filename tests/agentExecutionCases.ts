@@ -1,3 +1,4 @@
+import { commerceCases, commerceReceivers } from "./commerceCases.js";
 import { platformCases, platformReceivers } from "./platformCases.js";
 export const grant = `{issuerAgentId:"a",subjectAgentId:"b",userId:"u",audience:"local",scopes:["read"],effects:["lookup"],resourceTypes:["order"],expiresAt:4102444800000,spendLimit:{amountMinor:1,currency:"USD"}}`;
 export const components =
@@ -178,6 +179,7 @@ export const protocolSamples = {
 };
 export const receivers: Record<string, string> = {
   ...platformReceivers,
+  ...commerceReceivers,
   createA2aClient: a2aClient.replace(',tenant:"t"', ""),
   createMcpClient: mcpClient,
   createAarpClient: aarp,
@@ -305,6 +307,7 @@ const auditCases: Record<string, [string, string]> = {
 export const cases: Record<string, [string, string]> = {
   ...auditCases,
   ...platformCases,
+  ...commerceCases,
   createA2aClient: [
     a2aClient,
     a2aClient.replace('tenant:"t"', 'tenant:"other"'),

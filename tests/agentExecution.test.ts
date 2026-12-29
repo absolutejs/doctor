@@ -46,6 +46,93 @@ for (const row of inventory) {
         expect(scan(bad)).toBe("fail");
         expect(scan("dynamic,dynamic,dynamic")).toBe("skip");
         expect(scan(bad, "0.0.1")).toBeUndefined();
+        if (api === "resolveStorefrontCart") {
+          const storefront = good
+            .slice(0, good.lastIndexOf(",["))
+            .replace('"inventoryQuantity":3', '"inventoryQuantity":1000');
+          const lines = (count: number, quantity = 1) =>
+            storefront +
+            "," +
+            JSON.stringify(
+              Array(count).fill({
+                listingId: "listing",
+                variantId: "small",
+                quantity,
+              }),
+            );
+          expect(scan(lines(100))).toBe("ok");
+          expect(scan(lines(101))).toBe("fail");
+          expect(scan(lines(0))).toBe("fail");
+          expect(scan(lines(1, 1000))).toBe("ok");
+          expect(scan(lines(1, 1001))).toBe("fail");
+          expect(scan(lines(1).replace('"usd"', '"eur"'))).toBe("fail");
+          expect(
+            scan(
+              lines(1)
+                .replace('"usd"', '"eur"')
+                .replace(
+                  '"customizationMode"',
+                  '"basePriceCents":1,"customizationMode"',
+                ),
+            ),
+          ).toBe("ok");
+          expect(scan(storefront + ",[...lines]")).toBe("skip");
+        }
+        if (api === "inventoryObservation")
+          expect(
+            scan(
+              '"src",{sku:"s",available:true,updatedAt:"2026-01-01"},"2025-01-01"',
+            ),
+          ).toBe("warn");
+        if (api === "evaluateSupplierStock")
+          expect(
+            scan('{saleEnabled:true,quantity:1,policy:{uncertain:"block"}}'),
+          ).toBe("warn");
+        if (api === "selectBarcodeSpec") {
+          for (const [kind, value] of [
+            ["ean", "4006381333931"],
+            ["gtin", "00012345600012"],
+            ["gs1-elements", "(01)00012345600012(10)LOT"],
+          ])
+            expect(scan(JSON.stringify({ identifierKind: kind, value }))).toBe(
+              "ok",
+            );
+          expect(scan(good.replace("upc", "ean"))).toBe("fail");
+        }
+        if (api === "parseGs1HumanReadable") {
+          for (const v of [
+            "(10)" + "L".repeat(21),
+            "(11)12A456",
+            "(37)123456789",
+            "(00)123456789012345678",
+            "(99)1",
+          ])
+            expect(scan(JSON.stringify(v))).toBe("fail");
+        }
+        if (
+          api === "createZplPrintAdapter.print" ||
+          api === "createBrowserPrintAdapter.print"
+        ) {
+          const label = JSON.parse(good);
+          label.document.fields = Array(4).fill({ value: "x" });
+          const expected = api.startsWith("createZpl") ? "warn" : "ok";
+          expect(scan(JSON.stringify(label))).toBe(expected);
+          label.document.fields = [];
+          label.document.barcode.value = "SKU_A";
+          expect(scan(JSON.stringify(label))).toBe(expected);
+          label.document.barcode.symbology = "upca";
+          expect(scan(JSON.stringify(label))).toBe("fail");
+        }
+        if (api === "createBridgeHandlers.report") {
+          expect(
+            scan(
+              '{token:"PRIVATE_MARKER",jobId:"j",result:{ok:false,error:"no"}}',
+            ),
+          ).toBe("ok");
+          expect(scan('{token:token,jobId:"j",result:response}')).toBe("skip");
+        }
+        if (api === "createBridgeHandlers.telemetry")
+          expect(scan(good.replace("idle", "invalid"))).toBe("fail");
         if (api === "createPlan") {
           expect(scan(good.replace("Calls", " Calls"))).toBe("fail");
           expect(scan(good.replace("team", "x".repeat(512)))).toBe("ok");

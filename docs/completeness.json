@@ -2068,5 +2068,101 @@
       "compute#processOnly"
     ],
     "methods": ["createPool.run", "createPool.stream"]
+  },
+  {
+    "pin": "commerce@0.40.1-beta.85",
+    "handler": "commerceContracts.ts",
+    "guide": "commerce-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Cart size, active listings, combined demand, currency and safe totals, stock freshness, observations and refresh callbacks",
+    "compatibility": "Root imports at 0.40.1-beta.85 tested with packed Doctor",
+    "limits": "Verify customization, current prices, stock reservations and live supplier responses.",
+    "functionName": "commerce",
+    "exercise": "commerce-contracts-consumer.mjs",
+    "imports": [
+      "commerce#evaluateSupplierStock",
+      "commerce#inventoryObservation",
+      "commerce#refreshSupplierInventory",
+      "commerce#resolveStorefrontCart"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "commerce-barcodes@0.1.1",
+    "handler": "commerceContracts.ts",
+    "guide": "commerce-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "GS1 element lengths, numeric fields and check digits, SSCC inputs, UPC, EAN and GTIN selection",
+    "compatibility": "Root imports at 0.1.1 tested with packed Doctor",
+    "limits": "Verify identifier ownership, scan formats and physical readability.",
+    "functionName": "barcodes",
+    "exercise": "commerce-contracts-consumer.mjs",
+    "imports": [
+      "commerce-barcodes#buildGs1ElementString",
+      "commerce-barcodes#calculateGs1CheckDigit",
+      "commerce-barcodes#createSscc",
+      "commerce-barcodes#parseGs1HumanReadable",
+      "commerce-barcodes#selectBarcodeSpec"
+    ],
+    "methods": []
+  },
+  {
+    "pin": "commerce-barcode-adapter-browser@0.1.1",
+    "handler": "commerceContracts.ts",
+    "guide": "commerce-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Browser transport, render and print request structure, dimensions, copies, field values and barcode data",
+    "compatibility": "Root imports at 0.1.1 tested with packed Doctor",
+    "limits": "Check the actual print dialog, layout, transport and scanner.",
+    "functionName": "browser",
+    "exercise": "commerce-contracts-consumer.mjs",
+    "imports": [
+      "commerce-barcode-adapter-browser#createBrowserPrintAdapter",
+      "commerce-barcode-adapter-browser#renderBrowserLabel"
+    ],
+    "methods": [
+      "createBrowserPrintAdapter.render",
+      "createBrowserPrintAdapter.print"
+    ]
+  },
+  {
+    "pin": "commerce-barcode-adapter-zpl@0.1.1",
+    "handler": "commerceContracts.ts",
+    "guide": "commerce-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "ZPL transport, render and print calls, resolution, dot dimensions, field truncation and changed barcode data",
+    "compatibility": "Root imports at 0.1.1 tested with packed Doctor",
+    "limits": "Verify firmware, encoding, media size and delivery on the target printer.",
+    "functionName": "zpl",
+    "exercise": "commerce-contracts-consumer.mjs",
+    "imports": [
+      "commerce-barcode-adapter-zpl#createZplPrintAdapter",
+      "commerce-barcode-adapter-zpl#renderZplLabel"
+    ],
+    "methods": ["createZplPrintAdapter.render", "createZplPrintAdapter.print"]
+  },
+  {
+    "pin": "commerce-machines@0.3.0-beta.5",
+    "handler": "commerceContracts.ts",
+    "guide": "commerce-contracts-review.md",
+    "test": "agentExecution.test.ts",
+    "scope": "Bridge authentication, limits, job targets, polling, completion, reports and telemetry events",
+    "compatibility": "Root imports at 0.3.0-beta.5 tested with packed Doctor",
+    "limits": "Verify bridge ownership, storage durability and machine delivery.",
+    "functionName": "machines",
+    "exercise": "commerce-contracts-consumer.mjs",
+    "imports": [
+      "commerce-machines#createBridgeHandlers",
+      "commerce-machines#createBridgeSync",
+      "commerce-machines#createMemoryBridgeStore"
+    ],
+    "methods": [
+      "createBridgeHandlers.poll",
+      "createBridgeHandlers.report",
+      "createBridgeHandlers.telemetry",
+      "createMemoryBridgeStore.claim",
+      "createMemoryBridgeStore.complete",
+      "createMemoryBridgeStore.enqueue"
+    ]
   }
 ]

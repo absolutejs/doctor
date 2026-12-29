@@ -472,6 +472,7 @@ export function wiring(
         ? JSON.stringify([keyOf(call), call.method])
         : keyOf(call);
       const source = { file: loc.path, line: loc.line };
+      let printerCheck: Check | undefined;
       const owner = call.from.split("/").slice(0, 2).join("/");
       if (
         reviewed.has(owner) &&
@@ -559,7 +560,15 @@ export function wiring(
         }
         if (finding) {
           observed.add(owner);
-          checks.push(finding);
+          // A standalone printer already has a manifest factory finding. Keep
+          // its peer activation and settings, merging the pinned source check.
+          if (
+            action &&
+            directSlots.get(id)?.contract === "commerce/barcode-printer" &&
+            !compatible.has(id)
+          )
+            printerCheck = finding;
+          else checks.push(finding);
           if (checks.length >= 96) return false;
         }
       }
@@ -619,21 +628,31 @@ export function wiring(
       ) {
         observed.add(direct.pkg);
         const self = directSlots.get(id);
-        if (self)
-          checks.push(
-            ...inspectSelf(
-              direct.pkg,
-              self,
-              call,
-              loc,
-              active,
-              production,
-              direct.pkg,
-              environment,
-              versions.get(direct.pkg),
-            ).slice(0, 96 - checks.length),
+        if (self) {
+          const results = inspectSelf(
+            direct.pkg,
+            self,
+            call,
+            loc,
+            active,
+            production,
+            direct.pkg,
+            environment,
+            versions.get(direct.pkg),
           );
-        else
+          const primary = results[0];
+          if (
+            printerCheck &&
+            primary &&
+            primary.status !== "fail" &&
+            (printerCheck.status === "fail" ||
+              (primary.status === "ok" && printerCheck.status === "skip"))
+          ) {
+            primary.status = printerCheck.status;
+            primary.detail = printerCheck.detail;
+          }
+          checks.push(...results.slice(0, 96 - checks.length));
+        } else
           checks.push({
             id: direct.pkg + "/source/" + loc.id,
             package: direct.pkg,

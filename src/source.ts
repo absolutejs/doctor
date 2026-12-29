@@ -309,6 +309,7 @@ function members(
   input: Field,
   mode: "list" | "registry" | "returned",
   graph?: Graph,
+  listLimit = 64,
 ): SourceMember[] | undefined {
   if (typeof input === "symbol") return;
   let p: NodePath | undefined = input;
@@ -359,7 +360,7 @@ function members(
     });
   }
   if (mode === "list") {
-    if (!p.isArrayExpression() || p.node.elements.length > 64) return;
+    if (!p.isArrayExpression() || p.node.elements.length > listLimit) return;
     for (const element of p.get("elements")) {
       if (!element.node || !element.isExpression()) return;
       add(element);
@@ -424,6 +425,7 @@ export type ImportedCall = Reference & {
     from: string,
     name: string,
   ): SourceMember[] | undefined;
+  argumentArrayLength?(index: number): number | undefined;
   argumentMembers?(
     index: number,
     key: string,
@@ -760,6 +762,17 @@ function calls(
           if (!list || !list.isExpression()) return;
           return members(unwrap(list, graph) ?? unknown, "list", graph);
         },
+        argumentArrayLength(index) {
+          const arg = args[index];
+          if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
+            return;
+          const value = unwrap(arg, graph);
+          if (
+            value?.isArrayExpression() &&
+            !value.node.elements.some((item) => item?.type === "SpreadElement")
+          )
+            return value.node.elements.length;
+        },
         argumentMembers(index, key, mode) {
           const arg = args[index];
           if (!arg || args.slice(0, index + 1).some((a) => a.isSpreadElement()))
@@ -770,6 +783,7 @@ function calls(
                 key === "$self" ? options : field(options, key, graph),
                 mode,
                 graph,
+                key === "$self" ? 100 : 64,
               )
             : undefined;
         },
