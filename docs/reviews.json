@@ -528,7 +528,7 @@
     "guide": "census-audit.md",
     "test": "census-runtime-consumer.mjs",
     "packages": [
-      "doctor@0.145.0"
+      "doctor@0.146.0"
     ]
   },
   {
