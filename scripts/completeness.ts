@@ -1,3 +1,5 @@
+import providerInventory from "../docs/provider-inventory.json";
+import { contracts } from "../src/censusContracts.js";
 import { visitCalls } from "../src/source.js";
 import runtimeCases from "../tests/census-provider-cases.json";
 import releases from "../docs/provider-releases.json";
@@ -43,8 +45,38 @@ type Audit = {
   imports?: string[];
   methods?: string[];
   releaseIntegrity?: string;
+  deepGuide?: string;
 };
-type Fixture = { code: string; more?: { code: string }[] };
+type Batch = { code: string; production?: boolean; statuses: string[] };
+type Fixture = Batch & { more?: Batch[] };
+function deepMethods(name: string) {
+  const item = providerInventory.find((item) => item.pkg === name);
+  const fixture = (fixtures as Record<string, Fixture>)[name];
+  if (!item || !fixture) throw Error("Missing detailed evidence for " + name);
+  const batches = [fixture, ...(fixture.more ?? [])];
+  if (
+    !batches.some((b) => b.production) ||
+    !["ok", "fail", "skip"].every((status) =>
+      batches.some((b) => b.statuses.includes(status)),
+    )
+  )
+    throw Error("Missing production or boundary cases for " + name);
+  const methods = new Set<string>(
+    Object.values(item.methods as Record<string, string[]>).flat(),
+  );
+  const checked = new Set<string>();
+  for (const batch of batches) {
+    visitCalls(
+      "audit.ts",
+      batch.code,
+      (call) => {
+        if (call.method) checked.add(call.name + "." + call.method);
+      },
+      { methods },
+    );
+  }
+  return [...checked].sort();
+}
 function providerImports(name: string, exercise: string) {
   if (exercise === "census-runtime.mjs") {
     return runtimeCases
@@ -104,6 +136,13 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       )
         throw Error("Invalid census provider " + audit.pin);
     }
+    if (
+      audit.deepGuide &&
+      (!census ||
+        audit.deepGuide !== name + "-review.md" ||
+        audit.test !== name + "-consumer.mjs")
+    )
+      throw Error("Invalid deep review links for " + name);
     const external =
       census || audit.exercise === "commerce-providers-runtime.mjs";
     if (
@@ -120,6 +159,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       throw Error("Invalid provider source " + audit.pin);
     for (const file of [
       audit.guide,
+      ...(audit.deepGuide ? [audit.deepGuide] : []),
       "../tests/" + audit.test,
       ...(audit.exercise ? ["../tests/" + audit.exercise] : []),
       ...(external ? [] : ["../src/" + audit.handler]),
@@ -219,7 +259,9 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
           )
           .sort();
     const methods = census
-      ? []
+      ? record.deepGuide
+        ? deepMethods(name)
+        : []
       : provider
         ? examples.filter((key) => key.includes(".")).sort()
         : action
@@ -257,7 +299,9 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     const offline = !record && !snapshot ? censusEvidence(row) : undefined;
     const section = record
       ? !changed && !missing && !stale && !record.next
-        ? "Signed off"
+        ? census && !record.deepGuide
+          ? "Offline contracts verified"
+          : "Signed off"
         : "In progress"
       : snapshot
         ? "Integration queue"
@@ -291,6 +335,8 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       next = offline.verified
         ? offline.scope
         : "Recheck changed census pin, probes and contracts";
+    if (section === "Offline contracts verified" && record)
+      next = "Deep audit pending. Verified scope — " + record.scope;
     if (changed) next = "Review changed imports or client methods";
     if (record && record.command !== row.command)
       next = "Review the installed CLI command";
@@ -298,7 +344,7 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
     if (stale) next = "Reopen for " + row.version + " and refresh evidence";
     const evidenceLinks = record
       ? "[Guide](" +
-        record.guide +
+        (record.deepGuide ?? record.guide) +
         ") · [" +
         (voice ? "Provider" : record.functionName) +
         "](" +
@@ -341,6 +387,13 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
         " |",
     );
   }
+  const optionPackages = new Set(contracts.map(([path]) => path.split("/")[0]));
+  const queue = [...records]
+    .filter(
+      ([name, r]) =>
+        r.guide === "census-providers.md" && optionPackages.has(name),
+    )
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   const owned = rows.filter((r) => r.provider).map((r) => r.name.slice(12));
   const groups = [
     [
@@ -364,6 +417,37 @@ export function renderCompleteness(rows: Row[], evidence: Audit[] = audits) {
       " of " +
       rows.length +
       " packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.",
+    "",
+    "## Deep audit queue",
+    "",
+    "These " +
+      queue.length +
+      " packages started with option checks. A provider release verifies distribution. The offline contract tier verifies the listed probes. Detailed sign-off requires the evidence below. The other census providers remain at contract level until separately reviewed.",
+    "",
+    "| # | Package | Provider shipped | Audit status |",
+    "| --- | --- | --- | --- |",
+    ...queue.map(([name, r], i) => {
+      const signed = sections["Signed off"].some((line) =>
+        line.startsWith("| " + name + " |"),
+      );
+      return (
+        "| **" +
+        (i + 1) +
+        "** | `" +
+        name +
+        "` | " +
+        releases[name as keyof typeof releases].version +
+        " | " +
+        (signed
+          ? "[Deep audit completed](" + r.deepGuide + ")"
+          : sections["In progress"].some((line) =>
+                line.startsWith("| " + name + " |"),
+              )
+            ? "Recheck evidence"
+            : "Contract verified") +
+        " |"
+      );
+    }),
     "",
     "## Original review pins",
     "",

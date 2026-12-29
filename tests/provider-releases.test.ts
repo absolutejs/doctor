@@ -16,7 +16,7 @@ import releases from "../docs/provider-releases.json";
 import audits from "../docs/completeness.json";
 import fixtures from "./provider-cases.json";
 
-test("the provider release index covers the signed-off inventory", () => {
+test("the provider release index covers the package inventory", () => {
   expect(Object.keys(releases).sort()).toEqual(
     coverage.map((row) => row.name.slice(12)).sort(),
   );
@@ -34,7 +34,7 @@ test("each migrated source provider exercises a rejected input", () => {
   }
 });
 
-test("each census sign-off maps to an exported call or installed provider", () => {
+test("each census contract maps to an exported call or installed provider", () => {
   for (const audit of audits) {
     if (audit.guide !== "census-providers.md") continue;
     const name = audit.pin.split("@")[0]!;
@@ -68,7 +68,7 @@ test("release integrity, baseline evidence and recorded calls can reopen a censu
   const row = coverage.find((r) => r.name === "@absolutejs/doctor")!;
   const audit = audits.find((a) => a.pin.startsWith("doctor@"))!;
   expect(renderCompleteness([row], [audit])).toContain(
-    "[Signed off](#signed-off) — 1",
+    "[Offline contracts verified](#offline-contracts-verified) — 1",
   );
   for (const changed of [
     { ...audit, releaseIntegrity: "changed" },
@@ -94,4 +94,23 @@ test("release inventory follows the reviewed package pins and return types", () 
     for (const target of Object.keys(entry.methods))
       expect(records[index]!.imports).toContain(target);
   }
+});
+
+test("a shipped provider needs separate deep evidence and matching methods", () => {
+  const row = coverage.find((r) => r.name === "@absolutejs/autoscaler")!;
+  const audit = audits.find((a) => a.pin.startsWith("autoscaler@"))!;
+  expect(renderCompleteness([row], [audit])).toContain(
+    "[Deep audit completed](autoscaler-review.md)",
+  );
+  expect(renderCompleteness([row], [{ ...audit, methods: [] }])).toContain(
+    "Recheck evidence",
+  );
+  const { deepGuide, ...contract } = audit;
+  expect(deepGuide).toBe("autoscaler-review.md");
+  expect(renderCompleteness([row], [{ ...contract, methods: [] }])).toContain(
+    "Contract verified",
+  );
+  expect(
+    renderCompleteness(coverage, audits).match(/^\| \*\*\d+\*\* \|/gm),
+  ).toHaveLength(102);
 });

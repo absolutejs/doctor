@@ -131,7 +131,7 @@ export const providerReport = [
     count +
     " of " +
     names.length +
-    " signed-off packages have a verified provider release.** This includes " +
+    " inventoried packages have a verified provider release.** This includes " +
     updated.filter((name) => published[name]).length +
     " of the " +
     updated.length +
@@ -141,7 +141,7 @@ export const providerReport = [
   "",
   "Use Doctor 0.147.0 or later for the shared static source reader. Each migrated package exports its own checks through `./diagnostics`. Doctor retains shared and compatibility checks for existing installations. The CLI installation fixtures check the shipped files and repeat the check after removing a required file.",
   "",
-  "The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) preserves the earlier snapshots.",
+  "For deep-audit status see the [queue](completeness.md#deep-audit-queue). The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) preserves the earlier snapshots.",
   "",
   "The [release index](provider-releases.json) pins npm archive integrity. For workflow publications we compare the linked CI archive with npm byte for byte. BVM and Vue Check use native release scripts. Each npm platform binary was compared to the release SHA-256 list. BVM signs that list with its release key. Exceptions to local build equality and missing npm provenance are marked below. Run `bun run build` and `bun tests/provider-releases-consumer.mjs` to exercise these pinned providers with offline examples after downloading the archives. Append a short package name for one provider. The test executes reviewed provider code in the Doctor worker and never runs install scripts.",
   "",

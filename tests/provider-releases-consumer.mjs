@@ -110,13 +110,16 @@ for (const name of selected.length ? selected : targets) {
       await verify(["fail"]);
     } else {
       // Keep each independent batch below the provider's 48-finding cap.
-      for (const { code, statuses } of [fixture, ...(fixture.more ?? [])]) {
+      for (const { code, statuses, production = false } of [
+        fixture,
+        ...(fixture.more ?? []),
+      ]) {
         assert(statuses.includes("fail"), pkg);
         writeFileSync(
           join(root, "index.ts"),
           code + ";throw Error('NEVER_EXECUTE')",
         );
-        await verify(statuses);
+        await verify(statuses, production);
       }
     }
     if (audit?.guide === "census-providers.md") {

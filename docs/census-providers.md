@@ -2,6 +2,8 @@
 
 The [completeness tracker](completeness.md) records the original census pins. The [release index](provider-releases.md) links each provider to the release that ships it. For each package reviewed here, [the audit record](completeness.json) lists the exact import paths and functions, scope, handler, compatibility and limits. The [callable inventory](census-exports.json) includes other public exports and unresolved wildcard paths. Only calls listed in the audit are in scope.
 
+The [deep audit queue](completeness.md#deep-audit-queue) links separate reviews that extend these option checks to client methods and installed runtime behavior.
+
 ## How to read the checks
 
 - Source providers inspect a caller’s code through Doctor 0.147.0 or later. They check declared field types, callback positions and literal choices. The table below identifies the extra checks for individual packages. Numeric limits and blank values are configuration guidance. An implementation may accept or normalize some of them.
@@ -35,7 +37,7 @@ A leading `#` identifies a root export. A subpath before the `#` identifies the 
 | Package | Provider version | Reviewed calls or files | Specific checks |
 | --- | --- | --- | --- |
 | [angular-check](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) | 0.1.4 | `angular-check` | Angular CLI, cache and compiler worker files |
-| [autoscaler](https://github.com/absolutejs/autoscaler/blob/02f3db4747af788f1e7baec7e3c0dada53832bc2/diagnostics.mjs) | 0.5.1 | `#createAutoscaler`, `#createPolicy` | fleetId (nonblank text) · maxSignalAgeMs, readTimeoutMs, actuatorTimeoutMs, intervalMs (a positive integer) |
+| [autoscaler](https://github.com/absolutejs/autoscaler/blob/81bdbf8210e166e6b2513d57635957914868b898/diagnostics.mjs) | 0.5.2 | `#createAutoscaler`, `#createMemoryFleetStore`, `#createPolicy`, `#ratioSignal`, `/health#clearAutoscalerHealthLog`, `/health#createAutoscalerHealthChecks`, `/sqlite#createSqliteFleetStore` | Scaling bands, weighted observations, actuator callbacks, revision changes, saved decisions, reconciliation and eight readiness checks |
 | [beacon](https://github.com/absolutejs/beacon/blob/621c59075ded44daa8af69d364428f4de9b9a16f/diagnostics.mjs) | 0.7.0-beta.70 | `#createBeacon` | project (nonblank text) · maxBatch, maxQueuedEvents, maxBreadcrumbs (a positive integer) · sampleRate (a ratio from 0 to 1) |
 | [bvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) | 0.1.8 | `bvm` | BVM launcher and six version-matched platform dependencies |
 | [changelog](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) | 0.10.6 | Installed provider | Changelog identity and release metadata |

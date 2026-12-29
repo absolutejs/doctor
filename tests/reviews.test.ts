@@ -144,6 +144,10 @@ test("each audited client method resolves on its own factory and import", () => 
         expect(exports).toContain(key.split(".")[0]!);
       continue;
     }
+    if (audit.guide === "census-providers.md") {
+      // The release inventory and the packed provider fixtures cover external methods.
+      continue;
+    }
     for (const name of audit.methods) {
       const [factory, method] = name.split(".");
       const voice = pkg === "@absolutejs/voice";

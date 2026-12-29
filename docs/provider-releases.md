@@ -1,12 +1,12 @@
 # Package-owned Doctor releases
 
-**265 of 265 signed-off packages have a verified provider release.** This includes 228 of the 228 packages that previously relied on Doctor at their review pins. Voice and its 17 adapters are included in the review pins.
+**265 of 265 inventoried packages have a verified provider release.** This includes 228 of the 228 packages that previously relied on Doctor at their review pins. Voice and its 17 adapters are included in the review pins.
 
 The [original integration group](integration-exports.json) has 61 of 61 verified provider releases. The [Voice consumer suite](../tests/voice-providers-consumer.mjs) covers the host and all 17 adapters.
 
 Use Doctor 0.147.0 or later for the shared static source reader. Each migrated package exports its own checks through `./diagnostics`. Doctor retains shared and compatibility checks for existing installations. The CLI installation fixtures check the shipped files and repeat the check after removing a required file.
 
-The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) preserves the earlier snapshots.
+For deep-audit status see the [queue](completeness.md#deep-audit-queue). The [review inventory](completeness.md) records the original scope, versions and limits. A release here confirms provider availability. It does not extend a full API review to intervening package changes or verify live services. The [coverage table](coverage.md) preserves the earlier snapshots.
 
 The [release index](provider-releases.json) pins npm archive integrity. For workflow publications we compare the linked CI archive with npm byte for byte. BVM and Vue Check use native release scripts. Each npm platform binary was compared to the release SHA-256 list. BVM signs that list with its release key. Exceptions to local build equality and missing npm provenance are marked below. Run `bun run build` and `bun tests/provider-releases-consumer.mjs` to exercise these pinned providers with offline examples after downloading the archives. Append a short package name for one provider. The test executes reviewed provider code in the Doctor worker and never runs install scripts.
 
@@ -71,7 +71,7 @@ For the framework, [PR 550](https://github.com/absolutejs/absolutejs/pull/550) c
 | auth | 0.119.0 | [0.122.2](https://www.npmjs.com/package/@absolutejs/auth/v/0.122.2) · latest | [source](https://github.com/absolutejs/absolute-auth/commit/b9f6407fce8e4788611b46e468d480617957e33b) · [build](https://github.com/absolutejs/absolute-auth/actions/runs/52448997103) |
 | auth-expo | 0.0.10 | [0.0.11](https://www.npmjs.com/package/@absolutejs/auth-expo/v/0.0.11) · latest | [source](https://github.com/absolutejs/auth-expo/commit/8e8a8042a817777d221eefa6e9b4dec0e63dad6d) · [build](https://github.com/absolutejs/auth-expo/actions/runs/52445716144) |
 | auth-twilio | 0.4.2 | [0.4.4](https://www.npmjs.com/package/@absolutejs/auth-twilio/v/0.4.4) · latest | [source](https://github.com/absolutejs/auth-adapters/commit/c68e12358fbf8da50370aa14ab848edde7038cf7) · [build](https://github.com/absolutejs/auth-adapters/actions/runs/52447290561) |
-| autoscaler | 0.4.0 | [0.5.1](https://www.npmjs.com/package/@absolutejs/autoscaler/v/0.5.1) · latest | [source](https://github.com/absolutejs/autoscaler/commit/02f3db4747af788f1e7baec7e3c0dada53832bc2) · [build](https://github.com/absolutejs/autoscaler/actions/runs/52453921493) |
+| autoscaler | 0.4.0 | [0.5.2](https://www.npmjs.com/package/@absolutejs/autoscaler/v/0.5.2) · latest | [source](https://github.com/absolutejs/autoscaler/commit/81bdbf8210e166e6b2513d57635957914868b898) · [build](https://github.com/absolutejs/autoscaler/actions/runs/52458317681) |
 | beacon | 0.7.0-beta.60 | [0.7.0-beta.70](https://www.npmjs.com/package/@absolutejs/beacon/v/0.7.0-beta.70) · beta | [source](https://github.com/absolutejs/beacon/commit/621c59075ded44daa8af69d364428f4de9b9a16f) · [build](https://github.com/absolutejs/beacon/actions/runs/52455438339) |
 | billing | 0.27.0 | [0.28.5](https://www.npmjs.com/package/@absolutejs/billing/v/0.28.5) · latest | [source](https://github.com/absolutejs/billing/commit/d2fda422cae9f2e3e35a6fac78a414414258a88a) · [build](https://github.com/absolutejs/billing/actions/runs/52447667718) |
 | blob | 0.10.2 | [0.10.3](https://www.npmjs.com/package/@absolutejs/blob/v/0.10.3) · latest | [source](https://github.com/absolutejs/blob/commit/fd7186740b4f849c1b032cc457efb38cf0733ee6) · [build](https://github.com/absolutejs/blob/actions/runs/52447703984) |

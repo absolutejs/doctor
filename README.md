@@ -120,6 +120,7 @@ dependencies. Framework dependency alignment requires
 The [coverage tracker](docs/completeness.md) counts packages that ship a
 `./diagnostics` export separately from detailed offline reviews. A package
 can have dedicated checks implemented inside Doctor without shipping a provider.
+Follow the [deep audit queue](docs/completeness.md#deep-audit-queue) for the 102 packages that started with option checks.
 Use the [provider release index](docs/provider-releases.md) to find the verified
 package version for each migration. The [census guide](docs/census-providers.md)
 lists the specific calls and configuration checks covered by the latest reviews.

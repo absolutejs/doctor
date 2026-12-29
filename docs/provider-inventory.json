@@ -10,7 +10,7 @@
   },
   {
     "pkg": "autoscaler",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "callables": 10,
     "unresolved": [],
     "methods": {
@@ -24,6 +24,17 @@
         "state",
         "step",
         "stop"
+      ],
+      "autoscaler#createMemoryFleetStore": [
+        "compareAndSet",
+        "read"
+      ],
+      "autoscaler#ratioSignal": [
+        "read"
+      ],
+      "autoscaler/sqlite#createSqliteFleetStore": [
+        "compareAndSet",
+        "read"
       ]
     }
   },

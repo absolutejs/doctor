@@ -538,14 +538,14 @@
     "tag": "latest"
   },
   "autoscaler": {
-    "version": "0.5.1",
-    "integrity": "sha512-tF7tomVr9XbscJ9qJS+pX1I5aiUQiUXSZNSygyJQYDZgqndNZrVXOsWOG3WEeAsiwNk1qu0IYkvtNl+/QkgktA==",
+    "version": "0.5.2",
+    "integrity": "sha512-Hjr3un6aywripa6qnoRXoht6b4AwChSJSpzz/V1qyshlkBQOQ5AKpfOmbaLDvj6HiWOzxuQWeWjBd6OBfC8IDg==",
     "repository": "autoscaler",
-    "commit": "02f3db4747af788f1e7baec7e3c0dada53832bc2",
-    "run": 52453921493,
+    "commit": "81bdbf8210e166e6b2513d57635957914868b898",
+    "run": 52458317681,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "beacon": {
     "version": "0.7.0-beta.70",
