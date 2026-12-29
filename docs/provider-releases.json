@@ -1120,14 +1120,14 @@
     "provenance": true
   },
   "dispatch-whatsapp-cloud": {
-    "version": "0.3.1",
-    "integrity": "sha512-ACd1Qjw643SAFP2OXpuPoeIoZZr3r1NdoGC7h40K7MNykofozjpDB7FavftPsVZ3VfnXOi3GQCJbMOFfqfNPXw==",
+    "version": "0.3.3",
+    "integrity": "sha512-lcHBOzRvQor70m7Gfu7iVLJFVOUCi75cwIJnuMgmMwwgBChnNDQsCAHEaGFnpjxKPZmts7m2/LJJpvgNn5TlJg==",
     "repository": "dispatch-adapters",
-    "commit": "6f8311fa8ab152c20801ccbddbe13054588be141",
-    "run": 52453714307,
+    "commit": "ef973540f9f336e7a308d856d7613c4563466fcb",
+    "run": 52483001717,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "doctor": {
     "version": "0.148.0",

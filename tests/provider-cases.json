@@ -2344,8 +2344,65 @@
     ]
   },
   "dispatch-whatsapp-cloud": {
-    "code": "import { createWhatsAppCloudAdapter as f0 } from \"@absolutejs/dispatch-whatsapp-cloud\";\nf0({phoneNumberId:\"PRIVATE_MARKER\"});\nf0({phoneNumberId:\"  \"});\nf0({phoneNumberId:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {createWhatsAppCloudAdapter as make, decodeWhatsAppWebhook as decode, verifyWhatsAppChallenge as verify} from \"@absolutejs/dispatch-whatsapp-cloud\";\nif(process.env.NODE_ENV!==\"production\") make({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nconst sender=make({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",templateLanguage:\"en_US\",fetch:()=>response});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"+123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"27\"});\nmake({accessToken:\" \",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",templateLanguage:\" \"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",fetch:123});\nmake(dynamic);\nmake({accessToken:token,phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nsender.send({to:{transport:\"whatsapp\"},content:{kind:\"template\",id:\"notice\",variables:{\"2\":\"b\"}}});\nsender.send({from:{address:\"other\"},to:{transport:\"sms\"},sendAt:\"\",content:{kind:\"text\",text:\"hello\"}});\nverify({get:()=>value},\"PRIVATE_MARKER\");\nverify(query,\"\");\nverify(\"query\",token);\nverify(query,token);\ndecode(bytes,\"sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",secret,\"123\");\ndecode(bytes,signature,secret,phone);\ndecode(\"parsed\",\"sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",secret,\"123\");\ndecode({},signature,secret,\"123\");\ndecode(bytes,\"bad\",secret,\"123\");\ndecode(bytes,null,secret,\"123\");\ndecode(bytes,signature,\"\", \"123\");\ndecode(bytes,signature,secret,\"+123\");",
+    "statuses": [
+      "ok",
+      "ok",
+      "ok",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "skip",
+      "skip",
+      "fail",
+      "fail",
+      "ok",
+      "fail",
+      "fail",
+      "skip",
+      "skip",
+      "skip",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail",
+      "fail"
+    ],
+    "more": [
+      {
+        "code": "import {createWhatsAppCloudAdapter as make, decodeWhatsAppWebhook as decode, verifyWhatsAppChallenge as verify} from \"@absolutejs/dispatch-whatsapp-cloud\";\nif(process.env.NODE_ENV!==\"production\") make({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nconst sender=make({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",templateLanguage:\"en_US\",fetch:()=>response});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"+123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"27\"});\nmake({accessToken:\" \",phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",templateLanguage:\" \"});\nmake({accessToken:\"PRIVATE_MARKER\",phoneNumberId:\"123\",graphVersion:\"v27.0\",fetch:123});\nmake(dynamic);\nmake({accessToken:token,phoneNumberId:\"123\",graphVersion:\"v27.0\"});\nsender.send({to:{transport:\"whatsapp\"},content:{kind:\"template\",id:\"notice\",variables:{\"2\":\"b\"}}});\nsender.send({from:{address:\"other\"},to:{transport:\"sms\"},sendAt:\"\",content:{kind:\"text\",text:\"hello\"}});\nverify({get:()=>value},\"PRIVATE_MARKER\");\nverify(query,\"\");\nverify(\"query\",token);\nverify(query,token);\ndecode(bytes,\"sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",secret,\"123\");\ndecode(bytes,signature,secret,phone);\ndecode(\"parsed\",\"sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",secret,\"123\");\ndecode({},signature,secret,\"123\");\ndecode(bytes,\"bad\",secret,\"123\");\ndecode(bytes,null,secret,\"123\");\ndecode(bytes,signature,\"\", \"123\");\ndecode(bytes,signature,secret,\"+123\");",
+        "statuses": [
+          "ok",
+          "warn",
+          "warn",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "skip",
+          "skip",
+          "fail",
+          "fail",
+          "warn",
+          "fail",
+          "fail",
+          "skip",
+          "skip",
+          "skip",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail",
+          "fail"
+        ],
+        "production": true
+      }
+    ]
   },
   "doctor": {
     "code": "import { defineDiagnostics as f0 } from \"@absolutejs/doctor\";\nf0({contract:1,check(){}});\nf0({contract:2,check(){}});\nf0(options);\nimport { diagnose as f1 } from \"@absolutejs/doctor\";\nf1({root:'.'});\nf1({root:0});\nf1(options);\nimport { listPackages as f2 } from \"@absolutejs/doctor\";\nf2({packages:['@absolutejs/voice']});\nf2({packages:[false]});\nf2(options);\nimport { runDiagnostics as f3 } from \"@absolutejs/doctor\";\nf3({build:true,packages:['@absolutejs/compute']});\nf3({build:true,metadataOnly:true,packages:['@absolutejs/compute']});\nf3(options);\n",

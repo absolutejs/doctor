@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**171 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**172 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -39,7 +39,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **27** | `dispatch-telnyx` | 0.7.7 | [Deep audit completed](dispatch-telnyx-review.md) |
 | **28** | `dispatch-twilio` | 0.10.6 | Recheck evidence |
 | **29** | `dispatch-vonage` | 0.6.4 | [Deep audit completed](dispatch-vonage-review.md) |
-| **30** | `dispatch-whatsapp-cloud` | 0.3.1 | Contract verified |
+| **30** | `dispatch-whatsapp-cloud` | 0.3.3 | [Deep audit completed](dispatch-whatsapp-cloud-review.md) |
 | **31** | `documents` | 0.3.1 | Contract verified |
 | **32** | `egress` | 0.4.3 | Contract verified |
 | **33** | `email` | 0.15.2 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 1
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 93
+- [Offline contracts verified](#offline-contracts-verified) — 92
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 171
+- [Signed off](#signed-off) — 172
 
 ## Completion criteria
 
@@ -159,7 +159,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
 | dispatch-push-postgres | 0.7.0 | 3 source entries | — | [Guide](census-providers.md) · [inspectDispatchPushPostgres](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/push-postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Positive legacy inventory page limit |
-| dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | — | [Guide](census-providers.md) · [inspectDispatchWhatsappCloud](https://github.com/absolutejs/dispatch-adapters/blob/6f8311fa8ab152c20801ccbddbe13054588be141/whatsapp-cloud/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — phoneNumberId, accessToken, graphVersion (nonblank text) |
 | doctor | 0.147.0 | CLI | — | [Guide](census-providers.md) · [inspectDoctor](https://github.com/absolutejs/doctor/blob/3bb263d102501a8d7eedef9a94763b715a9fbfb4/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Contract version, check callback, selection, timeout and build flags |
 | documents | 0.3.0 | 4 source entries | — | [Guide](census-providers.md) · [inspectDocuments](https://github.com/absolutejs/documents/blob/0b4886ea1fd8c0e55f44e2bef10d6e7a90aed081/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — name (nonblank text) · minExtractedTextLength (a nonnegative integer) |
 | eden | 0.3.3 | 5 source entries | — | [Guide](census-providers.md) · [inspectEden](https://github.com/absolutejs/eden/blob/4bdc494c4d7ba22b1a74790e13ad75f42068d74b/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Pagination limits and indices, response deadlines and HTTP methods |
@@ -369,6 +368,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | dispatch-smsboosting | 0.5.0 | 3 source entries | `createSmsBoostingAdapter.isFailoverEligible`, `createSmsBoostingAdapter.send`, `createSmsBoostingClient.createJob`, `createSmsBoostingClient.getBalance`, `createSmsBoostingClient.getReports`, `createSmsBoostingClient.receive`, `createSmsBoostingClient.send`, `createSmsBoostingClient.sendBatch` | [Guide](dispatch-smsboosting-review.md) · [inspectDispatchSmsboosting](https://github.com/absolutejs/dispatch-adapters/blob/af305b6d1ea6bd33473d149cdef4e2c70e1f59ea/smsboosting/diagnostics.mjs) · [Tests](../tests/dispatch-smsboosting-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Gateway URLs, sequence callbacks, protected sends, raw submissions, account credit, jobs, report intake and scoped drains |
 | dispatch-telnyx | 0.7.0 | 4 source entries | `createTelnyxAdapter.send`, `createTelnyxComplianceManager.inspect`, `createTelnyxComplianceManager.submitA2P`, `createTelnyxComplianceManager.submitTollFree`, `createTelnyxComplianceManager.updateRejectedTollFree`, `createTelnyxScheduledMessageManager.cancel`, `createTelnyxScheduledMessageManager.inspect`, `createTelnyxWebhookProcessor.process` | [Guide](dispatch-telnyx-review.md) · [inspectDispatchTelnyx](https://github.com/absolutejs/dispatch-adapters/blob/a6143fd83011a5fafb8fb2269f9ee860d9c96c36/telnyx/diagnostics.mjs) · [Tests](../tests/dispatch-telnyx-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Messaging profile and agent binding, scheduled message operations, registration evidence, signed callback processing, scoped drains and readiness |
 | dispatch-vonage | 0.6.0 | 4 source entries | `createVonageAdapter.send`, `createVonageMessageController.markWhatsAppRead`, `createVonageMessageController.revokeRcsMessage`, `createVonageRcsCapabilityManager.inspect`, `createVonageRegistrationManager.inspect`, `createVonageRegistrationManager.linkNumber`, `createVonageRegistrationManager.registerBrand`, `createVonageRegistrationManager.registerCampaign`, `createVonageWebhookProcessor.process` | [Guide](dispatch-vonage-review.md) · [inspectDispatchVonage](https://github.com/absolutejs/dispatch-adapters/blob/b098f127525bbf2fdeecc3952f7c22352dba4439/vonage/diagnostics.mjs) · [Tests](../tests/dispatch-vonage-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Protected sending, message control, RCS reachability, brand and campaign evidence, number linking, signed callback intake, recovery and launch readiness |
+| dispatch-whatsapp-cloud | 0.3.0 | 1 source entry | `createWhatsAppCloudAdapter.send` | [Guide](dispatch-whatsapp-cloud-review.md) · [inspectDispatchWhatsappCloud](https://github.com/absolutejs/dispatch-adapters/blob/ef973540f9f336e7a308d856d7613c4563466fcb/whatsapp-cloud/diagnostics.mjs) · [Tests](../tests/dispatch-whatsapp-cloud-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Graph version and phone ID, private access token, Dispatch-only sending, positional template variables, challenge query and signed webhook bytes |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |
 | e2ee-mls | 0.6.0 | 1 source entry | — | [Guide](integration-audit.md) · [mls](../src/integrationOptions.ts#L190) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Authentication service, clock, state protection and membership hooks |
 | e2ee-webcrypto | 0.3.0 | 2 source entries | — | [Guide](integration-audit.md) · [webcrypto](../src/integrationOptions.ts#L200) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Key resolver, export flags and plaintext bounds |

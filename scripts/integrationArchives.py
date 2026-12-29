@@ -78,6 +78,7 @@ if __name__ == "__main__":
                  "dispatch-telnyx": "dispatch",
                  "dispatch-twilio": "dispatch",
                  "dispatch-vonage": "dispatch",
+                 "dispatch-whatsapp-cloud": "dispatch",
                  "dataset-github": "discover", "dataset-gleif": "discover",
                  "dataset-sec-edgar": "discover",
                  "devices-capacitor": "devices", "devices-expo": "devices"}
