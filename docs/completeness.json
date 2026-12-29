@@ -2651,24 +2651,34 @@
   },
   {
     "pin": "demo@0.0.1-beta.3",
-    "handler": "https://github.com/absolutejs/demo/blob/b668f5c6d656fa73bddfb72469d7e784f7924062/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/demo/blob/cebfecdcfd7108c025d01d7dcd8a4751bcb7c1c6/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "apiKey, voiceId, outputDir (nonblank text) · sampleRateHz (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.1-beta.4 and 6 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "demo-consumer.mjs",
+    "scope": "Voiceover adapters, render cache, narration payloads, runner drivers and script shape",
+    "compatibility": "Demo 0.0.1-beta.6 with Doctor 0.147.0 or later. Root import tested with Sync 2.9.1 and Elysia 2.0.0-rc.1.",
+    "limits": "Does not launch browsers, record desktops, validate credentials, measure audio quality or check live provider availability.",
     "functionName": "inspectDemo",
     "exercise": "provider-releases-consumer.mjs",
     "imports": [
       "demo#createDeepgramAuraVoiceover",
+      "demo#createDemoRunner",
       "demo#createElevenLabsVoiceover",
       "demo#createVoiceTTSVoiceover",
+      "demo#withRenderCache",
       "demo/voiceover#createDeepgramAuraVoiceover",
       "demo/voiceover#createElevenLabsVoiceover",
-      "demo/voiceover#createVoiceTTSVoiceover"
+      "demo/voiceover#createVoiceTTSVoiceover",
+      "demo/voiceover#withRenderCache"
     ],
-    "methods": [],
-    "releaseIntegrity": "sha512-XilIwb5m9x3BTmm+aCrZ/pO6+jCcTvf7J/owdEOWBLNDvXd/qbYtdmMVQd92Yt2NqMcMUMdmTvqnjBX3GTQC2g=="
+    "methods": [
+      "createDeepgramAuraVoiceover.speak",
+      "createDemoRunner.run",
+      "createElevenLabsVoiceover.speak",
+      "createVoiceTTSVoiceover.speak",
+      "withRenderCache.speak"
+    ],
+    "releaseIntegrity": "sha512-l5PmbI159Ld4ly4JRwKa0EreYt8Cct3EKqSV9+UWTHiGB8+4LvdNZjZQEfmtMWkC2kFwRBip5BbLFDafv/CyWg==",
+    "deepGuide": "demo-review.md"
   },
   {
     "pin": "deploy@0.40.1",

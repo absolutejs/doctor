@@ -920,14 +920,14 @@
     "tag": "latest"
   },
   "demo": {
-    "version": "0.0.1-beta.4",
-    "integrity": "sha512-XilIwb5m9x3BTmm+aCrZ/pO6+jCcTvf7J/owdEOWBLNDvXd/qbYtdmMVQd92Yt2NqMcMUMdmTvqnjBX3GTQC2g==",
+    "version": "0.0.1-beta.6",
+    "integrity": "sha512-l5PmbI159Ld4ly4JRwKa0EreYt8Cct3EKqSV9+UWTHiGB8+4LvdNZjZQEfmtMWkC2kFwRBip5BbLFDafv/CyWg==",
     "repository": "demo",
-    "commit": "b668f5c6d656fa73bddfb72469d7e784f7924062",
-    "run": 52455246172,
+    "commit": "cebfecdcfd7108c025d01d7dcd8a4751bcb7c1c6",
+    "run": 52465987136,
     "localMatch": true,
-    "provenance": true,
-    "tag": "beta"
+    "tag": "beta",
+    "provenance": true
   },
   "deploy": {
     "version": "0.40.2",
