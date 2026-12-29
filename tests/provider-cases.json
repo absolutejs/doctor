@@ -955,8 +955,27 @@
     ]
   },
   "dataset-sec-edgar": {
-    "code": "import { secEdgarSource as f0 } from \"@absolutejs/dataset-sec-edgar\";\nf0({userAgent:\"PRIVATE_MARKER\"});\nf0({userAgent:\"  \"});\nf0({userAgent:dynamicValue});\n",
-    "statuses": ["ok", "fail", "skip"]
+    "code": "import {secEdgarSource as source} from '@absolutejs/dataset-sec-edgar';\nconst s=source({maxFilings:3,timeoutMs:200,fetch:async()=>response});\nsource({userAgent:' '});\nsource({maxFilings:count});\ns.findCompany({name:'Example Inc'});\ns.findCompany({domain:'example.org'});\ns.findCompany({name:'The Group PLC'});\ns.findPeople({company:'Example',limit:0});\ns.findPeople({company:'Example',limit:4});\ns.findPeople({company:'Example',limit:-1});\ns.findPeople({company:'Example',roleIntent:'founder'});\ns.findPeople({company:input});",
+    "statuses": [
+      "ok",
+      "fail",
+      "skip",
+      "ok",
+      "fail",
+      "fail",
+      "ok",
+      "warn",
+      "fail",
+      "warn",
+      "skip"
+    ],
+    "more": [
+      {
+        "code": "import {secEdgarSource} from '@absolutejs/dataset-sec-edgar';\nsecEdgarSource({userAgent:'PRIVATE_MARKER'});\nsecEdgarSource();\nsecEdgarSource({maxFilings:9});\nsecEdgarSource({fetch:false});\nsecEdgarSource({userAgent:input});\nsecEdgarSource({userAgent:'bad\\nheader'});",
+        "statuses": ["ok", "warn", "warn", "fail", "skip", "fail"],
+        "production": true
+      }
+    ]
   },
   "demo": {
     "code": "import { createDeepgramAuraVoiceover as f0 } from \"@absolutejs/demo/voiceover\";\nf0({sampleRateHz:1});\nf0({sampleRateHz:0});\nf0({sampleRateHz:dynamicValue});\nimport { createElevenLabsVoiceover as f1 } from \"@absolutejs/demo/voiceover\";\nf1({apiKey:\"PRIVATE_MARKER\"});\nf1({apiKey:\"  \"});\nf1({apiKey:dynamicValue});\nimport { createVoiceTTSVoiceover as f2 } from \"@absolutejs/demo/voiceover\";\nf2({outputDir:\"PRIVATE_MARKER\"});\nf2({outputDir:\"  \"});\nf2({outputDir:dynamicValue});\nimport { createDeepgramAuraVoiceover as f3 } from \"@absolutejs/demo\";\nf3({sampleRateHz:1});\nf3({sampleRateHz:0});\nf3({sampleRateHz:dynamicValue});\nimport { createElevenLabsVoiceover as f4 } from \"@absolutejs/demo\";\nf4({apiKey:\"PRIVATE_MARKER\"});\nf4({apiKey:\"  \"});\nf4({apiKey:dynamicValue});\nimport { createVoiceTTSVoiceover as f5 } from \"@absolutejs/demo\";\nf5({outputDir:\"PRIVATE_MARKER\"});\nf5({outputDir:\"  \"});\nf5({outputDir:dynamicValue});\n",

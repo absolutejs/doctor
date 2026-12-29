@@ -1,6 +1,6 @@
 # Diagnostic completeness
 
-**153 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
+**154 of 265 packages have a detailed offline review.** The [provider release index](provider-releases.md) lists verified npm versions, package by package. Use those versions to install the checks.
 
 ## Deep audit queue
 
@@ -20,7 +20,7 @@ After building Doctor, run `bun tests/deep-audits.mjs autoscaler` to verify a co
 | **8** | `crm` | 0.0.10-alpha.20 | [Deep audit completed](crm-review.md) |
 | **9** | `dataset-github` | 0.0.6 | [Deep audit completed](dataset-github-review.md) |
 | **10** | `dataset-gleif` | 0.0.8 | [Deep audit completed](dataset-gleif-review.md) |
-| **11** | `dataset-sec-edgar` | 0.0.6 | Contract verified |
+| **11** | `dataset-sec-edgar` | 0.0.8 | [Deep audit completed](dataset-sec-edgar-review.md) |
 | **12** | `demo` | 0.0.1-beta.4 | Contract verified |
 | **13** | `deploy` | 0.40.2 | Contract verified |
 | **14** | `devices-capacitor` | 0.8.5 | Contract verified |
@@ -130,9 +130,9 @@ See the [package-specific audit](census-providers.md) for reviewed calls and lim
 
 - [In progress](#in-progress) — 0
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 112
+- [Offline contracts verified](#offline-contracts-verified) — 111
 - [Remaining census](#remaining-census) — 0
-- [Signed off](#signed-off) — 153
+- [Signed off](#signed-off) — 154
 
 ## Completion criteria
 
@@ -157,7 +157,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | angular-check | 0.1.3 | CLI | — | [Guide](census-providers.md) · [checkAngular](https://github.com/absolutejs/angular-check/blob/03456529de0f2dead7d92aeffa18507befb70530/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — Angular CLI, cache and compiler worker files |
 | bvm | 0.1.7 | CLI | — | [Guide](census-providers.md) · [checkBvm](https://github.com/absolutejs/bvm/blob/7a00d1c5a8ca0215909a1b3deb624a76fa31f806/npm/bvm/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — BVM launcher and six version-matched platform dependencies |
 | changelog | 0.10.6 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/changelog/blob/e43a48900e684a27ceb7f1b7556d54639cbf16c6/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Changelog identity and release metadata |
-| dataset-sec-edgar | 0.0.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDatasetSecEdgar](https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/sec-edgar/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — userAgent (nonblank text) · maxFilings, timeoutMs (a positive integer) |
 | demo | 0.0.1-beta.3 | 3 source entries | — | [Guide](census-providers.md) · [inspectDemo](https://github.com/absolutejs/demo/blob/b668f5c6d656fa73bddfb72469d7e784f7924062/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — apiKey, voiceId, outputDir (nonblank text) · sampleRateHz (a positive integer) |
 | deploy | 0.40.1 | 8 source entries | — | [Guide](census-providers.md) · [inspectDeploy](https://github.com/absolutejs/deploy/blob/eba423edb883b37e35b3eae389fcd8eeccaa9cbf/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — releaseId, sourceRoot, rootPath, appName (nonblank text) |
 | devices-capacitor | 0.8.4 | 1 source entry | — | [Guide](census-providers.md) · [inspectDevicesCapacitor](https://github.com/absolutejs/devices/blob/4867282e7001c217c9129cc6f227fc887f4adfbb/packages/devices-capacitor/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — registrationTimeoutMs (a positive integer) |
@@ -367,6 +366,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | crm | 0.0.10-alpha.14 | 9 source entries | `createCRMOAuthHandler.fromAbsoluteAuthCallback`, `createCRMOAuthHandler.persist`, `createCRMReconciler.processPending`, `createCRMReconciler.reconcileChange`, `createCRMReconciler.subscribe`, `createCRMRuntime.getContact`, `createCRMRuntime.listContacts`, `createCRMRuntime.processInboundChanges`, `createCRMRuntime.recordInboundChange`, `createCRMRuntime.subscribe`, `createCRMWebhookReceiver.handle`, `createCRMWebhookReceiver.register`, `createCRMWebhookReceiver.vendors`, `createInMemoryCRMSyncQueue.cancel`, `createInMemoryCRMSyncQueue.claimNext`, `createInMemoryCRMSyncQueue.enqueue`, `createInMemoryCRMSyncQueue.list`, `createInMemoryCRMSyncQueue.markCompleted`, `createInMemoryCRMSyncQueue.markFailed`, `createInMemoryCRMSyncQueue.recordChange`, `createInMemoryCRMSyncQueue.subscribe`, `createRedisCRMSyncQueue.list`, `createSqliteCRMSyncQueue.claimNext` | [Guide](crm-review.md) · [inspectCrm](https://github.com/absolutejs/crm/blob/fc5164ce47901c389139cebfbdeca0abb58ba30d/diagnostics.mjs) · [Tests](../tests/crm-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Eight vendors, OAuth and webhook factories, queue lifecycle, persistence, inbound reconciliation, contact export, Voice capture and health thresholds |
 | dataset-github | 0.0.3 | 1 source entry | `githubSource.findCompany`, `githubSource.findPeople` | [Guide](dataset-github-review.md) · [inspectDatasetGithub](https://github.com/absolutejs/dataset-adapters/blob/b72b20891f8aeba868a8465c62cc27219deaee0f/github/diagnostics.mjs) · [Tests](../tests/dataset-github-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Request headers, deadline and fetch callback, organization lookup fields, single-page member limits and role filtering |
 | dataset-gleif | 0.0.4 | 1 source entry | `gleifSource.findCompany`, `gleifSource.findPeople` | [Guide](dataset-gleif-review.md) · [inspectDatasetGleif](https://github.com/absolutejs/dataset-adapters/blob/ab7c685337f2002cad7a4f241429221ce3a4f1ad/gleif/diagnostics.mjs) · [Tests](../tests/dataset-gleif-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Company-only lookups, normalization, active status, SQLite snapshot routing, live fallback and input validation |
+| dataset-sec-edgar | 0.0.4 | 1 source entry | `secEdgarSource.findCompany`, `secEdgarSource.findPeople` | [Guide](dataset-sec-edgar-review.md) · [inspectDatasetSecEdgar](https://github.com/absolutejs/dataset-adapters/blob/3a3d40c674145bb50c5a86f234bb32994ae29e9a/sec-edgar/diagnostics.mjs) · [Tests](../tests/dataset-sec-edgar-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Ticker name resolution, request headers, timeouts, parallel filing bounds, zero limits and unsupported filters |
 | dbml | 0.5.2 | 1 source entry | — | [Guide](integration-audit.md) · [dbml](../src/integrationInputs.ts#L239) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Prefix grouping, table names and minimum group size |
 | devices | 0.7.4 | 2 source entries | — | [Guide](integration-audit.md) · [devices](../src/integrationOptions.ts#L115) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Push permission and required adapter capabilities |
 | e2ee | 0.8.2 | 1 source entry | — | [Guide](integration-audit.md) · [e2ee](../src/integrationOptions.ts#L123) · [Tests](../tests/integrations.test.ts) · [Fixture](../tests/integration-runtime.mjs) | Provider identity, roles, protocols, runtimes and security declarations |

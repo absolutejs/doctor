@@ -2636,17 +2636,18 @@
   },
   {
     "pin": "dataset-sec-edgar@0.0.4",
-    "handler": "https://github.com/absolutejs/dataset-adapters/blob/51b86ec12ac9e402ad07106547c22d2c79021644/sec-edgar/diagnostics.mjs",
+    "handler": "https://github.com/absolutejs/dataset-adapters/blob/3a3d40c674145bb50c5a86f234bb32994ae29e9a/sec-edgar/diagnostics.mjs",
     "guide": "census-providers.md",
-    "test": "provider-releases.test.ts",
-    "scope": "userAgent (nonblank text) · maxFilings, timeoutMs (a positive integer)",
-    "compatibility": "Contract 1 at 0.0.6 and 1 peer declarations at the census pin",
-    "limits": "Literal arguments only. Dynamic values and external operations require runtime verification.",
+    "test": "dataset-sec-edgar-consumer.mjs",
+    "scope": "Ticker name resolution, request headers, timeouts, parallel filing bounds, zero limits and unsupported filters",
+    "compatibility": "EDGAR 0.0.8 with Doctor 0.147.0 or later. Discover peer >=0.0.3 tested with 0.4.2.",
+    "limits": "Cannot verify current filings, issuer identity, completeness of ownership data, actual request rates or contact identity.",
     "functionName": "inspectDatasetSecEdgar",
     "exercise": "provider-releases-consumer.mjs",
     "imports": ["dataset-sec-edgar#secEdgarSource"],
-    "methods": [],
-    "releaseIntegrity": "sha512-IiTM/t9bZpGTXGoB66buz4xfSdIPyMtp1i4R8YVnCSUzLgrob/h9/xBwR8jv2ckxWHBpE7/TSDst0gKRdcn1Jw=="
+    "methods": ["secEdgarSource.findCompany", "secEdgarSource.findPeople"],
+    "releaseIntegrity": "sha512-Z3zqrbnwUCCVLpsyX80/taJBNJGtC6aG6AKfEOPKo4hZZ4G1fPTzJ3jbliUr3rkvuvIFK6as93OEI/cBAyCWBw==",
+    "deepGuide": "dataset-sec-edgar-review.md"
   },
   {
     "pin": "demo@0.0.1-beta.3",
