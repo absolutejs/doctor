@@ -63,7 +63,7 @@ The [runtime fix index](runtime-fixes.json) records separate bug-fix publication
 | **49** | `onchain` | 0.2.3 | [Deep audit completed](onchain-review.md) |
 | **50** | `onchain-base` | 0.0.8 | [Deep audit completed](onchain-base-review.md) |
 | **51** | `outcomes` | 0.5.3 | [Deep audit completed](outcomes-review.md) |
-| **52** | `pwa` | 0.21.3 | Contract verified |
+| **52** | `pwa` | 0.21.5 | Recheck evidence |
 | **53** | `queue-postgres` | 0.3.5 | Contract verified |
 | **54** | `queue-redis` | 0.2.4 | Contract verified |
 | **55** | `rag` | 0.42.1 | Contract verified |
@@ -130,9 +130,9 @@ Packages with providers at their original pins include `attest`, `audit`, `chang
 
 See the [package-specific audit](census-providers.md) for reviewed calls and limits and the [original census](census-audit.md) for baseline checks. The [review tracker](reviews.md) records baseline evidence. Sign-off here applies only to the documented offline scope.
 
-- [In progress](#in-progress) — 1
+- [In progress](#in-progress) — 2
 - [Integration queue](#integration-queue) — 0
-- [Offline contracts verified](#offline-contracts-verified) — 71
+- [Offline contracts verified](#offline-contracts-verified) — 70
 - [Remaining census](#remaining-census) — 0
 - [Signed off](#signed-off) — 193
 
@@ -147,6 +147,7 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | Package | Pin | Existing evidence | Client methods | Audit links | Next task or signed scope |
 | --- | --- | --- | --- | --- | --- |
 | dispatch-twilio | 0.10.0 | 9 source entries | `createTwilioAdapter.send`, `createTwilioComplianceManager.initializeTollFreeEmbeddableInquiry`, `createTwilioComplianceManager.inspect`, `createTwilioComplianceManager.registerA2PBrand`, `createTwilioComplianceManager.registerA2PCampaign`, `createTwilioComplianceManager.submitTollFreeVerification`, `createTwilioScheduledMessageManager.cancel`, `createTwilioScheduledMessageManager.inspect` | [Guide](dispatch-twilio-review.md) · [inspectDispatchTwilio](https://github.com/absolutejs/dispatch-adapters/blob/89fad4622cddfa9ce947202cfcf6901ec8941f9f/twilio/diagnostics.mjs) · [Tests](../tests/dispatch-twilio-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Review changed imports or client methods |
+| pwa | 0.21.0 | 6 source entries | — | [Guide](pwa-review.md) · [inspectPwa](https://github.com/absolutejs/pwa/blob/9ea02d52d34b754faf6314cf6a70b52fd84231d7/diagnostics.mjs) · [Tests](../tests/pwa-consumer.mjs) · [Fixture](../tests/provider-releases-consumer.mjs) | Review changed imports or client methods |
 
 ## Integration queue
 
@@ -169,7 +170,6 @@ The [integration inventory](integration-exports.json) lists callable exports and
 | isolated-jsc | 0.16.1 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/isolated-jsc/blob/c03dd56c2e3b7d6dc941f303edb24188c3329ae5/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Availability of an installed isolation backend |
 | logs | 0.4.0 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/logs/blob/9ee91741ebfdfb92a174ac65db149dcc7d4573de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Empty logger sink list |
 | manifest | 0.10.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/manifest/blob/21c83cffc1a5699533acb2bcd6c8e57d9d66e455/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Manifest and package identity consistency |
-| pwa | 0.21.0 | 6 source entries | — | [Guide](census-providers.md) · [inspectPwa](https://github.com/absolutejs/pwa/blob/39894c8936df9c3d1a115474d6596437a5fe2170/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — applicationServerKey, endpoint (nonblank text) |
 | queue | 0.16.2 | Provider | — | [Guide](census-providers.md) · [check](https://github.com/absolutejs/queue/blob/48d58cb2f4e0936ba82ad6a29143dc7bd84f47de/src/diagnostics.ts) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/census-runtime.mjs) | Deep audit pending. Verified scope — Worker concurrency and store wiring |
 | queue-postgres | 0.3.4 | 2 source entries | — | [Guide](census-providers.md) · [inspectQueuePostgres](https://github.com/absolutejs/queue-adapters/blob/f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723/postgres/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — query (a required callback) |
 | queue-redis | 0.2.2 | 1 source entry | — | [Guide](census-providers.md) · [inspectQueueRedis](https://github.com/absolutejs/queue-adapters/blob/f1b9eb3b8ffdd6c9d3d323a4a9cc0a0557a6f723/redis/diagnostics.mjs) · [Tests](../tests/provider-releases.test.ts) · [Fixture](../tests/provider-releases-consumer.mjs) | Deep audit pending. Verified scope — keyPrefix (nonblank text) |

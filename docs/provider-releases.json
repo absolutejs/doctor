@@ -1610,14 +1610,14 @@
     "tag": "latest"
   },
   "pwa": {
-    "version": "0.21.3",
-    "integrity": "sha512-OGkzQd+LWEfhmQyn9clom0CmqAGxW6JYzJJN4aVQsiUtwkYHPtP+SbbuDSc7L9efrIBFAFyU8jgkfwRbjpSqlg==",
+    "version": "0.21.5",
+    "integrity": "sha512-hQlYSHRM57yzBiWRQiy+sUSQWBNXE45ROyW8ZG2PlsDhuWxP+dlFedpU2GYdPOU6pQVbgRnXcipR6sdb2HkBeA==",
     "repository": "pwa",
-    "commit": "39894c8936df9c3d1a115474d6596437a5fe2170",
-    "run": 52454944705,
+    "commit": "9ea02d52d34b754faf6314cf6a70b52fd84231d7",
+    "run": 52503417327,
     "localMatch": true,
-    "provenance": true,
-    "tag": "latest"
+    "tag": "latest",
+    "provenance": true
   },
   "queue": {
     "version": "0.16.2",

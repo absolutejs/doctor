@@ -410,5 +410,15 @@
     "localMatch": true,
     "tag": "latest",
     "provenance": true
+  },
+  "pwa": {
+    "version": "0.21.4",
+    "integrity": "sha512-ddVMlG9T01tNTOiod7v3/i9Sgy7OOHvkP8WEAcHVTyZsr7VqR26CeZhofz4z2Fo6qGHNgb+6guPx456aSu74+Q==",
+    "repository": "pwa",
+    "commit": "5bde5e3c1e679e4ba762d0027a1e56d6d84ab51a",
+    "run": 52502749053,
+    "localMatch": true,
+    "tag": "latest",
+    "provenance": true
   }
 }
