@@ -822,3 +822,35 @@ Use constant field names and messages so credentials stay out of reports.
 A provider can return a skip with upgrade guidance when the helper is absent.
 The host limits discovery to the selected package installation and passes
 production mode to the review. See [provider tests](tests/providers.test.ts).
+
+## Opt-in Bun compiler review
+
+The standalone CLI can inspect a trusted entry point with Bun 1.5 or read a
+saved compiler report offline. Ordinary diagnostics, package builds and
+`--all` do not start compiler analysis.
+
+~~~sh
+absolute-doctor --compiler --entry src/server.ts
+bun check --no-script --aot --explain=json ./src/server.ts >before.ndjson
+absolute-doctor --compiler --entry src/server.ts --baseline before.ndjson --json
+absolute-doctor --compiler --evidence before.ndjson
+~~~
+
+The live check uses the current Bun executable, bypasses the package's
+`check` script and stops after two minutes. Run it only on trusted projects.
+It checks compilation without starting the entry point or building a binary.
+For saved reports, capture stdout from a successful command. Keep the raw
+file private because it may include source code. An offline review cannot
+authenticate the compiler, its exit status or the build output.
+
+The summary counts first-party warnings and dynamic calls, then shows at
+most ten first-party locations with loop warnings first. Suggestions come
+from Doctor's fixed list. Source text, compiler messages and absolute paths
+are omitted. A positive baseline delta means the count increased. Compare
+the same project, flags and toolchain, and measure changes before adopting a
+suggestion. Compiler warnings alone are advisory.
+
+The reader expects Bun 1.5 summary and cause records, with up to 128 MiB
+per report and 1 MiB per line. Truncated or unrecognized input fails closed.
+Exit 1 indicates a failed check or a reported compiler error. Exit 2 indicates
+invalid input or an unavailable report.

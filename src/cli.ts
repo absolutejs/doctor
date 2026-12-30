@@ -9,6 +9,7 @@ import {
 } from "./index.js";
 const usage = `absolute-doctor [--list] [--metadata-only] [--all] [--json] [--package <name>] [--queue] [--production] [--require-managed-schedules] [--evidence <file>] [--build] [--fix [--dry-run] [--track-aliases]]
 
+Use --compiler --entry <file> for a trusted Bun 1.5 AOT check or --compiler --evidence <file> for saved --explain=json output. Add --baseline <file> to compare or --json for structured results.
 Inspect installed direct dependencies. Repeat --package for several names.
 Official @absolutejs packages also support short selectors. Use --observability --production for managed browser and relay checks.
 --agent-sandbox --host probes signed Linux tools and runs a disposable identity check. Add --gvisor or --kernel /path --sha256 digest for KVM. Use --fix --dry-run to preview offline provisioning.
@@ -26,6 +27,29 @@ const json = args.includes("--json");
 async function main() {
   if (args.includes("--help")) {
     console.log(json ? JSON.stringify({ usage }) : usage);
+    return;
+  }
+  if (args.includes("--compiler")) {
+    const { compilerCommand, formatCompiler, CompilerFailure } = await import(
+      "./compiler.js"
+    );
+    const report = await compilerCommand(args).catch((error: unknown) => {
+      if (!(error instanceof CompilerFailure)) throw error;
+      if (json)
+        console.log(
+          JSON.stringify({
+            schemaVersion: 1,
+            kind: "bun-compiler",
+            error: error.message,
+            exitCode: 1,
+          }),
+        );
+      else console.error(error.message);
+      process.exitCode = 1;
+    });
+    if (!report) return;
+    console.log(json ? JSON.stringify(report) : formatCompiler(report));
+    process.exitCode = report.exitCode;
     return;
   }
   const options = parseDoctorArgs(args);
